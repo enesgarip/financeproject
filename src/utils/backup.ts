@@ -62,6 +62,8 @@ export const RESTORE_TABLE_ORDER = [
   'transaction_history',
   'account_income_labels',
   'car_service_completions',
+  'activity_reviews',
+  'refund_tracking',
   'account_reconciliations',
   'dismissed_upcoming_items',
   'data_health_issue_acknowledgements',
@@ -303,6 +305,8 @@ export async function restoreBackup(
 }
 
 export const BACKUP_TABLE_LABELS: Record<RestoreTable, string> = {
+  activity_reviews: 'İşlem inceleme ve haftalık kontrol',
+  refund_tracking: 'İade takipleri',
   account_income_labels: 'Para girişi sınıfları',
   car_service_completions: 'Tamamlanan araç işleri',
   cards: 'Hesap/Kart',

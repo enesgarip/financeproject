@@ -1,5 +1,20 @@
 # Supabase RPC Action Reference
 
+28 Kasım işlem takibi (`docs/ACTIVITY_TRACKING.md`):
+
+| RPC | Kullanıcı eylemi | Sözleşme |
+| --- | --- | --- |
+| `fetch_activity_tracking()` | Özet/Hesaplar takip okuması | Sahibe ait aynı okumanın zamanı, bakiye fotoğrafı, checkpoint, incelemeler, iadeler ve ledger/SMS kanıtı. |
+| `acknowledge_activity(p_read_at,p_balances)` | Bu okumayı gördüm | Monoton checkpoint; yalnız takip fotoğrafı, bakiye yazımı yok. |
+| `set_activity_review(p_key,p_fingerprint,p_status,p_snoozed_until)` | İncele/ertele/çöz/yeniden aç ve haftalık adım | Sahibe ait anahtar + kanıt; finansal durum değişmez. |
+| `track_expense_refund(p_expense_id,p_amount,p_expected_by)` | İade beklentisi aç | Tek harcama/tek takip, aynı gövde güvenli tekrar; farklı gövde reddi, tutar tavanı. |
+| `match_tracked_refund(p_refund_id,p_kind,p_event_id)` | Mevcut iade hareketini onayla | Sahiplik/tutar/tarih/yön/kart ve tek kanıt kontrolü; ledger/history yazmaz. |
+| `cancel_refund_tracking(p_refund_id)` | Beklentiyi kapat | Yalnız waiting takip kapanır; para etkisi yok. |
+
+Atomik restore takipleri de içerir; ledger yeniden doğduğu için eşleşmiş iadeyi
+waiting durumuna çevirir, checkpoint'i yeniden başlatır. Bildirim claim'inde
+yeni türlerin mevcut payments/statements tercihleri tekrar kontrol edilir.
+
 8 Kasım bağlı akış RPC'leri: `docs/LINKED_FINANCE_WORKFLOWS.md`.
 `classify_account_income(p_movement_id,p_kind,p_debt_id,p_debt_amount)` kaydedilmiş
 girişi etiketler veya açık TL alacağını skip-account helper ile azaltır.

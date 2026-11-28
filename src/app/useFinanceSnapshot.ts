@@ -33,6 +33,7 @@ async function invalidateFinanceViews(queryClient: QueryClient, userId: string |
     queryClient.invalidateQueries({ queryKey: ['category-spending-history', userId] }),
     queryClient.invalidateQueries({ queryKey: ['goal-monthly', userId] }),
     queryClient.invalidateQueries({ queryKey: ['account-income', userId] }),
+    queryClient.invalidateQueries({ queryKey: ['activity-tracking', userId] }),
     ...FINANCE_CRUD_TABLES.map((table) => queryClient.invalidateQueries({ queryKey: crudRowsInvalidationKey(table, userId) })),
   ])
 }

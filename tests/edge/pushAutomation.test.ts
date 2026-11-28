@@ -75,6 +75,32 @@ it('UI aylık vadesi yarın ve haftalık push adayına girer; biten plan girmez'
   const ended=await api.loadCandidates(db({payments:[{...payment,recurrence_end_date:'2026-11-01'}]}),[sub],'2026-11-09','Mon')
   expect(ended.some(c=>c.notificationType==='payment_due_tomorrow')).toBe(false)
 })
+it('gerçek ekstre vadesi kısmi ödeme sonrası kalır, tam ödenince kalkar; vadesiz borç uyarı üretmez', async () => {
+  const { api } = harness(vi.fn())
+  const statement = { id:'statement',user_id:'u',card_id:'cc',due_date:'2026-11-28',statement_debt_amount:1000,status:'open' }
+  const seed = { card_statement_archives:[statement],card_statement_payments:[{user_id:'u',statement_archive_id:'statement',amount:400}], debts:[{id:'d',user_id:'u',direction:'borç_aldım',status:'açık',due_date:null}] }
+  const candidates = await api.loadCandidates(db(seed),[sub],'2026-11-28','Sat')
+  expect(candidates.filter(c=>c.notificationType==='card_statement_due')).toMatchObject([{referenceId:'statement:2026-11-28:today'}])
+  expect(candidates.some(c=>c.notificationType==='personal_debt_due')).toBe(false)
+  seed.card_statement_payments[0].amount=1000
+  expect((await api.loadCandidates(db(seed),[sub],'2026-11-28','Sat')).some(c=>c.notificationType==='card_statement_due')).toBe(false)
+})
+it('beklenen hareket: aynı oluşumun makbuzu veya güncel incelemesi varsa uyarmaz; başka kullanıcı kanıtı susturmaz', async () => {
+  const {api}=harness(vi.fn())
+  const payment={id:'p',user_id:'u',title:'Test',amount:100,payment_method:'bank_auto',auto_source_card_id:'cc',due_date:'2026-10-25',status:'bekliyor',recurrence:'monthly',recurrence_day:25,recurrence_end_date:null}
+  const row={id:'h',user_id:'u',type:'payment',source_table:'payments',source_id:'p',occurred_at:'2026-11-25T10:00:00Z',created_at:'2026-11-25T10:00:00Z',title:'Ödendi',note:null,payment_due_date:'2026-11-25'}
+  const missing = async (seed:Record<string,Row[]>)=>(await api.loadCandidates(db({payments:[payment],...seed}),[sub],'2026-11-28','Sat')).filter(c=>c.notificationType==='expected_payment_missing')
+  expect(await missing({})).toHaveLength(1)
+  expect(await missing({transaction_history:[row]})).toHaveLength(0)
+  expect(await missing({transaction_history:[{...row,user_id:'other'}]})).toHaveLength(1)
+  expect(await missing({activity_reviews:[{user_id:'u',item_key:'missing:p:2026-11-25',fingerprint:'2026-11-25:10000:cc',status:'reviewed',snoozed_until:null}]})).toHaveLength(0)
+  expect(await missing({activity_reviews:[{user_id:'u',item_key:'missing:p:2026-11-25',fingerprint:'old',status:'reviewed',snoozed_until:null}]})).toHaveLength(1)
+})
+it('yeni takip bildirimleri mevcut tür tercihleriyle kapanır',()=>{
+  const {api}=harness(vi.fn())
+  const candidates=['card_statement_due','personal_debt_due','expected_payment_missing','refund_expected'].map(notificationType=>({...candidate,notificationType}))
+  expect(api.applyPreferences(candidates,new Map([['u',{payments_enabled:false,statements_enabled:false}]]),10)).toHaveLength(0)
+})
 it('sessiz saatteki aday ilk uygun saat tekrarında değerlendirilir; kapalı tür gönderilmez',()=>{
   const {api}=harness(vi.fn()), prefs=new Map([['u',{payments_enabled:true,quiet_hours_start:22,quiet_hours_end:8}]])
   expect(api.applyPreferences([candidate],prefs,7)).toHaveLength(0)

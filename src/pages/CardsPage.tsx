@@ -75,6 +75,7 @@ const StatementImportModal = lazyWithReload(() =>
     default: module.StatementImportModal,
   })),
 )
+const ActivityTrackingPanel = lazyWithReload(() => import('../components/finance/ActivityTrackingPanel').then(module => ({ default: module.ActivityTrackingPanel })))
 
 const CurrentMovementImportModal = lazyWithReload(() =>
   import('../components/finance/CurrentMovementImportModal').then((module) => ({
@@ -287,6 +288,9 @@ export function CardsPage() {
 
   return (
     <>
+      <DeferredDetails className="mb-4" summary="İşlem takibi, iadeler ve haftalık kontrol" summaryClassName="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary" openRequestKey={taskParams.get('tracking') === '1' ? `tracking:${taskParams.get('story') ?? ''}` : undefined}>
+        <Suspense fallback={<p role="status">İşlem takibi yükleniyor…</p>}><ActivityTrackingPanel /></Suspense>
+      </DeferredDetails>
       <CrudPage
         table="cards"
         pageTitle="Hesaplar ve kartlar"

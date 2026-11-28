@@ -1,5 +1,23 @@
 # Priority Backlog
 
+## 2026-11-28 — Günlük işlem takibi ve otomasyonlar
+
+- [x] Son incelenen okumadan sonraki hareketler; aynı okumanın bakiye
+  fotoğrafı ve signed kuruş defter dökümü.
+- [x] Hesaplar'da kaynak/plan/ekstre hikâyesi; ortak ödeme formunda
+  güncel tutar, son kayıt ve hesap etkisi özeti.
+- [x] Kayıt bazında kalıcı İncelendi / 1 gün ertele / Çözüldü / Yeniden aç;
+  değişen kanıtta yeniden inceleme ve cihazlar arası haftalık kontrol.
+- [x] Gerçek açık ekstre kalanına ve kişisel borç vadesine bağlı bildirim;
+  2–14 gündür hareketi görülmeyen otomatik planı inceleme önerisi.
+- [x] İade beklentisi ve kullanıcı onaylı mevcut hareket eşleştirmesi;
+  sahiplik/tekrar/çift kanıt koruması; tam yedek/reset/restore kapsamı.
+- [x] `npm run verify`: 1.985 test, 16 guard, lint/coverage/audit/build,
+  bundle 1072,5 / 1167 kB ve altı edge tipi. 65/65 SQL, temiz DB lint,
+  gerçek dump/restore ve gerçek yerel giriş → takip RPC → yenileme geçti.
+- Yayın yöntemi: PR CI sonrasında mevcut main production hattı ve smoke.
+- Kaynak/kabul: [İşlem takibi](ACTIVITY_TRACKING.md).
+
 ## 2026-11-23 — Hesaplar ve kartlar akışı ve toplam limit görünümü
 
 - [x] Ortak limitleri bir kez sayan toplam limit, kullanılan/kullanılabilir

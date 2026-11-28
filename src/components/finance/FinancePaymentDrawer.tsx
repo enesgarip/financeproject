@@ -18,6 +18,7 @@ import { parseNumber } from '../../utils/formatCurrency'
 import { exceedsTL } from '../../utils/money'
 import type { FinanceObligation } from '../../utils/obligations'
 import { AccountPaymentModal } from './AccountPaymentModal'
+import { PaymentContextSummary } from './PaymentContextSummary'
 
 type AccountPaymentSubmit = {
   account: Card | null
@@ -244,6 +245,7 @@ function PaymentDrawer({
       paidAtEditable={obligationSupportsPaidAt(intent)}
     >
       {detail ?? defaultPaymentDetail(intent, formatAmount)}
+      {intent ? <PaymentContextSummary intent={intent} skipAccount={skipSourceDebit || selectedAccountId === 'outside-accounts'} /> : null}
     </AccountPaymentModal>
   )
 }

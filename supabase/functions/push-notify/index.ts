@@ -10,6 +10,7 @@
 // use WebCrypto plus small local helpers for P-256 public-key derivation.
 
 import { paymentOccurrenceIso, salaryDepositCandidates } from '../_shared/automationRules.ts'
+import { loadTrackingCandidates } from './trackingCandidates.ts'
 import { fetchWithTimeout, handlePreflight, jsonResponse, timingSafeEqual } from '../_shared/edge.ts'
 
 const TIME_ZONE = 'Europe/Istanbul'
@@ -62,6 +63,8 @@ type PaymentRow = {
   recurrence: string | null
   recurrence_day: number | null
   recurrence_end_date: string | null
+  payment_method: string
+  auto_source_card_id: string | null
 }
 
 type LoanInstallmentRow = {
@@ -220,11 +223,15 @@ type PreferenceFlagKey =
 function notificationTypeToPrefKey(notificationType: string): PreferenceFlagKey | null {
   switch (notificationType) {
     case 'payment_due_tomorrow':
+    case 'personal_debt_due':
+    case 'expected_payment_missing':
+    case 'refund_expected':
       return 'payments_enabled'
     case 'loan_installment_due_tomorrow':
       return 'loans_enabled'
     case 'card_statement_cut_3d':
     case 'card_statement_cut_receipt':
+    case 'card_statement_due':
       return 'statements_enabled'
     case 'weekly_summary':
     case 'reconciliation_stale_weekly':
@@ -878,7 +885,7 @@ async function loadCandidates(
     monthDeposits,
   ] = await Promise.all([
     db.select<PaymentRow>('payments', {
-      select: 'id,user_id,title,amount,due_date,status,recurrence,recurrence_day,recurrence_end_date',
+      select: 'id,user_id,title,amount,due_date,status,recurrence,recurrence_day,recurrence_end_date,payment_method,auto_source_card_id',
       user_id: userFilter, status: 'eq.bekliyor',
     }),
     db.select<LoanInstallmentRow>('loan_installments', {
@@ -971,7 +978,7 @@ async function loadCandidates(
     statementArchives.map((row) => periodKey(row.card_id, row.period_year, row.period_month)),
   )
 
-  const candidates: NotificationCandidate[] = []
+  const candidates: NotificationCandidate[] = await loadTrackingCandidates(db, userIds, todayIso, paymentRows, toKurus)
 
   for (const payment of paymentsTomorrow) {
     candidates.push({

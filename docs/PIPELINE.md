@@ -2,6 +2,11 @@
 
 > Kanonik özet `CLAUDE.md`'de. Bu dosya CI/deploy detayını tutar.
 
+28 Kasım: UI/edge ortak `trackingRules.ts` değişiklikleri de frontend kalite
+ve yayın kapsamına girer. Yerel auth smoke, gerçek giriş/snapshot sonrasında
+takip checkpoint'ini ve incelemenin PostgreSQL'den yenilemeyle geri gelmesini
+doğrular. Yeni bildirimler mevcut main deploy + DB/edge kapılarını kullanır.
+
 4 Kasım otomasyon düzeltmeleri: `docs/AUTOMATION_FIXES_2026-11-04.md`.
 DB backup workflow'u `scripts/backup-schemas.txt` manifestiyle
 public/auth/storage/private/extensions içerir; owner/ACL sıyırmaz ve şifreli

@@ -1,5 +1,11 @@
 # Dashboard Architecture Note
 
+28 Kasım: **Son baktığından beri**, açık kullanıcı eylemiyle kaydedilen sunucu
+okumasından sonra eklenen hareketleri gösterir; girişte checkpoint yazmaz.
+İncelenecekler konu onayları kullanıcı hesabında kayıt/kanıt bazında saklanır
+ve Hesaplar'daki işlem listesiyle paylaşılır. Ayrıntı ve kabul:
+`docs/ACTIVITY_TRACKING.md`.
+
 12 Kasım: Özet'teki **İncelendi** eylemi başlığın o anki kayıt kimliklerini
 tarayıcıda kullanıcı bazında saklar. Yeni bir kimlik başlığı geri getirir;
 gösterilecek başlık kalmayınca kutu kapanır. Hesap farkı ve diğer kayıtlar

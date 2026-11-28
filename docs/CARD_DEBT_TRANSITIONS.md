@@ -1,5 +1,10 @@
 # Card Debt Transitions
 
+28 Kasım işlem takibi mevcut borç/ledger geçişlerini değiştirmez. Açık ekstre
+uyarısı `statementRemainingAmount` ve gerçek arşiv vadesini kullanır; kısmi
+ödeme kalanla devam eder, tam ödeme uyarıyı kaldırır. İade takibi/eşleştirmesi
+metadata'dır; kart borcunu düşürmez. Kaynak: `docs/ACTIVITY_TRACKING.md`.
+
 23 Kasım hesap/kart akışı yalnız sunum ve erişimi değiştirir. Kullanılan
 limit `debt_amount` toplamıdır; provizyon/gelecek taksit yeniden eklenmez.
 Ortak limit bir kez, kullanılabilir tutar her grubun sıfıra kırpılmış

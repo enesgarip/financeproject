@@ -1,5 +1,12 @@
 # Data Health Architecture Note
 
+28 Kasım: işlem bazındaki kalıcı inceleme kuyruğu ve haftalık kontrol
+Hesaplar'da `?tracking=1` ile açılır. **Çözüldü** yalnız takip durumudur;
+veri sağlığı onarımının veya banka karşılaştırmasının yerine geçmez.
+`activity_reviews` ve `refund_tracking` JSON yedek/reset/restore kapsamındadır.
+Checkpoint restore edilmez; eski ledger'a bağlı iadeler yeniden incelemeye
+açılır. Sözleşme ve kabul: `docs/ACTIVITY_TRACKING.md`.
+
 26 Ekim: gerçek bulgu kartları rutin banka doğrulamasından önce gelir.
 Her hesapta durum görünür; karşılaştırma giriş formu seçilerek açılır.
 Bakım yedek/geri yükleme ile başlar; bildirimler ve otomasyon/teşhis ayrı

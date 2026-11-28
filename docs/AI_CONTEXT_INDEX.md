@@ -8,6 +8,7 @@ katmana geç. Tarihli kayıtlar bir kararın geçmişini araştırırken kullan�
 
 | İş | Kural / kapsam | Kod ve ilk test |
 | --- | --- | --- |
+| Son görülen okuma, işlem hikâyesi, inceleme, iade ve haftalık kontrol | [İşlem takibi](ACTIVITY_TRACKING.md) | `src/utils/activityTracking.ts`, `src/utils/activityTracking.test.ts`, `src/data/repositories/activityTrackingRepo.ts`, `src/components/finance/ActivityTrackingPanel.tsx`, `supabase/tests/activity_tracking.sql`, `tests/e2e/activity-tracking.spec.ts` |
 | Hesap/kart akışı, toplam limit ve doğrudan ekstre ödemesi | [Kart mimarisi](CARDS_ARCHITECTURE.md), [UI mimarisi](UI_ARCHITECTURE.md) | `src/pages/CardsPage.summary.tsx`, `src/pages/CardsPage.list.tsx`, `src/pages/CardsPage.crud.tsx`, `src/pages/CardsPage.movementModal.tsx`, `src/pages/CardsPage.summary.test.tsx`, `src/pages/CardsPage.list.test.tsx`, `tests/e2e/accounts-flow.spec.ts` |
 | Kart borcu, ekstre, provizyon | [Kart borcu geçişleri](CARD_DEBT_TRANSITIONS.md) | `src/utils/financeSummary.ts`, `src/utils/financeSummary.test.ts`, ilgili `supabase/tests/*.sql` |
 | Özet, rezerv, harcanabilir tutar | [Özet mimarisi](DASHBOARD_ARCHITECTURE.md) | `src/utils/safeToSpend.ts`, `src/utils/safeToSpend.test.ts`, `src/hooks/useSafeToSpend.ts` |
