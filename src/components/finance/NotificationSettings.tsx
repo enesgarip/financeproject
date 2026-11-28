@@ -44,9 +44,9 @@ type PrefFlags = {
 
 const TYPE_TOGGLES: { key: NotificationTypeKey; label: string; hint: string }[] = [
   { key: 'cars_enabled', label: 'Araç bakım & yenileme', hint: 'Tarihli araç işlerine 7 gün kala' },
-  { key: 'payments_enabled', label: 'Ödeme vadeleri', hint: 'Yarın vadesi gelen planlı ödemeler' },
+  { key: 'payments_enabled', label: 'Ödeme vadeleri ve takip', hint: 'Planlı ödeme, kişisel borç vadesi, eksik otomatik hareket ve geciken iade' },
   { key: 'loans_enabled', label: 'Kredi taksitleri', hint: 'Yarın vadesi gelen kredi taksitleri' },
-  { key: 'statements_enabled', label: 'Ekstre kesimi', hint: 'Kesime 3 gün kala + kesim sabahı makbuz (tutar ve vade)' },
+  { key: 'statements_enabled', label: 'Ekstre kesimi ve son ödeme', hint: 'Kesim makbuzu; açık ekstreye 3 gün kala, vade günü ve gecikme' },
   { key: 'weekly_enabled', label: 'Haftalık özet ve banka kontrolü', hint: 'Pazartesi özeti ve bakiyeleri karşılaştırma hatırlatması' },
   { key: 'provisions_enabled', label: 'Bekleyen provizyonlar', hint: 'Taksit onayı hatırlatması + kesimde ekstre dışında kalacak provizyon uyarısı' },
   { key: 'goals_enabled', label: 'Hedefe aylık ayırma', hint: 'Ay başında kovaya ayırma yapılmadıysa hatırlat' },
@@ -54,6 +54,10 @@ const TYPE_TOGGLES: { key: NotificationTypeKey; label: string; hint: string }[] 
 ]
 
 const NOTIFICATION_TYPE_LABELS: Record<string, string> = {
+  card_statement_due: 'Açık ekstre son ödeme',
+  personal_debt_due: 'Kişisel borç vadesi',
+  expected_payment_missing: 'Beklenen otomatik hareket',
+  refund_expected: 'Beklenen iade',
   car_reminder_due_7d: 'Araç bakım / yenileme',
   payment_due_tomorrow: 'Ödeme vadesi',
   loan_installment_due_tomorrow: 'Kredi taksiti',

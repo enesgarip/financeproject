@@ -1,4 +1,5 @@
 import type { UsageInsights, UsageSource, UsageSummaryRow } from '../utils/usageStatistics'
+import type { ActivityTrackingContext } from './activityTracking'
 
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
 
@@ -930,6 +931,12 @@ export type Database = {
     }
     Views: Record<string, never>
     Functions: {
+      fetch_activity_tracking: { Args: Record<string, never>; Returns: ActivityTrackingContext | null }
+      acknowledge_activity: { Args: { p_read_at: string; p_balances: Json }; Returns: undefined }
+      set_activity_review: { Args: { p_key: string; p_fingerprint: string; p_status: string; p_snoozed_until: string | null }; Returns: undefined }
+      track_expense_refund: { Args: { p_expense_id: string; p_amount: number; p_expected_by: string }; Returns: undefined }
+      match_tracked_refund: { Args: { p_refund_id: string; p_kind: string; p_event_id: string }; Returns: undefined }
+      cancel_refund_tracking: { Args: { p_refund_id: string }; Returns: undefined }
       fetch_usage_insights: {
         Args: { p_days: number }
         Returns: UsageInsights | null

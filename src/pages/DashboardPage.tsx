@@ -14,6 +14,7 @@
 import { AlertTriangle, ChevronDown, RefreshCw } from 'lucide-react'
 import { ForeignCardSmsNotice } from '../components/dashboard/ForeignCardSmsNotice'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { ActivityTrackingPanel } from '../components/finance/ActivityTrackingPanel'
 import { useFinanceSnapshot, useInvalidateFinanceSnapshot } from '../app/useFinanceSnapshot'
 import type {
   AccountReconciliation,
@@ -419,6 +420,7 @@ export function DashboardPage() {
         />
       </div>
 
+      <div className="lg:col-span-12"><ActivityTrackingPanel compact /></div>
       <div className="dashboard-item min-w-0 lg:col-span-12" style={{ '--di': 2 } as React.CSSProperties}>
         <CreditScoreReminder today={todayStamp} />
       </div>

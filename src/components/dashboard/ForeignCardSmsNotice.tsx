@@ -2,6 +2,10 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { useForeignCardSms } from '../../app/useForeignCardSms'
 import { useAuth } from '../../auth/useAuth'
+import { useActivityTracking } from '../../app/useActivityTracking'
+import { useFinanceSnapshot } from '../../app/useFinanceSnapshot'
+import { setActivityReview } from '../../data/repositories/activityTrackingRepo'
+import { buildActivityReviewItems, reviewIsHidden, trackingToday } from '../../utils/activityTracking'
 import type { AccountReconciliation, Card } from '../../types/database'
 import { buildReconciliationItems, latestReconciliationByCard } from '../../utils/reconciliation'
 import { Button } from '../ui/button'
@@ -14,24 +18,19 @@ type Props = {
   onLastTopicReviewed: () => void
 }
 
-function readReviewedIds(storageKey: string): Set<string> {
-  try {
-    const value: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '[]')
-    return new Set(Array.isArray(value) ? value.filter((id): id is string => typeof id === 'string') : [])
-  } catch {
-    return new Set()
-  }
-}
-
 export function ForeignCardSmsNotice(props: Props) {
   const { user } = useAuth()
-  return user ? <ReviewNotice key={user.id} storageKey={`denge:dashboard-reviewed-v1:${user.id}`} {...props} /> : null
+  return user ? <ReviewNotice key={user.id} {...props} /> : null
 }
 
-function ReviewNotice({ cards, reconciliations, healthIssueIds, subscriptionIds, storageKey, onLastTopicReviewed }: Props & { storageKey: string }) {
-  const [reviewedIds, setReviewedIds] = useState(() => readReviewedIds(storageKey))
+function ReviewNotice({ cards, reconciliations, healthIssueIds, subscriptionIds, onLastTopicReviewed }: Props) {
+  const tracking = useActivityTracking()
+  const snapshot = useFinanceSnapshot()
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
   const headingRef = useRef<HTMLHeadingElement>(null)
   const query = useForeignCardSms()
+  const reviewItems = tracking.data && snapshot.data ? buildActivityReviewItems(snapshot.data, tracking.data, query.data?.rows ?? [], trackingToday(new Date(tracking.data.read_at))) : []
   const differenceIds = buildReconciliationItems(cards, latestReconciliationByCard(reconciliations))
     .flatMap(item => item.status === 'drift' && item.last ? [item.last.id] : [])
   const smsWarning = query.isError ? 'Dövizli SMS durumu doğrulanamadı.'
@@ -71,19 +70,26 @@ function ReviewNotice({ cards, reconciliations, healthIssueIds, subscriptionIds,
       link: 'Abonelik adaylarını incele',
     },
   ].map(topic => {
-    const keys = topic.recordIds.map(id => `${topic.id}:${id}`)
-    const count = new Set(keys.filter(id => !reviewedIds.has(id))).size
-    return { ...topic, keys, count }
+    const linkedItems = reviewItems.filter(item => topic.id === 'sms' ? item.key.startsWith('foreign:')
+      : topic.id === 'health' ? item.key.startsWith('reconciliation:health:')
+      : topic.id === 'subscriptions' ? item.key.startsWith('subscription:')
+      : reconciliations.some(row => differenceIds.includes(row.id) && item.key === `reconciliation:${row.card_id}`))
+    const count = tracking.data ? linkedItems.filter(item => !reviewIsHidden(item, tracking.data!.reviews, new Date(tracking.data!.read_at))).length : topic.recordIds.length
+    return { ...topic, linkedItems, count }
   }).filter(topic => topic.count > 0 || topic.warning)
 
-  function markReviewed(topic: typeof topics[number]) {
-    const prefix = `${topic.id}:`
-    const next = new Set([...reviewedIds, ...readReviewedIds(storageKey)].filter(id => !id.startsWith(prefix)))
-    for (const key of topic.keys) next.add(key)
-    try { localStorage.setItem(storageKey, JSON.stringify([...next])) } catch { /* İnceleme bu sayfada hatırlanır. */ }
-    if (topics.length === 1) onLastTopicReviewed()
-    else headingRef.current?.focus({ preventScroll: true })
-    setReviewedIds(next)
+  async function markReviewed(topic: typeof topics[number]) {
+    if (busy || !tracking.data) return
+    setBusy(true); setError('')
+    try {
+      const results = await Promise.all(topic.linkedItems.map(item => setActivityReview(item.key, item.fingerprint, 'reviewed')))
+      const failed = results.find(result => !result.ok)
+      if (failed && !failed.ok) throw new Error(failed.error.message)
+      await tracking.refetch({ throwOnError: true })
+      if (topics.length === 1) onLastTopicReviewed()
+      else headingRef.current?.focus({ preventScroll: true })
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'İnceleme durumu kaydedilemedi.') }
+    finally { setBusy(false) }
   }
 
   if (topics.length === 0) return null
@@ -104,7 +110,8 @@ function ReviewNotice({ cards, reconciliations, healthIssueIds, subscriptionIds,
                 variant="ghost"
                 className="min-h-11"
                 aria-label={`İncelendi olarak işaretle (${topic.label})`}
-                onClick={() => markReviewed(topic)}
+                disabled={busy || !tracking.data || tracking.isError || snapshot.isError}
+                onClick={() => void markReviewed(topic)}
               >
                 İncelendi
               </Button>
@@ -112,6 +119,7 @@ function ReviewNotice({ cards, reconciliations, healthIssueIds, subscriptionIds,
           </li>
         ))}
       </ul>
+      {error ? <p role="alert" className="mt-2 text-xs text-destructive">{error}</p> : null}
     </section>
   )
 }

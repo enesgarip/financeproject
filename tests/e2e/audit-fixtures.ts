@@ -20,6 +20,7 @@ const snapshotKeys = ['assets', 'cards', 'loans', 'loan_installments', 'debts', 
 export async function mockApp(page: Page, theme: string, overrides: typeof tables = {}) {
   const rows = { ...tables, ...overrides }
   const snapshot = Object.fromEntries(snapshotKeys.map(key => [key, rows[key] ?? []]))
+  const tracking = { read_at: now, ledger_since: '2026-07-28T00:00:00Z', checkpoint: null as Record<string, unknown> | null, balances: Object.fromEntries((rows.cards ?? []).filter(row => row.card_type === 'banka_karti').map(row => [row.id, row.current_balance])), reviews: [] as Record<string, unknown>[], refunds: [] as Record<string, unknown>[], account_events: rows.account_ledger ?? [], card_credits: [], recent_expenses: [], recent_history: [], sms_errors: [] }
   await page.clock.install({ time: new Date(now) })
   const user = { id: userId, email: 'synthetic@example.test', aud: 'authenticated', role: 'authenticated', created_at: now, app_metadata: {}, user_metadata: {} }
   const token = `${Buffer.from('{"alg":"HS256","typ":"JWT"}').toString('base64url')}.${Buffer.from(JSON.stringify({ sub: userId, role: 'authenticated', aud: 'authenticated', exp: 2100000000 })).toString('base64url')}.synthetic`
@@ -38,6 +39,17 @@ export async function mockApp(page: Page, theme: string, overrides: typeof table
     }
     if (url.hostname === 'example.supabase.co') {
       const name = url.pathname.split('/').at(-1)!
+      if (name === 'fetch_activity_tracking') return route.fulfill({ json: tracking })
+      if (name === 'set_activity_review') {
+        const args = route.request().postDataJSON()
+        tracking.reviews = [...tracking.reviews.filter(row => row.item_key !== args.p_key), { ...base, item_key: args.p_key, fingerprint: args.p_fingerprint, status: args.p_status, snoozed_until: args.p_snoozed_until }]
+        return route.fulfill({ status: 204 })
+      }
+      if (name === 'acknowledge_activity') {
+        const args = route.request().postDataJSON()
+        tracking.checkpoint = { ...base, seen_at: args.p_read_at, balances: args.p_balances }
+        return route.fulfill({ status: 204 })
+      }
       let data: unknown = name === 'fetch_finance_snapshot' ? snapshot : name === 'bist-quote' ? { prices: {}, asOf: now } : url.pathname.includes('/rpc/') ? 0 : name === 'user' ? user : rows[name] ?? []
       if (['card_ledger', 'account_ledger', 'card_expenses', 'card_installments', 'card_statement_archives'].includes(name)) {
         const before = url.searchParams.get('id')?.replace(/^lt\./, '')

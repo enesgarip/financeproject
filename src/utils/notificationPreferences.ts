@@ -34,11 +34,15 @@ export const DEFAULT_NOTIFICATION_PREFERENCES = {
 export function notificationTypeToPrefKey(notificationType: string): NotificationTypeKey | null {
   switch (notificationType) {
     case 'payment_due_tomorrow':
+    case 'personal_debt_due':
+    case 'expected_payment_missing':
+    case 'refund_expected':
       return 'payments_enabled'
     case 'loan_installment_due_tomorrow':
       return 'loans_enabled'
     case 'card_statement_cut_3d':
     case 'card_statement_cut_receipt':
+    case 'card_statement_due':
       return 'statements_enabled'
     case 'weekly_summary':
     case 'reconciliation_stale_weekly':

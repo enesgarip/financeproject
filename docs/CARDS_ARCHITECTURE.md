@@ -1,5 +1,10 @@
 # Cards Architecture Note
 
+28 Kasım: Hesaplar'da ertelenen **İşlem takibi, iadeler ve haftalık kontrol**
+bölümü; `?tracking=1&story=<expense_id>` hareket hikâyesini açar. Son kart
+hareketlerinden doğrudan bağlantı vardır. Aynı snapshot/cache ve mevcut
+finansal kaynaklar kullanılır. Sözleşme: `docs/ACTIVITY_TRACKING.md`.
+
 ## 23 Kasım 2026 — Limit ve görev akışı
 
 Kart listesinde ödenecek ekstre ana tutardır. Altındaki görünür limit özeti

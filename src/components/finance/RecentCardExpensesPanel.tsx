@@ -17,6 +17,7 @@ import { Badge } from '../ui/badge'
 import { MoneyInput } from './MoneyInput'
 import { HelpTooltip, type HelpTooltipContent } from '../ui/help-tooltip'
 import { useConfirmDialog } from '../ui/use-confirm-dialog'
+import { Link } from 'react-router'
 
 /**
  * BM-6: "Dün yanlış girdim, sileyim" senaryosunun doğrudan karşılığı. İptal
@@ -295,6 +296,7 @@ export function RecentCardExpensesPanel({ cards, reload, setError, refreshKey = 
                   </button>
                 </RowMenu>
               </div>
+              <Link className="inline-flex min-h-11 items-center text-xs font-semibold text-primary" to={`/kartlar?tracking=1&story=${encodeURIComponent(expense.id)}#islem-takibi`}>İşlem hikâyesi / iade takibi →</Link>
 
               {splitOpen ? (
                 <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-line pt-2">

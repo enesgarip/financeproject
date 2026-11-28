@@ -65,7 +65,7 @@ jobs:
               case "$file" in
                 src/*.test.ts|src/*.test.tsx)
                   ;;
-                supabase/functions/_shared/automationRules.ts|src/*|public/*|index.html|package.json|package-lock.json|.npmrc|vite.config.*|tsconfig*.json|vercel.json|scripts/build.mjs|scripts/check-bundle-size.mjs|scripts/archive-source-maps.mjs|scripts/promote-vercel-deployment.mjs|.github/workflows/deploy.yml|.github/actions/setup-dependencies/*)
+                supabase/functions/_shared/automationRules.ts|supabase/functions/_shared/trackingRules.ts|src/*|public/*|index.html|package.json|package-lock.json|.npmrc|vite.config.*|tsconfig*.json|vercel.json|scripts/build.mjs|scripts/check-bundle-size.mjs|scripts/archive-source-maps.mjs|scripts/promote-vercel-deployment.mjs|.github/workflows/deploy.yml|.github/actions/setup-dependencies/*)
                   frontend=true
                   ;;
               esac

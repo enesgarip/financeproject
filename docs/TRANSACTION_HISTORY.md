@@ -1,5 +1,10 @@
 # Transaction History Side Effects
 
+28 Kasım: işlem inceleme, son görülen okuma, haftalık kontrol ve iade takibi
+history/ledger yazmaz. İade onayı mevcut ledger olayını yalnız takibe bağlar;
+yeni para/harcama/ödeme oluşturmaz. `PaymentContextSummary` son kaynak kaydını
+bilgi amaçlı okur. Sözleşme: `docs/ACTIVITY_TRACKING.md`.
+
 Kişisel borç/alacak çekmecesinde **Hesap bakiyesine işle** kutusu boşken
 `settle_personal_debt` yalnız kişisel kaydı ve `debt` geçmiş olayını yazar;
 hesap kimliği null olabilir; hesap seçimi gizlenir. Hesap bakiyeleri ve
