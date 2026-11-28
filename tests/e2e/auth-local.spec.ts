@@ -33,6 +33,7 @@ test('demo kullanıcı giriş yapınca gerçek finans snapshotı ve Özet açıl
 
   // Yeni takip gerçek UI → RPC → PostgreSQL → yenileme sınırını da geçmeli.
   const summary = page.getByRole('region', { name: 'Son baktığından beri' })
+  await expect(summary.getByRole('button', { name: /^(Değişiklik takibini başlat|Bu okumayı gördüm)$/ })).toBeVisible()
   const start = summary.getByRole('button', { name: 'Değişiklik takibini başlat' })
   if (await start.isVisible()) {
     const [acknowledgement] = await Promise.all([
