@@ -11,7 +11,7 @@ export function PaymentContextSummary({ intent, skipAccount }: { intent: Finance
     .toSorted((a, b) => b.occurred_at.localeCompare(a.occurred_at) || b.created_at.localeCompare(a.created_at))[0]
   return <div className="mt-3 space-y-1 border-t border-line pt-3 text-xs" aria-label="Ödeme öncesi durum">
     <p>Güncel işlem tutarı: {formatAmount(intent.amount)}</p>
-    {snapshot.isPending ? <p>Son kayıt yükleniyor…</p> : snapshot.isError ? <p>Son kayıt doğrulanamadı.</p> : last ? <p>Son kayıt: {formatDate(last.occurred_at.slice(0, 10))} · {maskText(last.title)} · {formatAmount(last.amount)}</p> : <p>Bu kayıt için işlem geçmişi bulunamadı.</p>}
+    {snapshot.isPending ? <p>Son kayıt yükleniyor…</p> : snapshot.isError ? <p>Son kayıt doğrulanamadı.</p> : last ? <p>Son kayıt: {formatDate(last.occurred_at.slice(0, 10))} · {maskText(last.title)} · {formatAmount(last.amount)}</p> : null}
     <p>{skipAccount ? 'Seçili işlem hesap bakiyesini değiştirmez.' : intent.action === 'collect_debt' ? 'Seçilen hesabın bakiyesi tahsilat tutarı kadar artar.' : 'Seçilen ödeme kaynağı tutar kadar etkilenir; bakiye önizlemesini kontrol et.'}</p>
   </div>
 }

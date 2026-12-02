@@ -15,9 +15,10 @@ import type { HubTab } from './navigation'
  * Mobilde şerit yatay kaydırılır (Plan hub'ında 5 sekme 375px'e sığmaz); aktif
  * sekme rota değişince görüşe kaydırılır.
  */
-export function HubNav({ tabs }: { tabs: HubTab[] }) {
+export function HubNav({ tabs, secondaryTabs = [] }: { tabs: HubTab[]; secondaryTabs?: HubTab[] }) {
   const navRef = useRef<HTMLElement>(null)
   const { pathname } = useLocation()
+  const selectedTool = secondaryTabs.find((tab) => pathname === tab.to)
 
   useEffect(() => {
     const active = navRef.current?.querySelector<HTMLElement>('[aria-current="page"]')
@@ -48,6 +49,19 @@ export function HubNav({ tabs }: { tabs: HubTab[] }) {
           {tab.label}
         </NavLink>
       ))}
+      {secondaryTabs.length > 0 ? (
+        <details key={pathname} className="min-w-0 flex-1">
+          <summary className={cn('min-h-11 cursor-pointer py-2.5 text-[13.5px]', selectedTool ? 'font-semibold text-primary' : 'text-ink-muted')}>
+            {selectedTool?.label ?? 'Diğer araçlar'}
+          </summary>
+          <div className="flex flex-wrap gap-x-4 border-t border-line py-2">
+            {secondaryTabs.map((tab) => <NavLink key={tab.to} to={tab.to} state={tab.usageSource ? { usageSource: tab.usageSource } : undefined} end={tab.end}
+              className={({ isActive }) => cn('inline-flex min-h-11 items-center whitespace-normal text-sm focus-visible:outline-2 focus-visible:outline-primary', isActive ? 'font-semibold text-primary' : 'text-ink-muted hover:text-ink')}>
+              {tab.label}
+            </NavLink>)}
+          </div>
+        </details>
+      ) : null}
     </nav>
   )
 }

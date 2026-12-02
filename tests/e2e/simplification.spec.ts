@@ -4,6 +4,126 @@ import { bank, base, mockApp, now, tables } from './audit-fixtures'
 
 const sampleDebt = { ...base, id: 'debt-1', person_name: 'Örnek borçlu', direction: 'borç_aldım', value_type: 'TRY', currency: null, amount: 1000, estimated_value_try: 1000, auto_valued: false, due_date: null, status: 'açık' }
 
+for (const width of [320, 390, 768, 1280]) {
+  test(`günlük gezinme ve işlem erişimi ${width}px genişlikte tek alanda çalışır`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 844 })
+    await mockApp(page, width === 390 ? 'dark' : 'light')
+    await page.goto('/')
+    await expect(page.getByText('Ay sonuna kalan', { exact: true }).first()).toBeVisible()
+    if (width < 768) {
+      const nav = page.getByRole('navigation', { name: 'Ana gezinme', exact: true })
+      await expect(nav.getByRole('link')).toHaveText(['Özet', 'Hesaplar', 'Ödemeler', 'Varlıklar'])
+      expect((await nav.locator('..').boundingBox())!.height).toBeLessThan(80)
+      const more = nav.getByRole('button', { name: 'Diğer sayfalar', exact: true })
+      const scrollBefore = await page.evaluate(() => { window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }); return window.scrollY })
+      expect(scrollBefore).toBeGreaterThan(0)
+      await more.click()
+      const menu = page.getByRole('dialog', { name: 'Diğer sayfalar', exact: true })
+      await expect(menu).toBeFocused()
+      await expect(menu.getByRole('link')).toHaveText(['Kişiler', 'Krediler', 'Analiz', 'Kontrol'])
+      await page.keyboard.press('Shift+Tab')
+      await expect(menu.getByRole('button', { name: 'Çıkış yap', exact: true })).toBeFocused()
+      await page.keyboard.press('Escape')
+      await expect(menu).toHaveCount(0)
+      await expect(more).toBeFocused()
+      expect(await page.evaluate(() => document.body.style.position)).toBe('')
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(scrollBefore)
+      await more.click()
+      await page.screenshot({ path: testInfo.outputPath('diger.png'), animations: 'disabled' })
+      await menu.getByRole('link', { name: 'Analiz', exact: true }).click()
+      await expect(page).toHaveURL(/\/analiz$/)
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+      await more.click()
+      await menu.getByRole('link', { name: 'Kişiler', exact: true }).click()
+    } else {
+      await page.locator('aside').getByRole('link', { name: 'Kişiler', exact: true }).click()
+    }
+    await expect(page).toHaveURL(/\/borclar\/kisiler$/)
+    await expect(page.getByRole('heading', { name: 'Kişiler', exact: true })).toBeVisible()
+    await expect(page.getByRole('dialog', { name: 'Diğer sayfalar', exact: true })).toHaveCount(0)
+    await page.getByRole('button', { name: 'İşlem', exact: true }).click()
+    const actions = page.getByRole('dialog', { name: 'Hızlı işlem menüsü', exact: true })
+    await expect(actions.getByRole('link', { name: /^Transfer kaydet/ })).toBeVisible()
+    await actions.getByRole('link', { name: /^Harcama ekle/ }).click()
+    await expect(page.getByRole('region', { name: 'Harcama girişi', exact: true })).toBeVisible()
+    await expect(actions).toHaveCount(0)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
+  })
+}
+
+for (const width of [320, 390, 1280]) {
+  test(`günlük ekranlar ve diğer araçlar ${width}px genişlikte erişilebilir`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 900 })
+    await mockApp(page, width === 390 ? 'dark' : 'light')
+    await page.addInitScript(() => localStorage.setItem('dashboard-details', '1'))
+    await page.goto('/')
+    const shortcuts = page.getByRole('region', { name: 'Finans kısayolları', exact: true })
+    await expect(shortcuts).toBeInViewport()
+    await expect(page.getByRole('button', { name: 'Hatırlatıcılar ve işlem geçmişi', exact: true })).toHaveAttribute('aria-expanded', 'false')
+    await expect(page.getByText('Geçmiş işlemlerde ara', { exact: true })).toHaveCount(0)
+    const search = page.getByRole('button', { name: 'Ara ve keşfet', exact: true })
+    await search.click()
+    await expect(page.getByRole('dialog', { name: 'Ara ve keşfet', exact: true })).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(search).toBeFocused()
+    await page.screenshot({ path: testInfo.outputPath('ozet.png') })
+
+    await shortcuts.getByRole('link', { name: /Hesap ve nakit/ }).click()
+    const account = page.getByRole('button', { name: 'Örnek hesap hesap ayrıntıları', exact: true })
+    await expect(account).toBeInViewport()
+    await page.screenshot({ path: testInfo.outputPath('hesaplar.png') })
+    await page.getByRole('button', { name: /^Kredi kartları/ }).click()
+    const credit = page.getByRole('button', { name: 'Örnek kart kart ayrıntıları', exact: true })
+    await expect(credit).toBeInViewport()
+    const limits = page.getByRole('region', { name: 'Toplam limit ve kullanım', exact: true })
+    expect((await credit.boundingBox())!.y).toBeLessThan((await limits.boundingBox())!.y)
+    await page.screenshot({ path: testInfo.outputPath('kartlar.png') })
+
+    await page.goto('/odemeler')
+    const sections = page.getByRole('navigation', { name: 'Sayfa bölümleri', exact: true })
+    await expect(sections.getByRole('link', { name: 'Bütçe ve hedefler', exact: true })).not.toBeVisible()
+    await sections.locator('summary').filter({ hasText: 'Diğer araçlar' }).click()
+    await sections.getByRole('link', { name: 'Bütçe ve hedefler', exact: true }).click()
+    await expect(page.getByRole('heading', { name: 'Bütçe ve hedefler', exact: true })).toBeVisible()
+    await expect(sections.locator('summary')).toHaveText('Bütçe ve hedefler')
+    await sections.locator('summary').click()
+    await sections.getByRole('link', { name: 'Alınacaklar', exact: true }).click()
+    await expect(page.getByRole('heading', { name: 'Alınacaklar', exact: true })).toBeVisible()
+    await expect(sections.getByRole('link', { name: 'Ödemeler', exact: true })).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
+  })
+}
+
+test('tüm uygulama sayfaları mobilde yüklenir ve yatay taşma yapmaz', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await mockApp(page, 'light')
+  await page.route('**/rest/v1/rpc/fetch_usage_insights', route => route.fulfill({ json: {
+    rows: [], comparison: { active_days: 0, page_views: 0, completed: 0, failed: 0 },
+    previous: { active_days: 0, page_views: 0, completed: 0, failed: 0 }, flows: [], sources: [],
+    automation: { card_sms: 0, account_sms: 0, sms_errors: 0, foreign_completed: 0, foreign_pending: 0, foreign_pending_over_day: 0 },
+  } }))
+  const errors: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  const routes = [
+    ['/', 'Finans özeti', 'Ay sonuna kalan'], ['/kartlar', 'Hesaplar ve kartlar', 'Örnek hesap'], ['/varliklar', 'Varlıklar', 'Toplam varlık'],
+    ['/varliklar/maas', 'Maaş', 'Örnek maaş'], ['/varliklar/altin', 'Altın', 'Henüz altın işlemi yok'], ['/varliklar/borsa', 'Hisseler', 'İşlem geçmişi'], ['/varliklar/araclar', 'Araçlar', 'TEST'],
+    ['/borclar/krediler', 'Krediler', 'Henüz kredi yok'], ['/borclar/kisiler', 'Kişiler', 'Henüz kişi kaydı yok'], ['/odemeler', 'Ödemeler', 'Kalan ödemeler'],
+    ['/odemeler/hedefler', 'Bütçe ve hedefler', 'Örnek hedef'], ['/odemeler/alsam-mi', 'Alsam mı?', 'Bunu alsam ne olur?'], ['/odemeler/liste', 'Alınacaklar', 'Bekleyen ürün'], ['/odemeler/baglamlar', 'Gider grupları', 'Henüz gider yok.'],
+    ['/analiz', 'Analiz', 'Beklenen gelir'], ['/analiz/detay', 'Ayrıntılı analiz', 'Aktivite akışı'], ['/analiz/asistan', 'Asistan', 'Bu ayı değerlendir'],
+    ['/veri-sagligi', 'Veri kontrolü', 'Türetilmiş alan tutarlılığı'], ['/veri-sagligi/islemler', 'Bakım', 'JSON yedek'], ['/veri-sagligi/kullanim', 'Kullanım istatistikleri', 'Dönem karşılaştırması'],
+  ]
+  for (const [path, title, readyText] of routes) {
+    await page.goto(path)
+    await expect(page.getByRole('heading', { name: title, exact: true }).first()).toBeVisible()
+    await expect(page.locator('main').getByText(readyText, { exact: true }).first()).toBeVisible()
+    await expect(page.locator('main')).not.toContainText('Bir şeyler ters gitti')
+    await page.evaluate(async () => { await document.fonts.ready })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), path).toBe(true)
+    await page.screenshot({ path: testInfo.outputPath(`${path === '/' ? 'ozet' : path.slice(1).replaceAll('/', '-')}.png`), fullPage: true })
+  }
+  expect(errors).toEqual([])
+})
+
 test('AI özeti, Analiz verilerinden anonim güncel durumu panoya kopyalar', async ({ page, context }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
@@ -420,8 +540,9 @@ test('kirli ödeme formunda tarayıcı Geri vazgeçilince rota ve tutar korunur'
   await page.setViewportSize({ width: 390, height: 900 })
   await mockApp(page, 'light', { debts: [sampleDebt] })
   await page.goto('/')
-  await page.getByRole('link', { name: 'Borçlar', exact: true }).filter({ visible: true }).first().click()
-  await page.getByRole('link', { name: 'Kişiler', exact: true }).filter({ visible: true }).first().click()
+  await page.getByRole('button', { name: 'Diğer sayfalar', exact: true }).click()
+  await page.getByRole('dialog', { name: 'Diğer sayfalar', exact: true }).getByRole('link', { name: 'Krediler', exact: true }).click()
+  await page.getByRole('navigation', { name: 'Sayfa bölümleri', exact: true }).getByRole('link', { name: 'Kişiler', exact: true }).click()
   await page.getByRole('button', { name: 'Ödeme kaydet', exact: true }).click()
   const modal = page.getByRole('dialog')
   await modal.getByLabel(/^Ödeme tutarı/).fill('100')

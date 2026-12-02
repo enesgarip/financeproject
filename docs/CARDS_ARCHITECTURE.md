@@ -1,5 +1,20 @@
 # Cards Architecture Note
 
+3 Aralık: Kullanıcı kredi kartı seçtiğinde `openCardDetails` adresi
+`panel=donem` ile açar; son hareketleri ayrıca açmak gerekmez. Seçili düğme
+yeniden dokununca kapanır; doğrudan verilmiş panel adresleri korunur.
+Banka hesabı seçimi dönem paneli açmaz. Ayrıntıdaki hesap hareketleri doğrudan
+görünür; IBAN/notlar ayrı Hesap bilgileri bölümündedir. Aynı ledger okuması,
+arama, sayfalama, bakiye önizlemesi ve işlem callback'leri kullanılır.
+
+2 Aralık: Kompakt hesap/kart seçimi ve günlük dört borç dökümü önce gelir.
+Limit özeti, ortak limitler, plan/tahmin ve ödeme döngüsü kart listesinin
+ardındadır. Normal işlem takibi liste sonunda, `tracking=1` doğrudan girişinde
+başta ve açıktır. Provizyonda mevcut taksit görünür; değiştirme kontrolleri
+açılır bölümdedir. Kesinleştirme/iptal ve kesilmiş dönem korumaları aynıdır.
+Para/borç hesapları ve mevcut yazma callback'leri değişmez. Güncel görsel
+kabul: `docs/UX_USAGE_REVIEW_2026-12-02.md`.
+
 28 Kasım: Hesaplar'da ertelenen **İşlem takibi, iadeler ve haftalık kontrol**
 bölümü; `?tracking=1&story=<expense_id>` hareket hikâyesini açar. Son kart
 hareketlerinden doğrudan bağlantı vardır. Aynı snapshot/cache ve mevcut

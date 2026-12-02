@@ -20,6 +20,7 @@ function Harness() {
     <button onClick={() => navigation.openCardDetails(account)}>Hesap aç</button>
     <button onClick={() => navigation.openCardDetails(credit)}>Kart aç</button>
     <button onClick={() => navigation.openPanel('taksitler')}>Taksit göster</button>
+    <button onClick={() => navigation.openPanel('donem')}>Dönem göster</button>
     <button onClick={() => navigation.openPanel('provizyon')}>Provizyon göster</button>
     <button onClick={() => navigation.openPanel('manuel')}>Harcama ekle</button>
     <button onClick={navigation.backToList}>Listeye dön</button>
@@ -32,6 +33,15 @@ afterEach(() => { cleanup(); vi.restoreAllMocks() })
 beforeEach(() => { vi.spyOn(window, 'scrollTo').mockImplementation(() => {}) })
 
 describe('hesap ve kart ayrıntısı navigasyonu', () => {
+  it('kart açılınca son hareketleri doğrudan gösterir; döküm kapanabilir ve hesapta açılmaz', () => {
+    render(<MemoryRouter initialEntries={['/kartlar']}><Harness /></MemoryRouter>)
+    fireEvent.click(screen.getByText('Kart aç'))
+    expect(screen.getByLabelText('Seçim').textContent).toBe('kartlar:credit-1:donem')
+    fireEvent.click(screen.getByText('Dönem göster'))
+    expect(screen.getByLabelText('Seçim').textContent).toBe('kartlar:credit-1:')
+    fireEvent.click(screen.getByText('Hesap aç'))
+    expect(screen.getByLabelText('Seçim').textContent).toBe('hesaplar:account-1:')
+  })
   it.each([false, true])('dokunulan dökümü görünür konuma kaydırır; hareketi azalt tercihi: %s', (reducedMotion) => {
     const scrollIntoView = vi.spyOn(HTMLElement.prototype, 'scrollIntoView').mockImplementation(() => {})
     vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: reducedMotion } as MediaQueryList)

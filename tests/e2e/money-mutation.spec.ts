@@ -62,7 +62,7 @@ test.describe('money mutation (live backend)', () => {
     // SPA dönüşü aynı cache'i kullanır; yazma invalidation'ı güncel borcu getirmeli.
     const shell = await page.locator('aside').elementHandle()
     await page.getByRole('region', { name: 'Harcama girişi' }).getByRole('button', { name: 'Kapat', exact: true }).click()
-    await page.locator('aside').getByRole('link', { name: 'Plan', exact: true }).click()
+    await page.locator('aside').getByRole('link', { name: 'Ödemeler', exact: true }).click()
     await page.locator('aside').getByRole('link', { name: 'Hesaplar', exact: true }).click()
     expect(await shell!.evaluate(element => element.isConnected)).toBe(true)
     await page.getByRole('button', { name: /Kredi kartları/ }).click()

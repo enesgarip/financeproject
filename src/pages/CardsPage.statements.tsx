@@ -141,8 +141,8 @@ export function ProvisionPanel({
             <div key={expense.id} className="rounded-xl border border-warning/15 bg-warning/8 px-3 py-2.5">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-bold text-ink">{expense.description}</p>
-                  <p className="mt-0.5 truncate text-xs text-ink-muted">
+                  <p className="break-words text-sm font-bold text-ink">{expense.description}</p>
+                  <p className="mt-0.5 break-words text-xs text-ink-muted">
                     {card ? `${card.bank_name} · ${card.card_name}` : 'Kart'} · {formatDate(expense.spent_at)}
                   </p>
                 </div>
@@ -151,14 +151,16 @@ export function ProvisionPanel({
                 </span>
               </div>
               {canInstall ? (
-                <div className="mt-2 flex flex-wrap items-center gap-2">
+                <details className="mt-1">
+                  <summary className="min-h-11 cursor-pointer py-3 text-xs font-semibold text-ink-muted">{installmentCount === 1 ? 'Tek çekim · Taksit seç' : `${installmentCount} taksit · ${formatAmount(expense.amount / installmentCount)}/ay`}</summary>
+                  <div className="flex flex-wrap items-center gap-2">
                   <label className="flex items-center gap-1.5 text-xs font-medium text-ink-muted">
                     Taksit
                     <select
                       value={installmentCount}
                       onChange={(event) => onSetInstallments(expense, Number(event.target.value))}
                       disabled={Boolean(actionId)}
-                      className="rounded-lg border border-line-strong bg-raised px-2 py-1 text-xs font-semibold tabular-nums text-ink disabled:opacity-60"
+                      className="min-h-11 rounded-lg border border-line-strong bg-raised px-2 py-1 text-xs font-semibold tabular-nums text-ink disabled:opacity-60"
                     >
                       {installmentChoices.map((count) => (
                         <option key={count} value={count}>
@@ -174,12 +176,9 @@ export function ProvisionPanel({
                       {installmentCount} × {formatAmount(expense.amount / installmentCount)}
                     </span>
                   ) : null}
-                </div>
-              ) : null}
-              {horizonHint ? (
-                <p className="mt-1.5 text-[11px] font-semibold tabular-nums text-ink-muted">
-                  Aylık taksit yükün {formatAmount(horizonHint.baseMonthly)} → {formatAmount(horizonHint.newMonthly)} ({horizonHint.months} ay)
-                </p>
+                  </div>
+                  {horizonHint ? <p className="mt-1.5 text-xs font-semibold tabular-nums text-ink-muted">Aylık taksit yükün {formatAmount(horizonHint.baseMonthly)} → {formatAmount(horizonHint.newMonthly)} ({horizonHint.months} ay)</p> : null}
+                </details>
               ) : null}
               {awaitingStatement ? (
                 <div className="mt-2 rounded-lg border border-info/20 bg-info/8 px-2.5 py-2 text-xs text-info">
@@ -197,7 +196,7 @@ export function ProvisionPanel({
                   type="button"
                   onClick={() => onPost(expense)}
                   disabled={Boolean(actionId) || Boolean(awaitingStatement)}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-success px-3 py-2 text-xs font-semibold text-white disabled:opacity-60 hover:bg-success/90"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-success px-3 py-2 text-xs font-semibold text-white disabled:opacity-60 hover:bg-success/90"
                 >
                   <CheckCircle2 size={14} />
                   {actionId === postActionId ? 'İşleniyor...' : awaitingStatement ? 'Kesinleştirme kapalı' : 'Kesinleştir'}
@@ -206,7 +205,7 @@ export function ProvisionPanel({
                   type="button"
                   onClick={() => onCancel(expense)}
                   disabled={Boolean(actionId)}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-destructive/25 bg-destructive/8 px-3 py-2 text-xs font-semibold text-destructive transition hover:bg-destructive/15 disabled:opacity-50"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-destructive/25 bg-destructive/8 px-3 py-2 text-xs font-semibold text-destructive transition hover:bg-destructive/15 disabled:opacity-50"
                 >
                   <XCircle size={14} />
                   {actionId === cancelActionId ? 'İşleniyor...' : 'İptal et'}

@@ -194,7 +194,7 @@ function PaymentDrawer({
           />
           <span>
             <span className="font-semibold">Hesap bakiyesine işle</span>
-            <span className="mt-1 block text-xs text-ink-muted">İşaretli değilse yalnız borç/alacak kaydı güncellenir; hesap bakiyesi ve hesap hareketleri değişmez. SMS otomasyonu işlemi zaten kaydettiyse boş bırak.</span>
+            <span className="mt-1 block text-xs text-ink-muted">SMS zaten kaydettiyse boş bırak. İşaretlersen seçtiğin hesap da güncellenir.</span>
           </span>
         </label>
       ) : null}
@@ -224,7 +224,7 @@ function PaymentDrawer({
           : intent?.action === 'pay_card_debt'
             ? 'Ödeme önce ekstre borcundan, kalanı dönem içi harcamadan düşülür. Provizyon ve gelecek taksitler bu tutara dahil değildir.'
             : intent?.action === 'settle_debt' || intent?.action === 'collect_debt'
-              ? <>{skipSourceDebit ? 'Hesap bakiyesi ve hesap hareketleri değişmez. ' : null}Tam tutarda kayıt kapanır, kısmi tutarda kalan açık kalır.</>
+              ? 'Tam tutarda kayıt kapanır; kısmi tutarda kalan açık kalır.'
               : null
       }
       validate={({ amount }) => {

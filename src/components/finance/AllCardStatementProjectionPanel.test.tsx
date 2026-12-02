@@ -72,16 +72,12 @@ it('takvimi eksik kartı adlandırır; hesaplanamayan toplamı sıfır saymaz', 
   expect(screen.queryByText(/~0,00/)).toBeNull()
 })
 
-it('tahmini yalnız Plan ve tahmin açıldığında kurar; döküm erişimleri açık kalır', () => {
+it('günlük özet tahmin sorgusu kurmaz; dört döküm erişimi açık kalır', () => {
   const cards = [{ ...snapshot().cards[0], debt_amount: 1234.56, statement_debt_amount: 0, provision_amount: 0 }] as Card[]
   render(<BalancePrivacyProvider><CardsSummary rows={cards} installments={[]} statements={[]} statementPayments={[]} installmentsLoading={false} installmentsError="" statementsLoading={false} statementError="" section="kartlar" panel={null} onOpenPanel={vi.fn()} /></BalancePrivacyProvider>)
   expect(mocks.query).not.toHaveBeenCalled()
   expect(screen.queryByRole('region', { name: 'Tüm kartların ekstre tahmini' })).toBeNull()
-  expect(screen.getByRole('navigation', { name: 'Kart dökümleri' })).toBeTruthy()
-  const details = screen.getByText('Plan ve tahmin · tüm kartlar').closest('details')!
-  details.open = true
-  fireEvent(details, new Event('toggle'))
-  expect(details.contains(screen.getByRole('region', { name: 'Tüm kartların ekstre tahmini' }))).toBe(true)
-  expect(screen.getByRole('heading', { name: 'Önümüzdeki 3 ay · tüm kartlar' })).toBeTruthy()
-  expect(details.querySelectorAll('details')).toHaveLength(0)
+  const navigation = screen.getByRole('navigation', { name: 'Kart dökümleri' })
+  expect(navigation.querySelectorAll('button')).toHaveLength(4)
+  expect(screen.queryByText('Plan ve tahmin · tüm kartlar')).toBeNull()
 })

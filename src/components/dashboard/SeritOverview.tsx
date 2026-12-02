@@ -194,9 +194,14 @@ export function SeritOverview({
               </p>
             ) : null}
 
+        <section className="mt-4 grid grid-cols-2 gap-x-4 border-y border-line" aria-label="Finans kısayolları">
+          <Link to="/kartlar" className="min-h-16 min-w-0 py-3 focus-visible:outline-2 focus-visible:outline-primary"><span className="block text-xs text-ink-muted">Hesap ve nakit</span><span className="serit-num mt-1 block break-words text-base font-semibold">{format(totalCashAssets).amount} {format(totalCashAssets).unit}<ChevronRight size={14} className="ml-1 inline text-primary" aria-hidden="true" /></span></Link>
+          <Link to="/kartlar?section=kartlar&panel=ekstreler" className="min-h-16 min-w-0 py-3 focus-visible:outline-2 focus-visible:outline-primary"><span className="block text-xs text-ink-muted">Ödenecek ekstre</span><span className="serit-num mt-1 block break-words text-base font-semibold">{format(cardBuckets.statement).amount} {format(cardBuckets.statement).unit}<ChevronRight size={14} className="ml-1 inline text-primary" aria-hidden="true" /></span></Link>
+        </section>
+
         {/* Mobil: sıradaki üç vade, yükseltilmiş grup. */}
-        <section className="mt-6 lg:hidden">
-          <SectionEyebrow className="mb-2.5 flex items-center gap-2"><CalendarDays size={18} strokeWidth={1.8} className="text-primary" aria-hidden="true" />Yaklaşan ödemeler</SectionEyebrow>
+        <section className="mt-4 lg:hidden">
+          <div className="mb-2 flex items-center justify-between gap-2"><SectionEyebrow className="flex items-center gap-2"><CalendarDays size={18} strokeWidth={1.8} className="text-primary" aria-hidden="true" />Yaklaşan ödemeler</SectionEyebrow><Link to="/odemeler" className="inline-flex min-h-11 items-center text-xs font-semibold text-primary">Tümü →</Link></div>
           {nextThree.length === 0 ? (
             <p className="text-[13px] text-ink-muted">Ayın kalanında planlı vade yok.</p>
           ) : (
@@ -218,31 +223,6 @@ export function SeritOverview({
           )}
           {upcoming.length > 3 ? <button type="button" aria-expanded={showAllUpcoming} onClick={() => setShowAllUpcoming((value) => !value)} className="min-h-11 text-sm font-semibold text-primary">{showAllUpcoming ? 'Vadeleri daralt' : 'Tüm yaklaşanları göster'}</button> : null}
         </section>
-
-        {isOnboarding ? null : (
-          <div className="mt-4">
-            <SeritBufferRow buffer={buffer} onChange={onBufferChange} />
-            {cashFlowBreakdown ? (
-              <details className="mt-3 text-xs text-ink-muted">
-                <summary className="min-h-11 cursor-pointer py-3 font-semibold text-ink">Nasıl hesaplandı?</summary>
-                <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 border-t border-line py-3">
-                  <dt>Güncel hesap ve nakit bakiyesi</dt><dd>{`${format(totalCashAssets).amount} ${format(totalCashAssets).unit}`}</dd>
-                  <dt>Bu ay beklenen maaş</dt><dd>+ {`${format(cashFlowBreakdown.expectedIncome).amount} ${format(cashFlowBreakdown.expectedIncome).unit}`}</dd>
-                  <dt>Kalan, gecikmiş ve vadesiz ödemeler</dt><dd>− {`${format(cashFlowBreakdown.remainingOutflow).amount} ${format(cashFlowBreakdown.remainingOutflow).unit}`}</dd>
-                  <dt>Güvenlik tamponu</dt><dd>− {`${format(buffer).amount} ${format(buffer).unit}`}</dd>
-                  <dt>Kasa için ayrılan</dt><dd>{reservedKnown ? `− ${format(cashFlowBreakdown.reserved).amount} ${format(cashFlowBreakdown.reserved).unit}` : 'Doğrulanamadı'}</dd>
-                </dl>
-                <p className="max-w-md leading-relaxed">Maaş, ayın ilk iş gününden itibaren güncel bakiyenin içinde kabul edilir ve tekrar eklenmez. Bu tarihten önce bu ayın beklenen gelirine dahildir. Gelecek ayın maaşı bu tutara eklenmez. Alacaklar, tahsilat kaydedilip hesap bakiyesine geçene kadar bu tutara dahil edilmez. Önceki aylardan ödenmemiş kayıtlar ve vadesiz kişisel borçlar da ayrılır; kayıtsız geçmiş aylık ödemeler üretilmez.</p>
-              </details>
-            ) : null}
-
-          </div>
-        )}
-
-        {priorityContent}
-        <div className="mt-5">
-          <SeritMonthStrip strip={strip} monthLabel={monthLabel} />
-        </div>
 
         {/* Masaüstü: 30 günlük vade tablosu. */}
         <section className="mt-7 hidden lg:block">
@@ -300,6 +280,34 @@ export function SeritOverview({
           )}
           {groupedUpcoming.length > 3 && <button type="button" aria-expanded={showAllUpcoming} onClick={() => setShowAllUpcoming((value) => !value)} className="mt-2 min-h-11 text-sm font-semibold text-primary">{showAllUpcoming ? 'Vadeleri daralt' : `${groupedUpcoming.length - 3} vade daha göster`}</button>}
         </section>
+
+        {isOnboarding ? null : (
+          <div className="mt-4">
+            <SeritBufferRow buffer={buffer} onChange={onBufferChange} />
+            {cashFlowBreakdown ? (
+              <details className="mt-3 text-xs text-ink-muted">
+                <summary className="min-h-11 cursor-pointer py-3 font-semibold text-ink">Nasıl hesaplandı?</summary>
+                <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 border-t border-line py-3">
+                  <dt>Güncel hesap ve nakit bakiyesi</dt><dd>{`${format(totalCashAssets).amount} ${format(totalCashAssets).unit}`}</dd>
+                  <dt>Bu ay beklenen maaş</dt><dd>+ {`${format(cashFlowBreakdown.expectedIncome).amount} ${format(cashFlowBreakdown.expectedIncome).unit}`}</dd>
+                  <dt>Kalan, gecikmiş ve vadesiz ödemeler</dt><dd>− {`${format(cashFlowBreakdown.remainingOutflow).amount} ${format(cashFlowBreakdown.remainingOutflow).unit}`}</dd>
+                  <dt>Güvenlik tamponu</dt><dd>− {`${format(buffer).amount} ${format(buffer).unit}`}</dd>
+                  <dt>Kasa için ayrılan</dt><dd>{reservedKnown ? `− ${format(cashFlowBreakdown.reserved).amount} ${format(cashFlowBreakdown.reserved).unit}` : 'Doğrulanamadı'}</dd>
+                </dl>
+                <p className="max-w-md leading-relaxed">Maaş, ayın ilk iş gününden itibaren güncel bakiyenin içinde kabul edilir ve tekrar eklenmez. Bu tarihten önce bu ayın beklenen gelirine dahildir. Gelecek ayın maaşı bu tutara eklenmez. Alacaklar, tahsilat kaydedilip hesap bakiyesine geçene kadar bu tutara dahil edilmez. Önceki aylardan ödenmemiş kayıtlar ve vadesiz kişisel borçlar da ayrılır; kayıtsız geçmiş aylık ödemeler üretilmez.</p>
+              </details>
+            ) : null}
+
+          </div>
+        )}
+
+        {priorityContent}
+        <details className="mt-3">
+          <summary className="min-h-11 cursor-pointer py-3 text-xs font-semibold text-ink-muted">Ayın vade dağılımı</summary>
+          <SeritMonthStrip strip={strip} monthLabel={monthLabel} />
+        </details>
+
+
       </div>
 
       {/* ── Sağ kolon: ikincil paneller, her biri 1px üst çizgiyle ayrılır ── */}
@@ -325,9 +333,7 @@ export function SeritOverview({
           ) : null}
         </SidePanel>
 
-        <section className="border-t border-line pt-3" aria-label="Finans kısayolları">
-          <Link to="/kartlar" className="flex min-h-11 flex-wrap items-center justify-between gap-2 border-b border-line py-3"><span className="text-sm text-ink-muted">Hesap ve nakit</span><span className="serit-num font-semibold">{format(totalCashAssets).amount} {format(totalCashAssets).unit} →</span></Link>
-          <Link to="/kartlar?section=kartlar&panel=ekstreler" className="flex min-h-11 flex-wrap items-center justify-between gap-2 border-b border-line py-3"><span className="text-sm text-ink-muted">Ödenecek ekstre</span><span className="serit-num font-semibold">{format(cardBuckets.statement).amount} {format(cardBuckets.statement).unit} →</span></Link>
+        <section className="border-t border-line pt-3" aria-label="Diğer finans bağlantıları">
           <Link to="/kartlar?section=kartlar" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary">Kart borç kırılımını aç →</Link>
           <Link to="/odemeler" className="flex min-h-11 items-center text-sm font-semibold text-primary">Ödeme takvimini aç →</Link>
         </section>

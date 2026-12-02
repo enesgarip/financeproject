@@ -35,38 +35,34 @@ export type NavItem = {
 }
 
 /**
- * Context-based information architecture (her şey bağlamına göre):
- *   Özet -> Hesaplar (yönetim) -> Varlıklar -> Borçlar -> Plan -> Analiz
- * Nav etiketi = sayfa kimliği (Varlıklar/Plan). Hub'lar kendi sekmelerini taşır;
- * mobil alt bar beş slotla sınırlı.
+ * Günlük akış: Özet -> Hesaplar -> Ödemeler -> Varlıklar.
+ * Kişiler/krediler/analiz/kontrol masaüstünde ikincil grupta, mobilde Diğer'de.
+ * Mobil alt bar dört bağlantı ve Diğer düğmesinden oluşur.
  *
  * This module is the single source of truth for navigation: the bottom bar,
- * the header overflow menu, page titles and content widths are all derived
+ * the other-pages menu, page titles and content widths are all derived
  * from here so Layout / BottomNav / App never drift apart.
  */
 export const primaryNavItems: readonly NavItem[] = [
   { to: '/', label: 'Özet', icon: Home },
   { to: '/kartlar', label: 'Hesaplar', icon: WalletCards },
-  { to: '/varliklar', label: 'Varlıklar', icon: Wallet, activePaths: ['/varliklar/maas', '/varliklar/altin', '/varliklar/araclar'] },
-  { to: '/borclar/krediler', label: 'Borçlar', icon: HandCoins, activePaths: ['/borclar/kisiler'] },
-  { to: '/odemeler', label: 'Plan', icon: CalendarDays, activePaths: ['/odemeler/hedefler', '/odemeler/liste', '/odemeler/alsam-mi', '/odemeler/baglamlar'] },
-  { to: '/analiz', label: 'Analiz', icon: BarChart3 },
+  { to: '/odemeler', label: 'Ödemeler', icon: CalendarDays, activePaths: ['/odemeler/hedefler', '/odemeler/liste', '/odemeler/alsam-mi', '/odemeler/baglamlar'] },
+  { to: '/varliklar', label: 'Varlıklar', icon: Wallet, activePaths: ['/varliklar/maas', '/varliklar/altin', '/varliklar/borsa', '/varliklar/araclar'] },
 ]
 
 /** Utility / maintenance destinations that live outside the primary role-based flow. */
 export const secondaryNavItems: readonly NavItem[] = [
+  { to: '/borclar/kisiler', label: 'Kişiler', icon: HandCoins },
+  { to: '/borclar/krediler', label: 'Krediler', icon: Landmark },
+  { to: '/analiz', label: 'Analiz', icon: BarChart3 },
   { to: '/veri-sagligi', label: 'Kontrol', icon: ShieldCheck },
 ]
 
-/** Mobile bottom bar holds 5 slots; Analiz spills into the header overflow menu. */
-export const bottomNavItems: readonly NavItem[] = primaryNavItems.filter((item) => item.to !== '/analiz')
+/** Dört günlük hedef ve Diğer düğmesi mobilde tek satır oluşturur. */
+export const bottomNavItems: readonly NavItem[] = primaryNavItems
 
-/** Header overflow on mobile: primary items that don't fit the bottom bar, then utilities. */
-const bottomPaths = new Set(bottomNavItems.map((item) => item.to))
-export const overflowNavItems: readonly NavItem[] = [
-  ...primaryNavItems.filter((item) => !bottomPaths.has(item.to)),
-  ...secondaryNavItems,
-]
+/** Mobil Diğer alanı masaüstündeki ikincil hedefleri doğrudan açar. */
+export const overflowNavItems: readonly NavItem[] = secondaryNavItems
 
 export type HubTab = { to: string; label: string; icon: LucideIcon; end?: boolean; usageSource?: UsageSource }
 

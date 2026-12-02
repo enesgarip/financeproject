@@ -1,4 +1,4 @@
-import { ArrowRightLeft, Banknote, HandCoins, Landmark, MoreHorizontal, Plus, ReceiptText, ShoppingCart, WalletCards, X } from 'lucide-react'
+import { ArrowRightLeft, Banknote, HandCoins, Landmark, Plus, ReceiptText, ShoppingCart, WalletCards, X } from 'lucide-react'
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
 import { useBodyScrollLock } from './ui/use-body-scroll-lock'
@@ -76,12 +76,6 @@ export function QuickActionsProvider({ children }: { children: ReactNode }) {
       </> : null}
     </QuickActionsContext.Provider>
   )
-}
-
-/** Eski FAB'ın yerine alt gezinmenin içindeki taşma düğmesi. */
-export function QuickActionsFab() {
-  const { open, toggle } = useQuickActions()
-  return <button type="button" onClick={toggle} aria-expanded={open} aria-haspopup="dialog" aria-label={open ? 'Hızlı işlem menüsünü kapat' : 'Hızlı işlem menüsünü aç'} className="interaction-press grid size-11 shrink-0 place-items-center rounded-xl border border-line-strong text-primary">{open ? <X size={22} strokeWidth={1.8} aria-hidden="true" /> : <MoreHorizontal size={22} strokeWidth={1.8} aria-hidden="true" />}</button>
 }
 
 export function QuickActionsButton() {
