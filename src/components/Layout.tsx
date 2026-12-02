@@ -1,5 +1,5 @@
-import { Eye, EyeOff, LogOut, MonitorSmartphone, Moon, MoreHorizontal, Sun } from 'lucide-react'
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
+import { Eye, EyeOff, LogOut, MonitorSmartphone, Moon, Sun, X } from 'lucide-react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { useDailyNetWorthSnapshot } from '../app/useDailyNetWorthSnapshot'
 import { useAuth } from '../auth/useAuth'
@@ -12,6 +12,7 @@ import { contentWidthClass, overflowNavItems, primaryNavItems, routeSubtitle, ro
 import { PullToRefresh } from './PullToRefresh'
 import { QuickActionsButton, QuickActionsProvider } from './QuickActions'
 import { useDialogA11y } from './ui/use-dialog-a11y'
+import { useBodyScrollLock } from './ui/use-body-scroll-lock'
 import { FinanceDataStatus } from './FinanceDataStatus'
 import { FeatureExplorerLauncher } from './FeatureExplorerLauncher'
 const PendingOperationsPanel = lazy(() => import('./finance/PendingOperationsPanel').then(module => ({ default: module.PendingOperationsPanel })))
@@ -35,7 +36,7 @@ export function Layout() {
 }
 
 function LayoutInner() {
-  const { pathname, search } = useLocation()
+  const { pathname, search, key } = useLocation()
   const enteringExpense = pathname === '/kartlar' && new URLSearchParams(search).get('panel') === 'manuel'
   const title = enteringExpense ? 'Harcama ekle' : routeTitle(pathname)
   const subtitle = enteringExpense ? 'Hesap veya kart harcamasını kaydet' : routeSubtitle(pathname)
@@ -49,18 +50,26 @@ function LayoutInner() {
   const { preference, chooseTheme } = useTheme()
   const nextTheme = preference === 'system' ? 'light' : preference === 'light' ? 'dark' : 'system'
   const themeLabel = `Tema: ${preference === 'system' ? 'Sistem' : preference === 'light' ? 'Açık' : 'Koyu'}. ${nextTheme === 'system' ? 'Sistem temasına dön' : nextTheme === 'light' ? 'Açık temaya geç' : 'Koyu temaya geç'}`
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [menuKey, setMenuKey] = useState<string | null>(null)
+  const menuOpen = menuKey === key
   const { hidden: balancesHidden, toggleHidden: toggleBalancesHidden } = useBalancePrivacy()
-  const closeMenu = useCallback(() => setMenuOpen(false), [])
-  // Taşma menüsü de klavyeyle kapatılabilir olmalı: Escape kapatır, Tab menünün
-  // içinde döner, kapanınca odak "Menü" butonuna geri döner (denetim §6).
+  const closeMenu = useCallback(() => setMenuKey(null), [setMenuKey])
+  // Diğer sayfalar Escape ile kapanır; odak alt bardaki tetikleyiciye döner.
   const menuRef = useDialogA11y<HTMLDivElement>(menuOpen, closeMenu)
+  useBodyScrollLock(menuOpen)
+  const menuDestination = useRef<string | null>(null)
+  useEffect(() => {
+    if (menuDestination.current !== pathname) return
+    menuDestination.current = null
+    // Scroll kilidi eski sayfanın konumunu bıraktıktan sonra yeni sayfa baştan açılır.
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname, key])
 
   return (
     <div className="min-h-dvh bg-page text-ink">
       {/* ── Sol rail ── */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-36 flex-col border-r border-line-strong bg-raised md:flex lg:w-[216px]">
-        <div className="flex h-full flex-col gap-6 px-2.5 py-5 lg:px-3.5">
+        <div className="flex h-full flex-col gap-4 overflow-y-auto px-2.5 py-4 lg:px-3.5">
           <div className="hidden px-2 lg:block">
             <p className="font-display text-[17px] font-bold tracking-[-0.01em] text-ink">Denge</p>
             <p className="mt-[3px] text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-faint">Kişisel finans</p>
@@ -73,6 +82,7 @@ function LayoutInner() {
           </nav>
 
           <div className="border-t border-line pt-3">
+            <p className="mb-1 px-2.5 text-xs font-semibold text-ink-faint">Diğer</p>
             {secondaryNavItems.map((item) => (
               <RailLink key={item.to} item={item} pathname={pathname} />
             ))}
@@ -105,7 +115,8 @@ function LayoutInner() {
               ) : null}
             </div>
 
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+              <FeatureExplorerLauncher />
               <button
                 type="button"
                 onClick={toggleBalancesHidden}
@@ -122,69 +133,21 @@ function LayoutInner() {
                 onClick={() => chooseTheme(nextTheme)}
                 aria-label={themeLabel}
                 title={themeLabel}
-                className="inline-flex size-11 items-center justify-center rounded-lg border border-line-strong text-ink-muted transition-colors duration-[120ms] hover:bg-black/[.02] dark:hover:bg-white/[.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="hidden size-11 items-center justify-center rounded-lg border border-line-strong text-ink-muted transition-colors duration-[120ms] hover:bg-black/[.02] dark:hover:bg-white/[.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:inline-flex"
               >
                 {preference === 'system' ? <MonitorSmartphone size={18} strokeWidth={1.8} className="text-primary" aria-hidden="true" /> : preference === 'light' ? <Sun size={18} strokeWidth={1.8} className="text-primary" aria-hidden="true" /> : <Moon size={18} strokeWidth={1.8} className="text-primary" aria-hidden="true" />}
               </button>
 
-              <div className="hidden lg:block">
-                <QuickActionsButton />
-              </div>
-
-              {/* Analiz ve Kontrol mobilde alt bara sığmaz; taşma menüsünde. */}
-              <div className="relative md:hidden">
-                <button
-                  type="button"
-                  onClick={() => setMenuOpen((c) => !c)}
-                  aria-expanded={menuOpen}
-                  aria-haspopup="menu"
-                  aria-label="Menü"
-                  className="inline-flex size-11 items-center justify-center rounded-lg border border-line-strong text-ink-muted transition-colors duration-[120ms] hover:bg-black/[.02] dark:hover:bg-white/[.03]"
-                >
-                  <MoreHorizontal size={18} strokeWidth={1.8} className="text-primary" aria-hidden="true" />
-                </button>
-
-                {menuOpen ? (
-                  <>
-                    <button
-                      type="button"
-                      aria-hidden
-                      tabIndex={-1}
-                      onClick={closeMenu}
-                      className="fixed inset-0 z-40 cursor-default"
-                    />
-                    <div
-                      ref={menuRef}
-                      role="menu"
-                      aria-label="Ek sayfalar"
-                      className="absolute right-0 top-full z-50 mt-2 w-56 rounded-[14px] border border-line-strong bg-raised p-1.5"
-                    >
-                      {overflowNavItems.map((item) => (
-                        <Link
-                          key={item.to}
-                          to={item.to}
-                          role="menuitem"
-                          onClick={closeMenu}
-                          className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-ink transition-colors duration-[120ms] hover:bg-black/[.03] dark:hover:bg-white/[.04]"
-                        >
-                          <item.icon size={18} strokeWidth={1.8} className="shrink-0 text-primary" aria-hidden="true" />
-                          {item.label}
-                        </Link>
-                      ))}
-                    </div>
-                  </>
-                ) : null}
-              </div>
+              <QuickActionsButton />
             </div>
           </div>
-          <div className={cn('mx-auto', contentWidth)}><FeatureExplorerLauncher /></div>
         </header>
 
         <main
           className={cn(
-            'mx-auto w-full flex-1 px-5 pt-5 md:px-6 lg:px-[34px] lg:pt-6',
-            // Etiketli işlem alanı + beşli alt gezinme için son içerik payı.
-            'pb-[calc(env(safe-area-inset-bottom)+9.5rem)] md:pb-14',
+            'mx-auto w-full flex-1 px-5 pt-2 md:px-6 lg:px-[34px] lg:pt-3',
+            // Tek satırlık alt gezinme ve son kayıt için boşluk.
+            'pb-[calc(env(safe-area-inset-bottom)+5rem)] md:pb-14',
             contentWidth,
           )}
         >
@@ -196,7 +159,23 @@ function LayoutInner() {
           </PullToRefresh>
         </main>
 
-        <BottomNav />
+        <BottomNav menuOpen={menuOpen} onToggleMenu={() => setMenuKey(current => current === key ? null : key)} />
+        {menuOpen ? <>
+          <button type="button" aria-hidden tabIndex={-1} onClick={closeMenu} className="fixed inset-0 z-40 cursor-default bg-[var(--overlay)]" />
+          <div ref={menuRef} id="diger-sayfalar" role="dialog" aria-modal="true" aria-label="Diğer sayfalar" tabIndex={-1} className="motion-panel fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto rounded-t-2xl border border-line-strong bg-raised px-4 pb-[calc(env(safe-area-inset-bottom)+1rem)] pt-3 focus:outline-none md:inset-x-auto md:bottom-6 md:right-6 md:w-96 md:rounded-2xl">
+            <div className="flex items-center justify-between gap-3"><h2 className="text-base font-semibold">Diğer</h2><button type="button" onClick={closeMenu} aria-label="Diğer sayfaları kapat" className="grid size-11 place-items-center rounded-xl text-ink-muted hover:bg-primary/8"><X size={20} aria-hidden="true" /></button></div>
+            <nav aria-label="Diğer sayfalara git" className="grid grid-cols-2 gap-2 py-3">
+              {overflowNavItems.map(item => <NavLink key={item.to} to={item.to} onClick={() => { menuDestination.current = item.to; closeMenu() }} className={({ isActive }) => cn('flex min-h-16 items-center gap-3 rounded-xl border px-3 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-primary', isActive ? 'border-primary bg-primary/10 text-primary' : 'border-line-strong text-ink hover:border-primary/50')}><item.icon size={20} className="shrink-0 text-primary" aria-hidden="true" />{item.label}</NavLink>)}
+            </nav>
+            <div className="border-t border-line pt-2">
+              <button type="button" onClick={() => chooseTheme(nextTheme)} aria-label={themeLabel} className="flex min-h-11 w-full items-center gap-3 py-2 text-sm text-ink-muted">
+                {preference === 'system' ? <MonitorSmartphone size={18} aria-hidden="true" /> : preference === 'light' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+                Tema: {preference === 'system' ? 'Sistem' : preference === 'light' ? 'Açık' : 'Koyu'}
+              </button>
+              <button type="button" onClick={() => void signOut()} className="flex min-h-11 w-full items-center gap-3 py-2 text-sm text-ink-muted"><LogOut size={18} aria-hidden="true" />Çıkış yap</button>
+            </div>
+          </div>
+        </> : null}
       </div>
     </div>
   )
@@ -223,7 +202,7 @@ function RailLink({
         const itemIsActive =
           isActive || ('activePaths' in item && (item.activePaths as readonly string[]).includes(pathname))
         return cn(
-          'flex items-center gap-2.5 rounded-[8px] px-2.5 py-[9px] text-[13.5px] transition-colors duration-[120ms]',
+          'flex min-h-11 items-center gap-2.5 rounded-[8px] px-2.5 py-[9px] text-[13.5px] transition-colors duration-[120ms]',
           itemIsActive
             ? 'bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] font-semibold text-primary'
             : 'text-ink-muted hover:bg-[color-mix(in_srgb,var(--primary)_7%,transparent)]',

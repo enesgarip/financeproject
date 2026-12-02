@@ -8,6 +8,7 @@ katmana geç. Tarihli kayıtlar bir kararın geçmişini araştırırken kullan�
 
 | İş | Kural / kapsam | Kod ve ilk test |
 | --- | --- | --- |
+| Günlük gezinme, ekran yoğunluğu ve kullanım odaklı sadeleştirme | [2–3 Aralık UX incelemesi](UX_USAGE_REVIEW_2026-12-02.md), [UI mimarisi](UI_ARCHITECTURE.md) | `src/components/navigation.ts`, `src/components/BottomNav.tsx`, `src/components/Layout.tsx`, `src/components/HubNav.tsx`, `src/pages/CardsPage.hooks.ts`, `src/pages/CardsPage.summary.tsx`, `tests/e2e/simplification.spec.ts`, `tests/e2e/accounts-flow.spec.ts` |
 | Son görülen okuma, işlem hikâyesi, inceleme, iade ve haftalık kontrol | [İşlem takibi](ACTIVITY_TRACKING.md) | `src/utils/activityTracking.ts`, `src/utils/activityTracking.test.ts`, `src/data/repositories/activityTrackingRepo.ts`, `src/components/finance/ActivityTrackingPanel.tsx`, `supabase/tests/activity_tracking.sql`, `tests/e2e/activity-tracking.spec.ts` |
 | Hesap/kart akışı, toplam limit ve doğrudan ekstre ödemesi | [Kart mimarisi](CARDS_ARCHITECTURE.md), [UI mimarisi](UI_ARCHITECTURE.md) | `src/pages/CardsPage.summary.tsx`, `src/pages/CardsPage.list.tsx`, `src/pages/CardsPage.crud.tsx`, `src/pages/CardsPage.movementModal.tsx`, `src/pages/CardsPage.summary.test.tsx`, `src/pages/CardsPage.list.test.tsx`, `tests/e2e/accounts-flow.spec.ts` |
 | Kart borcu, ekstre, provizyon | [Kart borcu geçişleri](CARD_DEBT_TRANSITIONS.md) | `src/utils/financeSummary.ts`, `src/utils/financeSummary.test.ts`, ilgili `supabase/tests/*.sql` |

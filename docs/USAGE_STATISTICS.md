@@ -1,5 +1,12 @@
 # Kullanım istatistikleri
 
+3 Aralık gezinme düzeninde kalıcı alt bar harcama düğmesi kaldırıldı; yeni
+girişler başlıktaki mevcut hızlı işlem menüsünden ölçülür. Geçmiş `bottom-nav`
+kaynağı ve rapor etiketi tarihsel veriyi anlamlandırmak için korunur. Kart
+seçiminde dönem dökümü görünür olduğunda mevcut `card-period` sekme olayı
+kaydedilir; bu tarihten önceki manuel açılış sayılarıyla birebir aynı giriş
+biçimini temsil etmez. SQL olay/kaynak izin listesi ve veri modeli değişmez.
+
 Kontrol › Kullanım, bugünü içeren son 7 veya 30 İstanbul takvim gününün
 açılış ve işlem sayılarını gösterir ve hemen önceki eşit takvim aralığıyla
 karşılaştırır. Bir satırdaki **Gün**, ilgili olayın

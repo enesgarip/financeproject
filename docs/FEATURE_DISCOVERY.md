@@ -1,5 +1,16 @@
 # Özellik arama ve keşif
 
+3 Aralık: Günlük dört hedefin dışındaki Kişiler/Krediler/Analiz/Kontrol
+mobilde Diğer panelinde, masaüstünde aynı adlı gruptadır. Keşif yolları bu
+grubu belirtir; URL, kimlik, arama eş anlamlıları ve favoriler korunur.
+Harcama/transfer/plan ekleme başlıktaki İşlem menüsünden de erişilebilir.
+
+2 Aralık: Başlıktaki ayrı tam genişlikli satır yerine 44px arama düğmesi
+vardır; geniş ekranda Ara yazar, erişilebilir adı Ara ve keşfet'tir. Aynı
+lazy panel, dizin, favori, Escape ve odak davranışı sürer. Ödemeler ana menü
+adıdır; bütçe/karar/alınacaklar ve Asistan için Diğer araçlar yolu dizinde
+günceldir. Özellik kimlikleri ve favori anahtarları değişmedi.
+
 12 Kasım. Başlık ve arama alanı panelde sabit kalır. Favoriler, sonuç sayısı
 ve özellik listesi tek iç alanda kayar. Kaydırma çubuğu tema metin rengine
 bağlıdır ve klasik çubuk kullanan tarayıcıda sonuç sayısı değişirken içerik

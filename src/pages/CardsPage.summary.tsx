@@ -1,8 +1,6 @@
 import { Banknote, ChevronRight, Heart } from 'lucide-react'
 import { BankLogo } from '../components/finance/BankLogo'
-import { AllCardStatementProjectionPanel } from '../components/finance/AllCardStatementProjectionPanel'
 import { HeroNumber } from '../components/serit'
-import { DeferredDetails } from '../components/ui/deferred-details'
 import { useBalancePrivacy } from '../hooks/useBalancePrivacy'
 import type { Card, CardInstallment, CardStatementArchive, CardStatementPayment } from '../types/database'
 import { buildStatementPaidMap } from '../utils/cardStatementPayments'
@@ -12,7 +10,7 @@ import { diffTL, greaterThanTL, sumTL } from '../utils/money'
 import { buildLimitGroupSummaries, getCreditCardDueDate, visibleOpenStatementAmount } from './CardsPage.helpers'
 import type { CardPanel } from './CardsPage.hooks'
 
-export function CardsSummary({ rows, installments, statements, statementPayments, installmentsLoading, installmentsError, statementsLoading, statementError, section, panel, onOpenPanel, onOpenCard }: {
+export function CardsSummary({ rows, installments, statements, statementPayments, installmentsLoading, installmentsError, statementsLoading, statementError, section, panel, onOpenPanel }: {
   rows: Card[]
   installments: CardInstallment[]
   statements: CardStatementArchive[]
@@ -24,7 +22,6 @@ export function CardsSummary({ rows, installments, statements, statementPayments
   section: 'kartlar' | 'hesaplar'
   panel: CardPanel
   onOpenPanel: (panel: CardPanel) => void
-  onOpenCard?: (card: Card) => void
 }) {
   const { formatAmount } = useBalancePrivacy()
   const creditCards = rows.filter((row) => row.card_type === 'kredi_karti')
@@ -36,8 +33,8 @@ export function CardsSummary({ rows, installments, statements, statementPayments
     const debt = sumTL(creditCards.map((row) => row.debt_amount))
     return (
       <section className="pt-4" aria-label="Hesaplar ve nakit özeti">
-        <HeroNumber label="Hesap ve nakit toplamı" value={total} description="Güncel bakiyeler · kart borçları düşülmemiştir." />
-        <dl className="mt-3 grid grid-cols-2 gap-4 border-y border-line py-3 text-sm">
+        <HeroNumber label="Hesap ve nakit toplamı" value={total} description="Kart borçları düşülmemiş bakiye." />
+        <dl className="mt-2 grid grid-cols-2 gap-3 border-y border-line py-2 text-sm">
           <div className="min-w-0"><dt className="text-xs text-ink-muted">Banka hesapları · {accounts.filter((row) => row.account_kind !== 'cash').length}</dt><dd className="serit-num mt-1 break-words font-semibold">{formatAmount(bankBalance)}</dd></div>
           <div className="min-w-0"><dt className="text-xs text-ink-muted">Nakit cüzdanları · {accounts.filter((row) => row.account_kind === 'cash').length}</dt><dd className="serit-num mt-1 break-words font-semibold">{formatAmount(cashBalance)}</dd></div>
         </dl>
@@ -64,13 +61,12 @@ export function CardsSummary({ rows, installments, statements, statementPayments
   ] as const
   return (
     <section className="pt-3" aria-label="Kredi kartları özeti">
-      <HeroNumber label="Ödenecek ekstre" value={openStatement} unavailable={statementsLoading || Boolean(statementError)} description={statementsLoading ? 'Ekstreler yükleniyor…' : statementError || 'Kısmi ödemeler düşüldü. Dönem içi harcamalar ve gelecek taksitler bu toplamda yok.'} />
-      <CreditLimitSummary rows={rows} onOpenCard={onOpenCard} />
-      <h3 className="mt-4 py-3 text-sm font-semibold text-ink-muted">Borç kırılımı ve dökümler</h3>
-      <div className="grid grid-cols-2 gap-x-5 border-b border-line" role="navigation" aria-label="Kart dökümleri">
+      <HeroNumber label="Ödenecek ekstre" value={openStatement} unavailable={statementsLoading || Boolean(statementError)} description={statementsLoading ? 'Ekstreler yükleniyor…' : statementError || 'Kalan ekstre · dönem içi ve gelecek taksitler hariç.'} />
+      <h3 className="sr-only">Borç kırılımı ve dökümler</h3>
+      <div className="mt-3 grid grid-cols-2 gap-x-5 border-b border-line sm:grid-cols-4" role="navigation" aria-label="Kart dökümleri">
         {metrics.map((metric) => (
           <button key={metric.id} type="button" onClick={() => onOpenPanel(metric.id)} aria-expanded={panel === metric.id}
-            aria-controls="kart-bilgi-dokumu" className={`interaction-press min-h-20 min-w-0 border-t px-2 py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${panel === metric.id ? 'border-primary bg-primary/10 text-primary' : 'border-line hover:bg-primary/5 hover:text-primary'}`}>
+            aria-controls="kart-bilgi-dokumu" className={`interaction-press min-h-16 min-w-0 border-t px-1 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${panel === metric.id ? 'border-primary bg-primary/10 text-primary' : 'border-line hover:bg-primary/5 hover:text-primary'}`}>
             <span className={`flex items-center justify-between gap-1 text-xs font-semibold ${panel === metric.id ? 'text-primary' : 'text-ink-muted'}`}>{metric.label}<ChevronRight size={15} className={`shrink-0 transition-transform motion-reduce:transition-none ${panel === metric.id ? 'rotate-90' : ''}`} aria-hidden="true" /></span>
             <span className="serit-num mt-2 block break-words text-lg font-semibold leading-tight">{metric.unavailable ? '—' : formatAmount(metric.amount)}</span>
             <span className={metric.unavailable ? 'mt-1 block text-xs text-warning' : 'sr-only'}>{metric.unavailable ? (metric.id === 'taksitler' && installmentsError) || (metric.id === 'ekstreler' && statementError) || 'Yükleniyor…' : metric.hint}</span>
@@ -78,10 +74,6 @@ export function CardsSummary({ rows, installments, statements, statementPayments
           </button>
         ))}
       </div>
-      {creditCards.length > 0 ? <DeferredDetails className="mt-3 border-t border-line" summaryClassName="min-h-11 cursor-pointer py-3 text-sm font-semibold text-ink-muted" summary="Plan ve tahmin · tüm kartlar">
-        <h3 className="mb-3 text-sm font-semibold text-ink">Önümüzdeki 3 ay · tüm kartlar</h3>
-        <AllCardStatementProjectionPanel />
-      </DeferredDetails> : null}
     </section>
   )
 }
@@ -111,7 +103,7 @@ export function CreditLimitSummary({ rows, onOpenCard }: { rows: Card[]; onOpenC
             ].map(([label, value]) => <span key={label} className="min-w-0"><span className="block text-xs text-ink-muted">{label}</span><span className="serit-num mt-1 block break-words text-lg font-semibold text-ink">{value}</span></span>)}
           </span>
           {!hidden && rate !== null ? <span className="mt-3 block h-1.5 overflow-hidden rounded-full bg-track" aria-hidden="true"><span className="block h-full bg-primary" style={{ width: `${Math.min(100, Math.max(0, rate))}%` }} /></span> : null}
-          <span className="mt-2 block text-xs leading-relaxed text-ink-muted">Kullanım aylık harcama değildir; ekstre, dönem içi, provizyon ve gelecek taksitler dahildir. Ortak limitler bir kez sayılır. Uygulamadaki kayıtlardan hesaplanır.</span>
+          <span className="mt-2 block text-xs leading-relaxed text-ink-muted">Ortak limitler bir kez sayılır; kullanım toplam kart yüküdür.</span>
           {limit === 0 ? <span className="mt-2 block text-xs text-warning">{groups.length ? 'Kart limiti tanımlı değil; kullanım oranı hesaplanamadı.' : 'Henüz kredi kartı yok.'}</span> : null}
           {limit > 0 && missingLimits.length > 0 ? <span className="mt-2 block text-xs text-warning">{missingLimits.length} kart veya grupta limit tanımlı değil; limit toplamı ve kalan limit yalnız bilinen limitleri kapsar.</span> : null}
           {overLimit.length > 0 ? <span className="mt-2 block text-xs font-semibold text-warning">{overLimit.length} kart veya ortak limit grubunda limit aşımı var. Ayrıntılar dökümde.</span> : null}
@@ -128,6 +120,7 @@ export function SharedLimitGroups({ rows, onOpenCard }: { rows: Card[]; onOpenCa
   return (
     <section aria-label="Kart ve ortak limit dökümü" className="border-t border-line py-4">
       <h3 className="text-sm font-semibold">Kart ve ortak limit dökümü</h3>
+      <p className="mt-2 text-xs text-ink-muted">Kullanım aylık harcama değildir; ekstre, dönem içi, provizyon ve gelecek taksitler dahildir. Uygulamadaki kayıtlardan hesaplanır.</p>
       <p className="mt-2 text-xs text-ink-muted">Aynı gruptaki kartların limiti bir kez sayılır. Grup oluşturmak veya değiştirmek için kartı düzenleyip “Ortak limit grubu” alanını doldur.</p>
       {groups.length ? <div className="mt-3 divide-y divide-line">{groups.map((group) => (
         <details key={group.key} className="py-3">

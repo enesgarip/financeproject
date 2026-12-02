@@ -1,5 +1,38 @@
 # Priority Backlog
 
+## 2026-12-03 — Günlük gezinme ve hareket önceliği
+
+- [x] Kullanıcının tasarım düzenini değiştirme yetkisiyle ana akış Özet,
+  Hesaplar, Ödemeler ve Varlıklar oldu. Kişiler/krediler masaüstünde doğrudan,
+  mobilde Diğer'den açılır; Analiz/Kontrol aynı gruptadır.
+- [x] Mobil alt gezinme tek satır; sürekli harcama bandı kaldırıldı.
+  İşlem düğmesi tüm ekran boylarında başlıktadır. Diğer'de tema ve çıkış,
+  Escape/odak/scroll kilidi ve rota değişiminde kapanma vardır.
+- [x] Kart seçiminde son hareketler doğrudan açılır ve kapatılabilir.
+  Banka hesabında hareketler IBAN/notlardan önce; masaüstü Özet'te vadeler
+  hesap açıklamalarından önce görünür. Finans hesapları aynı kalır.
+- [x] 112 senaryoluk tarayıcı taraması; son menü/scroll ve 768px eklemesiyle
+  7 odak senaryosu geçti. `npm run verify`: 1.986 test, 16 guard,
+  production audit, build, 1071,0 / 1167 kB bundle ve altı edge tipi başarılı.
+- Kapsam: [Kullanım odaklı UX incelemesi](UX_USAGE_REVIEW_2026-12-02.md).
+
+## 2026-12-02 — Kullanıma göre günlük ekranları sadeleştirme
+
+- [x] Üretimde 20 sayfa, günlük formlar ve özellik dizini; tur başında son
+  30 gün kullanım yoğunluğu değerlendirildi. Düşük kullanım silme gerekçesi sayılmadı.
+- [x] Başlık/okuma bandı ve hesap seçimi küçültüldü; kart listesi öne,
+  limit/tahmin ve normal işlem takibi liste sonuna alındı.
+- [x] Özet'te bakiye/ekstre görünürlüğü; her girişte sade ayrıntı durumu;
+  planlama/asistan için diğer araçlar; kısa ve tutarlı Türkçe metinler.
+- [x] Provizyonda isteğe bağlı taksit kontrolü ve kesilmeyen açıklama;
+  tahsilatta yinelenmeyen hesap etkisi. Finans kuralları korunur.
+- [x] Kalite kapısındaki production güvenlik bulgusu için React Router
+  8.3.1 → 8.5.3; aynı ana sürüm korundu.
+- [x] `npm run verify`: 1.985 test, 16 guard, lint/coverage, production audit,
+  build, 1070,9 / 1167 kB bundle ve altı edge tipi geçti. 109 tarayıcı
+  senaryosu ve gerçek paneli bekleyen 20 sayfa mobil taraması başarılı.
+- Kaynak/kapsam: [Kullanım odaklı UX incelemesi](UX_USAGE_REVIEW_2026-12-02.md).
+
 ## 2026-11-28 — Günlük işlem takibi ve otomasyonlar
 
 - [x] Son incelenen okumadan sonraki hareketler; aynı okumanın bakiye

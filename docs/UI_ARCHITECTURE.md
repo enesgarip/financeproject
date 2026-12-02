@@ -1,5 +1,31 @@
 # UI Architecture
 
+3 Aralık gezinme sözleşmesi: günlük ana sıra Özet / Hesaplar / Ödemeler /
+Varlıklar'dır. Mobilde beşinci Diğer düğmesi Kişiler, Krediler, Analiz ve
+Kontrol bağlantılarını alt panelde açar; masaüstünde bu hedefler ayrı Diğer
+grubunda doğrudandır. Alt gezinme tek 63px satırdır (safe-area ayrıca);
+sürekli harcama bandı yoktur. Başlıktaki İşlem düğmesi bütün genişliklerde
+mevcut görev menüsünü açar. Mobil tema ve çıkış Diğer'dedir; tutar gizleme ve
+arama başlıkta kalır. Panel Escape, odak dönüşü ve gövde scroll kilidini
+ortak hook'lardan alır; rota değişince kapanır. Masaüstü rail kısa pencerede
+kaydırılabilir. Escape kaynak konumu korur; paneldeki gezinme yeni sayfayı
+baştan gösterir. Kart seçimi son hareket dökümünü doğrudan açar; banka hesabında
+hareketler IBAN/notlardan önce gelir. Masaüstü Özet'te vadeler açıklamalardan
+öncedir. Bu not eski alt bar/gezinme notlarının güncel karşılığıdır.
+
+2 Aralık kullanım odaklı düzen: Ara ve keşfet başlıkta tek 44px düğmedir
+(geniş ekranda Ara etiketi); çevrimiçi son okuma ayrı dolgu bandı kullanmaz.
+Çevrimdışı/kapsam uyarıları görünürdür. Hesap/kart seçimi kompakt ve sayılıdır.
+Kartlarda dört günlük dökümden sonra liste; limit özeti, tahmin ve normal
+işlem takibi liste sonundadır. Takip görev bağlantısı kendi bölümünü başta açar.
+Özet'in bakiye ve ekstre bağlantıları ana rakamdan sonra görünür; ay şeridi
+isteğe bağlıdır. Geçmiş/hatırlatıcılar her girişte kapalı başlar.
+Ödemeler (eski ana menü adı Plan) ve gider grupları doğrudan; bütçe/hedef,
+karar ve alınacaklar Diğer araçlar altındadır. Asistan da analizde bu gruptadır.
+Etkin aracın adı kapalı grup başlığında görünür; rotalar/arama/favoriler sürer.
+Provizyonda taksit değiştirme açılır; mevcut seçim ve doğrudan kesinleştirme
+eylemleri görünürdür. Kanıt/kapsam: `docs/UX_USAGE_REVIEW_2026-12-02.md`.
+
 23 Kasım hesap/kart akışı: açık ekstre ana tutardır; görünür limit özeti
 toplam/kullanılan/kullanılabilir limit ve oranı birlikte gösterir. Özete dokunmak
 tekil kartları ve ortak grupları açar; grup aşımı ayrıca yazılır. Dar ekranda

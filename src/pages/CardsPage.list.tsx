@@ -255,8 +255,9 @@ export function CreditAccountListCard({
         </div>
 
         <div className="mb-4">{rowActions}</div>
-        <DeferredDetails defaultOpen={ledgerOpen} className="group border-t border-line pt-1" summaryClassName="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm font-semibold text-ink-muted marker:hidden hover:text-ink [&::-webkit-details-marker]:hidden" summary={<>
-            Hesap bilgileri ve son hareketler
+        {ledgerOpen ? <AccountLedgerPanel card={row} onChanged={onChanged} formatAmount={formatAmount} maskText={(text) => maskAmountsInText(text, balancesHidden)} /> : null}
+        <DeferredDetails className="group border-t border-line pt-1" summaryClassName="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm font-semibold text-ink-muted marker:hidden hover:text-ink [&::-webkit-details-marker]:hidden" summary={<>
+            {ledgerOpen ? 'Hesap bilgileri' : 'Hesap bilgileri ve son hareketler'}
             <span aria-hidden="true" className="text-xs transition-transform group-open:rotate-180">⌄</span>
           </>}>
           <LineGroup>
@@ -278,7 +279,7 @@ export function CreditAccountListCard({
             </div>
           ) : null}
 
-          {ledgerOpen ? <AccountLedgerPanel card={row} onChanged={onChanged} formatAmount={formatAmount} maskText={(text) => maskAmountsInText(text, balancesHidden)} /> : <AccountRecentTransactions card={row} formatAmount={formatAmount} />}
+          {!ledgerOpen ? <AccountRecentTransactions card={row} formatAmount={formatAmount} /> : null}
         </DeferredDetails>
       </article>
     )

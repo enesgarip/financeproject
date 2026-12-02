@@ -12,10 +12,10 @@ export function FeatureExplorerLauncher() {
   const { user } = useAuth()
   const [mounted, setMounted] = useState(false)
   const [openAt, setOpenAt] = useState<string | null>(null)
-  return <div className="mt-3">
-    <button type="button" aria-haspopup="dialog" onClick={() => { setMounted(true); setOpenAt(location.key) }} className="flex min-h-11 w-full items-center gap-2 rounded-xl border border-line-strong bg-raised px-3 py-2 text-left text-sm font-semibold text-ink-muted hover:border-primary/50 focus-visible:outline-2 focus-visible:outline-primary">
-      <Search size={18} className="shrink-0 text-primary" aria-hidden="true" /><span>Ara ve keşfet</span><span className="ml-auto hidden text-xs font-normal sm:inline">Özellikler ve favoriler</span>
+  return <div className="relative">
+    <button type="button" aria-label="Ara ve keşfet" title="Ara ve keşfet" aria-haspopup="dialog" onClick={() => { setMounted(true); setOpenAt(location.key) }} className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg border border-line-strong px-2.5 text-sm font-semibold text-ink-muted hover:border-primary/50 focus-visible:outline-2 focus-visible:outline-primary">
+      <Search size={18} className="shrink-0 text-primary" aria-hidden="true" /><span className="hidden lg:inline">Ara</span>
     </button>
-    {mounted ? <Suspense fallback={<p role="status" className="py-2 text-sm text-ink-muted">Özellikler yükleniyor…</p>}><FeatureExplorer key={user?.id ?? 'anonymous'} open={openAt === location.key} onClose={() => setOpenAt(null)} /></Suspense> : null}
+    {mounted ? <Suspense fallback={<p role="status" className="sr-only">Özellikler yükleniyor…</p>}><FeatureExplorer key={user?.id ?? 'anonymous'} open={openAt === location.key} onClose={() => setOpenAt(null)} /></Suspense> : null}
   </div>
 }

@@ -1,5 +1,20 @@
 # Denge — Türkçe arayüz sözlüğü
 
+## Günlük gezinme — 3 Aralık 2026
+
+Ana sıra Özet, Hesaplar, Ödemeler, Varlıklar'dır. Diğer; Kişiler, Krediler,
+Analiz ve Kontrol hedeflerini toplar. İşlem başlıktaki kayıt menüsüdür;
+Harcama ekle bu menüde kalır. Eski Borçlar ana menü girişi yerine kişiler ve
+kredilere doğrudan erişilir; sayfa/sekme adları ve eski adresler korunur.
+
+## Günlük kullanım adları — 2 Aralık 2026
+
+Ana menüde Plan yerine Ödemeler kullanılır; aynı ad sayfa ve keşif yolunda
+da geçer. Seyrek planlama araçlarının grubu Diğer araçlar'dır. Grup içinde
+bir sayfa açıldığında kapalı başlık o sayfanın adını gösterir. Diğer menü
+adları, finans kavramları ve rotalar korunur. Önceki tarihli ad koruma notları
+bu değişiklik için güncel sözleşme değildir.
+
 ## Sadeleştirme dili — 26 Ekim 2026
 
 Planlama rezervi için kullanıcı metinleri “Ayrılan para”, “Pay ekle”, “Pay ayır”

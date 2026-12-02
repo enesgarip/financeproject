@@ -294,9 +294,7 @@ export function DashboardPage() {
     [data.cards, data.cardStatements],
   )
 
-  const [showDetails, setShowDetails] = useState(() => {
-    try { return localStorage.getItem('dashboard-details') === '1' } catch { return false }
-  })
+  const [showDetails, setShowDetails] = useState(false)
   // Lazy-mount (perf turu ertelemesi): detay katmanı kapalıyken 4 ağır panel
   // (odak/hatırlatıcı/mutabakat/geçmiş) boşuna render + hesap yapıyordu.
   // İçerik ilk açılışa dek hiç mount edilmez; bir kez açıldıysa toggle'lar
@@ -306,11 +304,7 @@ export function DashboardPage() {
   if (showDetails && !detailsEverOpened) setDetailsEverOpened(true)
 
   const toggleDetails = useCallback(() => {
-    setShowDetails((prev) => {
-      const next = !prev
-      try { localStorage.setItem('dashboard-details', next ? '1' : '0') } catch { /* noop */ }
-      return next
-    })
+    setShowDetails((prev) => !prev)
   }, [])
 
   if (!online && !snapshotQuery.data) {
@@ -421,9 +415,6 @@ export function DashboardPage() {
       </div>
 
       <div className="lg:col-span-12"><ActivityTrackingPanel compact /></div>
-      <div className="dashboard-item min-w-0 lg:col-span-12" style={{ '--di': 2 } as React.CSSProperties}>
-        <CreditScoreReminder today={todayStamp} />
-      </div>
 
       {/* ── Detay toggle ──
           Aşağısı henüz eski dilde. Şerit'e çevrilmemiş paneller (odak aksiyonları,
@@ -438,7 +429,7 @@ export function DashboardPage() {
           aria-controls={detailsPanelId}
           className="group flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-line-strong bg-raised px-4 py-3 text-sm font-bold text-ink-muted transition hover:border-primary/30 hover:bg-primary/5 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background"
         >
-          <span>{showDetails ? 'Ayrıntıları gizle' : 'Tüm ayrıntıları göster'}</span>
+          <span>{showDetails ? 'Ayrıntıları gizle' : 'Hatırlatıcılar ve işlem geçmişi'}</span>
           <ChevronDown
             size={16}
             aria-hidden="true"
@@ -455,6 +446,7 @@ export function DashboardPage() {
       >
         {detailsEverOpened ? (
         <div className="grid min-w-0 gap-5 lg:grid-cols-12 lg:items-start">
+          <div className="min-w-0 lg:col-span-12"><CreditScoreReminder today={todayStamp} /></div>
           <DetailSectionDivider label="Kart ödeme döngüsü" />
 
           <div className="min-w-0 lg:col-span-12">

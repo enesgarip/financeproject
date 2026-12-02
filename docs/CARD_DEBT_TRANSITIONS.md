@@ -1,5 +1,15 @@
 # Card Debt Transitions
 
+3 Aralık: Kart seçimi artık mevcut son hareketler/dönem dökümünü otomatik
+açar. Bu seçim okuma/görünürlük davranışıdır; ödeme, provizyon, taksit,
+ekstre kesim otomasyonu ve ledger yazma kuralları değiştirilmedi.
+
+2 Aralık arayüz sadeleştirmesi limit/tahminin yerini ve provizyon taksit
+kontrolünün görünürlüğünü değiştirir. Kesinleştirme, iptal, taksit seçimi ve
+ödeme callback/RPC'leri, ekstre kalan hesabı ve ledger geçişleri aynıdır.
+Kişisel ödeme/tahsilatta hesap etkisi varsayılanı ve null hesap sözleşmesi
+korunur; yalnız yinelenen açıklama kısaltılır.
+
 28 Kasım işlem takibi mevcut borç/ledger geçişlerini değiştirmez. Açık ekstre
 uyarısı `statementRemainingAmount` ve gerçek arşiv vadesini kullanır; kısmi
 ödeme kalanla devam eder, tam ödeme uyarıyı kaldırır. İade takibi/eşleştirmesi

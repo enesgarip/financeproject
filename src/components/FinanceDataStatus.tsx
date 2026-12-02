@@ -16,7 +16,7 @@ export function FinanceDataStatus() {
   if (!updated && online && !fetching) return null
   const lastRead = updated ? `Son okuma: ${new Date(updated).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}` : ''
   return (
-    <p role="status" className={`mb-4 rounded-lg px-3 py-2 text-xs leading-5 ${online ? 'bg-raised text-ink-muted' : 'bg-warning/10 text-warning ring-1 ring-warning/20'}`}>
+    <p role="status" className={`mb-3 text-xs leading-5 ${online ? 'text-ink-muted' : 'rounded-lg bg-warning/10 px-3 py-2 text-warning ring-1 ring-warning/20'}`}>
       {!online ? (updated ? 'Çevrimdışısın. Gösterilen tutarlar son okunan verilerdir. ' : 'Çevrimdışısın. Finans verilerini görmek için internete bağlan. ') : fetching ? 'Finans verileri güncelleniyor… ' : ''}
       {lastRead}
     </p>

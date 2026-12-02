@@ -1,22 +1,16 @@
-import { Plus } from 'lucide-react'
-import { Link, NavLink, useLocation } from 'react-router'
+import { MoreHorizontal } from 'lucide-react'
+import { NavLink, useLocation } from 'react-router'
 import { cn } from '../lib/utils'
-import { bottomNavItems } from './navigation'
-import { QuickActionsFab, quickExpensePath, useQuickActions } from './QuickActions'
+import { bottomNavItems, overflowNavItems } from './navigation'
+import { useQuickActions } from './QuickActions'
 
-/** İşlem alanı alt gezinmenin parçasıdır; ayrı yüzen katman tutarları örtmez. */
-export function BottomNav() {
-  const { pathname, search } = useLocation()
-  const enteringExpense = pathname === '/kartlar' && new URLSearchParams(search).get('panel') === 'manuel'
+/** Günlük gezinme tek satırdır; yazma eylemleri başlıktaki İşlem düğmesindedir. */
+export function BottomNav({ menuOpen, onToggleMenu }: { menuOpen: boolean; onToggleMenu: () => void }) {
+  const { pathname } = useLocation()
   const { tucked } = useQuickActions()
+  const otherActive = overflowNavItems.some(item => pathname === item.to || pathname.startsWith(`${item.to}/`))
   return (
     <div className={cn('fixed inset-x-0 bottom-0 z-30 border-t border-line-strong bg-raised md:hidden', tucked && 'hidden')}>
-      {!enteringExpense ? <div className="flex items-center gap-2 px-4 pb-2 pt-2.5">
-        <Link to={quickExpensePath} state={{ usageSource: 'bottom-nav' }} className="interaction-press flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground">
-          <Plus size={20} strokeWidth={1.8} aria-hidden="true" />Harcama ekle
-        </Link>
-        <QuickActionsFab />
-      </div> : null}
       <nav aria-label="Ana gezinme" className="grid grid-cols-5 gap-0.5 px-3 pb-[calc(env(safe-area-inset-bottom)+10px)] pt-1">
         {bottomNavItems.map((item) => (
           <NavLink key={item.to} to={item.to} end={item.to === '/'} className="interaction-press flex min-h-12 min-w-0 flex-col items-center justify-center gap-1 rounded-xl">
@@ -29,6 +23,10 @@ export function BottomNav() {
             }}
           </NavLink>
         ))}
+        <button type="button" onClick={onToggleMenu} aria-label="Diğer sayfalar" aria-haspopup="dialog" aria-expanded={menuOpen} aria-controls="diger-sayfalar" className="interaction-press flex min-h-12 min-w-0 flex-col items-center justify-center gap-1 rounded-xl">
+          <MoreHorizontal size={21} strokeWidth={otherActive ? 2.1 : 1.8} className="text-primary" aria-hidden="true" />
+          <span className={cn('text-xs leading-4', otherActive ? 'font-semibold text-primary' : 'text-ink-muted')}>Diğer</span>
+        </button>
       </nav>
     </div>
   )

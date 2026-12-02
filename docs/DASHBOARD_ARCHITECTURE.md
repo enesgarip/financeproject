@@ -1,5 +1,16 @@
 # Dashboard Architecture Note
 
+3 Aralık: Masaüstü vade tablosu ana rakam ve bakiye/ekstre bağlantılarının
+ardından, tampon/hesap açıklaması ve odak önerilerinden önce gelir. DOM sırası
+da görsel sırayla aynıdır. Mobil üç vade ve ödeme eylemleri korunur.
+
+2 Aralık: Hesap/nakit ve ödenecek ekstre bağlantıları ana rakamın hemen
+ardındadır. Ayın vade dağılımı gerektiğinde açılır; üç yaklaşan vade ve ödeme
+eylemleri doğrudan görünür. Geçmiş/hatırlatıcılar her yeni sayfa ziyaretinde
+kapalı başlar; eski `dashboard-details` tercihi okunmaz/yazılmaz. Kredi notu
+bu ayrıntılardadır. Finans/snapshot hesabı değişmez. Kapsam ve testler:
+`docs/UX_USAGE_REVIEW_2026-12-02.md`.
+
 28 Kasım: **Son baktığından beri**, açık kullanıcı eylemiyle kaydedilen sunucu
 okumasından sonra eklenen hareketleri gösterir; girişte checkpoint yazmaz.
 İncelenecekler konu onayları kullanıcı hesabında kayıt/kanıt bazında saklanır
