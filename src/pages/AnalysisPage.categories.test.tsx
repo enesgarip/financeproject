@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { MemoryRouter } from 'react-router'
 import { BalancePrivacyProvider } from '../hooks/useBalancePrivacy'
 import type { AnalysisData } from '../utils/analysisView'
 import type { CategoryHistory } from '../utils/categorySpending'
@@ -16,7 +17,7 @@ const h: CategoryHistory = {
   expenses: [{ ...expenseEvidence, id: 'oct', card_id: 'a', statement_archive_id: null, spent_at: '2026-10-10', amount: 123.45, description: 'Market alışverişi 123,45 TL', category: 'Market', installment_count: 1, status: 'posted' }, { ...expenseEvidence, id: 'nov', card_id: 'b', statement_archive_id: null, spent_at: '2026-11-01', amount: 55, description: 'Yemek', category: 'Yemek', installment_count: 1, status: 'posted' }, { ...expenseEvidence, id: 'old', card_id: 'a', statement_archive_id: 's', spent_at: '2026-09-15', amount: 77, description: 'Geçmiş alışveriş', category: 'Market', installment_count: 1, status: 'posted' }],
   installments: [], statements: [{ id: 's', user_id: 'user', card_id: 'a', statement_date: '2026-10-04', statement_debt_amount: 77, reconciled_bank_amount: null, status: 'paid' }],
 }
-function show() { return render(<BalancePrivacyProvider><CategorySpendingChart data={data} /></BalancePrivacyProvider>) }
+function show(path = '/analiz') { return render(<MemoryRouter initialEntries={[path]}><BalancePrivacyProvider><CategorySpendingChart data={data} /></BalancePrivacyProvider></MemoryRouter>) }
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date(2026, 10, 2))
   mocks.query.mockReturnValue({ data: h, isPending: false, isError: false, refetch: mocks.refetch })
@@ -76,4 +77,20 @@ it('kategori hareketlerini onarlı sayfalar; toplam sayfaya bağlı değildir', 
   expect(screen.getAllByRole('listitem')).toHaveLength(2)
   expect(screen.getByText('2 / 2')).toBeTruthy()
   expect(screen.getAllByText('1.481,40 ₺').length).toBeGreaterThan(0)
+})
+it('Özet bağlantısı aynı ayı ve takvim görünümünü açar; geçersiz ay varsayılanı değiştirmez', () => {
+  const view = show('/analiz?spendingMonth=2026-10')
+  expect((screen.getByLabelText('Görünüm') as HTMLSelectElement).value).toBe('calendar')
+  expect((screen.getByLabelText('Dönem') as HTMLSelectElement).value).toBe('2026-10')
+  view.unmount()
+  show('/analiz?spendingMonth=2026-99')
+  expect((screen.getByLabelText('Görünüm') as HTMLSelectElement).value).toBe('statement')
+})
+it('hesap/kart bağlantısı yalnız bilinen kaynağı seçer; geçersiz kimlik tüm kartlara düşer', () => {
+  const view = show('/analiz?spendingMonth=2026-10&spendingCard=a')
+  expect((screen.getByLabelText('Kart') as HTMLSelectElement).value).toBe('a')
+  expect((screen.getByLabelText('Görünüm') as HTMLSelectElement).value).toBe('calendar')
+  view.unmount()
+  show('/analiz?spendingMonth=2026-10&spendingCard=unknown')
+  expect((screen.getByLabelText('Kart') as HTMLSelectElement).value).toBe('all')
 })

@@ -13,6 +13,9 @@
  */
 import { AlertTriangle, ChevronDown, RefreshCw } from 'lucide-react'
 import { ForeignCardSmsNotice } from '../components/dashboard/ForeignCardSmsNotice'
+import { MonthlySpendingPanel } from '../components/dashboard/MonthlySpendingPanel'
+import { MonthlyBillsPanel } from '../components/dashboard/MonthlyBillsPanel'
+import { FeatureSection } from '../components/FeatureSection'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityTrackingPanel } from '../components/finance/ActivityTrackingPanel'
 import { useFinanceSnapshot, useInvalidateFinanceSnapshot } from '../app/useFinanceSnapshot'
@@ -356,7 +359,7 @@ export function DashboardPage() {
         onLastTopicReviewed={() => dashboardRef.current?.focus({ preventScroll: true })}
       />
       {error ? <p role="alert" className="lg:col-span-12 text-sm text-warning">Güncel özet alınamadı. Son başarılı okumadaki veriler gösteriliyor. {userMessage(error)}</p> : null}
-      {/* ── Şerit katmanı: ekranın cevapladığı tek soru ve onu açan çizgiler ── */}
+      {/* Kapsam/risk uyarılarından sonra günlük odak: harcamalar, kategoriler ve faturalar. */}
 
       {attentionLine ? (
         <div className="dashboard-item min-w-0 lg:col-span-12" style={{ '--di': 0 } as React.CSSProperties}>
@@ -377,7 +380,13 @@ export function DashboardPage() {
         </div>
       ) : null}
 
-      <div className="dashboard-item min-w-0 lg:col-span-12" style={{ '--di': 1 } as React.CSSProperties}>
+      <div className="grid min-w-0 gap-5 lg:col-span-12 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:items-start">
+        <MonthlySpendingPanel cards={data.cards} today={monthMeta.today} unavailable={Boolean(error)} />
+        <FeatureSection id="aylik-faturalar"><MonthlyBillsPanel cards={data.cards} payments={data.payments} history={data.transactionHistory} expenses={data.cardExpenses} today={monthMeta.today} unavailable={Boolean(error)} onPay={handleUpcomingPay} /></FeatureSection>
+      </div>
+
+      <div className="dashboard-item min-w-0 rounded-3xl border border-line-strong bg-raised p-5 sm:p-6 lg:col-span-12" style={{ '--di': 1 } as React.CSSProperties}>
+        <h2 className="mb-5 font-display text-lg font-bold tracking-tight">Nakit ve yaklaşan vadeler</h2>
         <SeritOverview
           monthLabel={summary.cashFlow.monthLabel}
           today={monthMeta.today}

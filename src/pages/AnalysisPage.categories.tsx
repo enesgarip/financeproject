@@ -1,5 +1,6 @@
 import { ChevronDown, PieChart } from 'lucide-react'
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router'
 import { useCategorySpendingHistory } from '../app/useCategorySpendingHistory'
 import { CompositionBar } from '../components/charts/CompositionBar'
 import { CategoryBudgetControl } from '../components/finance/CategoryBudgetControl'
@@ -41,7 +42,14 @@ function CategoryRows({ rows, cardNames }: { rows: CategoryTransaction[]; cardNa
 export function CategorySpendingChart({ data }: { data: AnalysisData }) {
   const query = useCategorySpendingHistory()
   const { formatAmount, maskText, hidden } = useBalancePrivacy()
-  const [selection, setSelection] = useState<CategorySelection>({ mode: 'statement', cardId: 'all', period: 'current' })
+  const [params] = useSearchParams()
+  const [selection, setSelection] = useState<CategorySelection>(() => {
+    const month = params.get('spendingMonth')
+    const cardId = params.get('spendingCard')
+    return month && /^\d{4}-(0[1-9]|1[0-2])$/.test(month)
+      ? { mode: 'calendar', cardId: cardId && data.cards.some(card => card.id === cardId) ? cardId : 'all', period: month }
+      : { mode: 'statement', cardId: 'all', period: 'current' }
+  })
   const todayKey = dateInputValue(new Date())
   const months = useMemo(() => query.data ? categoryPeriodOptions(query.data, selection, new Date(`${todayKey}T00:00:00`)) : [], [query.data, selection, todayKey])
   // Kart değişiminde artık mevcut olmayan ay sessizce başka aya taşınmaz.

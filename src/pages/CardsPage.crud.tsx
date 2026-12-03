@@ -177,7 +177,7 @@ export function renderCardRowActions(row: Card, helpers: CardRowsHelper, openTra
       ] as const).map(([type, label, Icon]) => <Button key={type} type="button" variant="outline" size="lg"
         disabled={type === 'transfer' && !helpers.rows.some((card) => card.card_type === 'banka_karti' && card.id !== row.id)}
         onClick={() => openTransaction(row, helpers.reload, helpers.rows, type)}
-        className={`min-h-12 h-auto min-w-0 whitespace-normal px-3 py-2 text-xs ${type === 'transfer' ? 'col-span-2 sm:col-span-1' : ''}`}>
+        className={`min-h-12 h-auto min-w-0 whitespace-normal rounded-xl border-line-strong bg-raised px-3 py-3 text-xs hover:border-primary/40 hover:bg-raised ${type === 'transfer' ? 'col-span-2 sm:col-span-1' : ''}`}>
         <Icon aria-hidden="true" /><span>{label}</span>
       </Button>)}
     </div>

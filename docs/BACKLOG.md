@@ -1,5 +1,38 @@
 # Priority Backlog
 
+## 2026-12-03 — Hesaplar ve kartlarda ortak yüzey dili
+
+- [x] Özet ile uyumlu kompakt segment, yuvarlatılmış bakiye/ekstre özeti ve
+  doğrudan dört döküm alanı. Liste mobilde tek, geniş görünümde iki sütundur;
+  favori sırası ve arama korunur.
+- [x] Hesap detayında bakiye ve giriş/çıkış/transfer birlikte; kart detayında
+  ekstre/ödeme ve toplam yük/limit ayrı alanlar. Mevcut işlem callback'leri,
+  kısmi ödeme, ortak limit, gizlilik ve son hareket paneli korunur.
+- [x] Banka/nakit/kart detayından aynı kaynağın cari takvim ayı kategorilerine
+  geçiş; bilinmeyen filtre kimliği tüm kartlara düşer. Finans hesabı değişmez.
+- [x] Tam `npm run verify`: 2.005 test, 16 guard, lint, %95,53 satır /
+  %86,14 branch kapsamı, 0 production bağımlılık açığı, build,
+  1075,0 / 1167 kB gzip ve altı edge tipi. Yeni tasarımın dört genişlikteki
+  4 kabul senaryosu ve mevcut hesap/gezinme/taşma kümesindeki 81 senaryo geçti.
+- Kaynak: [Kart mimarisi](CARDS_ARCHITECTURE.md).
+
+## 2026-12-03 — Aylık harcama, kategori ve fatura odaklı Özet
+
+- [x] Kullanıcının açık kullanım tercihiyle aylık kayıtlı harcama ve
+  kategori dağılımı Özet'in ana alanı oldu. Renkler korunarak yuvarlatılmış
+  yüzeyler kullanıldı; nakit/vade gövdesi ayrı ikincil yüzeydedir.
+- [x] Mevcut tam kategori geçmişi/cache ve takvim ayı hesabı kullanılır.
+  Ay seçimi, beş kategori + diğerleri, satır içi hareketler ve aynı ayın
+  ayrıntılı analizine geçiş eklendi. Analiz normalde ekstreyle açılmayı sürdürür.
+- [x] Cari ay fatura/abonelik kartı; bekleyen tutar/tahmin, ödeme kaydı ve
+  vade ayındaki banka eşleşmesi. İptal/geri alma, bilinmeyen tutar ve mevcut
+  ödeme formu korunur; kart talimatına ikinci manuel ödeme sunulmaz.
+- [x] `npm run verify`: 2.004 test, 16 guard, lint, %95,53 satır / %86,14
+  branch kapsamı, 0 production bağımlılık açığı, build, 1074,8 / 1167 kB
+  gzip ve altı edge tipi geçti. Yeni 320/390/768/1440px kabulü dahil
+  aylık Özet, sadeleştirme ve hesap akışlarında 75 tarayıcı senaryosu geçti.
+- Kaynak: [Özet mimarisi](DASHBOARD_ARCHITECTURE.md).
+
 ## 2026-12-03 — Günlük gezinme ve hareket önceliği
 
 - [x] Kullanıcının tasarım düzenini değiştirme yetkisiyle ana akış Özet,

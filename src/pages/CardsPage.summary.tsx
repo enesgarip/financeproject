@@ -32,13 +32,13 @@ export function CardsSummary({ rows, installments, statements, statementPayments
     const total = sumTL([bankBalance, cashBalance])
     const debt = sumTL(creditCards.map((row) => row.debt_amount))
     return (
-      <section className="pt-4" aria-label="Hesaplar ve nakit özeti">
+      <section className="mt-4 rounded-3xl border border-primary/20 bg-primary/5 p-5 sm:p-6" aria-label="Hesaplar ve nakit özeti">
         <HeroNumber label="Hesap ve nakit toplamı" value={total} description="Kart borçları düşülmemiş bakiye." />
-        <dl className="mt-2 grid grid-cols-2 gap-3 border-y border-line py-2 text-sm">
+        <dl className="mt-5 grid grid-cols-2 gap-3 rounded-2xl bg-raised p-3 text-sm sm:p-4">
           <div className="min-w-0"><dt className="text-xs text-ink-muted">Banka hesapları · {accounts.filter((row) => row.account_kind !== 'cash').length}</dt><dd className="serit-num mt-1 break-words font-semibold">{formatAmount(bankBalance)}</dd></div>
           <div className="min-w-0"><dt className="text-xs text-ink-muted">Nakit cüzdanları · {accounts.filter((row) => row.account_kind === 'cash').length}</dt><dd className="serit-num mt-1 break-words font-semibold">{formatAmount(cashBalance)}</dd></div>
         </dl>
-        <details className="mt-2"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-ink-muted">Bakiye kırılımı ve kart borcu sonrası</summary>
+        <details className="mt-2"><summary className="min-h-11 cursor-pointer pt-3 text-xs font-semibold text-ink-muted">Bakiye kırılımı ve kart borcu sonrası</summary>
         <dl className="mt-2 divide-y divide-line border-y border-line text-sm">
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-3"><dt className="text-ink-muted">Tüm kart borcu sonrası</dt><dd className={`serit-num font-semibold ${diffTL(total, debt) < 0 ? 'text-destructive' : 'text-ink'}`}>{formatAmount(diffTL(total, debt))}</dd></div>
         </dl>
@@ -60,13 +60,15 @@ export function CardsSummary({ rows, installments, statements, statementPayments
     { id: 'provizyon', label: 'Bekleyen provizyon', amount: provision, hint: 'Henüz kesinleşmeyen harcamalar', unavailable: false },
   ] as const
   return (
-    <section className="pt-3" aria-label="Kredi kartları özeti">
+    <section className="mt-4 overflow-hidden rounded-3xl border border-primary/20 bg-raised" aria-label="Kredi kartları özeti">
+      <div className="bg-primary/5 p-5 sm:p-6">
       <HeroNumber label="Ödenecek ekstre" value={openStatement} unavailable={statementsLoading || Boolean(statementError)} description={statementsLoading ? 'Ekstreler yükleniyor…' : statementError || 'Kalan ekstre · dönem içi ve gelecek taksitler hariç.'} />
+      </div>
       <h3 className="sr-only">Borç kırılımı ve dökümler</h3>
-      <div className="mt-3 grid grid-cols-2 gap-x-5 border-b border-line sm:grid-cols-4" role="navigation" aria-label="Kart dökümleri">
+      <div className="grid grid-cols-2 gap-2 p-3 sm:grid-cols-4 sm:p-4" role="navigation" aria-label="Kart dökümleri">
         {metrics.map((metric) => (
           <button key={metric.id} type="button" onClick={() => onOpenPanel(metric.id)} aria-expanded={panel === metric.id}
-            aria-controls="kart-bilgi-dokumu" className={`interaction-press min-h-16 min-w-0 border-t px-1 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${panel === metric.id ? 'border-primary bg-primary/10 text-primary' : 'border-line hover:bg-primary/5 hover:text-primary'}`}>
+            aria-controls="kart-bilgi-dokumu" className={`interaction-press min-h-20 min-w-0 rounded-2xl border p-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${panel === metric.id ? 'border-primary bg-primary/10 text-primary' : 'border-transparent bg-page hover:border-primary/30 hover:text-primary'}`}>
             <span className={`flex items-center justify-between gap-1 text-xs font-semibold ${panel === metric.id ? 'text-primary' : 'text-ink-muted'}`}>{metric.label}<ChevronRight size={15} className={`shrink-0 transition-transform motion-reduce:transition-none ${panel === metric.id ? 'rotate-90' : ''}`} aria-hidden="true" /></span>
             <span className="serit-num mt-2 block break-words text-lg font-semibold leading-tight">{metric.unavailable ? '—' : formatAmount(metric.amount)}</span>
             <span className={metric.unavailable ? 'mt-1 block text-xs text-warning' : 'sr-only'}>{metric.unavailable ? (metric.id === 'taksitler' && installmentsError) || (metric.id === 'ekstreler' && statementError) || 'Yükleniyor…' : metric.hint}</span>
@@ -90,7 +92,7 @@ export function CreditLimitSummary({ rows, onOpenCard }: { rows: Card[]; onOpenC
   const percent = rate === null ? '—' : hidden ? '••••' : `%${rate.toLocaleString('tr-TR', { maximumFractionDigits: 1 })}`
   const overLimit = groups.filter((group) => group.limit > 0 && greaterThanTL(group.debt, group.limit))
   return (
-    <section className="mt-4 border-y border-line" aria-label="Toplam limit ve kullanım">
+    <section className="mt-4 rounded-3xl border border-line-strong bg-raised px-5 py-2 sm:px-6" aria-label="Toplam limit ve kullanım">
       <details>
         <summary className="interaction-press min-h-11 cursor-pointer list-none py-3 marker:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
           <span className="flex items-center justify-between gap-2 text-sm font-semibold text-primary">Limit özeti ve kart bazında döküm<ChevronRight size={16} aria-hidden="true" /></span>
@@ -148,14 +150,15 @@ export function AccountListRow({ card, onOpen, statements, statementPayments, st
   const due = credit && openAmount > 0 ? getCreditCardDueDate(card, statements, new Date(), paidMap) : null
   const value = credit ? openAmount > 0 ? openAmount : card.current_period_spending : card.current_balance
   return (
-    <button type="button" onClick={() => onOpen(card)} className="flex min-h-20 w-full min-w-0 items-center gap-3 border-b border-line py-4 text-left interaction-press hover:bg-primary/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+    <button type="button" onClick={() => onOpen(card)} className="group flex h-full w-full min-w-0 flex-col rounded-3xl border border-line-strong bg-raised p-4 text-left transition-colors interaction-press hover:border-primary/50 hover:bg-primary/3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary sm:p-5"
       aria-label={actionLabel ?? `${card.card_name} ${credit ? 'kart' : 'hesap'} ayrıntıları`}>
-      {card.account_kind === 'cash' ? <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><Banknote size={18} aria-hidden="true" /></span> : <BankLogo bankName={card.bank_name} size="sm" />}
-      <span className="grid min-w-0 flex-1 gap-x-3 gap-y-2 min-[460px]:grid-cols-[minmax(0,1fr)_auto] min-[460px]:items-center">
-        <span className="min-w-0"><span className="flex items-center gap-1 text-sm font-semibold"><span className="min-w-0 break-words">{card.card_name}</span>{card.is_favorite ? <Heart size={12} fill="currentColor" className="shrink-0 text-primary" aria-label="Favori" /> : null}</span><span className="mt-1 block truncate text-xs text-ink-muted">{card.account_kind === 'cash' ? 'Nakit cüzdanı' : card.bank_name}{card.holder_name ? ` · ${card.holder_name}` : ''}</span></span>
-        <span className="min-w-0 min-[460px]:text-right"><span className={`serit-num block break-words text-base font-semibold ${!credit && card.current_balance < 0 ? 'text-destructive' : 'text-ink'}`}>{credit && !statementsKnown ? '—' : formatAmount(value)}</span><span className="mt-0.5 block text-xs text-ink-muted">{credit ? !statementsKnown ? 'Ekstre doğrulanamadı' : openAmount > 0 ? `Açık ekstre${due ? ` · ${formatDate(dateInputValue(due))}` : ''}` : 'Dönem içi · açık ekstre yok' : 'Güncel bakiye'}</span></span>
+      <span className="flex w-full min-w-0 items-start gap-3">
+        {card.account_kind === 'cash' ? <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><Banknote size={18} aria-hidden="true" /></span> : <BankLogo bankName={card.bank_name} size="sm" />}
+        <span className="min-w-0 flex-1"><span className="flex items-center gap-1.5 text-sm font-semibold"><span className="min-w-0 break-words">{card.card_name}</span>{card.is_favorite ? <Heart size={12} fill="currentColor" className="shrink-0 text-primary" aria-label="Favori" /> : null}</span><span className="mt-1 block break-words text-xs text-ink-muted">{card.account_kind === 'cash' ? 'Nakit cüzdanı' : card.bank_name}{card.holder_name ? ` · ${card.holder_name}` : ''}</span></span>
+        <ChevronRight size={17} aria-hidden="true" className="mt-1 shrink-0 text-primary" />
       </span>
-      <ChevronRight size={16} aria-hidden="true" className="shrink-0 text-ink-muted" />
+      <span className="mt-5 block w-full min-w-0"><span className="block text-xs text-ink-muted">{credit ? !statementsKnown ? 'Ekstre doğrulanamadı' : openAmount > 0 ? `Açık ekstre${due ? ` · ${formatDate(dateInputValue(due))}` : ''}` : 'Dönem içi · açık ekstre yok' : 'Güncel bakiye'}</span><span className={`serit-num mt-1.5 block break-words text-2xl font-semibold tracking-tight ${!credit && card.current_balance < 0 ? 'text-destructive' : 'text-ink'}`}>{credit && !statementsKnown ? '—' : formatAmount(value)}</span></span>
+      {credit ? <span className="mt-4 grid w-full grid-cols-2 gap-3 border-t border-line pt-3 text-xs"><span className="min-w-0"><span className="block text-ink-muted">Toplam kart yükü</span><span className="serit-num mt-1 block break-words font-semibold">{formatAmount(card.debt_amount)}</span></span><span className="min-w-0"><span className="block text-ink-muted">Provizyon</span><span className="serit-num mt-1 block break-words font-semibold">{formatAmount(card.provision_amount ?? 0)}</span></span></span> : <span className="mt-4 flex w-full items-center justify-between gap-2 border-t border-line pt-3 text-xs text-primary"><span>{actionLabel ? 'Transfer için bu hesabı seç' : 'Hareketler ve hesap işlemleri'}</span><ChevronRight size={14} aria-hidden="true" /></span>}
     </button>
   )
 }
