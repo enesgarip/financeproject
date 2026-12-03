@@ -1,5 +1,7 @@
 # AI Context Index
 
+Sadece takip kart bağlantısı: `src/components/finance/PersonalTrackingPanel.tsx`, `src/utils/personalTracking.ts`, `src/app/useFinanceSnapshot.ts`; sözleşme `docs/FINANCE_RULES.md` Sadece takip bölümünde; SQL regresyonu `supabase/tests/personal_tracking_card_link.sql`.
+
 ## Hızlı görev rotası
 
 `CLAUDE.md` kanonik kuralları tutar. İstekle eşleşen satırdan başlayıp ilgili

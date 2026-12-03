@@ -32,7 +32,7 @@ it('kaydetme kapalı Özet sorgusu da yenilenmeden tamamlanmaz', async () => {
 
 it('ödeme sonrası aktif hesap listesini yeniler; kapalı finans listeleri eski cache ile açılmaz', async () => {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } })
-  const tables = ['cards', 'payments', 'loans', 'debts', 'assets', 'stock_trades']
+  const tables = ['cards', 'payments', 'loans', 'debts', 'assets', 'stock_trades', 'card_statement_archives']
   const keys = tables.map((table) => ['crud-rows', table, 'u1', 'created_at', false])
   const otherKeys = [
     ['crud-rows', 'cards', 'u2', 'created_at', false], ['finance-snapshot', 'u2'],

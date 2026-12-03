@@ -1,5 +1,7 @@
 # Card Debt Transitions
 
+3 Aralık 2026 — Sadece takip kart bağlantısı, tüm dönemlerdeki tamamen ödenmiş arşivlerin `statement_debt_amount` toplamını yalnız bilgi amaçlı gösterir. Yeni ödeme arşiv CRUD cache’ini de yeniler. Açık/kısmi ekstreler sayılmaz; kart borcu, ledger ve bütçe geçişleri değişmez.
+
 3 Aralık hesap/kart tasarım devamı: Liste ve detay yüzeyleri yenilendi;
 ana tutarın açık ekstre/dönem içi anlamı, kalan ekstre hesabı ve mevcut
 ödeme formu korunur. Cari ay kategori bağlantısı salt okuma filtresidir;

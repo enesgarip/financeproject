@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { summarizePersonalTracking } from './personalTracking'
+import { paidTrackingAmount, summarizePersonalTracking } from './personalTracking'
 
 describe('summarizePersonalTracking', () => {
   it('kişileri ayrı toplar; kuruşları ve Türkçe ad sırasını korur', () => {
@@ -22,5 +22,19 @@ describe('summarizePersonalTracking', () => {
 
   it('boş listede kişi veya tutar uydurmaz', () => {
     expect(summarizePersonalTracking([])).toEqual([])
+  })
+})
+
+describe('paidTrackingAmount', () => {
+  it('manuel tutarı korur; bağlı kartta yalnız ödenmiş ekstreleri kuruş hassasiyetiyle toplar', () => {
+    const archives = [
+      { card_id: 'c1', status: 'paid' as const, statement_debt_amount: 0.1 },
+      { card_id: 'c1', status: 'paid' as const, statement_debt_amount: 0.2 },
+      { card_id: 'c1', status: 'open' as const, statement_debt_amount: 500 },
+      { card_id: 'c2', status: 'paid' as const, statement_debt_amount: 999 },
+    ]
+    expect(paidTrackingAmount({ amount: 45 }, archives)).toBe(45)
+    expect(paidTrackingAmount({ amount: 45, linked_card_id: 'c1' }, archives)).toBe(0.3)
+    expect(paidTrackingAmount({ amount: 45, linked_card_id: 'c3' }, archives)).toBe(0)
   })
 })
