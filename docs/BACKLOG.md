@@ -1,5 +1,14 @@
 # Priority Backlog
 
+## 2026-12-03 — Sadece takip için kart ekstresi bağlantısı
+
+- [x] İsteğe bağlı kart seçimi; tüm dönemlerdeki tamamen ödenmiş ekstre toplamı ve sonradan ödeme sonrası cache yenilemesi. Manuel kayıtlar korunur.
+- [x] Bağlantı sahipliği, yedek/restore ve reset desteği; eski yedekler bağlantısız kalır.
+- [x] `npm run verify`: 197 dosya / 2.007 test, 16 guard, lint, %95,53 satır kapsamı, 0 production bağımlılık açığı, build, 1075,9 / 1167 kB gzip. Son eklenen form/hata senaryoları ayrıca odaklı 8 UI/cache testiyle, tutar hesabı 4 util testiyle geçti. Edge değişmedi; deno bulunmadığından edge tip kontrolü atlandı.
+- [x] PostgreSQL 17 üzerinde daraltılmış şema ve reset/restore alt gövdesi fixture'ıyla migration + `supabase/tests/personal_tracking_card_link.sql` geçti. Sahiplik/RLS, sıfır bağlı tutar, bağlantıyı kaldırma, yeni/eski yedek ve ertelenmiş FK kontrol edildi.
+- [ ] Tam Supabase zinciriyle DB doğrulaması: `npm run db:seed:local` çalışan stack bulamadı; `supabase start` imaj indirme limiti/disk hatasıyla engellendi. Üretim migration'ı uygulanmadı.
+- Kaynak: `docs/FINANCE_RULES.md` Sadece takip bölümü.
+
 ## 2026-12-03 — Hesaplar ve kartlarda ortak yüzey dili
 
 - [x] Özet ile uyumlu kompakt segment, yuvarlatılmış bakiye/ekstre özeti ve

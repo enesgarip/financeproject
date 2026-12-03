@@ -383,6 +383,8 @@ export type LoanInstallment = BaseRow & {
 
 /** Bilgi amaçlı kişi kayıtları; finans snapshot'ına ve para hareketlerine girmez. */
 export type PersonalTrackingEntry = BaseRow & {
+  /** NULL/absent: manual; otherwise display the card’s fully paid archive total. */
+  linked_card_id?: string | null
   person_name: string
   amount: number
   occurred_on: string

@@ -809,7 +809,7 @@ makbuzuyla tekrar doğrulanır.
 sonuçlandırılır. Mevcut bağlantı RPC'leri ve hesap hareketlerinden gelen
 para sınıflandırması korunur; çekmeceden yeni SMS bağlantısı başlatılmaz.
 
-### Sadece takip (2026-10-13)
+### Sadece takip (2026-10-13; kart bağlantısı 2026-12-03)
 
 `personal_tracking_entries` kişi, pozitif TL tutarı, işlem tarihi ve isteğe bağlı
 açıklama saklar. Geri beklenmeyen ödemeler Kişiler ekranının `Sadece takip`
@@ -821,6 +821,17 @@ oluşturmaz. Gerçek ödemenin zaten kayıtlı banka/kart hareketi kendi etkisin
 korur; takip kaydı ikinci bir harcama değildir. Own-row RLS uygulanır;
 JSON yedek, transaksiyonel/REST geri yükleme ve kullanıcı verisi sıfırlama
 kapsamındadır. Eski yedekte tablo yoksa geri yükleme sonrası boş kalır.
+
+İsteğe bağlı `linked_card_id`, kullanıcıya ait kredi kartına bağlanır. Bağlı
+kayıtta gösterilen tutar tüm dönemlerdeki `status = paid` arşivlerin
+`statement_debt_amount` toplamıdır; sonradan tamamen ödenen ekstreler de eklenir.
+Açık/kısmi ekstreler sayılmaz; `total_debt_amount` ve ödeme satırları eklenmez.
+`amount` elle girilen eski değeri korur (yeni bağlı kayıtta 0); bağlantı kaldırılırken
+kullanıcı pozitif elle tutar girer. Ödenmiş ekstre yoksa toplam 0'dır; kaynak okuması
+başarısızsa 0 gösterilmez. Ödeme sonrası arşiv CRUD cache'i de geçersizleştirilir.
+Kartı silmeden önce takip bağlantısı kaldırılmalıdır. Kart FK'si ertelenmiştir;
+reset/restore transaction'ında geçici silme sırası engellenmez. Yedekler bağlantıyı
+korur; eski yedekler elle takip olarak yüklenir.
 
 ## Savings Goals
 
