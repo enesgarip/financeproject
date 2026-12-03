@@ -1,5 +1,17 @@
 # Card Debt Transitions
 
+3 Aralık hesap/kart tasarım devamı: Liste ve detay yüzeyleri yenilendi;
+ana tutarın açık ekstre/dönem içi anlamı, kalan ekstre hesabı ve mevcut
+ödeme formu korunur. Cari ay kategori bağlantısı salt okuma filtresidir;
+kart borcu ve takvim ayı harcaması birbirinin yerine kullanılmaz.
+Şema, RPC, para hareketi, provizyon/taksit ve ledger geçişleri değişmedi.
+
+3 Aralık aylık Özet: harcama/kategori yüzeyi mevcut takvim ayı projeksiyonunu
+okur. Kart borcu ödemesi yeniden harcama olmaz, taksitli alışverişin toplamı
+işlem ayında bir kez sayılır. Fatura paneli plan tutarını bu toplama eklemez;
+aylık kredi kartı talimatının manuel ödeme eylemi yine yoktur. Mevcut ortak
+ödeme drawer'ı/RPC kullanılır; borç kovası, tetikleyici ve ledger aynı kalır.
+
 3 Aralık: Kart seçimi artık mevcut son hareketler/dönem dökümünü otomatik
 açar. Bu seçim okuma/görünürlük davranışıdır; ödeme, provizyon, taksit,
 ekstre kesim otomasyonu ve ledger yazma kuralları değiştirilmedi.

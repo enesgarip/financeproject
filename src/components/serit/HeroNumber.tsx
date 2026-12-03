@@ -19,6 +19,7 @@ export function HeroNumber({
   progressTone = 'brand',
   unitOverride,
   unavailable = false,
+  compact = false,
 }: {
   label: string
   value: number | null | undefined
@@ -35,6 +36,8 @@ export function HeroNumber({
   unitOverride?: string
   /** Sorgu doğrulanamadığında sıfır toplam izlenimi vermeden göster. */
   unavailable?: boolean
+  /** Özet'in ikincil nakit alanında ana harcama rakamıyla yarışmaz. */
+  compact?: boolean
 }) {
   const amount = useSeritAmount()
   const money = amount(value)
@@ -61,11 +64,11 @@ export function HeroNumber({
       <div className="mt-2 flex flex-col gap-2 lg:flex-row lg:flex-wrap lg:items-end lg:gap-x-5">
         <p
           ref={numberRef}
-          className="serit-num max-w-full break-words text-[36px] font-semibold min-[400px]:text-[40px] lg:text-[56px]"
-          style={{ lineHeight: 1.1, letterSpacing: '-0.04em', color: SERIT_TEXT[tone], fontSize: text.length > 10 ? 'clamp(1.5rem, 7vw, 3.5rem)' : undefined }}
+          className={`serit-num max-w-full break-words font-semibold ${compact ? 'text-[28px] lg:text-[34px]' : 'text-[36px] min-[400px]:text-[40px] lg:text-[56px]'}`}
+          style={{ lineHeight: 1.1, letterSpacing: '-0.04em', color: SERIT_TEXT[tone], fontSize: text.length > 10 ? `clamp(1.5rem, 7vw, ${compact ? '2.125' : '3.5'}rem)` : undefined }}
         >
           {text}
-          <span className="text-[19px] text-ink-faint lg:text-[23px]"> {unit}</span>
+          <span className={compact ? 'text-base text-ink-faint' : 'text-[19px] text-ink-faint lg:text-[23px]'}> {unit}</span>
         </p>
 
         {description ? (

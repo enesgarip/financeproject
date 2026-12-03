@@ -1,5 +1,37 @@
 # Dashboard Architecture Note
 
+3 Aralık — aylık harcama odağı: Kullanıcının açık tercihi aylık harcama,
+kategori dağılımı ve fatura takibidir. Kapsam/risk uyarılarından sonra
+`MonthlySpendingPanel` ve `MonthlyBillsPanel` gelir. Eski nakit/harcanabilir
+gövde ayrı, ikincil yüzeydedir; `HeroNumber` kompakt ölçekte kullanılır.
+Renk paleti korunur; Özet'te yuvarlatılmış yüzeyler kartsız Şerit kuralının
+yerini alır. Diğer sayfalarda bu kural değişikliği otomatik uygulanmaz.
+
+Aylık harcama `useCategorySpendingHistory` üzerinden Analiz ile aynı tam,
+sayfalı geçmişi ve `buildCategorySpending(mode=calendar, cardId=all)` hesabını
+kullanır. Varsayılan cari takvim ayıdır; önceki kayıtlı ay seçilebilir.
+En büyük beş kategori açılır satırlardır; diğer kategoriler isteğe bağlıdır.
+Her satır ilk beş işlemi gösterir; tüm işlemler için aynı ayın Analiz'ine
+`?spendingMonth=YYYY-MM#kategori-analizi` ile geçilir. Analiz'in normal
+girişindeki ekstre varsayılanı değişmez. Hatalı parametre kullanılmaz.
+Yükleme, sorgu hatası ve eski snapshot sıfır harcama gibi sunulmaz.
+Gizlilik toplamı, yüzdeleri, oran çubuklarını ve açıklamadaki tutarı da kapsar.
+
+Fatura panelinin ayı daima açıkça etiketlenen cari aydır; harcama ayı seçimi
+bu paneli geçmiş ayın kesin ödeme dökümü haline getirmez. `dashboardBills.ts`
+yalnız Fatura/Dijital üyelik planlarını mevcut occurrence/history/matcher
+kurallarıyla projekte eder. Manuel ödemede geçmiş kaydı veya cari ayın tek
+seferlik ödendi satırı; kart talimatında eşleşmenin vade ayı kanıttır.
+Geri alınmış/iptal eşleşme ödendi sayılmaz. Gerçekleşmiş tutarı bilinmeyen
+satırda bugünkü plan tutarı geçmiş ödeme tutarı gibi yazılmaz. Bekleyen
+tutar/tahmin ve henüz bilinmeyen tutar ayrıdır. Bu toplam harcamaya eklenmez.
+Mevcut ödeme drawer'ı kullanılır; aylık kredi kartı talimatına ikinci manuel
+ödeme sunulmaz. Mobilde faturaya ilk bloktan doğrudan bölüm bağlantısı vardır.
+
+Kabul: `tests/e2e/monthly-overview.spec.ts`, `MonthlySpendingPanel.test.tsx`,
+`MonthlyBillsPanel.test.tsx`, `dashboardBills.test.ts` ve
+`AnalysisPage.categories.test.tsx`. Bu paket şema/RPC/ledger değiştirmez.
+
 3 Aralık: Masaüstü vade tablosu ana rakam ve bakiye/ekstre bağlantılarının
 ardından, tampon/hesap açıklaması ve odak önerilerinden önce gelir. DOM sırası
 da görsel sırayla aynıdır. Mobil üç vade ve ödeme eylemleri korunur.

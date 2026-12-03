@@ -125,6 +125,15 @@ Kanıt, migration ve açık gözlemler: `docs/SCENARIO_FIXES_2026-11-03.md`.
 
 ## Kategori harcaması dönemleri
 
+3 Aralık Özet yüzeyi: `MonthlySpendingPanel` aynı takvim ayı hesabını tüm
+banka hesapları/kredi kartları için kullanır; ekstre görünümüne geçiş veya
+harcama formülü değişikliği yoktur. Etiket "kayıtlı harcama"dır: uygulamada
+olmayan hareketler ve ayrı harcama kaydı bulunmayan planlı ödeme geçmişi bu
+toplamdan üretilemez. Fatura planının tutarı ayrıca eklenmez. Fatura paneli
+cari ayın plan durumudur; harcama ayı seçimi bu panelin ayını değiştirmez.
+Eşleşme vade ayından, manuel ödeme mevcut geçmiş sözleşmesinden okunur;
+gerçekleşmiş tutarı bilinmeyen ödemede mevcut plan tutarı kullanılmaz.
+
 Analiz'deki Kategori harcaması varsayılan olarak her kredi kartının güncel
 ekstre dönemini kullanır. Tüm kartlar seçimi ortak tarih aralığı varsaymaz;
 her kartın başlangıç/kesim tarihi görünür. Vade günü kategori dönemi için

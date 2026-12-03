@@ -1,5 +1,43 @@
 # Kullanıma göre arayüz sadeleştirmesi — 2–3 Aralık 2026
 
+## 3 Aralık — hesap/kart tasarımının devamı
+
+Kullanıcı yeni Özet'i beğenip Hesaplar ve kartlara da aynı devamı istedi.
+Liste ve detaylarda yuvarlatılmış yüzeyler, bakiye/ekstre önceliği ve ayrı
+işlem alanları uygulandı. Geniş görünümde iki sütunlu liste, hesap bakiyesi
+ile para hareketi düğmelerinin birlikte sunulması ve kartta ekstre/ödeme ile
+yük/limitin ayrılması bu turun görsel yönüdür. Her kaynak kendi cari ay
+kategorilerine bağlanır. Mevcut finans hesapları ve yazma yolları korunur.
+Kaynak ve kabul: `docs/CARDS_ARCHITECTURE.md`.
+
+Bu devamda `npm run verify` 2.005 test ve 16 guard ile geçti: %95,53 satır,
+%86,14 branch, 0 production bağımlılık açığı, 1075,0/1167 kB gzip ve altı
+edge tipi başarılı. Yeni tasarım/kaynağa özel kategori bağlantısı dört
+genişlikte 4 senaryoyla, mevcut hesap/ödeme/gezinme/taşma davranışları
+81 senaryoyla doğrulandı. 320/390/768/1440px sentetik ekran görüntülerinde
+açık/koyu yüzeyler incelendi. Üretime yayın veya gerçek para hareketi yapılmadı.
+
+## 3 Aralık — kullanıcının belirttiği günlük amaç
+
+Kullanıcı sonraki tasarım turunda esas alışkanlığını aylık harcama tutarı,
+kategori dağılımı ve fatura ödemelerini görmek olarak açıkladı. Renk temasını
+beğendiğini, çizgisel düzen dahil tasarım kararlarını değiştirme yetkisini
+verdi. Bu tercih, yalnız mevcut sayfa açılış sayılarına göre çıkarılan
+önceliğin önüne geçer. Bu tur yeni üretim kullanım ölçümü yapmadı.
+
+Özet bu amaçla aylık kayıtlı harcama/kategori yüzeyi ve cari ay fatura kartıyla
+başlar; kapsam/risk uyarıları önce kalır. Nakit ve vadeler ikincil yüzeydedir.
+Ay seçimi Analiz'e taşınır; fatura kartı kendi cari ay etiketini korur.
+Görsel yön aynı palette yuvarlatılmış yüzeylerdir. Finansal kapsam ve kabul
+senaryoları `docs/DASHBOARD_ARCHITECTURE.md` içinde tanımlıdır.
+
+Bu paketin doğrulaması: 23 odak birim testi; toplam 2.004 test ve 16 guard
+ile tam `npm run verify`; %95,53 satır/%86,14 branch kapsamı, 0 production
+bağımlılık açığı, 1074,8/1167 kB gzip ve altı edge tipi. Yeni aylık Özet,
+mevcut sadeleştirme ve hesap akışları birlikte 75 tarayıcı senaryosunda geçti.
+Sentetik verilerle 320/390/768/1440px açık/koyu ekran görüntüleri incelendi;
+üretim kayıtları kullanılmadı. Şema/RPC/ledger hesabı değişmedi.
+
 ## Kaynak ve sınır
 
 Kullanıcı, üretimde bütün uygulamanın günlük kullanım açısından incelenmesini;

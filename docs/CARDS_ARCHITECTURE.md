@@ -1,5 +1,28 @@
 # Cards Architecture Note
 
+3 Aralık — Özet ile ortak görsel dil: Hesap/kart seçimi kompakt segmenttir.
+Bakiye ve açık ekstre özeti yuvarlatılmış yüzeyde; dört kart dökümü ayrı,
+doğrudan erişilen küçük alanlardadır. Liste banka/nakit ve kredi kartları için
+tek sütun mobil, iki sütun geniş görünümde kutular kullanır. Favori sırası,
+arama, kayıt ekleme ve mevcut seçim adresleri korunur. Liste kartının ana
+tutarı önceki sözleşmeyle aynıdır: varsa kalan açık ekstre, yoksa dönem içi;
+hesapta güncel bakiye. Toplam kart yükü ve provizyon ayrı etiketlenir.
+
+Hesap detayında kimlik/bakiye ve üç işlem düğmesi aynı sakin başlık yüzeyinde;
+hareketler ve isteğe bağlı hesap bilgileri aşağıdadır. Kart detayında açık
+ekstre/vade/ödeme ve toplam yük/limit ayrı alanlardır; geniş ekranda yan yana
+gelir. Yükleme/hata, tek/çoklu ekstre seçimi, kısmi ödeme, ortak limit,
+gizlilik ve varsayılan son hareket panelinin davranışı değişmez.
+
+Her iki detaydan "Bu ayın kategori harcamalarını gör" bağlantısı cari
+takvim ayı ve bilinen kaynak kimliğiyle Analiz'i açar:
+`?spendingMonth=YYYY-MM&spendingCard=<id>#kategori-analizi`.
+Kategori toplamı mevcut `buildCategorySpending` hesabıdır; dönem içi borç
+takvim ayı harcaması diye yeniden etiketlenmez. Bilinmeyen kaynak kimliği
+tüm kartlara düşer. Yeni sorgu, finans hesabı, servis veya şema değişikliği yoktur.
+Kabul: `tests/e2e/accounts-design.spec.ts`, `tests/e2e/accounts-flow.spec.ts`,
+`src/pages/AnalysisPage.categories.test.tsx` ve yakın mevcut kart testleri.
+
 3 Aralık: Kullanıcı kredi kartı seçtiğinde `openCardDetails` adresi
 `panel=donem` ile açar; son hareketleri ayrıca açmak gerekmez. Seçili düğme
 yeniden dokununca kapanır; doğrudan verilmiş panel adresleri korunur.

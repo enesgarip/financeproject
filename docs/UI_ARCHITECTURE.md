@@ -1,5 +1,27 @@
 # UI Architecture
 
+3 Aralık hesap/kart devamı: Özet'teki yuvarlatılmış yüzey dili Hesaplar'a
+taşındı. Segment seçim, sakin renkli bakiye/ekstre özeti, ayrı döküm alanları
+ve geniş ekranda iki sütunlu hesap/kart kutuları vardır. Detayda hesap
+bakiyesi/işlemler birlikte; kartta ekstre/ödeme ve yük/limit iki ayrı alandır.
+Mobilde alanlar üst üste gelir. Mevcut favori, arama, ödeme/transfer ve
+gizlilik davranışları korunur. Her kaynaktan cari ayın kategori analizine
+doğrudan geçilir; takvim ayı ile ekstre dönemi ayrımı sürer.
+Kaynak ve kabul: `docs/CARDS_ARCHITECTURE.md`.
+
+3 Aralık aylık harcama önceliği: Özet'te kapsam/risk uyarılarından sonra
+aylık kayıtlı harcama ve kategori dağılımı, yanında cari ay fatura/abonelik
+durumu gösterilir. Mobilde bu alanlar üst üste; geniş ekranda yan yanadır.
+Fatura bağlantısı ilk harcama yüzeyinden ilgili bölüme gider. Renk teması
+aynıdır; Özet'in yeni dilinde 24px yuvarlatılmış yüzeyler ve sakin renkli
+başlık alanı kullanılır. Bu ekranda eski "kartsız/yalnız çizgi" zorunluluğu
+kalkmıştır; diğer ekranların sözleşmesi korunur. Ana rakam aylık harcamadır;
+nakit ve vadeler ayrı ikincil yüzeyde, kompakt rakamla görünür kalır.
+Kategoriye dokunmak ilk beş hareketi açar; seçilen ay Analiz'e taşınır.
+Harcama toplamının takvim ayı/kayıt kapsamı görünür, tam açıklaması açılırdır.
+Planlı fatura toplamı harcamaya ikinci kez eklenmez; manuel ödeme ve banka
+eşleşmesi farklı etiketlenir. Tam kaynak: `docs/DASHBOARD_ARCHITECTURE.md`.
+
 3 Aralık gezinme sözleşmesi: günlük ana sıra Özet / Hesaplar / Ödemeler /
 Varlıklar'dır. Mobilde beşinci Diğer düğmesi Kişiler, Krediler, Analiz ve
 Kontrol bağlantılarını alt panelde açar; masaüstünde bu hedefler ayrı Diğer

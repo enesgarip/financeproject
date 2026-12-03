@@ -1,4 +1,5 @@
-import { AlertTriangle, Banknote, Check, CheckCircle2, Copy, Heart, ShieldCheck } from 'lucide-react'
+import { AlertTriangle, Banknote, Check, CheckCircle2, ChevronRight, Copy, Heart, ShieldCheck } from 'lucide-react'
+import { Link } from 'react-router'
 import { useCallback, useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useAuth } from '../auth/useAuth'
@@ -217,8 +218,9 @@ export function CreditAccountListCard({
   if (row.card_type === 'banka_karti') {
     return (
       <article
-        className="relative min-w-0 bg-page"
+        className="relative min-w-0 rounded-3xl border border-line-strong bg-raised"
       >
+        <div className="rounded-t-3xl bg-primary/5 p-5 sm:p-6">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 border-b border-line pb-4">
           <div className="flex min-w-0 items-center gap-3.5">
             {row.account_kind === 'cash' ? (
@@ -247,14 +249,17 @@ export function CreditAccountListCard({
           </div>
         </div>
 
-        <div className="py-5">
+        <div className="pb-4 pt-5">
           <p className="serit-eyebrow">Güncel bakiye</p>
           <p className={`serit-num mt-2 break-words text-[clamp(1.5rem,7vw,2.75rem)] font-semibold leading-tight ${row.current_balance < 0 ? 'text-destructive' : 'text-ink'}`}>
             {formatAmount(row.current_balance)}
           </p>
         </div>
 
-        <div className="mb-4">{rowActions}</div>
+        <div>{rowActions}</div>
+        </div>
+        <div className="p-5 sm:p-6">
+        {detailsOpen ? <Link to={`/analiz?spendingMonth=${todayValue.slice(0, 7)}&spendingCard=${encodeURIComponent(row.id)}#kategori-analizi`} className="mb-4 flex min-h-11 items-center justify-between gap-3 rounded-2xl bg-page px-4 py-3 text-sm font-semibold text-primary">Bu ayın kategori harcamalarını gör<ChevronRight size={16} className="shrink-0" aria-hidden="true" /></Link> : null}
         {ledgerOpen ? <AccountLedgerPanel card={row} onChanged={onChanged} formatAmount={formatAmount} maskText={(text) => maskAmountsInText(text, balancesHidden)} /> : null}
         <DeferredDetails className="group border-t border-line pt-1" summaryClassName="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm font-semibold text-ink-muted marker:hidden hover:text-ink [&::-webkit-details-marker]:hidden" summary={<>
             {ledgerOpen ? 'Hesap bilgileri' : 'Hesap bilgileri ve son hareketler'}
@@ -281,6 +286,7 @@ export function CreditAccountListCard({
 
           {!ledgerOpen ? <AccountRecentTransactions card={row} formatAmount={formatAmount} /> : null}
         </DeferredDetails>
+        </div>
       </article>
     )
   }
@@ -313,9 +319,9 @@ export function CreditAccountListCard({
 
   return (
     <article
-      className="relative min-w-0 overflow-visible rounded-2xl border border-line-strong bg-raised shadow-[var(--shadow-card)]"
+      className="relative min-w-0 overflow-visible rounded-3xl border border-line-strong bg-raised"
     >
-      <div className="rounded-t-2xl border-b border-line bg-raised p-4 text-ink">
+      <div className="rounded-t-3xl border-b border-line bg-raised p-5 text-ink sm:p-6">
         <div className="relative flex items-start justify-between gap-3">
           <div className="min-w-0">
             <p className="break-words text-xs font-bold uppercase text-ink-muted">{row.bank_name}</p>
@@ -342,7 +348,9 @@ export function CreditAccountListCard({
 
       </div>
 
-      <div className="p-4 pt-3">
+      <div className="p-5 sm:p-6">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+      <section aria-label="Ekstre ve ödeme" className="min-w-0 rounded-2xl bg-primary/5 p-4 sm:p-5">
       <div className="flex flex-wrap items-center gap-2">
         <span className={`inline-flex min-h-6 items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-black ring-1 ${status.className}`}>
           {status.label === 'Normal' ? <CheckCircle2 size={13} /> : <AlertTriangle size={13} />}
@@ -383,7 +391,8 @@ export function CreditAccountListCard({
         </Button>
         )}
       </div>
-      <section className="mt-4 border-t border-line pt-3" aria-label="Kart yükü ve limit">
+      </section>
+      <section className="min-w-0 rounded-2xl bg-page p-4 sm:p-5" aria-label="Kart yükü ve limit">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
           <span>Toplam kart yükü</span>
           <strong className="serit-num break-words text-base text-ink">{formatAmount(row.debt_amount)}</strong>
@@ -399,6 +408,8 @@ export function CreditAccountListCard({
         {stats.sharedLimit > 0 && greaterThanTL(stats.totalDebt, stats.sharedLimit) ? <p className="mt-2 text-xs text-warning">Limit aşımı: {formatAmount(diffTL(stats.totalDebt, stats.sharedLimit))}</p> : null}
         {!balancesHidden && stats.sharedLimit > 0 ? <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-track" aria-hidden="true"><div className="h-full bg-primary" style={{ width: `${stats.usageRate}%` }} /></div> : null}
       </section>
+      </div>
+      {detailsOpen ? <Link to={`/analiz?spendingMonth=${todayValue.slice(0, 7)}&spendingCard=${encodeURIComponent(row.id)}#kategori-analizi`} className="mt-4 flex min-h-11 items-center justify-between gap-3 rounded-2xl border border-line-strong px-4 py-3 text-sm font-semibold text-primary hover:bg-primary/5">Bu ayın kategori harcamalarını gör<ChevronRight size={16} className="shrink-0" aria-hidden="true" /></Link> : null}
       <details className="group mt-3 border-t border-line pt-1">
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm font-semibold text-ink-muted marker:hidden hover:text-ink [&::-webkit-details-marker]:hidden">
           Dönem, limit ve taksit ayrıntıları

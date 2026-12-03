@@ -1,8 +1,6 @@
 /**
- * Özet ekranının Şerit dilindeki gövdesi (`2a` mobil, `4e` masaüstü iki kolon).
- *
- * Kural gereği burada kart YOK: ayrım çizgi ve zemin tonuyla yapılır. İzin verilen
- * tek yükseltilmiş blok ay şeridi (grafik) ve mobildeki "sıradaki üç vade" grubudur.
+ * Özet'in ikincil nakit/vade gövdesi. Aylık harcama panelinden sonra gelir;
+ * iç çizgiler ve kompakt tutar, çevresindeki ortak yüzeyi bölümlere ayırır.
  *
  * Hesap yok — her sayı DashboardPage'den hazır gelir; burası yalnız sunum.
  */
@@ -159,6 +157,7 @@ export function SeritOverview({
             </div>
           ) : (
             <HeroNumber
+              compact
               label="Ay sonuna kalan"
               value={safeToSpend.amount}
               unavailable={!calculationKnown}

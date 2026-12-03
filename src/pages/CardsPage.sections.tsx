@@ -23,11 +23,11 @@ export function CardSectionNav({ section, onSelect, counts }: {
   counts: Partial<Record<CardSection, number>>
 }) {
   return (
-    <nav className="grid grid-cols-2 gap-2 sm:gap-3" aria-label="Hesap veya kart seçimi">
+    <nav className="grid grid-cols-2 gap-1 rounded-2xl bg-track p-1" aria-label="Hesap veya kart seçimi">
       {cardSections.map((item) => (
         <button key={item.id} type="button" onClick={() => onSelect(item.id)} aria-pressed={section === item.id}
-          className={cn('min-h-11 rounded-lg border px-3 py-2.5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary', section === item.id ? 'border-primary bg-primary/10' : 'border-line-strong bg-raised hover:border-primary/50')}>
-          <span className="flex items-start justify-between gap-1 text-[13px] font-semibold leading-snug text-ink sm:text-sm"><span className="min-w-0">{item.label}</span><span className="shrink-0 text-ink-muted">{counts[item.id] ?? 0}</span></span>
+          className={cn('min-h-11 rounded-xl px-3 py-2.5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary', section === item.id ? 'bg-raised text-primary shadow-sm' : 'text-ink-muted hover:bg-raised/60')}>
+          <span className="flex items-center justify-between gap-2 text-[13px] font-semibold leading-snug sm:text-sm"><span className="flex min-w-0 items-center gap-2"><item.icon size={17} className="hidden shrink-0 sm:block" aria-hidden="true" /><span>{item.label}</span></span><span className="shrink-0 rounded-md bg-primary/8 px-1.5 py-0.5 text-xs">{counts[item.id] ?? 0}</span></span>
         </button>
       ))}
     </nav>

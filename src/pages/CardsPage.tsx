@@ -381,7 +381,7 @@ export function CardsPage() {
         getDetailClassName={getDetailClassName}
         getCardStyle={getCardStyle}
         getDetailStyle={getDetailStyle}
-        listGridClassName="flex flex-col"
+        listGridClassName={selectedCardId ? 'flex flex-col' : 'grid grid-cols-1 gap-3 min-[760px]:grid-cols-2 xl:grid-cols-2'}
         renderRowActions={(row, helpers) => renderCardRowActions(row, helpers, openTransaction)}
         renderMenuActions={(row, menuHelpers) => {
           const card = row as Card
