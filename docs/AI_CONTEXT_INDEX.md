@@ -1,5 +1,8 @@
 # AI Context Index
 
+4 Aralık varlık kullanım etiketi: `src/components/finance/AssetUsageLabel.tsx`, `src/pages/AssetsPage.tsx`; `assets.usage_label` yalnız açıklayıcıdır. Kabul: `src/components/finance/AssetUsageLabel.test.tsx`, `tests/e2e/asset-usage-label.spec.ts`, `supabase/tests/asset_usage_label.sql`. Sözleşme `docs/FINANCE_RULES.md`, migration `20261204190000_asset_usage_label.sql`.
+
+
 Sadece takip kart bağlantısı: `src/components/finance/PersonalTrackingPanel.tsx`, `src/utils/personalTracking.ts`, `src/app/useFinanceSnapshot.ts`; sözleşme `docs/FINANCE_RULES.md` Sadece takip bölümünde; SQL regresyonu `supabase/tests/personal_tracking_card_link.sql`.
 
 ## Hızlı görev rotası

@@ -5,6 +5,7 @@ import { CrudPage, type FormField } from '../components/CrudPage'
 import { type CompositionSlice } from '../components/charts/CompositionBar'
 import { BreakdownBar, HeroNumber, LineGroup, LineRow, SERIT_TEXT, useSeritAmount } from '../components/serit'
 import { buildVizColorMap, orderSlicesCanonically } from '../components/charts/vizPalette'
+import { AssetUsageLabel } from '../components/finance/AssetUsageLabel'
 import { AssetValueHistoryPanel } from '../components/finance/AssetValueHistoryPanel'
 import { RatesBanner } from '../components/finance/RatesBanner'
 import { Button } from '../components/ui/button'
@@ -231,6 +232,12 @@ const fields: FormField[] = [
     },
     formatComputed: (value) => (value === null ? 'Fiyat bekleniyor…' : formatCurrency(value)),
   },
+  { name: 'usage_label', label: 'Kullanım amacı', type: 'select', options: [
+    { label: 'Belirtilmedi', value: '' },
+    { label: 'Harcanabilir', value: 'spendable' },
+    { label: 'Acil durumda kullanılabilir', value: 'emergency' },
+    { label: 'Uzun vadeli', value: 'long_term' },
+  ], hint: () => 'Yalnızca etiket; harcanabilir tutar hesabını etkilemez.' },
   { name: 'note', label: 'Not', type: 'textarea' },
 ]
 
@@ -574,6 +581,7 @@ export function AssetsPage() {
         )}
         getInitialValues={(row?: Asset) => ({
           name: row?.name ?? '',
+          usage_label: row?.usage_label ?? '',
           category: row?.category ?? 'Nakit',
           amount: row?.amount ?? 0,
           unit: row?.unit === 'TRY' ? 'gram' : (row?.unit ?? 'gram'),
@@ -609,6 +617,7 @@ export function AssetsPage() {
 
           return {
             user_id: userId,
+            usage_label: (formData.get('usage_label') || null) as Asset['usage_label'],
             name: String(formData.get('name') ?? ''),
             category,
             amount,
@@ -677,6 +686,8 @@ export function AssetsPage() {
                 </div>
                 {menu}
               </div>
+
+              <AssetUsageLabel key={asset.id} asset={asset} />
 
               {rowActions}
 

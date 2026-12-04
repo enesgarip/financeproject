@@ -1,5 +1,8 @@
 # Cards Architecture Note
 
+4 Aralık: Hesap listesinde para giriş/çıkış ve hesaplar arası transfer aynı mevcut hareket formunu doğrudan açar. Transfer kaynağı seçimi akışında ek eylemler gösterilmez. Kart listesinde son ödeme tarihi ayrı bir satırdır; ödeme ayrıntısı düğmesi mevcut kart detayına gider. Borç hesapları ve ödeme seçim kuralları korunur.
+
+
 3 Aralık — Özet ile ortak görsel dil: Hesap/kart seçimi kompakt segmenttir.
 Bakiye ve açık ekstre özeti yuvarlatılmış yüzeyde; dört kart dökümü ayrı,
 doğrudan erişilen küçük alanlardadır. Liste banka/nakit ve kredi kartları için
