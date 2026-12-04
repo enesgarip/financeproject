@@ -1,5 +1,10 @@
 # Finance Rules
 
+## Varlık kullanım etiketi
+
+`assets.usage_label` isteğe bağlı tek seçimdir: `spendable` (Harcanabilir), `emergency` (Acil durumda kullanılabilir), `long_term` (Uzun vadeli). NULL / eski kayıtta eksik alan Belirtilmedi gösterilir. Bu etiket değerleme, likidite, rezerv, hedef ve harcanabilir tutar hesaplarını değiştirmez. Altın defteri dahil varlık kartından yalnız bu alan güncellenir; miktar ve değer korunur. Yedek/restore mevcut dinamik kolon sözleşmesiyle alanı taşır.
+
+
 9 Kasım: `docs/AUDIT_REMEDIATION_2026-11-09.md`. Manuel hareket, transfer,
 varlık al/sat, katkılı değer, rezerv ayırma ve JSON restore kalıcı UUID/hash
 makbuzuyla doğrulanır. Makbuz/domain aynı transaction, reset/restore sonrası

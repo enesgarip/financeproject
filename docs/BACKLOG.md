@@ -1,5 +1,12 @@
 # Priority Backlog
 
+## 4 Aralık 2026 — Varlık etiketi ve hesap erişimleri
+
+- Varlık kartında Belirtilmedi / Harcanabilir / Acil durumda kullanılabilir / Uzun vadeli seçimi. Altın defteri kayıtlarında da yalnız etiket güncellenir; finans hesaplarına etkisi yoktur.
+- Hesap listesinde para giriş/çıkış ve transfer doğrudan erişilebilir; kart listesinde ayrı son ödeme tarihi ve ödeme ayrıntısı erişimi vardır.
+- Doğrulama: 2.012 birim testi, 16 guard ve 13 tarayıcı senaryosu geçti. Lint, üretim derlemesi, bağımlılık audit ve bundle bütçesi (1076,7 / 1167 kB gzip) başarılı; Deno bulunmadığı için mevcut edge tip adımı atlandı (edge değişmedi). Yeni migration ve mevcut varlık değerleme tetikleyicisi PostgreSQL 17 üzerinde birlikte test edildi. Tam Supabase seed doğrulaması yerel imajın disk sınırı nedeniyle yapılamadı.
+
+
 ## 2026-12-03 — Sadece takip için kart ekstresi bağlantısı
 
 - [x] İsteğe bağlı kart seçimi; tüm dönemlerdeki tamamen ödenmiş ekstre toplamı ve sonradan ödeme sonrası cache yenilemesi. Manuel kayıtlar korunur.

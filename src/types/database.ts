@@ -60,6 +60,8 @@ export type BaseRow = {
 }
 
 export type Asset = BaseRow & {
+  /** Yalnız kullanım etiketi; finans hesaplarını etkilemez. */
+  usage_label?: 'spendable' | 'emergency' | 'long_term' | null
   name: string
   category: AssetCategory
   amount: number

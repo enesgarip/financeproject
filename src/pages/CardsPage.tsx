@@ -370,13 +370,16 @@ export function CardsPage() {
               {renderPanels(helpers.rows as Card[], helpers.reload, helpers.setError)}
             </> : null}
           </div>
-        ) : <AccountListRow actionLabel={selectingTransfer ? `${row.card_name} hesabından transfer` : undefined} card={row as Card} statements={statements} statementPayments={statementPayments} statementsKnown={!statementsLoading && !statementError} onOpen={(card) => {
+        ) : <div className="flex h-full min-w-0 flex-col gap-2"><AccountListRow actionLabel={selectingTransfer ? `${row.card_name} hesabından transfer` : undefined} card={row as Card} statements={statements} statementPayments={statementPayments} statementsKnown={!statementsLoading && !statementError} onOpen={(card) => {
           if (!selectingTransfer) return openCardDetails(card)
           openTransaction(card, helpers.reload, helpers.rows as Card[], 'transfer', transferEntry ?? 'direct')
           const next = new URLSearchParams(taskParams)
           next.delete('task')
           setTaskParams(next, { replace: true })
-        }} />}
+        }} />
+          {!selectingTransfer && row.card_type === 'banka_karti' ? <div className="rounded-2xl border border-line bg-raised p-2">{renderCardRowActions(row as Card, helpers, openTransaction)}</div> : null}
+          {!selectingTransfer && row.card_type === 'kredi_karti' ? <button type="button" onClick={() => openCardDetails(row as Card)} className="min-h-11 rounded-xl bg-primary/10 px-4 py-3 text-sm font-semibold text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">Ekstre ve ödeme ayrıntıları</button> : null}
+        </div>}
         getCardClassName={getCardClassName}
         getDetailClassName={getDetailClassName}
         getCardStyle={getCardStyle}
