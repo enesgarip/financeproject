@@ -1,11 +1,11 @@
-# FinanceProject Project Context
+# Denge proje bağlamı
 
 For AI/Codex sessions, start with `docs/AI_CONTEXT_INDEX.md` to choose the
 smallest relevant context path before reading this full project map.
 
 ## Purpose
 
-FinanceProject is a Turkish personal finance PWA for tracking:
+Denge is a Turkish personal finance PWA for tracking:
 
 - cash and investment assets
 - bank cards and credit cards
@@ -39,12 +39,12 @@ The main product goal is to make monthly financial load visible before due dates
 
 ## Güncel arayüz ve yayın
 
-16 Ekim 2026 görsel kimliği Şerit / Mürekkep ve Safir'dir: safir ana eylem ve
-ikonlar, serin açık zemin, mürekkep/lacivert koyu yüzeyler. Tema sistem/elle
-seçimlidir; mobilde etiketli Harcama ekle alanı, önde yaklaşan vadeler ve
-aynı yükümlülükleri kullanan Yaklaşanlar/Takvim vardır. UI metin kaynağı
-`docs/UI_GLOSSARY.md`, görsel sözleşme `docs/UI_ARCHITECTURE.md`.
-Güncel demo görselleri iki README ve `docs/screenshots/README.md`'dedir.
+Günlük dört hedef Özet, Hesaplar, Ödemeler ve Varlıklar'dır. Kişiler,
+Krediler, Analiz ve Kontrol masaüstünde Yönetim grubundan, telefonda
+Diğer menüsünden açılır. Başlıktan finansal kayıt, özellik araması ve
+tutar gizleme işlemlerine ulaşılır.
+[Arayüz mimarisi](UI_ARCHITECTURE.md) · [Dil sözlüğü](UI_GLOSSARY.md) ·
+[Güncel demo görselleri](screenshots/README.md)
 
 CI ve production'da lint/coverage/audit ile build paraleldir; zorunlu
 `Lint and Build` iki sonucu toplar. Tek production artifact, gerekli
@@ -61,12 +61,12 @@ cache/release ayrıntıları `docs/PIPELINE.md`'dedir.
 - Layout/navigation: `src/components/Layout.tsx`, `src/components/BottomNav.tsx`, `src/components/navigation.ts`
 - Pages:
   - `DashboardPage.tsx`
-  - `AssetsPage.tsx` (Varlıklar hub: `AssetsHub.tsx` → varlıklar + `SalaryPage.tsx` + `GoldPage.tsx` + `CarsPage.tsx`)
+  - `AssetsPage.tsx` (Varlıklar hub: `AssetsHub.tsx` → varlıklar + `SalaryPage.tsx` + `GoldPage.tsx` + `BorsaPage.tsx` + `CarsPage.tsx`)
   - `CardsPage.tsx`
   - `LoansPage.tsx` / `DebtsPage.tsx` (Borçlar hub: `LiabilitiesHub.tsx`)
-  - `PaymentsPage.tsx` / `PlanningPage.tsx` / `PurchaseDecisionPage.tsx` / `WishlistPage.tsx` / `ExpenseContextsPage.tsx` (Planlama hub: `PlanningHub.tsx`)
-  - `AnalysisPage.tsx` / `AnalysisDetailPage.tsx` (+ `AnalysisPage.*` parçaları; Analiz hub: `AnalysisHub.tsx`)
-  - `DataHealthPage.tsx` / `DataHealthOperationsPage.tsx` (Veri Kontrolü hub: `DataHealthHub.tsx`)
+  - `PaymentsPage.tsx` / `PlanningPage.tsx` / `PurchaseDecisionPage.tsx` / `WishlistPage.tsx` / `ExpenseContextsPage.tsx` (Ödemeler hub: `PlanningHub.tsx`)
+  - `AnalysisPage.tsx` / `AnalysisDetailPage.tsx` / `AssistantPage.tsx` (+ `AnalysisPage.*` parçaları; Analiz hub: `AnalysisHub.tsx`)
+  - `DataHealthPage.tsx` / `DataHealthOperationsPage.tsx` / `UsageStatisticsPage.tsx` (Kontrol hub: `DataHealthHub.tsx`)
   - `LoginPage.tsx`
 
 ## Backend / Data (katmanlı — ESLint ile zorlanır)
@@ -152,29 +152,30 @@ tablosundadır; burada tekrarlamak drift yaratır.
 
 ## Route Model
 
-Live routes (source of truth: `src/App.tsx`):
+Ekran adreslerinin kaynağı `src/App.tsx`, etiketlerin kaynağı
+`src/components/navigation.ts` dosyasıdır.
 
-- `/` dashboard
-- `/kartlar` (Hesaplar)
-- `/varliklar` hub → index (Varlıklar) + `/varliklar/maas` (Maaş) + `/varliklar/altin` (Altın) + `/varliklar/araclar` (Arabalarım)
-- `/borclar` hub → `/borclar/krediler` (Krediler) + `/borclar/kisiler` (Kişiler); `/borclar/kartlar` eski adresi Hesaplar kart bölümüne yönlenir (sayfa 2026-09-08'de kaldırıldı)
-- `/odemeler` hub → index (Ödeme Takvimi) + `/odemeler/hedefler` (Bütçe & Hedefler) + `/odemeler/alsam-mi` (Alsam mı?) + `/odemeler/liste` (Alışveriş Listesi) + `/odemeler/baglamlar` (gider bağlamları)
-- `/analiz` hub → index (Analiz) + `/analiz/detay` (Detay) + `/analiz/asistan` (AI Asistan — Gemini sohbet)
-- `/veri-sagligi` hub → index (Bulgular) + `/veri-sagligi/islemler` (Yedek ve Ayarlar)
-- `/login`
+| Rota | Görünüm ve alt ekranlar |
+| --- | --- |
+| `/` | Finans özeti |
+| `/kartlar` | Hesaplar ve kartlar. Kredi kartları `?section=kartlar`, harcama girişi `?section=kartlar&panel=manuel` ile açılır. |
+| `/varliklar` | Varlıklar. `?view=records` varlık kayıtlarına açılır. Alt ekranlar `/varliklar/maas`, `/varliklar/altin`, `/varliklar/borsa` (Hisseler) ve `/varliklar/araclar`. |
+| `/borclar/krediler`, `/borclar/kisiler` | Krediler ve Kişiler. Kişiler'de `?section=takip` Sadece takip bölümünü açar. |
+| `/odemeler` | Ödemeler. Alt ekranlar `/odemeler/hedefler` (Bütçe ve hedefler), `/odemeler/alsam-mi`, `/odemeler/liste` (Alınacaklar) ve `/odemeler/baglamlar` (Gider grupları). |
+| `/analiz` | Analiz. `/analiz/detay` Ayrıntılı analiz, `/analiz/asistan` Asistan ekranıdır. |
+| `/veri-sagligi` | Veri kontrolü. `/veri-sagligi/islemler` Bakım, `/veri-sagligi/kullanim` Kullanım istatistikleri ekranıdır. |
+| `/login` | Oturum açma. |
 
-Redirects (not live pages):
+Finans ekranları `ProtectedRoute` ile oturum gerektirir. Eski adresler
+aşağıdaki hedeflere yönlenir.
 
-- `/borclar` → `/borclar/krediler`
+- `/borclar` ve `/krediler` → `/borclar/krediler`
+- `/borclar/kartlar` → `/kartlar?section=kartlar`
 - `/alsam-mi` → `/odemeler/alsam-mi`
 - `/analiz/araclar` → `/varliklar/araclar`
-- `/analiz/trendler` → `/analiz`; `/analiz/servet`, `/analiz/kayitlar` → `/analiz/detay`
-- `/krediler` → `/borclar/krediler`
-- unknown paths (`*`) → `/`
-
-All app routes except `/login` are protected by `ProtectedRoute`.
-
-Navigation (`src/components/navigation.ts`): bottom bar (mobile, 5) = Özet · Hesaplar · Varlıklar · Borçlar · Plan; desktop rail adds Analiz and Kontrol; Analiz + Kontrol live in the mobile header overflow menu, Çıkış in the desktop rail footer.
+- `/analiz/trendler` → `/analiz`
+- `/analiz/servet` ve `/analiz/kayitlar` → `/analiz/detay`
+- Tanınmayan adresler → `/`
 
 ## Database Notes
 

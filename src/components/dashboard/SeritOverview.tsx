@@ -5,8 +5,9 @@
  * Hesap yok — her sayı DashboardPage'den hazır gelir; burası yalnız sunum.
  */
 import { useState, type ReactNode } from 'react'
-import { CalendarDays, ChevronRight, ShieldAlert, ShieldCheck } from 'lucide-react'
+import { ChevronRight, ShieldAlert, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router'
+import { useBalancePrivacy } from '../../hooks/useBalancePrivacy'
 import type { MonthStrip } from '../../utils/dashboardMonthStrip'
 import { monthStripTone } from '../../utils/dashboardMonthStrip'
 import { groupDashboardInstallments, type DashboardUpcomingItem } from '../../utils/dashboardUpcoming'
@@ -17,16 +18,12 @@ import {
   HeroNumber,
   LineGroup,
   LineRow,
-  ScreenHeader,
-  SectionEyebrow,
   SERIT_TEXT,
   useSeritAmount,
   type SeritTone,
 } from '../serit'
 import { SeritBufferRow } from './SeritBufferRow'
 import { SeritMonthStrip } from './SeritMonthStrip'
-
-export type SeritLiquidAccount = { id: string; name: string; subtitle?: string; amount: number }
 
 /**
  * Vade tipi → ton. `SeritMonthStrip`'in `TONE_MAP`'iyle AYNI olmak zorunda:
@@ -77,7 +74,7 @@ export function SeritOverview({
   perDayAllowance,
   strip,
   upcoming,
-  cardBuckets,
+  statementDebt,
   netWorth,
   totalAssets,
   totalDebts,
@@ -112,16 +109,13 @@ export function SeritOverview({
   perDayAllowance: number
   strip: MonthStrip
   upcoming: DashboardUpcomingItem[]
-  cardBuckets: { statement: number; current: number; provision: number; total: number; future: number }
+  statementDebt: number
   priorityContent?: ReactNode
-  creditUsageRate: number
-  totalCreditLimit: number
   netWorth: number
   totalAssets: number
   totalDebts: number
   /** Kur bayatsa yaş etiketi ("2 gün önce"); taze/bilinmiyorsa null. */
   staleRatesLabel: string | null
-  liquidAccounts: SeritLiquidAccount[]
   totalCashAssets: number
   cashFlowBreakdown?: { expectedIncome: number; remainingOutflow: number; reserved: number }
   /** `total` = bulgu toplamı; `cleanChecks` = sorunsuz geçen kontrol sayısı. */
@@ -132,22 +126,19 @@ export function SeritOverview({
   const groupedUpcoming = groupDashboardInstallments(upcoming)
   const visibleUpcoming = showAllUpcoming ? groupedUpcoming : groupedUpcoming.slice(0, 3)
   const format = useSeritAmount()
+  const { maskText } = useBalancePrivacy()
   const daysLeft = Math.max(1, daysInMonth - today.getDate())
   const perDay = format(perDayAllowance)
+  const worth = format(netWorth)
   const nextThree = showAllUpcoming ? upcoming : upcoming.slice(0, 3)
   return (
-    <div className="lg:grid lg:grid-cols-[1.4fr_1fr] lg:items-start lg:gap-9">
+    <div className="grid items-start gap-5 @min-[56rem]/ozet:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] @min-[56rem]/ozet:gap-8">
       {/* ── Sol kolon: kahraman rakam, şerit, vadeler ── */}
       <div className="min-w-0">
-        {/* Masaüstünde kabuk zaten sayfa başlığını taşıyor; ekran eyebrow'u yalnız mobilde. */}
-        <div className="lg:hidden">
-          <ScreenHeader eyebrow={monthLabel} context={`${today.getDate()} / ${daysInMonth} gün`} />
-        </div>
-
-        <div className="mt-4 lg:mt-0">
+        <div className="rounded-xl border border-line bg-page p-3.5 sm:p-4">
           {isOnboarding ? (
             <div>
-              <p className="uppercase text-ink-faint" style={{ fontSize: 12, letterSpacing: '0.1em', lineHeight: '16px' }}>
+              <p className="uppercase text-ink-muted" style={{ fontSize: 12, letterSpacing: '0.1em', lineHeight: '16px' }}>
                 Ay sonuna kalan
               </p>
               <p className="mt-2 text-[22px] font-semibold leading-tight text-ink lg:text-[26px]">Hesaplamak için veri yok</p>
@@ -187,30 +178,30 @@ export function SeritOverview({
           )}
         </div>
 
-            {!reservedKnown ? (
-              <p className="mt-1.5 text-xs font-semibold" style={{ color: SERIT_TEXT.warning }}>
-                Kasa rezervi doğrulanamadı — bu rakam rezerv düşülmeden hesaplandı.
-              </p>
-            ) : null}
+        {!reservedKnown ? (
+          <p className="mt-2 text-xs font-semibold" style={{ color: SERIT_TEXT.warning }}>
+            Kasa rezervi doğrulanamadı — bu rakam rezerv düşülmeden hesaplandı.
+          </p>
+        ) : null}
 
-        <section className="mt-4 grid grid-cols-2 gap-x-4 border-y border-line" aria-label="Finans kısayolları">
-          <Link to="/kartlar" className="min-h-16 min-w-0 py-3 focus-visible:outline-2 focus-visible:outline-primary"><span className="block text-xs text-ink-muted">Hesap ve nakit</span><span className="serit-num mt-1 block break-words text-base font-semibold">{format(totalCashAssets).amount} {format(totalCashAssets).unit}<ChevronRight size={14} className="ml-1 inline text-primary" aria-hidden="true" /></span></Link>
-          <Link to="/kartlar?section=kartlar&panel=ekstreler" className="min-h-16 min-w-0 py-3 focus-visible:outline-2 focus-visible:outline-primary"><span className="block text-xs text-ink-muted">Ödenecek ekstre</span><span className="serit-num mt-1 block break-words text-base font-semibold">{format(cardBuckets.statement).amount} {format(cardBuckets.statement).unit}<ChevronRight size={14} className="ml-1 inline text-primary" aria-hidden="true" /></span></Link>
+        <section className="mt-3 grid grid-cols-2 gap-2" aria-label="Finans kısayolları">
+          <Link to="/kartlar" className="min-h-16 min-w-0 rounded-xl border border-line px-3 py-2.5 hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-primary"><span className="block text-xs text-ink-muted">Hesap ve nakit</span><span className="serit-num mt-1 block break-words text-base font-semibold">{format(totalCashAssets).amount} {format(totalCashAssets).unit}<ChevronRight size={14} className="ml-1 inline text-primary" aria-hidden="true" /></span></Link>
+          <Link to="/kartlar?section=kartlar&panel=ekstreler" className="min-h-16 min-w-0 rounded-xl border border-line px-3 py-2.5 hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-primary"><span className="block text-xs text-ink-muted">Ödenecek ekstre</span><span className="serit-num mt-1 block break-words text-base font-semibold">{format(statementDebt).amount} {format(statementDebt).unit}<ChevronRight size={14} className="ml-1 inline text-primary" aria-hidden="true" /></span></Link>
         </section>
 
         {/* Mobil: sıradaki üç vade, yükseltilmiş grup. */}
-        <section className="mt-4 lg:hidden">
-          <div className="mb-2 flex items-center justify-between gap-2"><SectionEyebrow className="flex items-center gap-2"><CalendarDays size={18} strokeWidth={1.8} className="text-primary" aria-hidden="true" />Yaklaşan ödemeler</SectionEyebrow><Link to="/odemeler" className="inline-flex min-h-11 items-center text-xs font-semibold text-primary">Tümü →</Link></div>
+        <section className="mt-5 @min-[56rem]/ozet:hidden">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3"><h3 className="py-2 text-sm font-bold">Vadeler · 30 gün</h3><Link to="/odemeler" className="inline-flex min-h-11 items-center text-xs font-bold text-primary">Ödeme takvimini aç →</Link></div>
           {nextThree.length === 0 ? (
-            <p className="text-[13px] text-ink-muted">Ayın kalanında planlı vade yok.</p>
+            <p className="text-[13px] text-ink-muted">Önümüzdeki 30 günde planlı vade yok.</p>
           ) : (
             <LineGroup variant="raised">
               {nextThree.map((item) => (
                 <LineRow
                   key={item.id}
                   lead={<DayBadge tone={(daysUntil(new Date(item.sortTime)) ?? 0) < 0 ? 'danger' : BADGE_TONE[monthStripTone(item.obligation.kind)]}>{remainingLabel(item)}</DayBadge>}
-                  title={item.title}
-                  subtitle={item.subtitle}
+                  title={maskText(item.title)}
+                  subtitle={maskText(item.subtitle)}
                   amount={item.amount}
                   amountOptions={{ signed: item.direction === 'inflow' }}
                   amountTone={item.direction === 'inflow' ? 'success' : 'ink'}
@@ -224,12 +215,15 @@ export function SeritOverview({
         </section>
 
         {/* Masaüstü: 30 günlük vade tablosu. */}
-        <section className="mt-7 hidden lg:block">
-          <SectionEyebrow>Vadeler · 30 gün</SectionEyebrow>
+        <section className="mt-5 hidden @min-[56rem]/ozet:block">
+          <div className="flex flex-wrap items-center justify-between gap-x-3"><h3 className="py-2 text-sm font-bold">Vadeler · 30 gün</h3><Link to="/odemeler" className="inline-flex min-h-11 items-center text-xs font-bold text-primary">Ödeme takvimini aç →</Link></div>
           {upcoming.length === 0 ? (
             <p className="mt-2 text-[13px] text-ink-muted">Önümüzdeki 30 günde planlı vade yok.</p>
           ) : (
             <table className="mt-1.5 w-full border-collapse">
+              <thead className="sr-only">
+                <tr><th scope="col">Tarih</th><th scope="col">Kayıt</th><th scope="col">Kalan süre</th><th scope="col">Tutar</th><th scope="col">İşlem</th></tr>
+              </thead>
               <tbody>
                 {visibleUpcoming.map((item, index) => {
                   const money = format(item.amount, { signed: item.direction === 'inflow' })
@@ -240,9 +234,9 @@ export function SeritOverview({
                       <td className="serit-num w-14 py-[13px] text-[12.5px] text-ink-faint">
                         {shortDate(item.obligation.date)}
                       </td>
-                      <td className="py-[13px] text-[14.5px] font-semibold text-ink">
-                        {item.children ? <details><summary className="cursor-pointer">{item.title}</summary><ul className="mt-2 space-y-2 text-xs font-normal">{item.children.map((child) => <li key={child.id}>{child.title} · {child.subtitle} · {format(child.amount).amount} {format(child.amount).unit}</li>)}</ul></details> : item.title}
-                        <span className="block text-xs font-normal text-ink-muted">{item.subtitle}</span>
+                      <td className="py-3 pr-2 text-sm font-semibold text-ink [overflow-wrap:anywhere]">
+                        {item.children ? <details><summary className="cursor-pointer">{maskText(item.title)}</summary><ul className="mt-2 space-y-2 text-xs font-normal">{item.children.map((child) => <li key={child.id}>{maskText(child.title)} · {maskText(child.subtitle)} · {format(child.amount).amount} {format(child.amount).unit}</li>)}</ul></details> : maskText(item.title)}
+                        <span className="block text-xs font-normal text-ink-muted">{maskText(item.subtitle)}</span>
                       </td>
                       <td
                         className="py-[13px] text-[12.5px]"
@@ -251,7 +245,7 @@ export function SeritOverview({
                         {remainingSentence(item)}
                       </td>
                       <td
-                        className="serit-num py-[13px] text-right text-[17px] font-semibold"
+                        className="serit-num py-3 pl-2 text-right text-base font-semibold [overflow-wrap:anywhere]"
                         style={{ color: inflow ? SERIT_TEXT.success : SERIT_TEXT.ink }}
                       >
                         {money.amount} {money.unit}
@@ -264,10 +258,10 @@ export function SeritOverview({
                           <button
                             type="button"
                             onClick={() => onPay(item)}
-                            className="rounded-[8px] border border-line-strong px-2.5 py-1.5 text-[12px] font-semibold text-ink-muted transition-colors duration-[120ms] hover:bg-black/[.02] hover:text-ink dark:hover:bg-white/[.03]"
+                            className="min-h-11 rounded-lg border border-line-strong px-2.5 py-1.5 text-[12px] font-semibold text-ink-muted transition-colors duration-[120ms] hover:bg-black/[.02] hover:text-ink dark:hover:bg-white/[.03]"
                           >
                             {inflow ? 'Tahsilat kaydet' : 'Ödeme kaydet'}
-                            <span className="sr-only"> — {item.title}</span>
+                            <span className="sr-only"> — {maskText(item.title)}</span>
                           </button>
                         ) : null}
                       </td>
@@ -305,16 +299,15 @@ export function SeritOverview({
           <summary className="min-h-11 cursor-pointer py-3 text-xs font-semibold text-ink-muted">Ayın vade dağılımı</summary>
           <SeritMonthStrip strip={strip} monthLabel={monthLabel} />
         </details>
-
-
       </div>
 
-      {/* ── Sağ kolon: ikincil paneller, her biri 1px üst çizgiyle ayrılır ── */}
-      {/* Sağ sütun sol sütundan çok daha kısa; yapışkan kalınca kaydırırken
-          net değer / kart borcu görünür kalır ve alt boşluk hissi azalır (B14). */}
-      <div className="mt-8 flex min-w-0 flex-col gap-6 lg:sticky lg:top-6 lg:mt-0 lg:gap-7">
-        <SidePanel title="Net değer" first>
-          <Link to="/analiz" className="block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"><SideNumber value={netWorth} /><span className="inline-flex min-h-11 items-center text-xs font-semibold text-primary">Net değer analizini aç →</span></Link>
+      <div className="flex min-w-0 flex-col gap-3 rounded-xl border border-line bg-page p-3.5 sm:p-4">
+        <section>
+          <h3 className="text-sm font-bold">Net değer</h3>
+          <Link to="/analiz" className="mt-1.5 block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <p className="serit-num text-3xl font-semibold tracking-tight [overflow-wrap:anywhere]">{worth.amount}<span className="text-base text-ink-muted"> {worth.unit}</span></p>
+            <span className="inline-flex min-h-11 items-center text-xs font-bold text-primary">Net değer analizini aç →</span>
+          </Link>
           <p className="mt-1 text-[13px] text-ink-muted">
             <span className="serit-num text-ink">{format(totalAssets).amount}</span> varlık ·{' '}
             <span className="serit-num" style={{ color: SERIT_TEXT.danger }}>
@@ -330,18 +323,17 @@ export function SeritOverview({
               Kur {staleRatesLabel} güncellendi — altın/döviz değerleri bayat olabilir.
             </p>
           ) : null}
-        </SidePanel>
+        </section>
 
         <section className="border-t border-line pt-3" aria-label="Diğer finans bağlantıları">
           <Link to="/kartlar?section=kartlar" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary">Kart borç kırılımını aç →</Link>
-          <Link to="/odemeler" className="flex min-h-11 items-center text-sm font-semibold text-primary">Ödeme takvimini aç →</Link>
         </section>
 
         {/* Renk yalnızca sinyal: temiz geçen kontrol kırmızı/sarı olmaz, jade tik alır. */}
         <div className="border-t border-line-strong pt-4">
           <Link
             to="/veri-sagligi"
-            className="flex items-center gap-2.5 rounded-lg text-left transition-colors duration-[120ms] hover:bg-black/[.02] dark:hover:bg-white/[.03]"
+            className="flex min-h-11 items-center gap-2.5 rounded-lg text-left transition-colors duration-[120ms] hover:bg-black/[.02] dark:hover:bg-white/[.03]"
           >
             {(() => {
               const tone: SeritTone = health.errors > 0 ? 'danger' : health.warnings > 0 ? 'warning' : 'brand'
@@ -368,26 +360,5 @@ export function SeritOverview({
         </div>
       </div>
     </div>
-  )
-}
-
-function SidePanel({ title, first, children, className = '' }: { title: string; first?: boolean; children: React.ReactNode; className?: string }) {
-  return (
-    <section className={`${first ? '' : 'border-t border-line-strong pt-[18px]'} ${className}`}>
-      <SectionEyebrow>{title}</SectionEyebrow>
-      {children}
-    </section>
-  )
-}
-
-/** Sağ kolonun ikincil rakamı — kahraman değil, 34px. */
-function SideNumber({ value }: { value: number }) {
-  const format = useSeritAmount()
-  const money = format(value)
-  return (
-    <p className="serit-num mt-2 text-[34px] font-semibold text-ink" style={{ letterSpacing: '-0.03em' }}>
-      {money.amount}
-      <span className="text-base text-ink-faint"> {money.unit}</span>
-    </p>
   )
 }

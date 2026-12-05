@@ -70,49 +70,63 @@ export function CarsPage() {
         <Alert variant="warning">Araç verisi yüklenemedi. Sayfayı yenilemeyi dene.</Alert>
       ) : null}
 
-      {cars.length > 0 ? <>
-          <section className="flex flex-col gap-4">
-            {summaries.map((summary) => (
-              <CarSummaryCard
-                key={summary.car.id}
-                summary={summary}
-                onDeleteEntry={async (entryId) => {
-                  const result = await deleteCarExpense(entryId)
-                  if (!result.ok) {
-                    toast.error('Silinemedi', result.error.message)
-                    return
-                  }
+      {cars.length > 0 ? (
+        <section className="flex flex-col gap-4" aria-label="Kayıtlı araçlar">
+          {summaries.map((summary) => (
+            <CarSummaryCard
+              key={summary.car.id}
+              summary={summary}
+              onDeleteEntry={async (entryId) => {
+                const result = await deleteCarExpense(entryId)
+                if (!result.ok) return toast.error('Silinemedi', result.error.message)
+                await refresh()
+              }}
+            />
+          ))}
+        </section>
+      ) : null}
+
+      <section aria-labelledby="arac-kayitlari" className="rounded-2xl border border-line bg-raised px-4 py-3 sm:px-5">
+        <h2 id="arac-kayitlari" className="mb-2 font-display font-bold">Araç işlemleri</h2>
+        <div className="divide-y divide-line">
+          {cars.length > 0 ? <>
+            <DeferredDetails summary="Gider ekle" summaryClassName="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary">
+              <ManualExpenseForm
+                cars={cars}
+                userId={user?.id}
+                onAdded={async () => {
                   await refresh()
+                  toast.success('Araç gideri eklendi.')
                 }}
+                onError={(m) => toast.error('Gider eklenemedi', m)}
               />
-            ))}
-          </section>
-          <CarRemindersPanel
-            cars={cars}
-            reminders={reminders}
-            userId={user?.id}
-            onChanged={refresh}
-            onError={(m) => toast.error('Hatırlatıcı güncellenemedi', m)}
-          />
-        <DeferredDetails summary="Gider ekle" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold text-primary">          <ManualExpenseForm
-            cars={cars}
-            userId={user?.id}
-            onAdded={async () => {
-              await refresh()
-              toast.success('Araç gideri eklendi.')
-            }}
-            onError={(m) => toast.error('Gider eklenemedi', m)}
-          /></DeferredDetails>
-        <FeatureDetails id="kart-iliskilendir" summary="Kart hareketi ilişkilendir" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold text-primary"><CardTagging cars={cars} onChanged={refresh} onError={(m) => toast.error('Atanamadı', m)} /></FeatureDetails>
-      </> : null}
-      <DeferredDetails summary="Araçları yönet" defaultOpen={cars.length === 0} summaryClassName="min-h-11 cursor-pointer py-3 font-semibold text-primary">      <CarManager
-        cars={cars}
-        userId={user?.id}
-        onChanged={refresh}
-        onAdded={() => toast.success('Araç eklendi.')}
-        onError={(m) => toast.error('Araç işlemi tamamlanamadı', m)}
-        confirm={confirm}
-      /></DeferredDetails>
+            </DeferredDetails>
+            <FeatureDetails id="kart-iliskilendir" summary="Kart hareketi ilişkilendir" summaryClassName="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary">
+              <CardTagging cars={cars} onChanged={refresh} onError={(m) => toast.error('Atanamadı', m)} />
+            </FeatureDetails>
+          </> : null}
+          <DeferredDetails summary="Araçları yönet" defaultOpen={cars.length === 0} summaryClassName="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary">
+            <CarManager
+              cars={cars}
+              userId={user?.id}
+              onChanged={refresh}
+              onAdded={() => toast.success('Araç eklendi.')}
+              onError={(m) => toast.error('Araç işlemi tamamlanamadı', m)}
+              confirm={confirm}
+            />
+          </DeferredDetails>
+        </div>
+      </section>
+
+      {cars.length > 0 ? (
+        <CarRemindersPanel
+          cars={cars}
+          reminders={reminders}
+          userId={user?.id}
+          onChanged={refresh}
+          onError={(m) => toast.error('Hatırlatıcı güncellenemedi', m)}
+        />
+      ) : null}
 
       {confirmDialog}
     </div>

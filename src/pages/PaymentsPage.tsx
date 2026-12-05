@@ -1,8 +1,8 @@
-import { useSearchParams } from 'react-router'
+import { Navigate, useLocation, useSearchParams } from 'react-router'
 import { useUsageView } from '../app/usageStatistics'
 import { FeatureDetails } from '../components/FeatureSection'
 import { useBalancePrivacy } from '../hooks/useBalancePrivacy'
-import { CalendarDays, CreditCard, Receipt } from 'lucide-react'
+import { CalendarDays, CreditCard, Plus, Receipt } from 'lucide-react'
 import { CrudPage, type FormField } from '../components/CrudPage'
 import { FinancePaymentDrawer } from '../components/finance/FinancePaymentDrawer'
 import { PaymentMatchStatus } from '../components/finance/PaymentMatchStatus'
@@ -257,8 +257,17 @@ function PaymentsOverview({ rows, transactionHistory }: { rows: Payment[]; trans
 }
 
 export function PaymentsPage() {
-  const [viewParams] = useSearchParams()
-  const [showPlans, setShowPlans] = useState(() => viewParams.get('view') === 'plans' || viewParams.get('new') === '1')
+  const location = useLocation()
+  const [viewParams, setViewParams] = useSearchParams()
+  const showPlans = viewParams.get('view') === 'plans' || viewParams.get('new') === '1'
+  function changeView(plans: boolean, create = false) {
+    const params = new URLSearchParams(viewParams)
+    if (plans) params.set('view', 'plans')
+    else params.delete('view')
+    if (create) params.set('new', '1')
+    else params.delete('new')
+    setViewParams(params, { preventScrollReset: true })
+  }
   useUsageView({ kind: 'tab', subject: showPlans ? 'payment-plans' : 'payment-due' })
   const { maskText, formatAmount } = useBalancePrivacy()
   const snapshotQuery = useFinanceSnapshot()
@@ -376,6 +385,14 @@ export function PaymentsPage() {
     })
   }
 
+  // Eski oluşturma bağlantılarında, CrudPage `new` parametresini tükettiğinde
+  // kayıtlı plan görünümünün ve açık formun korunması için görünümü sabitle.
+  if (viewParams.get('new') === '1' && viewParams.get('view') !== 'plans') {
+    const canonical = new URLSearchParams(viewParams)
+    canonical.set('view', 'plans')
+    return <Navigate to={{ pathname: location.pathname, search: `?${canonical.toString()}`, hash: location.hash }} replace state={location.state} />
+  }
+
   return (
     <>
       <CrudPage
@@ -406,7 +423,13 @@ export function PaymentsPage() {
           return (
             <div className="flex flex-col gap-3">
               {planningError ? <Alert variant="warning">{planningError}</Alert> : null}
-              <div className="flex flex-wrap gap-2" role="group" aria-label="Ödemeler bölümü"><button type="button" aria-pressed={!showPlans} className="min-h-11 rounded-lg border border-line-strong px-3 text-sm font-semibold aria-pressed:bg-primary/10 aria-pressed:text-primary" onClick={() => setShowPlans(false)}>Vadeler</button><button type="button" aria-pressed={showPlans} className="min-h-11 rounded-lg border border-line-strong px-3 text-sm font-semibold aria-pressed:bg-primary/10 aria-pressed:text-primary" onClick={() => setShowPlans(true)}>Kayıtlı planlar</button></div>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="inline-flex flex-wrap gap-1 rounded-xl border border-line bg-secondary/60 p-1" role="group" aria-label="Ödemeler bölümü">
+                  <Button type="button" variant={!showPlans ? 'outline' : 'ghost'} aria-pressed={!showPlans} onClick={() => changeView(false)}>Vadeler</Button>
+                  <Button type="button" variant={showPlans ? 'outline' : 'ghost'} aria-pressed={showPlans} onClick={() => changeView(true)}>Kayıtlı planlar</Button>
+                </div>
+                {!showPlans ? <Button type="button" onClick={() => changeView(true, true)}><Plus aria-hidden="true" />Planlı ödeme ekle</Button> : null}
+              </div>
               <div hidden={showPlans}><ObligationsCalendar
                 loading={loading || planningLoading}
                 data={{ ...planningData, payments }}
@@ -414,12 +437,16 @@ export function PaymentsPage() {
                 onMonthChange={setMatchMonth}
               /></div>
               {showPlans && !loading ? <PaymentsOverview rows={payments} transactionHistory={transactionHistory} /> : null}
-              {snapshotQuery.data && !planningError ? <FeatureDetails id="abonelikler" summary="Abonelik adayları ve fiyat değişimleri" summaryClassName="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary">
-                <Suspense fallback={<p role="status">Düzenli giderler yükleniyor…</p>}><RegularExpensesPanel data={snapshotQuery.data} /></Suspense>
-              </FeatureDetails> : null}
             </div>
           )
         }}
+        renderAfterList={() => showPlans && snapshotQuery.data && !planningError ? (
+          <div className="rounded-2xl border border-line bg-raised px-4 sm:px-5">
+            <FeatureDetails id="abonelikler" summary="Abonelik adayları ve fiyat değişimleri" summaryClassName="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary">
+              <Suspense fallback={<p role="status">Düzenli giderler yükleniyor…</p>}><RegularExpensesPanel data={snapshotQuery.data} /></Suspense>
+            </FeatureDetails>
+          </div>
+        ) : null}
         getInitialValues={(row?: Payment) => ({
           title: row?.title ?? '',
           category: row?.category ?? 'Diğer',

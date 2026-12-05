@@ -1,4 +1,4 @@
-import { BarChart3, CalendarRange, Check, Copy, Download, ImageDown, Search, Sparkles } from 'lucide-react'
+import { CalendarRange, Check, Copy, Download, ImageDown, Search, Sparkles } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Button } from '../components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
@@ -118,7 +118,7 @@ function AiSummaryButton({ snapshots }: { snapshots?: NetWorthSnapshot[] }) {
 
   return (
     <>
-      <Button type="button" variant="outline" size="sm" disabled={!snapshotQuery.data} onClick={() => { setCopied(false); setCopyError(''); setOpen(true) }}>
+      <Button type="button" variant="outline" size="sm" className="min-h-11" disabled={!snapshotQuery.data} onClick={() => { setCopied(false); setCopyError(''); setOpen(true) }}>
         <Sparkles />
         AI özeti
       </Button>
@@ -179,54 +179,38 @@ export function MonthlyReport({ data, snapshots }: { data: AnalysisData; snapsho
   return (
     <Card className="border-line-strong lg:col-span-12">
       <CardHeader className="pb-0">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <CardTitle className="inline-flex items-center gap-1.5">
-              Aylık rapor
-              <HelpTooltip
-                title="Aylık rapor"
-                content={{
-                  calculation: 'Kart harcamaları alışveriş tarihinde gösterilir; bekleyen provizyonlar dahildir. Ödenen tutar, bu ay işlem geçmişine kaydedilen nakit çıkışlarıdır; kredi kartıyla ödenen planlı ödemeler nakit değildir, yalnız kart harcamasında sayılır. Beklenen gelir, maaş ve alacak planına dayanır.',
-                  importance: 'Gelirden kalan: beklenen aylık gelirden bugüne kadar kaydedilen ödemeler çıkarıldı. Hesap bakiyesi veya ay sonu tahmini değildir.',
-                }}
-              />
-            </CardTitle>
-            <p className="mt-1 text-sm text-ink-muted">{cashFlow.monthLabel}</p>
+        <div>
+          <div className="flex items-center gap-1.5">
+            <h2 className="font-display text-lg font-bold">Aylık rapor</h2>
+            <HelpTooltip
+              title="Aylık rapor"
+              content={{
+                calculation: 'Kart harcamaları alışveriş tarihinde gösterilir ve bekleyen provizyonları içerir. Ödenen tutar, bu ay işlem geçmişine kaydedilen nakit çıkışlarının toplamıdır. Kredi kartıyla ödenen planlı ödemeler kart harcamasında sayılır. Beklenen gelir, maaş ve alacak planına dayanır.',
+                importance: 'Gelirden kalan, beklenen aylık gelir ile bugüne kadar kaydedilen ödemelerin farkıdır.',
+              }}
+            />
           </div>
-          <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-success/12 text-success">
-            <BarChart3 />
-          </div>
+          <p className="mt-1 text-sm capitalize text-ink-muted">{cashFlow.monthLabel}</p>
         </div>
       </CardHeader>
       <CardContent className="space-y-4 pt-2">
-        <div className="flex flex-wrap gap-2">
-          <AiSummaryButton snapshots={snapshots} />
-          <Button type="button" variant="outline" size="sm" onClick={() => {
-            const canvas = renderShareableCard({ cashFlow, summary })
-            downloadShareableCard(canvas, cashFlow.monthLabel)
-          }}>
-            <ImageDown />
-            Görsel indir
-          </Button>
-          <Button type="button" variant="outline" size="sm" onClick={() => window.print()}>
-            <Download />
-            Sayfayı yazdır
-          </Button>
-        </div>
-        <div className="grid grid-cols-2 gap-2 min-[520px]:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2">
           <StatPill label="Beklenen gelir" value={formatAmount(income)} tone="emerald" />
           <StatPill label="Kart harcaması" value={formatAmount(cardSpending)} tone="rose" />
           <StatPill label="Ödenen tutar" value={formatAmount(outflow)} tone="rose" />
           <StatPill label="Gelirden kalan" value={formatAmount(net)} tone={net >= 0 ? 'emerald' : 'rose'} />
         </div>
-        <div className="grid gap-2 min-[520px]:grid-cols-2">
-          {reportRows.map((row) => (
-            <div key={row.label} className="flex min-w-0 items-center justify-between gap-3 rounded-xl bg-page px-3 py-2 text-sm">
-              <span className="min-w-0 truncate text-ink-muted">{row.label}</span>
-              <span className="shrink-0 whitespace-nowrap font-bold tabular-nums text-ink">{formatAmount(row.value)}</span>
-            </div>
-          ))}
-        </div>
+        <details className="rounded-xl border border-line bg-page px-3">
+          <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-ink">Ödenen tutarın dökümü</summary>
+          <dl className="divide-y divide-line pb-2">
+            {reportRows.map((row) => (
+              <div key={row.label} className="flex flex-wrap items-baseline justify-between gap-x-3 py-2 text-sm">
+                <dt className="text-ink-muted">{row.label}</dt>
+                <dd className="font-semibold tabular-nums text-ink">{formatAmount(row.value)}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
 
         {/* Kategori kırılımı yandaki "Kategori harcaması" panelinde (CompositionBar + içgörü)
             tek yerde; burada yalnız aya göre değişim özeti kalır, tekrar edilmez. */}
@@ -238,7 +222,20 @@ export function MonthlyReport({ data, snapshots }: { data: AnalysisData; snapsho
             </span>
           </div>
         ) : null}
-
+        <div className="flex flex-wrap gap-2 border-t border-line pt-3" role="group" aria-label="Raporu paylaş">
+          <AiSummaryButton snapshots={snapshots} />
+          <Button type="button" variant="outline" size="sm" className="min-h-11" onClick={() => {
+            const canvas = renderShareableCard({ cashFlow, summary })
+            downloadShareableCard(canvas, cashFlow.monthLabel)
+          }}>
+            <ImageDown />
+            Görsel indir
+          </Button>
+          <Button type="button" variant="outline" size="sm" className="min-h-11" onClick={() => window.print()}>
+            <Download />
+            Sayfayı yazdır
+          </Button>
+        </div>
       </CardContent>
     </Card>
   )

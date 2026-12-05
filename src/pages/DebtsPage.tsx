@@ -5,6 +5,7 @@ import { FinancePaymentDrawer } from '../components/finance/FinancePaymentDrawer
 import { RatesBanner } from '../components/finance/RatesBanner'
 import { PersonalTrackingPanel } from '../components/finance/PersonalTrackingPanel'
 import { BreakdownBar, HeroNumber } from '../components/serit'
+import { Button } from '../components/ui/button'
 import { useMarketRates } from '../hooks/useMarketRates'
 import { useInvalidateFinanceSnapshot } from '../app/useFinanceSnapshot'
 import { fetchCardsByType } from '../data/repositories/cardsRepo'
@@ -204,11 +205,10 @@ function DebtsOverview({ rows, snapshot }: { rows: Debt[]; snapshot: MarketRates
     .filter((row) => row.due_date)
     .sort((a, b) => String(a.due_date).localeCompare(String(b.due_date)))[0]
 
-  // Şerit: kahraman = net borç/alacak dengesi, altında borç-alacak kırılımı.
   return (
-    <section>
+    <section className="rounded-2xl border border-line bg-raised p-4 sm:p-5">
       <HeroNumber
-        label={net >= 0 ? 'Net alacak' : 'Net borç'}
+        label={net === 0 ? 'Net bakiye' : net > 0 ? 'Net alacak' : 'Net borç'}
         value={Math.abs(net)}
         tone={net >= 0 ? 'brand' : 'danger'}
         description={
@@ -229,8 +229,8 @@ function DebtsOverview({ rows, snapshot }: { rows: Debt[]; snapshot: MarketRates
           <BreakdownBar
             height={8}
             segments={[
-              { label: 'Borç', value: borrowed, tone: 'danger' },
-              { label: 'Alacak', value: receivable, tone: 'brand' },
+              { label: 'Ödeyeceğim (TL)', value: borrowed, tone: 'danger' },
+              { label: 'Tahsil edeceğim (TL)', value: receivable, tone: 'brand' },
             ]}
           />
         </div>
@@ -305,13 +305,12 @@ export function DebtsPage() {
 
   return (
     <>
-      <nav className="mb-5 flex gap-1 border-b border-line-strong" aria-label="Kişi kayıt türü">
+      <div className="mb-5 inline-flex flex-wrap gap-1 rounded-xl border border-line bg-secondary/60 p-1" role="group" aria-label="Kişi kayıt türü">
         {[
           { id: 'borclar', label: 'Borç / alacak', selected: !trackingSelected },
           { id: 'takip', label: 'Sadece takip', selected: trackingSelected },
         ].map((section) => (
-          <button key={section.id} type="button" aria-pressed={section.selected}
-            className={`min-h-11 border-b-2 px-3 py-2 text-sm font-semibold ${section.selected ? 'border-primary text-primary' : 'border-transparent text-ink-muted hover:text-ink'}`}
+          <Button key={section.id} type="button" aria-pressed={section.selected} variant={section.selected ? 'outline' : 'ghost'}
             onClick={() => setSearchParams((previous) => {
               const next = new URLSearchParams(previous)
               if (section.id === 'takip') next.set('section', 'takip')
@@ -320,9 +319,9 @@ export function DebtsPage() {
               return next
             })}>
             {section.label}
-          </button>
+          </Button>
         ))}
-      </nav>
+      </div>
       {trackingSelected ? <PersonalTrackingPanel /> : (
       <CrudPage
         table="debts"
@@ -348,9 +347,15 @@ export function DebtsPage() {
                 await Promise.all([reload(), invalidateSnapshot()])
               }}
             />
-            {!loading ? <><DebtsOverview rows={rows as Debt[]} snapshot={snapshot} /><details className="border-b border-line py-3"><summary className="min-h-11 cursor-pointer py-3 font-semibold text-primary">Kişi bazında toplamlar</summary><PeopleLedger debts={rows as Debt[]} /></details></> : null}
+            {!loading ? <DebtsOverview rows={rows as Debt[]} snapshot={snapshot} /> : null}
           </div>
         )}
+        renderAfterList={({ rows, loading }) => !loading && rows.length ? (
+          <details className="rounded-2xl border border-line bg-raised px-4 sm:px-5">
+            <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary">Kişi bazında toplamlar</summary>
+            <div className="pb-4"><PeopleLedger debts={rows as Debt[]} /></div>
+          </details>
+        ) : null}
         getInitialValues={(row?: Debt) => ({
           person_name: row?.person_name ?? '',
           direction: row?.direction ?? 'borç_aldım',
@@ -424,13 +429,14 @@ export function DebtsPage() {
 
           return (
             <>
-              <button
+              <Button
                 type="button"
+                variant={row.direction === 'borç_aldım' ? 'default' : 'success'}
+                size="sm"
                 onClick={() => void openDebtSettlement(row, helpers.reload)}
-                className="max-w-full rounded-lg bg-success px-3 py-2 text-xs font-semibold text-success-foreground transition hover:bg-success/90 active:scale-[0.97]"
               >
                 {row.direction === 'borç_aldım' ? 'Ödeme kaydet' : 'Tahsilat kaydet'}
-              </button>
+              </Button>
               {canDefer ? (
                 <button
                   type="button"

@@ -58,17 +58,17 @@ Kurallar:
 
 ### Yerel UI ve README görselleri
 
-Yerel demo hesabının belgeli parolasıyla normal giriş yapılarak UI kontrolü
-yapılabilir; `scripts/capture-screenshots.mjs` bu yolu kullanır. Önce Vite'ın
-yerel Supabase'e bağlı olduğunu ve hesabın yalnız demo fixture'ları içerdiğini
-doğrula. Üretim hesabı/oturumu veya gerçek finans verisi README çekimine girmez.
-Token enjeksiyonu veya repo'ya browser storage state kaydı gerekmez.
+Gerçek yerel giriş ve finansal işlem akışlarını sınamak için yerel
+Supabase'deki demo hesabıyla normal giriş yap. Vite'ın loopback Supabase
+adresini kullandığını doğrula.
 
-Çekim aracı yalnız loopback sunucusunu kabul eder, dış ağ isteklerini engeller
-ve mevcut rota ekranlarını kaydeder. Mobil/koyu tema dahil yeniden çekim ve
-görsel kontrol adımları: `docs/screenshots/README.md`. RPC doğruluğu için
-yukarıdaki gerçek Postgres impersonation testleri kullanılır; ekran görüntüsü
-yazma davranışının veya TanStack invalidation'ın test edildiği anlamına gelmez.
+README galerisi için `node scripts/capture-screenshots.mjs` komutu kendi
+loopback Vite ortamını ve sentetik tarayıcı yanıtlarını kullanır. Yerel
+veritabanı ve giriş bilgisi gerekmez.
+[Yeniden çekim](screenshots/README.md)
+
+RPC, veri kalıcılığı ve TanStack yenilemesi kabulü için ilgili işlevsel
+tarayıcı senaryoları veya yukarıdaki gerçek yerel Postgres testleri kullanılır.
 
 ## Migration/RPC değişikliği doğrulama
 

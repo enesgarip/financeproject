@@ -282,6 +282,7 @@ export function ResetDataModal({
   resetConfirm,
   onResetConfirmChange,
   resetting,
+  error,
   onSubmit,
 }: {
   open: boolean
@@ -289,6 +290,7 @@ export function ResetDataModal({
   resetConfirm: string
   onResetConfirmChange: (value: string) => void
   resetting: boolean
+  error: string
   onSubmit: (event: React.FormEvent<HTMLFormElement>) => void
 }) {
   return (
@@ -317,6 +319,7 @@ export function ResetDataModal({
             className="mt-1 h-10 w-full rounded-xl border border-line-strong bg-raised px-3 text-sm text-ink outline-none transition-all focus:border-destructive focus:ring-2 focus:ring-destructive/20 dark:bg-raised"
           />
         </label>
+        {error ? <p role="alert" className="rounded-lg border border-destructive/20 bg-destructive/8 p-3 text-sm text-destructive">{error}</p> : null}
         <button
           type="submit"
           disabled={resetting}
@@ -336,6 +339,7 @@ export function RestoreBackupModal({
   restoreConfirm,
   onRestoreConfirmChange,
   restoreStep,
+  error,
   onClose,
   onSubmit,
 }: {
@@ -344,6 +348,7 @@ export function RestoreBackupModal({
   restoreConfirm: string
   onRestoreConfirmChange: (value: string) => void
   restoreStep: string
+  error: string
   onClose: () => void
   onSubmit: (event: React.FormEvent<HTMLFormElement>) => void
 }) {
@@ -381,6 +386,7 @@ export function RestoreBackupModal({
               className="mt-1 h-10 w-full rounded-xl border border-line-strong bg-raised px-3 text-sm text-ink outline-none transition-all focus:border-warning focus:ring-2 focus:ring-warning/20 dark:bg-raised"
             />
           </label>
+          {error ? <p role="alert" className="rounded-lg border border-destructive/20 bg-destructive/8 p-3 text-sm text-destructive">{error}</p> : null}
           <button
             type="submit"
             disabled={restoring}

@@ -1,5 +1,14 @@
 # Expense Contexts and Cars
 
+## Güncel görünüm · Aralık 2026
+
+Araç işlemleri altında gider ekleme, kart hareketi bağlama ve araç kayıtları
+bir aradadır. Hatırlatıcılar ilgili araç görünümünde ayrıca açılır.
+Gider grupları aktif ve tamamlanan kayıtları kendi görünümünde ve kendi
+boş durumuyla gösterir. Yönetim ve hareket bağlama işleri grup bilgisine
+yakındır. İşlemler aşağıdaki etiketleme ve bakım sözleşmesini kullanır.
+[Arayüz mimarisi](UI_ARCHITECTURE.md)
+
 8 Kasım bağlı akışlar: `docs/LINKED_FINANCE_WORKFLOWS.md`.
 Araç/aktif grup kartından ortak harcama hazır car/context seçimiyle açılır;
 mevcut hareket hash bağlantısıyla ilişkilendirilir. Tek harcama iki rapor

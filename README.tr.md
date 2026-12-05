@@ -4,116 +4,68 @@
 
 [English](README.md) · **Türkçe**
 
-**Aylık finansal yükünü, vade kaçmadan görünür kılan kişisel finans uygulaması.**
+**Aylık harcamalarını, hesap bakiyelerini ve yaklaşan ödemelerini tek yerde gör.**
 
-Denge; nakit, kart, kredi, borç ve planlı ödemeleri tek yerde toplayan Türkçe bir
-kişisel finans PWA'sıdır. Amaç basit bir "gelir–gider listesi" tutmak değil,
-**bu ay ve önümüzdeki aylarda cebinden ne çıkacağını önceden göstermek** —
-ekstre kesilmeden, taksit sırası gelmeden, ödeme günü geçmeden.
+Denge tek kişilik, Türkçe bir finans uygulamasıdır. Banka hesapları, nakit,
+kredi kartları, krediler, kişisel borçlar ve planlı ödemeler aynı aylık görünümü
+besler. Neye ne kadar harcadığını, hangi faturaların beklediğini ve ay sonunda
+ne kadar nakdin kalabileceğini görebilirsin.
 
-`React · TypeScript · Supabase · PWA` — tek kullanıcılık, TL, Türkçe.
+`React · TypeScript · Supabase · PWA` · Türk lirası · Türkçe arayüz
 
-![Denge — Finans Özeti](docs/screenshots/dashboard.png)
+![Denge Özet ekranı, aylık harcama ve fatura durumu](docs/screenshots/dashboard.png)
 
-## Ne işe yarar?
+## Hangi iş nerede?
 
-Kişisel finansta asıl zorluk tek tek harcamalar değil, **birbirine binen
-yükümlülükleri zamanında görebilmektir**: kredi kartı ekstresi, kart taksitleri,
-kredi taksitleri, kişilere olan borçlar ve tekrar eden ödemeler aynı ayda üst
-üste gelir. Denge bunların hepsini tek modelde toplar ve şu soruya cevap verir:
+| Ekran | Yapabileceklerin |
+| --- | --- |
+| **Özet** | Kayıtlı aylık harcamayı kategoriye göre, cari ayın fatura ve aboneliklerini, nakdi ve yaklaşan vadeleri gör. |
+| **Hesaplar** | Banka ve nakit bakiyelerini gör veya kredi kartlarına geç. Hareket kaydet, ekstreleri incele, PDF aktar, provizyon ve taksitleri takip et. |
+| **Ödemeler** | Yaklaşan ödemeleri ve tahsilatları listede veya takvimde gör. Kayıtlı planları ve gider gruplarını yönet. Bütçe, birikim hedefleri ve alışveriş araçlarına buradan ulaş. |
+| **Varlıklar** | Varlıklarını, maaş geçmişini, altın ve hisse işlemlerini, araç giderlerini takip et. |
+| **Kişiler · Krediler** | Kişisel borç, alacak ve Sadece takip kayıtlarına ulaş. Kredilerin kalan taksitlerini incele. |
+| **Analiz** | Gelir, gider, net değer ve işlem geçmişini incele. Ay kapanışını kontrol et, rapor çıkar veya Asistan'ı aç. |
+| **Kontrol** | Veri bulgularını incele, desteklenen düzeltmeleri uygula, yedek ve bildirim ayarlarını yönet veya kullanım istatistiklerine bak. |
 
-> _"Bu ay ve sonraki aylarda dengede miyim; nereye, ne zaman, ne kadar ödemem gerekiyor?"_
+Telefonda **Diğer**, Kişiler, Krediler, Analiz ve Kontrol'ü açar. Üstteki
+**İşlem** sık kullanılan kayıt işlerini toplar. **Ara ve keşfet** özellikleri
+adına veya yapılacak işe göre bulur. Uygulama sistem temasını izler ve elle açık
+ya da koyu tema seçilebilir. Tutar gizleme tercihi ekranlar arasında geçerlidir.
 
-## Kim için?
-
-Denge; **birden fazla banka hesabı, kredi kartı ve taksit** yürüten, ay içinde
-ekstre kesimi, taksit sırası ve tekrar eden ödemeler üst üste bindiğinde nakit
-dengesini önceden görmek isteyen kişiler içindir. Kısacası _"bu ay ve sonraki
-aylarda cebimden ne çıkacak?"_ sorusuna net cevap arayan tek kişilik bir
-kullanımı hedefler (TL, Türkçe arayüz).
-
-**Kim için değil:** çok kullanıcılı şirket muhasebesi, ekip/rol yönetimi ya da
-çok para birimli yatırım-portföy takibi için tasarlanmadı.
-
-## Özellikler
-
-- **Hesaplar & varlıklar** — Banka kartları, nakit ve yatırım varlıkları, maaş
-  geçmişi ve altın takibi. Bakiyeler olay tabanlı (event-sourced) tutulur.
-- **Kredi kartı yönetimi** — Harcama, provizyon, ekstre kesimi, taksitli alışveriş
-  ve dönem içi ödemeler. Borç; güncel dönem / ekstre / provizyon kovalarına ayrılır.
-- **Krediler & kişisel borçlar** — Kredi taksit planları ve kişilere olan
-  borç/alacak takibi; taksit takvimiyle birlikte. Geri beklenmeyen ödemeler için
-  ayrı Sadece takip listesi vardır; bakiye, borç ve nakit akışını etkilemez.
-- **Planlama & ödeme takvimi** — Yaklaşan ödemeler, aylık nakit akışı projeksiyonu,
-  bütçe uyarıları, birikim hedefleri ve taksit takvimi özetleri.
-- **Analiz & net değer** — Net değer, servet ve nakit akışı trendleri; işlem geçmişi.
-- **AI Asistan** — Kendi finansal verilerinle Türkçe sohbet (`/analiz/asistan`).
-  Sorular, uygulamadaki güncel verilerden üretilen kompakt bir özetle birlikte
-  Google Gemini'ye gönderilir; geçmiş cihazlar arası kalıcıdır.
-- **Karar araçları** — "Alsam mı?" (alışverişin gelecek aylara etkisi), alışveriş
-  listesi (30 gün bekleme kuralı + "ne zaman alabilirim"), gider bağlamları
-  (evcil hayvan / etkinlik / proje bütçesi).
-- **Araçlar & TCO** — Araç başına gider, yakıt ölçümü, hatırlatıcılar ve toplam
-  sahip olma maliyeti karnesi.
-- **Veri sağlığı & yedek** — Tutarsızlıkları tespit eden ve güvenli düzeltme
-  akışları sunan denetim yüzeyi (deterministik, sahiplik ve tür kontrollü
-  onarımlar); tek dosya JSON yedek alma / geri yükleme, bildirim tercihleri.
-- **PWA** — Ana ekrana eklenebilir, çevrimdışı kabuk, ekle-git kısayolları
-  (harcama ekle, planlı ödemeler, analiz), açık/koyu tema, Web Push bildirimleri.
-
-## Durum
-
-- **Stabil (çekirdek):** hesaplar & varlıklar, kredi kartı borcu / ekstre / taksit,
-  krediler, kişisel borç-alacak, ödeme takvimi, analiz & net değer, veri sağlığı,
-  Web Push bildirimleri (tercih + sessiz saat).
-- **İçe aktarma ve otomasyon:** SMS işleme Supabase Edge Function'da,
-  DenizBank/YapıKredi ekstre ayrıştırması tarayıcıda çalışır. Desteklenmeyen
-  ekstreler için isteğe bağlı AI yolu vardır. Tüm-ekstre satır-toplamı doğrulaması
-  gerçek ekstrelerde kalibre edilmiş iki bağımsız checksum ile yapılır
-  (bkz. `docs/BACKLOG.md`). AI asistan yeni eklendi (Gemini ücretsiz katman).
-
-## Görsel dil: Şerit / Mürekkep ve Safir
-
-Arayüz, 2026-08 yeniden tasarımıyla gelen **Şerit** görsel dilini kullanır:
-gölge ve kutu yığını yerine çizgiyle ayrılan satırlar, ekran başına tek
-kahraman rakam, mono + tabular finansal rakamlar; kart yalnız hak eden blokta.
-16 Ekim 2026'dan itibaren renk kimliği **Mürekkep ve Safir**: serin açık
-yüzeyler, koyu mürekkep/lacivert yüzeyler ve safir ana eylemler. Yeşil, pozitif
-finans hareketi ve başarı içindir. Tema sistemi izler; elle açık/koyu seçilebilir.
-
-Telefonda yaklaşan vadeler ana tutarın ardından görünür; etiketli Harcama ekle
-eylemi alt gezinmeye bağlıdır. Harcama formunda hesap, tutar, açıklama ve Kaydet
-önce gelir. Ödemeler'deki Yaklaşanlar/Takvim aynı yükümlülükleri gösterir.
-Aboneliklerde eşleşen ay, banka işlem günü ve gerçek tutar görünür. Aylık kart
-talimatları otomatik takip edilir; elle ödenen planların ödeme düğmesi korunur.
-Erişilebilir ikon adları, sarılan metinler ve azaltılmış hareket desteği ortak
-görsel sözleşmenin parçasıdır. Kurallar:
-[`docs/UI_ARCHITECTURE.md`](docs/UI_ARCHITECTURE.md).
+Denge ana ekrana eklenebilir, çevrimdışı arayüz kabuğunu açabilir ve Web Push
+bildirimi gönderebilir. Desteklenen kayıtlar için SMS işleme ve ekstre içe
+aktarma kullanılır. DenizBank ve Yapı Kredi ekstreleri tarayıcıda ayrıştırılır.
+Tanınmayan formatlarda Gemini üzerinden ayrıştırma devreye girebilir. Aylık
+kart talimatları eşleşen fatura ayını, banka işlem gününü ve gerçek tutarı
+gösterir. Elle ödenen planlarda kayıt eylemi bulunur.
+[Arayüz mimarisi](docs/UI_ARCHITECTURE.md) · [Rota haritası](docs/PROJECT_CONTEXT.md#route-model)
 
 ## Ekran görüntüleri
 
-> Görseller 16 Ekim 2026'da yerel ortamda **temsili demo veriyle** yenilendi.
-> Üretim hesabı veya finans verisi kullanılmadı. [Çekim bilgileri](docs/screenshots/README.md).
+Görseller 5 Aralık 2026'da çalışan uygulamada sentetik demo verileriyle çekildi.
+[Tüm görseller ve yeniden çekim adımları](docs/screenshots/README.md)
 
-| Telefon özeti | Koyu tema |
+| Telefonda Özet | Koyu temada Özet |
 | --- | --- |
-| ![Mobil Özet](docs/screenshots/dashboard-mobile.png) | ![Koyu Özet](docs/screenshots/dashboard-dark.png) |
+| ![Telefonda Özet](docs/screenshots/dashboard-mobile.png) | ![Koyu temada Özet](docs/screenshots/dashboard-dark.png) |
 
-| Hesaplar & kartlar | Krediler & taksitler |
+| Hesaplar ve kartlar | Varlıklar |
 | --- | --- |
-| ![Hesaplar](docs/screenshots/accounts.png) | ![Krediler](docs/screenshots/loans.png) |
-| **Ödeme takvimi** | **Analiz & ay kapanışı** |
-| ![Ödeme takvimi](docs/screenshots/payments.png) | ![Analiz](docs/screenshots/analysis.png) |
-| **AI Asistan** | **Alsam mı?** |
-| ![AI Asistan](docs/screenshots/assistant.png) | ![Alsam mı](docs/screenshots/decision.png) |
+| ![Hesaplar ve kartlar](docs/screenshots/accounts.png) | ![Varlıklar](docs/screenshots/assets.png) |
+| **Yaklaşan ödemeler** | **Analiz** |
+| ![Yaklaşan ödemeler](docs/screenshots/payments.png) | ![Analiz](docs/screenshots/analysis.png) |
+| **Bütçe ve hedefler** | **Veri kontrolü** |
+| ![Bütçe ve hedefler](docs/screenshots/planning.png) | ![Veri kontrolü](docs/screenshots/control.png) |
+
+[Giriş](docs/screenshots/login.png) · [Kredi kartları](docs/screenshots/credit-cards.png) · [Krediler](docs/screenshots/loans.png) · [Asistan](docs/screenshots/assistant.png) · [Alsam mı?](docs/screenshots/decision.png)
 
 ## Gizlilik & güvenlik
 
 > - Finans kayıtları **senin kendi Supabase projende** tutulur. AI asistan
 >   kullanıldığında soru ve finansal özet Google Gemini'ye gönderilir;
 >   AI fiş/ekstre okumasında seçilen içerik Edge Function üzerinden iletilir.
-> - Her tabloda satır seviyesi güvenlik (RLS): her satır `user_id = auth.uid()`
->   koşuluyla sınırlıdır.
+> - Her tabloda satır seviyesi güvenlik (RLS): politikalar finans kayıtlarını
+>   oturum açan hesapla sınırlar.
 > - İstemciye yalnızca **anon key** gider; **service role** anahtarı client'a
 >   hiçbir zaman konmaz.
 > - Frontend filtrelemesine güvenilmez — yetki veritabanında zorlanır.

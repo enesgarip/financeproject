@@ -248,13 +248,9 @@ export function LoansPage() {
     const renderInstallmentRow = (item: LoanInstallment) => (
             <div
               key={item.id}
-              className="flex items-center gap-2 rounded-xl border border-line-strong bg-raised px-2 py-2 text-sm"
+              className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-xl border border-line-strong bg-raised px-2 py-2 text-sm sm:grid-cols-[minmax(0,1fr)_auto_auto]"
             >
-              {/* DOM sırası: METİN ÖNCE, aksiyon sonra. Görsel sıra `order-*` ile
-                  korunuyor (durum/ödeme solda kalır). Eskiden "Öde" butonu a11y
-                  ağacında taksit metninden önce geliyordu; ekran okuyucu neyi
-                  ödediğini söylemeden "Öde" diyordu (denetim 2026-08-12 §10). */}
-              <div className="order-2 min-w-0 flex-1">
+              <div className="col-start-1 row-start-1 min-w-0">
                 <p className="flex flex-wrap items-baseline gap-x-1 font-semibold text-ink">
                   <span>{item.installment_no}. taksit ·</span>
                   <span className="serit-num max-w-full break-words">{formatAmount(item.amount)}</span>
@@ -265,7 +261,7 @@ export function LoansPage() {
               </div>
               {item.status === 'ödendi' ? (
                 <div
-                  className="order-1 grid size-8 shrink-0 place-items-center rounded-full bg-success text-success-foreground"
+                  className="col-start-1 row-start-2 grid size-8 place-items-center rounded-full bg-success text-success-foreground sm:col-start-2 sm:row-start-1"
                   role="img"
                   aria-label="Taksit ödendi"
                 >
@@ -278,20 +274,20 @@ export function LoansPage() {
                   title={nextPendingInstallment(loan, installments)?.id !== item.id ? "Önce sıradaki taksitin ödemesini kaydet" : undefined}
                   onClick={() => void openInstallmentPayment(loan, item, reload)}
                   aria-label={`${item.installment_no}. taksit için ödeme kaydet`}
-                  className="order-1 inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-line-strong bg-raised px-2.5 py-1.5 text-xs font-semibold text-ink transition hover:bg-black/[.03] dark:hover:bg-white/[.04] active:scale-[0.97]"
+                  className="col-start-1 row-start-2 inline-flex min-h-11 items-center justify-center gap-1.5 justify-self-start rounded-lg border border-line-strong bg-raised px-2.5 py-1.5 text-xs font-semibold text-ink transition hover:bg-black/[.03] dark:hover:bg-white/[.04] active:scale-[0.97] disabled:opacity-45 sm:col-start-2 sm:row-start-1"
                 >
                   <ReceiptText size={13} aria-hidden="true" />
                   Ödeme kaydet
                 </button>
               )}
-              <div className="relative order-3 shrink-0">
+              <div className="relative col-start-2 row-start-1 sm:col-start-3">
                 <button
                   type="button"
                   onClick={(event) => {
                     event.stopPropagation()
                     setPlanMenuOpenId(planMenuOpenId === item.id ? null : item.id)
                   }}
-                  className="tap-target grid size-8 place-items-center rounded-full text-ink-muted transition hover:bg-black/[.03] dark:hover:bg-white/[.04] hover:text-ink"
+                  className="grid size-11 place-items-center rounded-full text-ink-muted transition hover:bg-black/[.03] dark:hover:bg-white/[.04] hover:text-ink"
                   aria-label={`${item.installment_no}. taksit menüsü`}
                 >
                   <MoreVertical size={16} />
@@ -337,15 +333,15 @@ export function LoansPage() {
     )
 
     return (
-      <section className="mt-4 rounded-2xl border border-line-strong bg-page p-3">
+      <section className="mt-4 rounded-xl bg-secondary/55 p-3">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <h3 className="finance-label">Ödeme Planı</h3>
+          <h3 className="text-sm font-semibold text-ink">Ödeme planı</h3>
           <div className="flex items-center gap-2">
             {pastDuePending.length > 0 ? (
               <button
                 type="button"
                 onClick={() => void markInstallmentsPaidWithoutCash(pastDuePending, reload, setError)}
-                className="rounded-lg border border-line-strong bg-raised px-2.5 py-1.5 text-xs font-semibold text-ink transition hover:bg-black/[.03] dark:hover:bg-white/[.04] active:scale-[0.97]"
+                className="min-h-11 rounded-lg border border-line-strong bg-raised px-2.5 py-1.5 text-xs font-semibold text-ink transition hover:bg-black/[.03] dark:hover:bg-white/[.04] active:scale-[0.97]"
                 title="Uygulama öncesi bankada ödenmiş geçmiş taksitleri nakit hareketi olmadan işaretler"
               >
                 Geçmişi ödendi say ({pastDuePending.length})
@@ -466,21 +462,18 @@ export function LoansPage() {
               ? getNextPaymentDate(loan.installment_day, loan.remaining_installments)
               : null
 
-          // Şerit (`4b`): kart değil blok. Ad+banka eyebrow olur, taksit sayacı ve
-          // aylık tutar tek satırda, altında 4px ilerleme, altında kalan/bitiş ikilisi.
           return (
-            <article className="border-t border-line-strong py-4 first:border-t-0">
+            <article className="rounded-2xl border border-line bg-raised p-3 min-[390px]:p-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-2.5">
                   <BankLogo bankName={loan.bank_name} size="sm" />
                   <div className="min-w-0">
-                    <p className="serit-eyebrow truncate">
-                      {loan.loan_name} · {loan.bank_name}
-                    </p>
+                    <h2 className="break-words text-base font-semibold leading-snug text-ink">{loan.loan_name}</h2>
+                    <p className="break-words text-xs text-ink-muted">{loan.bank_name}</p>
                     <p className="mt-1 flex flex-wrap items-baseline gap-x-2.5 text-[14.5px] font-semibold text-ink">
                       <span className="serit-num">
                         {progress.totalCount
-                          ? `${progress.paidCount} / ${progress.totalCount} taksit`
+                          ? `${progress.paidCount} / ${progress.totalCount} taksit ödendi`
                           : `${loan.remaining_installments} taksit kaldı`}
                       </span>
                       <span className="serit-num text-[13px] font-normal text-ink-muted">
@@ -492,7 +485,7 @@ export function LoansPage() {
                 <div className="shrink-0">{menu}</div>
               </div>
 
-              <div className="mt-3 h-1 overflow-hidden rounded-full bg-track">
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-track" aria-hidden="true">
                 <div
                   className="h-full rounded-full transition-[width] duration-200 ease-out"
                   style={{

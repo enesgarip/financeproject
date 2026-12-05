@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, type ReactNode } from 'react'
+import { lazy, Suspense, type ReactNode } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClient } from './app/queryClient'
@@ -124,23 +124,9 @@ function routeElement(page: ReactNode, key: string) {
   )
 }
 
-function ThemeBoot() {
-  useEffect(() => {
-    let storedTheme: string | null = null
-    try { storedTheme = localStorage.getItem('theme') } catch { /* Sistem teması oturumda çalışır. */ }
-    const isDark = storedTheme
-      ? storedTheme === 'dark'
-      : window.matchMedia('(prefers-color-scheme: dark)').matches
-    document.documentElement.classList.toggle('dark', isDark)
-  }, [])
-  return null
-}
-
-function AnimatedRoutes() {
-  const location = useLocation()
-
+function AppRoutes() {
   return (
-    <Routes location={location}>
+    <Routes>
       <Route path="/login" element={routeElement(<LoginPage />, 'login')} />
       <Route
         path="/"
@@ -218,8 +204,7 @@ export function App() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <ToastProvider>
-          <ThemeBoot />
-          <AnimatedRoutes />
+          <AppRoutes />
           <Suspense fallback={null}><Analytics beforeSend={redactAnalyticsUrl} /></Suspense>
         </ToastProvider>
       </AuthProvider>

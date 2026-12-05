@@ -64,14 +64,19 @@ export function ActivityFeedPanel({ data }: { data: AnalysisData }) {
   const displayItems = useMemo(() => includeTechnical ? allItems : allItems.filter((item) => !(item.source === 'card_ledger' && item.amountTL === 0)), [allItems, includeTechnical])
   const visibleItems = useMemo(() => displayItems.slice(0, visibleCount), [displayItems, visibleCount])
   const grouped = useMemo(() => groupByDate(visibleItems), [visibleItems])
+  const partialError = cardLedger?.ok === false || accountLedger?.ok === false
 
   return (
     <div className="col-span-full rounded-2xl border border-line-strong bg-raised p-4 ">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <h3 className="text-sm font-bold text-ink">Aktivite akışı</h3>
+        <div>
+          <h2 className="font-display text-lg font-bold text-ink">İşlem geçmişi</h2>
+          <p className="text-sm text-ink-muted">Aktivite akışı</p>
+        </div>
         <button
           type="button"
           onClick={() => void loadLedgers()}
+          disabled={loading}
           className="tap-target rounded-md p-1.5 text-ink-muted hover:bg-black/[.03] dark:hover:bg-white/[.04] hover:text-ink transition"
           aria-label="Aktivite akışını yenile"
           title="Yenile"
@@ -80,14 +85,15 @@ export function ActivityFeedPanel({ data }: { data: AnalysisData }) {
         </button>
       </div>
 
-      <div className="mb-3 flex gap-1.5 overflow-x-auto finance-scrollbar">
+      <div className="mb-3 flex flex-wrap gap-1.5" role="group" aria-label="İşlem türü">
         {FILTER_OPTIONS.map((opt) => (
           <button
             key={opt.value}
             type="button"
+            aria-pressed={filter === opt.value}
             onClick={() => { setFilter(opt.value); setVisibleCount(PAGE_SIZE) }}
             className={cn(
-              'whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-bold transition',
+              'min-h-11 rounded-lg px-3 text-xs font-semibold transition',
               filter === opt.value
                 ? 'bg-primary text-primary-foreground'
                 : 'text-ink-muted hover:bg-black/[.03] dark:hover:bg-white/[.04] hover:text-ink',
@@ -98,7 +104,8 @@ export function ActivityFeedPanel({ data }: { data: AnalysisData }) {
         ))}
       </div>
 
-      <label className="mb-3 flex min-h-11 items-center gap-2 text-xs text-ink-muted"><input type="checkbox" checked={includeTechnical} onChange={(event) => setIncludeTechnical(event.target.checked)} />Tutar değiştirmeyen teknik kart olaylarını da göster</label>
+      <label className="mb-3 flex min-h-11 items-center gap-2 text-sm text-ink-muted"><input type="checkbox" checked={includeTechnical} onChange={(event) => setIncludeTechnical(event.target.checked)} />Tutar değiştirmeyen kart hareketlerini de göster</label>
+      {!loading && partialError ? <p role="alert" className="mb-3 rounded-lg border border-warning/25 bg-warning/8 p-3 text-sm text-warning">Bazı hesap veya kart hareketleri yüklenemedi. Akışı yenileyerek tekrar dene.</p> : null}
       {loading ? (
         <div className="space-y-2">
           {Array.from({ length: 5 }, (_, i) => (
@@ -106,7 +113,7 @@ export function ActivityFeedPanel({ data }: { data: AnalysisData }) {
           ))}
         </div>
       ) : displayItems.length === 0 ? (
-        <p className="py-6 text-center text-xs text-ink-muted">{allItems.length > 0 ? 'Bu görünümde tutar değiştiren hareket yok. Teknik kart olaylarını yukarıdan açabilirsin.' : 'Henüz kayıt yok.'}</p>
+        partialError ? null : <p className="py-6 text-center text-sm text-ink-muted">{allItems.length > 0 ? 'Bu görünümde tutar değiştiren hareket yok.' : 'Seçilen işlem türünde kayıt yok.'}</p>
       ) : (
         <div className="space-y-4">
           {[...grouped.entries()].map(([date, items]) => (

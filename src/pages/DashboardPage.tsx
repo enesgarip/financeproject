@@ -11,7 +11,7 @@
  * Hesap ownership tablosu ve UX/a11y sözleşmesi: docs/DASHBOARD_ARCHITECTURE.md
  * (yeni panel/hesap eklemeden önce oraya bak).
  */
-import { AlertTriangle, ChevronDown, RefreshCw } from 'lucide-react'
+import { AlertTriangle, CalendarDays, ChevronDown, History, RefreshCw } from 'lucide-react'
 import { ForeignCardSmsNotice } from '../components/dashboard/ForeignCardSmsNotice'
 import { MonthlySpendingPanel } from '../components/dashboard/MonthlySpendingPanel'
 import { MonthlyBillsPanel } from '../components/dashboard/MonthlyBillsPanel'
@@ -47,7 +47,7 @@ import type { FinanceObligation } from '../utils/obligations'
 import { StatementReminderPanel } from '../components/dashboard/StatementReminderPanel'
 import { ReconciliationPanel } from '../components/dashboard/ReconciliationPanel'
 import { Divider } from '../components/serit'
-import { SeritOverview, type SeritLiquidAccount } from '../components/dashboard/SeritOverview'
+import { SeritOverview } from '../components/dashboard/SeritOverview'
 import { buildMonthStrip, monthStripTone } from '../utils/dashboardMonthStrip'
 import { useSafeToSpend } from '../hooks/useSafeToSpend'
 import { useMarketRates } from '../hooks/useMarketRates'
@@ -201,7 +201,6 @@ export function DashboardPage() {
 
     return {
       ...position,
-      totalCreditLimit: totalSharedCreditLimit,
       creditUsageRate,
       cashFlow,
     }
@@ -265,50 +264,25 @@ export function DashboardPage() {
     () => [...upcomingItems].sort((a, b) => a.sortTime - b.sortTime),
     [upcomingItems],
   )
-  const liquidAccounts = useMemo<SeritLiquidAccount[]>(
-    () => [
-      ...data.cards
-        .filter((card) => card.card_type === 'banka_karti')
-        .map((card) => ({
-          id: card.id,
-          name: `${card.bank_name} · ${card.card_name}`,
-          amount: card.current_balance,
-        })),
-      ...data.assets
-        .filter((asset) => asset.category === 'Nakit')
-        .map((asset) => ({ id: asset.id, name: asset.name, subtitle: 'Nakit', amount: asset.estimated_value_try })),
-    ],
-    [data.cards, data.assets],
-  )
-  // Hiç finansal kayıt yok mu? Kahraman rakam ve odak kutusu AYNI karara bakar;
-  // ayrı ayrı hesaplandığında hero "veri yok" derken kutu tamponun eksisini
-  // (−5.000 ₺) göstermeye devam ediyordu (canlı tur, denetim §10).
-  const isOnboarding = useMemo(
-    () =>
-      summary.totalAssets <= 0
-      && summary.totalDebts <= 0
-      && summary.totalCreditCardDebt <= 0
-      && liquidAccounts.length === 0
-      && sortedUpcoming.length === 0,
-    [liquidAccounts.length, sortedUpcoming.length, summary.totalAssets, summary.totalCreditCardDebt, summary.totalDebts],
-  )
+  // Boş bir profilde güvenlik tamponundan doğan yapay eksi tutarı gösterme.
+  const isOnboarding = summary.totalAssets <= 0
+    && summary.totalDebts <= 0
+    && summary.totalCreditCardDebt <= 0
+    && !data.cards.some(card => card.card_type === 'banka_karti')
+    && !data.assets.some(asset => asset.category === 'Nakit')
+    && sortedUpcoming.length === 0
   const hasStatementReminders = useMemo(
     () => buildStatementReminders(data.cards, data.cardStatements).length > 0,
     [data.cards, data.cardStatements],
   )
 
   const [showDetails, setShowDetails] = useState(false)
-  // Lazy-mount (perf turu ertelemesi): detay katmanı kapalıyken 4 ağır panel
-  // (odak/hatırlatıcı/mutabakat/geçmiş) boşuna render + hesap yapıyordu.
-  // İçerik ilk açılışa dek hiç mount edilmez; bir kez açıldıysa toggle'lar
-  // yalnız CSS ile gizler (animasyon + panel içi durum korunur). Not: ilk
-  // açılış animasyonsuz düşebilir (mount ve open aynı frame) — kabul edildi.
-  const [detailsEverOpened, setDetailsEverOpened] = useState(showDetails)
-  if (showDetails && !detailsEverOpened) setDetailsEverOpened(true)
+  const [detailsEverOpened, setDetailsEverOpened] = useState(false)
 
-  const toggleDetails = useCallback(() => {
-    setShowDetails((prev) => !prev)
-  }, [])
+  function toggleDetails() {
+    if (!showDetails) setDetailsEverOpened(true)
+    setShowDetails(!showDetails)
+  }
 
   if (!online && !snapshotQuery.data) {
     return <QueryError title="Çevrimdışısın" message="Bu açılışta gösterilebilecek bir finans özeti yok. İnternete bağlandığında güncel veriler yüklenecek." onRetry={() => void snapshotQuery.refetch()} retrying={snapshotQuery.isFetching} />
@@ -350,7 +324,7 @@ export function DashboardPage() {
   const detailsPanelId = 'dashboard-details-panel'
 
   return (
-    <section ref={dashboardRef} tabIndex={-1} className="grid gap-6 lg:grid-cols-12 lg:items-start">
+    <section ref={dashboardRef} tabIndex={-1} className="@container/ozet grid min-w-0 gap-4 sm:gap-5">
       <ForeignCardSmsNotice
         cards={error ? [] : data.cards}
         reconciliations={error ? [] : data.accountReconciliations}
@@ -358,11 +332,11 @@ export function DashboardPage() {
         subscriptionIds={error ? [] : subscriptionReviewIds}
         onLastTopicReviewed={() => dashboardRef.current?.focus({ preventScroll: true })}
       />
-      {error ? <p role="alert" className="lg:col-span-12 text-sm text-warning">Güncel özet alınamadı. Son başarılı okumadaki veriler gösteriliyor. {userMessage(error)}</p> : null}
+      {error ? <p role="alert" className="text-sm text-warning">Güncel özet alınamadı. Son başarılı okumadaki veriler gösteriliyor. {userMessage(error)}</p> : null}
       {/* Kapsam/risk uyarılarından sonra günlük odak: harcamalar, kategoriler ve faturalar. */}
 
       {attentionLine ? (
-        <div className="dashboard-item min-w-0 lg:col-span-12" style={{ '--di': 0 } as React.CSSProperties}>
+        <div className="min-w-0">
           <p
             role="status"
             className="flex items-start gap-2.5 rounded-xl px-3.5 py-3 text-[13px] font-semibold"
@@ -380,13 +354,16 @@ export function DashboardPage() {
         </div>
       ) : null}
 
-      <div className="grid min-w-0 gap-5 lg:col-span-12 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:items-start">
+      <div className="grid min-w-0 items-start gap-4 sm:gap-5 @min-[50rem]/ozet:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
         <MonthlySpendingPanel cards={data.cards} today={monthMeta.today} unavailable={Boolean(error)} />
         <FeatureSection id="aylik-faturalar"><MonthlyBillsPanel cards={data.cards} payments={data.payments} history={data.transactionHistory} expenses={data.cardExpenses} today={monthMeta.today} unavailable={Boolean(error)} onPay={handleUpcomingPay} /></FeatureSection>
       </div>
 
-      <div className="dashboard-item min-w-0 rounded-3xl border border-line-strong bg-raised p-5 sm:p-6 lg:col-span-12" style={{ '--di': 1 } as React.CSSProperties}>
-        <h2 className="mb-5 font-display text-lg font-bold tracking-tight">Nakit ve yaklaşan vadeler</h2>
+      <section aria-labelledby="dashboard-cash-title" className="min-w-0 rounded-2xl border border-line-strong bg-raised p-4 sm:p-6">
+        <h2 id="dashboard-cash-title" className="mb-4 flex items-center gap-2.5 font-display text-base font-extrabold tracking-tight sm:mb-5 sm:text-lg">
+          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><CalendarDays size={17} aria-hidden="true" /></span>
+          Nakit ve yaklaşan vadeler
+        </h2>
         <SeritOverview
           monthLabel={summary.cashFlow.monthLabel}
           today={monthMeta.today}
@@ -402,96 +379,49 @@ export function DashboardPage() {
           strip={monthStrip}
           upcoming={sortedUpcoming}
           priorityContent={<FocusActionPanel compact actions={focusActions} safeToSpendAmount={safeToSpend.amount} onboarding={isOnboarding} />}
-          cardBuckets={{
-            statement: summary.totalCardStatementDebt,
-            current: summary.totalCardCurrentPeriod,
-            provision: summary.totalCardProvision,
-            total: summary.totalCreditCardDebt,
-            future: summary.totalCardFutureInstallmentDebt,
-          }}
-          creditUsageRate={summary.creditUsageRate}
-          totalCreditLimit={summary.totalCreditLimit}
+          statementDebt={summary.totalCardStatementDebt}
           netWorth={summary.netWorth}
           totalAssets={summary.totalAssets}
           totalDebts={summary.totalDebts}
           staleRatesLabel={staleRatesLabel}
-          liquidAccounts={liquidAccounts}
           totalCashAssets={summary.totalCashAssets}
           cashFlowBreakdown={{ expectedIncome: summary.cashFlow.spendableIncome, remainingOutflow: summary.cashFlow.remainingOutflow, reserved: safeToSpend.reserved }}
           health={healthCounts}
           onPay={(item) => handleUpcomingPay(item.obligation)}
         />
-      </div>
+      </section>
 
-      <div className="lg:col-span-12"><ActivityTrackingPanel compact /></div>
+      <ActivityTrackingPanel compact />
 
-      {/* ── Detay toggle ──
-          Aşağısı henüz eski dilde. Şerit'e çevrilmemiş paneller (odak aksiyonları,
-          ekstre hatırlatıcısı, mutabakat, geçmiş) buraya indirildi; ilgili ekranlar
-          dönüştükçe bu katman eriyecek. */}
-
-      <div className="dashboard-item min-w-0 lg:col-span-12" style={{ '--di': 3 } as React.CSSProperties}>
+      <section className="min-w-0 rounded-2xl border border-line-strong bg-raised">
         <button
           type="button"
           onClick={toggleDetails}
           aria-expanded={showDetails}
           aria-controls={detailsPanelId}
-          className="group flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-line-strong bg-raised px-4 py-3 text-sm font-bold text-ink-muted transition hover:border-primary/30 hover:bg-primary/5 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background"
+          className="flex min-h-14 w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-bold transition hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background sm:px-6"
         >
-          <span>{showDetails ? 'Ayrıntıları gizle' : 'Hatırlatıcılar ve işlem geçmişi'}</span>
-          <ChevronDown
-            size={16}
-            aria-hidden="true"
-            className={`transition-transform duration-200 ${showDetails ? 'rotate-180' : 'group-hover:translate-y-0.5'}`}
-          />
+          <History size={18} className="shrink-0 text-primary" aria-hidden="true" />
+          <span className="flex-1">{showDetails ? 'Ayrıntıları gizle' : 'Hatırlatıcılar ve işlem geçmişi'}</span>
+          <ChevronDown size={16} aria-hidden="true" className={showDetails ? 'rotate-180 text-ink-muted' : 'text-ink-muted'} />
         </button>
-      </div>
 
-      {/* ── Detay katmanı (toggle ile açılır) ── */}
-
-      <div
-        id={detailsPanelId}
-        className={`dashboard-details-wrapper lg:col-span-12 ${showDetails ? 'dashboard-details-open' : ''}`}
-      >
-        {detailsEverOpened ? (
-        <div className="grid min-w-0 gap-5 lg:grid-cols-12 lg:items-start">
-          <div className="min-w-0 lg:col-span-12"><CreditScoreReminder today={todayStamp} /></div>
-          <DetailSectionDivider label="Kart ödeme döngüsü" />
-
-          <div className="min-w-0 lg:col-span-12">
-            <Link to="/kartlar?section=kartlar&cycle=1" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary">Kart ödeme hazırlığı ve senaryosunu aç →</Link>
-          </div>
-
-          {/* ─ Odak ve hatırlatıcılar ─ */}
-
-          {hasStatementReminders ? (
-            <div className="min-w-0 lg:col-span-12">
-              <StatementReminderPanel cards={data.cards} statements={data.cardStatements} />
+        <div id={detailsPanelId} hidden={!showDetails}>
+          {detailsEverOpened ? (
+            <div className="grid min-w-0 gap-5 border-t border-line p-4 sm:p-6">
+              <CreditScoreReminder today={todayStamp} />
+              <Divider label="Kart ödeme döngüsü" space="none" />
+              <Link to="/kartlar?section=kartlar&cycle=1" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary">Kart ödeme hazırlığı ve senaryosunu aç →</Link>
+              {hasStatementReminders ? <StatementReminderPanel cards={data.cards} statements={data.cardStatements} /> : null}
+              <Divider label="Banka karşılaştırması" space="none" />
+              <ReconciliationPanel cards={data.cards} statements={data.cardStatements.filter(statement => statement.status === 'open')} />
+              <Divider label="Geçmiş işlemler" space="none" />
+              <HistorySection rows={data.transactionHistory} />
             </div>
           ) : null}
-
-          {/* ─ Mutabakat ─ */}
-          <DetailSectionDivider label="Banka karşılaştırması" />
-
-          <div className="min-w-0 lg:col-span-12">
-            <ReconciliationPanel cards={data.cards} statements={data.cardStatements.filter((statement) => statement.status === 'open')} />
-          </div>
-
-          {/* ─ Geçmiş ─ */}
-          <DetailSectionDivider label="Geçmiş işlemler" />
-
-          <div className="min-w-0 lg:col-span-12">
-            <HistorySection rows={data.transactionHistory} />
-          </div>
         </div>
-        ) : null}
-      </div>
+      </section>
       <FinancePaymentDrawer {...drawerProps} />
     </section>
   )
-}
-
-function DetailSectionDivider({ label }: { label: string }) {
-  // Elle yazılmış hâli serit/Divider ile birebir aynı işi yapıyordu.
-  return <Divider label={label} space="none" className="lg:col-span-12" />
 }

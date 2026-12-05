@@ -14,29 +14,25 @@ export function UsagePeriodComparison({ data, days }: { data: UsageInsights; day
   const hasPrevious = data.previous.active_days > 0
   return (
     <Card>
-      <CardHeader><CardTitle><h2>Dönem karşılaştırması</h2></CardTitle></CardHeader>
+      <CardHeader>
+        <CardTitle><h2>Dönem karşılaştırması</h2></CardTitle>
+        <p className="text-sm text-ink-muted">Son {days} gün{hasPrevious ? ` ve ondan önceki ${days} gün` : ''}</p>
+      </CardHeader>
       <CardContent>
-        <table className="w-full table-fixed text-left text-sm">
-          <thead className="text-xs text-ink-muted">
-            <tr className="border-b border-line">
-              <th scope="col" className="py-2 font-semibold">Ölçüm</th>
-              <th scope="col" className="w-14 py-2 text-right font-semibold">Son {days} gün</th>
-              <th scope="col" className="w-14 py-2 text-right font-semibold">Önceki {days} gün</th>
-              <th scope="col" className="w-12 py-2 text-right font-semibold">Fark</th>
-            </tr>
-          </thead>
-          <tbody>
-            {metrics.map(([label, key]) => (
-              <tr key={key} className="border-b border-line last:border-0">
-                <th scope="row" className="break-words py-2.5 pr-1 font-medium">{label}</th>
-                <td className="text-right tabular-nums">{number.format(data.comparison[key])}</td>
-                <td className="text-right tabular-nums text-ink-muted">{hasPrevious ? number.format(data.previous[key]) : '—'}</td>
-                <td className="text-right tabular-nums">{hasPrevious ? change.format(data.comparison[key] - data.previous[key]) : '—'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {!hasPrevious ? <p className="mt-2 text-xs text-ink-muted">Önceki dönemde kullanım kaydı yok.</p> : null}
+        <dl className="grid grid-cols-2 gap-2 min-[640px]:grid-cols-4">
+          {metrics.map(([label, key]) => (
+            <div key={key} className="min-w-0 rounded-xl border border-line bg-page px-3 py-3">
+              <dt className="text-sm font-medium text-ink-muted">{label}</dt>
+              <dd className="mt-1 text-2xl font-semibold tabular-nums text-ink">{number.format(data.comparison[key])}</dd>
+              {hasPrevious ? (
+                <dd className="mt-1 text-xs leading-5 text-ink-muted">
+                  Önceki {number.format(data.previous[key])} <span className="whitespace-nowrap font-semibold text-ink">· Fark {change.format(data.comparison[key] - data.previous[key])}</span>
+                </dd>
+              ) : null}
+            </div>
+          ))}
+        </dl>
+        {!hasPrevious ? <p className="mt-3 text-sm text-ink-muted">Önceki dönemde kullanım kaydı yok.</p> : null}
       </CardContent>
     </Card>
   )
@@ -59,8 +55,8 @@ export function UsageInsightsPanels({ data }: { data: UsageInsights }) {
   const { automation } = data
   const flows = data.flows.toSorted((a, b) => b.opened - a.opened || a.subject.localeCompare(b.subject))
   return (
-    <>
-      <Card>
+    <div className="grid items-start gap-4 xl:grid-cols-2">
+      <Card className="xl:row-span-2">
         <CardHeader><CardTitle><h2>İşlem akışları</h2></CardTitle></CardHeader>
         <CardContent className="space-y-2">
           <p className="text-xs text-ink-muted">Bu dönemde açılan formların gözlemlenen adımları. Tamamlanma, açılan form başına bir kez sayılır.</p>
@@ -137,6 +133,6 @@ export function UsageInsightsPanels({ data }: { data: UsageInsights }) {
           </section>
         </CardContent>
       </Card>
-    </>
+    </div>
   )
 }

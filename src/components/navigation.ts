@@ -29,9 +29,6 @@ export type NavItem = {
   to: string
   label: string
   icon: LucideIcon
-  /** Extra resting pathnames (siblings) that should also light this item up.
-   *  Child routes are covered automatically by NavLink, so only list siblings. */
-  activePaths?: readonly string[]
 }
 
 /**
@@ -46,8 +43,8 @@ export type NavItem = {
 export const primaryNavItems: readonly NavItem[] = [
   { to: '/', label: 'Özet', icon: Home },
   { to: '/kartlar', label: 'Hesaplar', icon: WalletCards },
-  { to: '/odemeler', label: 'Ödemeler', icon: CalendarDays, activePaths: ['/odemeler/hedefler', '/odemeler/liste', '/odemeler/alsam-mi', '/odemeler/baglamlar'] },
-  { to: '/varliklar', label: 'Varlıklar', icon: Wallet, activePaths: ['/varliklar/maas', '/varliklar/altin', '/varliklar/borsa', '/varliklar/araclar'] },
+  { to: '/odemeler', label: 'Ödemeler', icon: CalendarDays },
+  { to: '/varliklar', label: 'Varlıklar', icon: Wallet },
 ]
 
 /** Utility / maintenance destinations that live outside the primary role-based flow. */
@@ -103,7 +100,7 @@ type RouteWidth = 'wide' | 'medium' | 'narrow'
 
 const routeMeta: Record<string, { title: string; subtitle?: string; width: RouteWidth }> = {
   '/odemeler/baglamlar': { title: 'Gider grupları', subtitle: 'Evcil hayvan, etkinlik ve proje giderleri', width: 'wide' },
-  '/': { title: 'Finans özeti', subtitle: 'Genel bakış ve günlük durum', width: 'wide' },
+  '/': { title: 'Finans özeti', subtitle: 'Bu ayki harcamalar, faturalar ve yaklaşan ödemeler', width: 'wide' },
   '/kartlar': { title: 'Hesaplar ve kartlar', subtitle: 'Banka hesapları, kartlar ve işlemler', width: 'wide' },
   '/varliklar': { title: 'Varlıklar', subtitle: 'Nakit, yatırım ve birikimler', width: 'medium' },
   '/varliklar/maas': { title: 'Maaş', subtitle: 'Maaş geçmişi ve değişimi', width: 'medium' },
@@ -116,8 +113,8 @@ const routeMeta: Record<string, { title: string; subtitle?: string; width: Route
   '/odemeler/hedefler': { title: 'Bütçe ve hedefler', subtitle: 'Birikim hedefleri ve bütçe takibi', width: 'medium' },
   '/odemeler/alsam-mi': { title: 'Alsam mı?', subtitle: 'Alışverişin önümüzdeki aylara etkisi', width: 'narrow' },
   '/odemeler/liste': { title: 'Alınacaklar', subtitle: 'Almak istediğin şeyler', width: 'medium' },
-  '/analiz': { title: 'Analiz', subtitle: 'Aylık rapor ve ay kapanış kontrolü', width: 'wide' },
-  '/analiz/detay': { title: 'Ayrıntılı analiz', subtitle: 'Gelir, gider ve zaman içindeki değişim', width: 'wide' },
+  '/analiz': { title: 'Analiz', subtitle: 'Ayın hareketleri, net değer ve ay kapanışı', width: 'wide' },
+  '/analiz/detay': { title: 'Ayrıntılı analiz', subtitle: 'İşlem geçmişi, raporlar ve hesaplayıcılar', width: 'wide' },
   '/analiz/asistan': { title: 'Asistan', subtitle: 'Finansal verilerinle sohbet', width: 'narrow' },
   '/veri-sagligi': { title: 'Veri kontrolü', subtitle: 'Tutarlılık denetimi ve bulgular', width: 'wide' },
   '/veri-sagligi/islemler': { title: 'Bakım', subtitle: 'Veri yedekleme ve bakım', width: 'medium' },
@@ -138,13 +135,13 @@ const WIDTH_CLASS: Record<RouteWidth, string> = {
 }
 
 export function routeTitle(pathname: string): string {
-  return routeMeta[pathname]?.title ?? 'Denge'
+  return routeMeta[knownPagePath(pathname) ?? '']?.title ?? 'Denge'
 }
 
 export function routeSubtitle(pathname: string): string | undefined {
-  return routeMeta[pathname]?.subtitle
+  return routeMeta[knownPagePath(pathname) ?? '']?.subtitle
 }
 
 export function contentWidthClass(pathname: string): string {
-  return WIDTH_CLASS[routeMeta[pathname]?.width ?? 'narrow']
+  return WIDTH_CLASS[routeMeta[knownPagePath(pathname) ?? '']?.width ?? 'narrow']
 }

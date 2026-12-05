@@ -1,5 +1,16 @@
 # Data Health Architecture Note
 
+## Güncel görünüm · Aralık 2026
+
+Açık bulgu sayısı yükleme ve okuma hatasından ayrı gösterilir. İnceleme
+ve düzeltme bekleyen kayıtlar tanı ayrıntılarından önce listelenir.
+Kullanıcının daha önce inceleyip gizlediği kayıtlar ilgili filtreden açılır.
+Bankayla karşılaştırma ve tanı sayıları kendi bağlamıyla gösterilir.
+Bakım JSON yedek alma, JSON ile geri yükleme ve CSV dışa aktarma için
+ayrı eylemler gösterir. Sıfırlama kendi alanında doğrulanır. Kullanım
+dönem karşılaştırması ve ayrıntılı sayaçları ayrı ekranda açar.
+[Arayüz mimarisi](UI_ARCHITECTURE.md)
+
 28 Kasım: işlem bazındaki kalıcı inceleme kuyruğu ve haftalık kontrol
 Hesaplar'da `?tracking=1` ile açılır. **Çözüldü** yalnız takip durumudur;
 veri sağlığı onarımının veya banka karşılaştırmasının yerine geçmez.
@@ -20,8 +31,6 @@ doğrulaması”; a clean integrity result must not imply that every bank accoun
 was recently verified. `LiveReconciliationPanel` is canonical on this route;
 other screens may show status and deep-link here, but must not duplicate its
 manual amount-entry form.
-
-Last reviewed: 2026-10-26
 
 Bakım istemci teşhisi eki: `ClientErrorsPanel` finansal bulgulardan ayrı kalır;
 JS/React/Promise/kaynak/CSP/ağ olaylarının mevcut hata izi, tarayıcı ve yeni

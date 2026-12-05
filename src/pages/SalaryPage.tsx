@@ -1,6 +1,6 @@
 import { CrudPage, type FormField } from '../components/CrudPage'
 import { useBalancePrivacy } from '../hooks/useBalancePrivacy'
-import { Delta, HeroNumber, SectionEyebrow, TrendBars } from '../components/serit'
+import { Delta, HeroNumber, TrendBars } from '../components/serit'
 import type { SalaryHistory } from '../types/database'
 import { formatDate } from '../utils/date'
 import { parseNativeNumber } from '../utils/formatCurrency'
@@ -19,28 +19,27 @@ function SalaryOverview({ rows }: { rows: SalaryHistory[] }) {
 
   const { current, previous, difference, percentage } = getSalaryTrend(rows)
   if (!current) return null
-  // Trend serisi: en eski → en yeni, son çubuk jade olsun diye kronolojik.
+  // Grafik son altı kaydı kronolojik gösterir.
   const trend = [...rows]
     .sort((a, b) => a.effective_date.localeCompare(b.effective_date))
     .slice(-6)
     .map((row) => row.amount)
 
-  // Şerit: kahraman = güncel maaş, altında son değişim (Delta) ve 6 aylık trend.
   return (
-    <section>
-      <HeroNumber label="Güncel maaş" value={current.amount} description={formatDate(current.effective_date)} />
+    <section aria-label="Güncel maaş" className="rounded-2xl border border-line bg-raised p-4 sm:p-6">
+      <HeroNumber label="Güncel maaş" value={current.amount} description={`${formatDate(current.effective_date)} tarihinden itibaren`} />
 
       {previous ? (
         <Delta value={difference} percent={percentage} suffix="önceki kayda göre" />
       ) : (
         <p className="mt-2.5 text-[13px] text-ink-muted">
-          İlk maaş kaydı — sonraki kayıtlarda artış trendi burada görünecek.
+          İlk maaş kaydı. Bir sonraki kayıttan sonra değişimi görebilirsin.
         </p>
       )}
 
       {trend.length >= 2 ? (
-        <details className="mt-5"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary">Maaş değişim grafiği</summary>
-          <SectionEyebrow className="mb-2">Maaş trendi · son {trend.length} kayıt</SectionEyebrow>
+        <details className="mt-4 border-t border-line">
+          <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary">Maaş değişim grafiği</summary>
           <TrendBars values={trend} label={`Son ${trend.length} maaş kaydının trendi`} />
         </details>
       ) : null}
@@ -57,12 +56,11 @@ export function SalaryPage() {
       afterSave={() => invalidateSnapshot()}
       afterDelete={() => invalidateSnapshot()}
       pageTitle="Maaş geçmişi"
-      pageLabel="Gelir merkezi"
-      pageDescription="Maaş değişimlerini izle; nakit akışı tahminleri güncel maaşını kullansın."
+      pageDescription="Nakit akışı tahminleri güncel maaşı kullanır."
       addLabel="Maaş ekle"
       fields={salaryFields}
       emptyTitle="Henüz maaş kaydı yok"
-      emptyDescription="Maaşını varlık hesaplarına katmadan tarihsel artışını buradan takip edebilirsin."
+      emptyDescription="İlk net maaş kaydını ve geçerlilik tarihini ekle."
       orderBy="effective_date"
       orderAscending={false}
       renderBeforeList={({ loading, rows }) => (!loading ? <SalaryOverview rows={rows as SalaryHistory[]} /> : null)}

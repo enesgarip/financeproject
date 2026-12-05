@@ -19,10 +19,11 @@ import { Suspense, useState, useCallback } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
 import { useUsageView } from '../app/usageStatistics'
 import { usageSourceFrom } from '../utils/usageStatistics'
-import { ArrowLeft, CalendarClock, FileText, ScanSearch, ShieldCheck, List, Clock, ChevronRight } from 'lucide-react'
+import { ArrowLeft, CalendarClock, FileText, ScanSearch, ShieldCheck, List, Clock, ChevronRight, X } from 'lucide-react'
 import { CrudPage } from '../components/CrudPage'
 import { CardsPaymentCycle } from '../components/dashboard/CardPaymentCyclePanel'
 import { DeferredDetails } from '../components/ui/deferred-details'
+import { Button } from '../components/ui/button'
 import { CategoryCleanupPanel } from '../components/finance/CategoryCleanupPanel'
 import { FinancePaymentDrawer } from '../components/finance/FinancePaymentDrawer'
 import { CardInstallmentCalendarPanel } from '../components/finance/CardInstallmentCalendarPanel'
@@ -90,6 +91,14 @@ const cardUsageTabs = {
   ekstreler: 'card-statements',
   provizyon: 'card-pending',
   kategoriler: 'card-categories',
+} as const
+
+const cardPanelTitles = {
+  donem: 'Dönem içi harcamalar',
+  taksitler: 'Gelecek taksitlerin dökümü',
+  ekstreler: 'Ekstre dökümü',
+  provizyon: 'Bekleyen provizyonlar',
+  kategoriler: 'Harcama kategorileri',
 } as const
 
 export function CardsPage() {
@@ -261,8 +270,18 @@ export function CardsPage() {
       setExpensesVersion((version) => version + 1)
     }
     return (
-      <section id="kart-bilgi-dokumu" className={`flex scroll-mt-[calc(env(safe-area-inset-top)+6rem)] flex-col gap-3 ${panel === 'manuel' ? '' : 'border-t border-line pt-4'}`} aria-label={panel === 'manuel' ? 'Harcama girişi' : 'Seçilen bilgi dökümü'}>
-        <div className="flex"><button type="button" onClick={() => openPanel(null)} aria-label={panel === 'manuel' ? 'Kapat' : undefined} className="interaction-press flex min-h-11 items-center gap-2 text-sm font-semibold text-primary">{panel === 'manuel' ? <><ArrowLeft size={18} strokeWidth={1.8} aria-hidden="true" />Hesaplara dön</> : 'Dökümü kapat'}</button></div>
+      <section id="kart-bilgi-dokumu" className={`flex scroll-mt-[calc(env(safe-area-inset-top)+6rem)] flex-col gap-4 ${panel === 'manuel' ? '' : 'rounded-2xl border border-line-strong bg-raised p-4 sm:p-5'}`} aria-label={panel === 'manuel' ? 'Harcama girişi' : 'Seçilen bilgi dökümü'}>
+        {panel === 'manuel' ? (
+          <Button type="button" variant="ghost" className="self-start px-0 text-primary" onClick={() => openPanel(null)} aria-label="Kapat">
+            <ArrowLeft aria-hidden="true" />
+            {selectedCardId ? 'Karta dön' : 'Hesaplara dön'}
+          </Button>
+        ) : (
+          <div className="flex items-center justify-between gap-3 border-b border-line pb-2">
+            <h2 className="font-display text-base font-bold text-ink">{cardPanelTitles[panel]}</h2>
+            <Button type="button" variant="ghost" size="icon" onClick={() => openPanel(null)} aria-label="Dökümü kapat"><X aria-hidden="true" /></Button>
+          </div>
+        )}
         {panel === 'donem' ? <><PeriodSpendingBreakdown cards={scopedCards} /><CategoryCleanupPanel key={selectedCardId ?? 'all'} collapsible cardId={selectedCardId ?? undefined} refreshKey={expensesVersion} onChanged={() => { void invalidateSnapshot(); setExpensesVersion((version) => version + 1) }} /><RecentCardExpensesPanel key={selectedCardId ?? 'all'} cardId={selectedCardId ?? undefined} cards={cardRows} reload={refresh} setError={setError} refreshKey={expensesVersion} /></> : null}
         {panel === 'kategoriler' ? <CategoryCleanupPanel key={selectedCardId ?? 'all'} cardId={selectedCardId ?? undefined} onChanged={() => { void invalidateSnapshot(); setExpensesVersion((version) => version + 1) }} /> : null}
         {panel === 'manuel' ? <QuickExpensePanel key={`${taskParams.get('car') ?? ''}:${taskParams.get('context') ?? ''}`} usageSource={usageSourceFrom(navigationState, selectedCardId ? 'accounts' : 'direct')} initialTags={{ carId: taskParams.get('car') ?? undefined, contextId: taskParams.get('context') ?? undefined }} rows={cardRows} reload={refresh} setError={setError} focus={selectedCardId ? { cardId: selectedCardId, mode: 'cash', nonce: 0 } : null} formatAmount={formatAmount} onSaved={() => setExpensesVersion((version) => version + 1)} /> : null}
@@ -327,12 +346,21 @@ export function CardsPage() {
             hesaplar: cardRows.filter((row) => row.card_type === 'banka_karti').length,
           }
           return (
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-4">
               {postImportBanner ? <div className="flex flex-wrap items-center gap-3 border-b border-line py-3 text-xs text-info"><ShieldCheck size={18} /><p className="flex-1">İçe aktarma tamamlandı.</p><Link to="/veri-sagligi" className="min-h-11 py-3 font-semibold" onClick={() => setPostImportBanner(false)}>Veri tutarlılığını kontrol et</Link><button type="button" className="min-h-11 px-2" onClick={() => setPostImportBanner(false)}>Kapat</button></div> : null}
+              {!selectedCardId && !selectingTransfer ? <CardSectionNav section={section} onSelect={handleSectionChange} counts={counts} /> : null}
               {!loading && !selectingTransfer && panel !== 'manuel' ? <ForeignCardSmsPanel cards={cardRows} onCompleted={async () => { await refreshCardsAndProvisions(reload); setExpensesVersion(version => version + 1) }} /> : null}
-              {selectedCardId ? <div className="flex items-center gap-3 border-b border-line pb-3"><button type="button" onClick={backToList} className="flex min-h-11 items-center gap-1 text-sm font-semibold text-primary"><ArrowLeft size={17} /> Listeye dön</button><h2 className="ml-auto text-sm font-semibold text-ink">{selected?.card_type === 'banka_karti' ? 'Hesap ayrıntıları' : 'Kart ayrıntıları'}</h2></div> : <CardSectionNav section={section} onSelect={handleSectionChange} counts={counts} />}
+              {selectedCardId ? <Button type="button" variant="ghost" onClick={backToList} className="self-start px-0 text-primary"><ArrowLeft aria-hidden="true" /> Listeye dön</Button> : null}
               {!loading && selectedCardId && !selected ? <p role="alert" className="py-5 text-sm text-ink-muted">Bu kayıt bulunamadı. Silinmiş olabilir; listeye dönerek başka bir kayıt seçebilirsin.</p> : null}
-              {selectingTransfer ? <div className="border-b border-line py-3"><h2 className="text-base font-semibold">Transfer için kaynak hesap seç</h2><p className="mt-1 text-sm text-ink-muted">Paranın çıkacağı hesabı seç; tutarı ve hedef hesabı sonraki adımda belirle.</p><button type="button" className="min-h-11 text-sm text-primary" onClick={() => { const next = new URLSearchParams(taskParams); next.delete('task'); setTaskParams(next, { replace: true }) }}>Vazgeç</button></div> : null}
+              {selectingTransfer ? (
+                <div className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-line-strong bg-raised p-4 sm:p-5">
+                  <div className="min-w-0">
+                    <h2 className="font-display text-lg font-bold">Transfer için kaynak hesap seç</h2>
+                    <p className="mt-1 text-sm text-ink-muted">Paranın çıkacağı hesabı seç. Tutarı ve hedef hesabı sonraki adımda belirle.</p>
+                  </div>
+                  <Button type="button" variant="outline" onClick={() => { const next = new URLSearchParams(taskParams); next.delete('task'); setTaskParams(next, { replace: true }) }}>Vazgeç</Button>
+                </div>
+              ) : null}
               {!loading && !selectedCardId && !selectingTransfer ? <>
                 <CardsSummary rows={cardRows} installments={installments} statements={statements} statementPayments={statementPayments} installmentsLoading={installmentsLoading} installmentsError={installmentsError} statementsLoading={statementsLoading} statementError={statementError} section={section === 'hesaplar' ? 'hesaplar' : 'kartlar'} panel={panel} onOpenPanel={openPanel} />
                 {section === 'kartlar' ? renderPanels(cardRows, reload, setError) : null}

@@ -1,6 +1,25 @@
 # Dashboard Architecture Note
 
-3 Aralık — aylık harcama odağı: Kullanıcının açık tercihi aylık harcama,
+## Güncel görünüm · Aralık 2026
+
+Kapsam ve inceleme bildirimleri aylık harcama ve faturaların önünde
+görünür. İçerik 800 px genişliğe ulaştığında harcama ve fatura yan yana,
+dar görünümde üst üste gelir. **Aylık harcamalarım** en büyük tutarı,
+kategori dağılımını ve klavyeyle açılan hareket ayrıntılarını taşır. Dar
+görünümde ilk bloktan aylık faturalara geçilir. Gizlilik dağılım şeridini,
+oranları ve tutarları kapsar.
+
+Fatura ve aboneliklerin dönemi cari aydır. Bekleyen tutar ile kaydedilmiş
+ödeme ve banka eşleşmesi ayrı gösterilir. Alt bölümde **Ay sonuna kalan**,
+nakit ve 30 günlük vadeler yer alır. Genişlik değişse de vade penceresi
+aynı kalır. Harcanabilir tutarın hesabı, tam takvim ve ödeme kaydı kendi
+bağlantısından açılır. Hatırlatıcılar ve geçmiş önce kapalıdır, ilk açılıştan
+sonra sekme içindeki durumu korunur.
+[Ortak ekran düzeni](UI_ARCHITECTURE.md)
+
+## 3 Aralık aylık harcama odağı
+
+Kullanıcının açık tercihi aylık harcama,
 kategori dağılımı ve fatura takibidir. Kapsam/risk uyarılarından sonra
 `MonthlySpendingPanel` ve `MonthlyBillsPanel` gelir. Eski nakit/harcanabilir
 gövde ayrı, ikincil yüzeydedir; `HeroNumber` kompakt ölçekte kullanılır.
@@ -92,8 +111,6 @@ bağlanır. Kart ödeme döngüsü Kartlar'daki `cycle=1` açılır bölümüne 
 Özet ayrıntılarında yalnız bağlantı kalır. Hesap, snapshot ve `safeToSpend`
 formülleri değişmez. `CardPaymentCyclePanel` aynı veriyi yeni bağlamda okur.
 
-
-Last reviewed: 2026-10-16
 
 Kalıcı Layout günlük fotoğrafı `app/useDailyNetWorthSnapshot.ts` ile başlatır.
 Geçişler 4 sn beklemeyi başa döndürmez; yeni yerel gün/başarısız kayıt sonraki

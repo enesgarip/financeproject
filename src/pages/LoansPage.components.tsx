@@ -5,8 +5,7 @@ import { HeroNumber, SERIT_TEXT, useSeritAmount } from '../components/serit'
 import { nextPendingInstallment } from './LoansPage.helpers'
 
 /**
- * Krediler ekranının kahraman rakamı — Şerit (`4b`): **kalan anapara**, altında
- * aylık toplam taksit ve sıradaki vade. Kart yok; blok sayfa zemininde durur.
+ * Açık kredi taksitlerinin toplamı, aylık tutar ve sıradaki vade.
  */
 export function LoanOverview({ loans, installments }: { loans: Loan[]; installments: LoanInstallment[] }) {
   const format = useSeritAmount()
@@ -36,9 +35,9 @@ export function LoanOverview({ loans, installments }: { loans: Loan[]; installme
     .sort((a, b) => a.item.due_date.localeCompare(b.item.due_date))[0]
 
   return (
-    <section>
+    <section className="rounded-2xl border border-line bg-raised p-4 sm:p-5">
       <HeroNumber
-        label="Kalan kredi anaparası"
+        label="Kalan kredi borcu"
         value={totalRemaining}
         description={
           <>
@@ -51,11 +50,13 @@ export function LoanOverview({ loans, installments }: { loans: Loan[]; installme
       />
 
       {nextPayment ? (
-        <p className="mt-4 border-t border-line pt-3 text-[12.5px] text-ink-muted">
-          Sıradaki taksit <span className="font-semibold text-ink">{nextPayment.loan.loan_name}</span> ·{' '}
-          {formatDate(nextPayment.item.due_date)} ·{' '}
-          <span className="serit-num font-semibold text-ink">{format(nextPayment.item.amount).amount} ₺</span>
-        </p>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-secondary/65 px-3 py-2.5 text-sm">
+          <div>
+            <p className="text-xs text-ink-muted">Sıradaki taksit · {formatDate(nextPayment.item.due_date)}</p>
+            <p className="break-words font-semibold text-ink">{nextPayment.loan.loan_name}</p>
+          </div>
+          <span className="serit-num break-words font-semibold text-ink">{format(nextPayment.item.amount).amount} ₺</span>
+        </div>
       ) : null}
     </section>
   )

@@ -1,15 +1,12 @@
 # Özellik arama ve keşif
 
-3 Aralık: Günlük dört hedefin dışındaki Kişiler/Krediler/Analiz/Kontrol
-mobilde Diğer panelinde, masaüstünde aynı adlı gruptadır. Keşif yolları bu
-grubu belirtir; URL, kimlik, arama eş anlamlıları ve favoriler korunur.
-Harcama/transfer/plan ekleme başlıktaki İşlem menüsünden de erişilebilir.
-
-2 Aralık: Başlıktaki ayrı tam genişlikli satır yerine 44px arama düğmesi
-vardır; geniş ekranda Ara yazar, erişilebilir adı Ara ve keşfet'tir. Aynı
-lazy panel, dizin, favori, Escape ve odak davranışı sürer. Ödemeler ana menü
-adıdır; bütçe/karar/alınacaklar ve Asistan için Diğer araçlar yolu dizinde
-günceldir. Özellik kimlikleri ve favori anahtarları değişmedi.
+Başlıkta **Ara ve keşfet** düğmesi vardır. Metinli görünümde **Ara**,
+erişilebilir adı **Ara ve keşfet** olarak kullanılır. Panel, özellik
+dizini ve favoriler açılışta yüklenir. Kişiler, Krediler, Analiz ve
+Kontrol masaüstünde **Yönetim**, mobilde **Diğer** grubundadır. Arama
+sonuçları her iki genişlikte de hedef ekranın adını doğrudan gösterir. Kayıt
+görevlerine başlıktaki **İşlem** menüsü de götürür.
+[Ortak gezinme](UI_ARCHITECTURE.md#konum-ve-gezinme)
 
 12 Kasım. Başlık ve arama alanı panelde sabit kalır. Favoriler, sonuç sayısı
 ve özellik listesi tek iç alanda kayar. Kaydırma çubuğu tema metin rengine
@@ -30,7 +27,7 @@ akışını içerir. Eski Analiz hash'i özet/yönetim bağlantısına ulaşır.
 varlığını sonradan fark ettiğini belirtti. Kabul edilen kapsam: her sayfadan
 **Ara ve keşfet**, açıklamalı rehber ve kullanıcıya özel favori kısayollar.
 
-- Kabuk başlığında mobil/masaüstü metinli düğme vardır. İlk açılışta
+- Kabuk başlığındaki arama düğmesi mobilde ikonla gösterilir. İlk açılışta
   `FeatureExplorer.tsx` ve dizin yüklenir; kapalı keşif finans sorgusu yapmaz.
 - `utils/featureDiscovery.ts` özellik adı, kısa amaç açıklaması, mevcut menü
   yolu, bağlantı ve eş anlamlı arama kelimelerini tutar. Arama boşken tüm

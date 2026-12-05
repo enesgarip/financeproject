@@ -1,5 +1,16 @@
 # Planning Model Review
 
+## Güncel görünüm · Aralık 2026
+
+Ödemeler'de Vadeler ve Kayıtlı planlar görüntüsü URL'den açılabilir. Vadeler
+planlı ödeme formuna götürür. Yaklaşanlar ve Takvim aynı yükümlülükleri
+gösterir, Ay seçimi plan yönetimine geçip dönüldüğünde korunur. Abonelik
+adayları kayıtlı planların sonundadır. Bütçe ve hedeflerde bütçe, birikim
+hedefleri ve ayrılan para bölüm bağlantılarıyla açılır. Alsam mı? peşin veya
+taksit seçiminin etkisini aylık bakiye karşılaştırması olarak gösterir.
+Aşağıdaki projeksiyon sözleşmesi bu görünümlerin ortak hesabıdır.
+[Arayüz mimarisi](UI_ARCHITECTURE.md)
+
 Last reviewed: 2026-10-16
 
 16 October: monthly credit-card `bank_auto` plans have `action=null` in

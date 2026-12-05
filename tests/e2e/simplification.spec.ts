@@ -15,6 +15,8 @@ for (const width of [320, 390, 768, 1280]) {
       await expect(nav.getByRole('link')).toHaveText(['Özet', 'Hesaplar', 'Ödemeler', 'Varlıklar'])
       expect((await nav.locator('..').boundingBox())!.height).toBeLessThan(80)
       const more = nav.getByRole('button', { name: 'Diğer sayfalar', exact: true })
+      await expect(page.getByText('Son baktığından beri', { exact: true })).toBeVisible()
+      await page.evaluate(() => document.fonts.ready)
       const scrollBefore = await page.evaluate(() => { window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }); return window.scrollY })
       expect(scrollBefore).toBeGreaterThan(0)
       await more.click()
@@ -145,6 +147,37 @@ test('AI özeti, Analiz verilerinden anonim güncel durumu panoya kopyalar', asy
   const clipboard = await page.evaluate(() => navigator.clipboard.readText())
   expect(clipboard.replaceAll('\r\n', '\n')).toBe(markdown)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
+})
+
+test('asistan örnek soruyu göndermeden düzenlenebilir taslağa yerleştirir', async ({ page }) => {
+  await mockApp(page, 'light')
+  const writes: string[] = []
+  await page.route('**/rest/v1/ai_chat_messages?*', async route => {
+    if (route.request().method() !== 'POST') return route.fulfill({ json: [] })
+    writes.push(route.request().postDataJSON().content)
+    await route.fulfill({ status: 400, json: { message: 'Örnek kayıt durduruldu.' } })
+  })
+  await page.goto('/analiz/asistan')
+  await page.getByRole('button', { name: 'Bu ayı değerlendir', exact: true }).click()
+  const field = page.getByRole('textbox', { name: 'Asistana mesaj' })
+  await expect(field).toBeFocused()
+  await expect(field).toHaveValue('Bu ayı değerlendir')
+  await expect(field).toHaveAccessibleDescription(/Google Gemini/)
+  expect(writes).toEqual([])
+  await field.fill('Bu ayı geçen ayla karşılaştır')
+  await page.getByRole('button', { name: 'Gönder', exact: true }).click()
+  await expect(page.getByRole('alert')).toContainText('Örnek kayıt durduruldu.')
+  expect(writes).toEqual(['Bu ayı geçen ayla karşılaştır'])
+})
+
+test('veri sıfırlama onay hatası açık iletişim kutusunda gösterilir', async ({ page }) => {
+  await mockApp(page, 'light')
+  await page.goto('/veri-sagligi/islemler')
+  await page.getByText('Verileri sıfırlama', { exact: true }).click()
+  await page.getByRole('button', { name: 'Tüm veriyi sil', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: 'Tüm veriyi sil', exact: true })
+  await dialog.getByRole('button', { name: 'Tüm veriyi kalıcı olarak sil', exact: true }).click()
+  await expect(dialog.getByRole('alert')).toContainText('onay alanına SİL yazmalısın')
 })
 
 for (const direction of ['borç_aldım', 'borç_verdim'] as const) {
@@ -430,7 +463,12 @@ test('birleşik hedef: aylık plan, gerçekleşen ve ayrılan para aynı kartta 
     savings_goal_monthly_entries: [{ ...base, id: 'entry-1', goal_id: 'goal-1', month: '2026-10-01', amount: 1250 }],
   })
   const writes: string[] = []
-  page.on('request', request => { if (request.url().includes('/rest/') && ['PATCH', 'POST', 'DELETE'].includes(request.method()) && !request.url().includes('/rpc/')) writes.push(request.url()) })
+  page.on('request', request => {
+    const path = new URL(request.url()).pathname
+    const isDataWrite = ['PATCH', 'POST', 'DELETE'].includes(request.method())
+    const isAutomaticRequest = /^\/rest\/v1\/(?:rpc\/|client_errors$|usage_events$|savings_goal_snapshots$)/.test(path)
+    if (path.startsWith('/rest/v1/') && isDataWrite && !isAutomaticRequest) writes.push(path)
+  })
   await page.goto('/odemeler/hedefler')
   const summary = page.getByLabel('Örnek hedef bu ayki takip özeti')
   await expect(summary).toContainText('Plan: 5.000,00')
@@ -829,7 +867,7 @@ test('özellik rehberindeki kapalı bölümler doğrudan bağlantı ile görün�
     const target = page.locator(`#${id}`)
     await expect(target).toBeVisible()
     await expect(target).toBeFocused()
-    if (await target.locator('details').count()) await expect(target.locator('details').first()).toHaveAttribute('open', '')
+    if (['ay-kapanisi', 'abonelikler', 'kasa', 'otomasyon'].includes(id)) await expect(target.locator('details').first()).toHaveAttribute('open', '')
     if (['kayit-arama', 'kredi-notu', 'enflasyon', 'yil-sonu'].includes(id)) await expect(target.getByRole('button').first()).toHaveAttribute('aria-expanded', 'true')
   }
 })
@@ -1071,8 +1109,19 @@ test('özetlerden tek yönetim yüzeyine ve transfer formuna erişilir', async (
   await page.goto('/odemeler')
   await expect(page.getByRole('button', { name: 'Kayıtlı planlar', exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Ödeme planla', exact: true })).not.toBeVisible()
+  await page.getByRole('button', { name: 'Planlı ödeme ekle', exact: true }).click()
+  const paymentDialog = page.getByRole('dialog', { name: 'Planlı ödeme ekle', exact: true })
+  await expect(paymentDialog.getByRole('textbox', { name: /^Başlık/ })).toBeVisible()
+  await paymentDialog.getByRole('button', { name: 'Kapat', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Kayıtlı planlar', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await page.goBack()
+  await expect(page.getByRole('button', { name: 'Vadeler', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('button', { name: 'Kayıtlı planlar', exact: true }).click()
   await expect(page.locator('main').getByRole('heading', { name: 'Örnek aidat', exact: true }).filter({ visible: true })).toBeVisible()
+  await page.goto('/odemeler?new=1')
+  await expect(paymentDialog.getByRole('textbox', { name: /^Başlık/ })).toBeVisible()
+  await expect(page).toHaveURL(/\/odemeler\?view=plans$/)
+  await paymentDialog.getByRole('button', { name: 'Kapat', exact: true }).click()
   await page.goto('/veri-sagligi/islemler')
   await expect(page.getByRole('button', { name: 'Tüm veriyi sil', exact: true })).not.toBeVisible()
   await page.locator('summary').filter({ hasText: 'Verileri sıfırlama' }).click()

@@ -13,6 +13,7 @@ katmana geç. Tarihli kayıtlar bir kararın geçmişini araştırırken kullan�
 
 | İş | Kural / kapsam | Kod ve ilk test |
 | --- | --- | --- |
+| Uçtan uca ekran, kabuk ve repo görselleri | [4 Aralık tasarım incelemesi](UX_REDESIGN_2026-12-04.md), [UI mimarisi](UI_ARCHITECTURE.md), [demo galerisi](screenshots/README.md) | `src/App.tsx`, `src/index.css`, `src/components/Layout.tsx`, `src/components/navigation.ts`, `tests/e2e/layout-viewport.spec.ts`, `scripts/capture-screenshots.mjs` |
 | Hesap/kart yüzeyleri ve kaynağa özel aylık harcama bağlantısı | [Kart mimarisi](CARDS_ARCHITECTURE.md), [UI mimarisi](UI_ARCHITECTURE.md) | `src/pages/CardsPage.summary.tsx`, `src/pages/CardsPage.sections.tsx`, `src/pages/CardsPage.list.tsx`, `src/pages/AnalysisPage.categories.tsx`, `src/pages/AnalysisPage.categories.test.tsx`, `tests/e2e/accounts-design.spec.ts`, `tests/e2e/accounts-flow.spec.ts` |
 | Aylık harcama, kategori ayrıntısı ve Özet'te fatura takibi | [Özet mimarisi](DASHBOARD_ARCHITECTURE.md), [kategori sözleşmesi](FINANCE_RULES.md#kategori-harcaması-dönemleri) | `src/components/dashboard/MonthlySpendingPanel.tsx`, `src/components/dashboard/MonthlyBillsPanel.tsx`, `src/utils/dashboardBills.ts`, `src/utils/dashboardBills.test.ts`, `src/pages/AnalysisPage.categories.tsx`, `tests/e2e/monthly-overview.spec.ts` |
 | Günlük gezinme, ekran yoğunluğu ve kullanım odaklı sadeleştirme | [2–3 Aralık UX incelemesi](UX_USAGE_REVIEW_2026-12-02.md), [UI mimarisi](UI_ARCHITECTURE.md) | `src/components/navigation.ts`, `src/components/BottomNav.tsx`, `src/components/Layout.tsx`, `src/components/HubNav.tsx`, `src/pages/CardsPage.hooks.ts`, `src/pages/CardsPage.summary.tsx`, `tests/e2e/simplification.spec.ts`, `tests/e2e/accounts-flow.spec.ts` |
@@ -542,7 +543,7 @@ Ekstresini tam ödeyip günlük harcamalarını kartla yapan kullanıcı için �
 | `CLAUDE.md` | A new AI agent needs persistent repo rules before acting | Stack summary, layer boundaries, money-model warnings, deployment gotchas |
 | `docs/CODEX_GUIDE.md` | A Codex session needs working rules and finish checklist | How to work in this repo with low regression risk |
 | `docs/PROJECT_CONTEXT.md` | You need the product map or route/table overview | Product purpose, app structure, important domains, route model |
-| `docs/UI_ARCHITECTURE.md` | You are changing shared visual language, route shells, navigation, page hierarchy, or UI primitives | Şerit görsel sözleşmesi (kartsız dil, kabuk, token'lar), shared templates, route patterns, responsive/a11y contract |
+| `docs/UI_ARCHITECTURE.md` | You are changing shared visual language, route shells, navigation, page hierarchy, or UI primitives | Ortak görsel sistem, kabuk ve rota düzeni, form, grafik ve erişilebilirlik sözleşmesi |
 | `docs/DASHBOARD_ARCHITECTURE.md` | You are changing `/` dashboard orchestration, dashboard-specific derived math, or dashboard UX/a11y behavior | Dashboard data flow, utility ownership, obligation input, panel boundaries, UX/a11y contract |
 | `docs/CARDS_ARCHITECTURE.md` | You are changing `/kartlar` orchestration, card/account panels, or card page module boundaries | Cards page data flow, module map, side-effect boundaries, payment flow |
 | `docs/DATA_HEALTH_ARCHITECTURE.md` | You are changing `/veri-sagligi`, data-health checks, safe fixes, undo, backup, or reset flows | Data-health lifecycle, issue/fix ownership, write safety, invariant sources |
@@ -591,7 +592,7 @@ Kredi kartları bölümündeki ortak limit dökümü `CardsPage.summary.tsx` iç
 | App hooks | `src/app/*` | TanStack Query cache and use-case hooks. |
 | Pages | `src/pages/*` | Route-level orchestration and UI state. Avoid burying new domain math here. |
 | Components | `src/components/*` | Reusable UI, finance panels, charts (saf SVG: BarChart, LineChart + chartUtils; parça-bütün için `CompositionBar`), selectors, modals. |
-| Grafik kategori rengi | `src/components/charts/vizPalette.ts`, `--viz-*` in `src/index.css` | Doğrulanmış kategorik palet: sabit slot sırası, varlığa bağlı atama, döngü yok. Kuralları `docs/UI_ARCHITECTURE.md` § Grafik Rengi. |
+| Grafik kategori rengi | `src/components/charts/vizPalette.ts`, `--viz-*` in `src/index.css` | Doğrulanmış kategorik palet: sabit slot sırası, varlığa bağlı atama, döngü yok. Kuralları `docs/UI_ARCHITECTURE.md` § Grafikler ve erişilebilirlik. |
 | Database | `supabase/migrations/*` | Schema, RLS, triggers, RPCs. Treat migrations as forward-only after production. |
 | Edge functions | `supabase/functions/*` | External parsing/quote/push services. Use `_shared/edge.ts` conventions. |
 
@@ -775,7 +776,7 @@ invalidate et (örnek: AnalysisPage abonelik→plan, PlanningPage maaş şeridi)
 | İş / konu | Önce bak (domain/util) | Veri katmanı | UI |
 |---|---|---|---|
 | **Bağlı harcama / bakım tamamlama / gelen para sınıflandırma** | `docs/LINKED_FINANCE_WORKFLOWS.md`, `utils/carServicePlan.ts`, `utils/carServiceAttempt.ts` | `data/repositories/linkedWorkflowsRepo.ts`, `data/repositories/cardsRepo.ts` | `components/finance/AccountIncomePanel.tsx`, `components/finance/CarServiceModal.tsx`, `pages/CardsPage.expense.tsx`, `pages/CarsPage.tsx`, `pages/ExpenseContextsPage.tsx` |
-| **Ortak UI/UX tasarım sistemi, sayfa şablonu ve performans** | `docs/UI_ARCHITECTURE.md`, `index.css`, `lib/lazyWithReload.ts` (orta genişlikte 144px etiketli rail; ikon-only navigasyon yok) | — | `components/Layout.tsx`, `components/BottomNav.tsx`, `components/HubNav.tsx`, `components/navigation.ts`, `components/CrudPage.tsx`, `components/ui/*`, `components/finance/FinanceUI.tsx`, `pages/LoginPage.tsx` |
+| **Ortak UI/UX tasarım sistemi, sayfa şablonu ve performans** | `docs/UI_ARCHITECTURE.md`, `index.css`, `lib/lazyWithReload.ts` (etiketli masaüstü menüsü ve mobil alt gezinme) | — | `components/Layout.tsx`, `components/BottomNav.tsx`, `components/HubNav.tsx`, `components/navigation.ts`, `components/CrudPage.tsx`, `components/ui/*`, `components/finance/FinanceUI.tsx`, `pages/LoginPage.tsx` |
 | **Telefonla aynı tema / elle tema seçimi** | `hooks/useTheme.ts` (+ `hooks/useTheme.test.tsx`; `denge:theme-preference`, canlı media-query + uygulamaya dönüş + sekmeler arası tercih eşitleme) | — | `components/Layout.tsx` (yalnız ikon; Sistem → Açık → Koyu → Sistem); tarayıcı/PWA tema rengi ve yerel form renk şeması aynı seçimi izler |
 | **Para hesabı/yuvarlama** | `utils/money.ts` (+ `money.test.ts`, `money.property.test.ts`) | — | — |
 | **Arama / metin normalizasyonu** | `utils/searchText.ts`, `utils/categories.ts`, `utils/bankBranding.ts` | — | `components/CrudPage.tsx`, `components/QuickActions.tsx`, `components/dashboard/DashboardCards.tsx`, `pages/AnalysisPage.reports.tsx` |
