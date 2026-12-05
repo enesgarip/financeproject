@@ -776,6 +776,14 @@ form on the statement. Data Health uses this evidence to resolve the duplicate
 candidate, and calendar category spending counts the PDF row once. Both
 records remain available as payment and statement evidence.
 
+Purchase-installment bank suffixes (`Peş. Taksit N.Tk` and its optional
+principal/interest/tax component) are not merchant evidence in loose duplicate
+similarity. The full normalized description still defines the transaction
+fingerprint, and explicit installment/component differences remain exclusions.
+Only rows in qualifying suspicious pairs enter a loose finding; other rows
+sharing its date/amount are not added. This is detection only: no installment
+payment, debt, import identity, or ledger event changes.
+
 Data health may flag:
 
 - split total greater than `debt_amount`

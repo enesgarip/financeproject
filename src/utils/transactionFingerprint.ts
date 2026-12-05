@@ -35,10 +35,15 @@ export function buildTransactionFingerprint(input: TransactionFingerprintInput):
 }
 
 export function descriptionSimilarity(left: string | null | undefined, right: string | null | undefined): number {
-  const leftTokens = new Set(normalizedTransactionDescription(left).split(' ').filter((token) => token.length >= 2))
-  const rightTokens = new Set(normalizedTransactionDescription(right).split(' ').filter((token) => token.length >= 2))
+  const leftDescription = normalizedTransactionDescription(left)
+  const rightDescription = normalizedTransactionDescription(right)
+  // DenizBank'ın alışveriş taksiti son eki satıcı kanıtı değildir. Yalnız
+  // benzerlik hesabından çıkar; kalıcı işlem izi ve taksit/bileşen ayrımı korunur.
+  const installmentSuffix = /(?:^|\s)(?:peş|pes)\s+taksit\s+\d+\s+tk(?:\s+(?:anapara|faiz|bsmv|kkdf))?$/
+  const leftTokens = new Set(leftDescription.replace(installmentSuffix, '').split(' ').filter((token) => token.length >= 2))
+  const rightTokens = new Set(rightDescription.replace(installmentSuffix, '').split(' ').filter((token) => token.length >= 2))
 
-  if (leftTokens.size === 0 && rightTokens.size === 0) return 1
+  if (leftTokens.size === 0 && rightTokens.size === 0) return !leftDescription && !rightDescription ? 1 : 0
   if (leftTokens.size === 0 || rightTokens.size === 0) return 0
 
   const intersection = [...leftTokens].filter((token) => rightTokens.has(token)).length

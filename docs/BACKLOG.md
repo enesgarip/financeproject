@@ -1,5 +1,24 @@
 # Priority Backlog
 
+## 2026-12-05 — Ekstre taksitlerinde yanlış tekrar uyarısı
+
+- [x] DenizBank alışveriş taksitlerindeki `Peş. Taksit N.Tk Anapara` ve
+  faiz/vergi son ekleri benzerlik hesabında satıcı kanıtı sayılmaz. Kalıcı
+  işlem izi, taksit numarası ve bileşen ayrımı korunur.
+- [x] Olası tekrar bulgusu yalnız eşik üstü benzerliği veya eksik açıklaması
+  olan çiftlere katılan kayıtları içerir; aynı tarih/tutardaki diğer satırlar
+  gruba eklenmez. Aynı aday kümesi için birebir ve olası uyarı birlikte üretilmez.
+- [x] Dört satırlık ekstre/devir regresyonu, gerçek tekrar adayının korunması,
+  aday kapsamı ve kalıcı işlem izi testleri eklendi. Finansal yazma yoktur.
+- [x] Yayın CI'ında mevcut mobil erişim testinin ilk ekranda ikinci hesabı
+  beklediği görüldü. Test, hesap özeti/ilk satır görünürlüğünü ve seçili hesaba
+  kaydırarak erişimi doğrular; ürün yerleşimi ve hesap sırası değişmez.
+- [x] Güncel main üzerine alındıktan sonra `npm run verify`: 2.019 test ve
+  16 guard, lint, %95,53 satır / %86,26 branch kapsamı,
+  0 production bağımlılık açığı, build, 1078,1 / 1167 kB gzip ve altı edge tipi geçti.
+- Kaynak: [Veri sağlığı](DATA_HEALTH_ARCHITECTURE.md),
+  [kart borcu geçişleri](CARD_DEBT_TRANSITIONS.md#data-health-expectations).
+
 ## 2026-12-04 — Uçtan uca arayüz ve belge yenilemesi
 
 - [x] Giriş, 20 oturumlu ekran, ortak kabuk ve ana görev akışları tasarım

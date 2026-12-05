@@ -167,6 +167,15 @@ Use existing source-of-truth helpers before adding new checks:
   `card_expenses.transaction_fingerprint`; explicit different installment
   numbers (`1.Tk`/`2.Tk`) and charge components (`anapara`/`faiz`/`BSMV`/`KKDF`)
   prove distinct bank rows and are excluded from loose duplicate candidates
+- DenizBank purchase-installment suffixes (`Peş. Taksit N.Tk` with an optional
+  principal/interest/tax component) are excluded only from description similarity.
+  They do not establish merchant similarity; normalized descriptions and stored
+  transaction fingerprints retain these markers. Loose findings include only
+  rows participating in a pair that meets the similarity threshold or has a
+  blank description, after distinct-installment/component and PDF-occurrence
+  exclusions. One qualifying pair cannot pull unrelated same-day/amount rows
+  into the finding. The same candidate set does not receive both exact and loose
+  findings. Detection performs no financial writes
 - equal PDF rows with distinct occurrence indices under the same artifact and
   row-signature hashes are separate source rows, not an import retry. Suppress
   their duplicate signal only for `statement_import`, the same card/user/date/

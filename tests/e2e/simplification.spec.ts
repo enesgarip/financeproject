@@ -72,7 +72,10 @@ for (const width of [320, 390, 1280]) {
     await page.screenshot({ path: testInfo.outputPath('ozet.png') })
 
     await shortcuts.getByRole('link', { name: /Hesap ve nakit/ }).click()
+    await expect(page.getByRole('region', { name: 'Hesaplar ve nakit özeti', exact: true })).toBeInViewport()
+    await expect(page.getByRole('button', { name: /hesap ayrıntıları$/ }).first()).toBeInViewport()
     const account = page.getByRole('button', { name: 'Örnek hesap hesap ayrıntıları', exact: true })
+    await account.scrollIntoViewIfNeeded()
     await expect(account).toBeInViewport()
     await page.screenshot({ path: testInfo.outputPath('hesaplar.png') })
     await page.getByRole('button', { name: /^Kredi kartları/ }).click()
