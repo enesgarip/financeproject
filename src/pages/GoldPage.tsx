@@ -213,36 +213,21 @@ function GoldOverview({ rows, assets, snapshot }: { rows: GoldLot[]; assets: Ass
   const valueSource = overview.usesStoredValue ? 'son kayıtlı değerle' : 'canlı alış kuruyla'
   const displayQuantity = (quantity: number, type: GoldType) => hidden ? '••••' : formatQuantity(quantity, type)
 
-  // Şerit: kahraman = güncel piyasa değeri; kâr/zarar Delta satırı, birikim
-  // ve maliyet çizgi listesi. MetricCard ızgarası (4 kutu) kaldırıldı.
   return (
-    <section aria-label="Altın özeti">
-      {/* Kur yokken kahraman rakam "0 ₺" gösteriyordu: eldeki altın duruyorken
-          ekran "hiç değeri yok" diyor, hemen altındaki açıklama ise "kur
-          bekleniyor" diyordu — rakam ile cümle çelişiyordu (denetim 2026-08-12 §5).
-          Kur gelene kadar sayı yerine BEKLEME durumu gösterilir; birikim ve maliyet
-          satırları aşağıda zaten görünür. */}
-      {totalLiveValue === null ? (
-        <div>
-          <p className="uppercase text-ink-faint" style={{ fontSize: 12, letterSpacing: '0.1em', lineHeight: '16px' }}>
-            Toplam tahmini eder
-          </p>
-          <p className="mt-2 text-[22px] font-semibold leading-tight text-ink lg:text-[26px]">Kur bekleniyor</p>
-          <p className="mt-1.5 text-[13px] text-ink-muted">
-            {rows.length} işlem kayıtlı · canlı alış kuru gelince güncel değer hesaplanacak.
-          </p>
-        </div>
-      ) : (
+    <section aria-label="Altın özeti" className="overflow-hidden rounded-2xl border border-line-strong bg-raised">
+      <div className="border-b border-line bg-primary/5 p-5 sm:p-6">
         <HeroNumber
-          label="Toplam tahmini eder"
+          label="Tahmini altın değeri"
           value={totalLiveValue}
-          description={`${overview.source === 'ledger' ? `${rows.length} işlem` : 'Varlık kayıtlarına göre'} · ${valueSource}`}
+          unavailable={totalLiveValue === null}
+          description={totalLiveValue === null ? 'Kur bekleniyor. Kayıtlı miktar ve maliyet aşağıda.' : `${overview.source === 'ledger' ? `${rows.length} kayıtlı işlem` : 'Varlık kayıtlarına göre'} · ${valueSource}`}
         />
-      )}
+        {profit === null ? null : hidden ? <p className="mt-3 text-sm text-ink-muted">Kâr/zarar <strong>{formatAmount(profit)}</strong></p> : (
+          <Delta value={profit} percent={profitPct ?? undefined} suffix="kâr/zarar · yalnız maliyeti bilinen altın" />
+        )}
+      </div>
 
-      {profit === null ? null : <Delta value={profit} percent={profitPct ?? undefined} suffix="kayıtlı maliyet üzerinden" />}
-
-      <div className="mt-5">
+      <div className="px-5 sm:px-6">
         <LineGroup>
           {holdings.length > 1 ? <LineRow title="Toplam miktar" subtitle={holdings.map((holding) => displayQuantity(holding.quantity, holding.goldType)).join(' · ')} /> : null}
           <LineRow
@@ -254,10 +239,12 @@ function GoldOverview({ rows, assets, snapshot }: { rows: GoldLot[]; assets: Ass
         </LineGroup>
       </div>
 
-      <LineGroup className="mt-3">
+      <div className="border-t border-line p-5 sm:p-6">
+      <h2 className="font-display text-base font-bold text-ink">Eldeki altın</h2>
+      <LineGroup className="mt-1">
         {holdings.map((holding) => (
           <div key={holding.goldType} className="py-4">
-            <h2 className="text-sm font-semibold text-ink">{GOLD_TYPE_LABELS[holding.goldType]}</h2>
+            <h3 className="text-sm font-semibold text-ink">{GOLD_TYPE_LABELS[holding.goldType]}</h3>
             <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3">
               <div className="min-w-0"><dt className="text-xs text-ink-muted">Eldeki miktar</dt><dd className="serit-num mt-1 break-words text-sm font-semibold text-ink">{displayQuantity(holding.quantity, holding.goldType)}</dd></div>
               <div className="min-w-0"><dt className="text-xs text-ink-muted">Kayıtlı ayarlar</dt><dd className="mt-1 text-sm font-semibold text-ink">{holding.ayars.length === 0 ? 'Belirtilmedi' : [...holding.ayars.map((ayar) => `${ayar} ayar`), ...(holding.hasUnspecifiedAyar ? ['Bazıları belirtilmedi'] : [])].join(' · ')}</dd></div>
@@ -267,7 +254,7 @@ function GoldOverview({ rows, assets, snapshot }: { rows: GoldLot[]; assets: Ass
           </div>
         ))}
       </LineGroup>
-      <p className="text-xs leading-relaxed text-ink-muted">Kayıtlı ayarlar işlem bilgilerini gösterir. Tahmini eder gram/çeyrek alış kuruyla hesaplanır; ayar farkı değerlemeye dahil değildir.</p>
+      <p className="text-xs leading-relaxed text-ink-muted">Tahmini değer gram veya çeyrek alış kuruyla hesaplanır. Ayar yalnız işlem bilgisidir.</p>
 
       {unknownSummaries.length > 0 ? (
         <p className="mt-4 border-t border-line pt-3 text-[12.5px]" style={{ color: SERIT_TEXT.warning }}>
@@ -277,6 +264,7 @@ function GoldOverview({ rows, assets, snapshot }: { rows: GoldLot[]; assets: Ass
           . Ortalama maliyet ve kâr/zarar yalnız maliyeti bilinen miktarı kapsar.
         </p>
       ) : null}
+      </div>
     </section>
   )
 }
@@ -388,15 +376,15 @@ export function GoldPage() {
       renderBeforeList={({ loading, rows, reload, setError }) => {
         const goldRows = rows as GoldLot[]
         return (
-          <div className="space-y-3">
+          <div className="space-y-4">
             <GoldLedgerAssetSync rows={goldRows} loading={loading} snapshot={snapshot} setError={setError} />
-            <RatesBanner onSynced={reload} />
             {!loading ? <GoldOverview rows={goldRows} assets={goldAssets} snapshot={snapshot} /> : null}
             {!loading && goldRows.length === 0 && snapshotQuery.isError ? <QueryError title="Altın varlıkları yüklenemedi" message="Toplam miktar ve eder doğrulanamadı." onRetry={() => void snapshotQuery.refetch()} /> : null}
+            <RatesBanner onSynced={reload} />
             {!loading && goldRows.length > 0 ? (
               <details className="border-y border-line py-3">
                 <summary className="min-h-11 cursor-pointer content-center text-sm font-semibold text-ink">Birikim grafiği</summary>
-                <GoldAccumulationChart rows={goldRows} snapshot={snapshot} />
+                {hidden ? <p className="pb-3 text-sm text-ink-muted">Tutarlar gizlendiği için grafik kapalı.</p> : <GoldAccumulationChart rows={goldRows} snapshot={snapshot} />}
               </details>
             ) : null}
           </div>

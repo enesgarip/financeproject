@@ -1,5 +1,10 @@
 # Card Debt Transitions
 
+Aralık arayüz güncellemesinde ödenecek ekstre birincil tutar olarak
+gösterilir. Dönem içi harcama, gelecek taksit ve provizyon ayrı dökümler
+açar. Her görünüm mevcut ödeme ve borç geçişi kurallarını kullanır.
+[Hesap ve kart görünümü](CARDS_ARCHITECTURE.md)
+
 4 Aralık hesap/kart erişimleri: liste kısayolları mevcut hesap hareketi ve kart ayrıntısı akışlarını açar; borç geçişleri değişmez. Varlık kullanım etiketi açıklayıcıdır ve borç/harcanabilir tutar hesabına girmez.
 
 3 Aralık 2026 — Sadece takip kart bağlantısı, tüm dönemlerdeki tamamen ödenmiş arşivlerin `statement_debt_amount` toplamını yalnız bilgi amaçlı gösterir. Yeni ödeme arşiv CRUD cache’ini de yeniler. Açık/kısmi ekstreler sayılmaz; kart borcu, ledger ve bütçe geçişleri değişmez.

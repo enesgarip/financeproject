@@ -15,7 +15,7 @@ import { CreditScorePanel } from '../components/finance/CreditScorePanel'
  * Yılda bir bakılan paneller (zekât, yıl sonu özeti) katlanır durur: sayfayı
  * her açılışta uzatmasınlar ama silinmesinler de.
  */
-function CollapsibleSection({ id, label, children, defaultOpen = false }: { id: string; label: string; children: React.ReactNode; defaultOpen?: boolean }) {
+function CollapsibleSection({ id, label, description, children, defaultOpen = false }: { id: string; label: string; description: string; children: React.ReactNode; defaultOpen?: boolean }) {
   const location = useLocation()
   const [expanded, setExpanded] = useState(defaultOpen)
   const [dismissedRequest, setDismissedRequest] = useState<string | null>(null)
@@ -27,12 +27,19 @@ function CollapsibleSection({ id, label, children, defaultOpen = false }: { id: 
         type="button"
         onClick={() => { setExpanded(!open); if (open) setDismissedRequest(location.key) }}
         aria-expanded={open}
-        className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-line-strong bg-raised px-4 py-3 text-sm font-bold text-ink-muted transition hover:border-primary/30 hover:bg-primary/5 hover:text-ink"
+        aria-controls={`${id}-icerik`}
+        aria-label={label}
+        className="flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border border-line-strong bg-raised px-4 py-3 text-left transition hover:border-primary/30 hover:bg-primary/5"
       >
-        <span>{open ? `${label} — gizle` : label}</span>
-        <ChevronDown size={16} aria-hidden="true" className={`transition-transform ${open ? 'rotate-180' : ''}`} />
+        <span>
+          <span className="block text-sm font-bold text-ink">{label}</span>
+          <span className="mt-0.5 block text-sm text-ink-muted">{description}</span>
+        </span>
+        <ChevronDown size={18} aria-hidden="true" className={`shrink-0 text-ink-muted transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
-      {open ? <div className="mt-5 grid min-w-0 gap-5 lg:grid-cols-12">{children}</div> : null}
+      <div id={`${id}-icerik`} hidden={!open}>
+        {open ? <div className="mt-3 grid min-w-0 gap-5 lg:grid-cols-12">{children}</div> : null}
+      </div>
     </FeatureSection>
   )
 }
@@ -73,20 +80,19 @@ export function AnalysisDetailPage() {
 
   return (
     <section className="min-w-0 space-y-5">
-      <p className="text-[13px] text-ink-muted">
-        İşlem geçmişini incele; arama, kredi notu ve uzun dönem raporlarını ihtiyaç duyduğunda aç. <Link to="/borclar/kisiler" className="font-semibold text-primary">Kişi bakiyelerine git →</Link>
-      </p>
-      <div className="grid min-w-0 gap-5 lg:grid-cols-12 [&>*]:min-w-0">
-        <div className="lg:col-span-12"><h2 className="mb-3 text-base font-semibold">İşlem geçmişi</h2><ActivityFeedPanel data={data} /></div>
-        <CollapsibleSection id="kayit-arama" label="Genel arama ve dışa aktarım"><SearchExport items={searchItems} /></CollapsibleSection>
-        <CollapsibleSection id="kredi-notu" label="Kredi notum" defaultOpen={params.get('new') === '1'}><CreditScorePanel /></CollapsibleSection>
-        <CollapsibleSection id="enflasyon" label="Varlık dağılımı ve enflasyon"><InflationShieldPanel data={data} /></CollapsibleSection>
+      <ActivityFeedPanel data={data} />
+      <Link to="/borclar/kisiler" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary">Kişi bakiyelerine git →</Link>
+      <div className="grid min-w-0 gap-2 lg:grid-cols-12 [&>*]:min-w-0">
+        <h2 className="text-base font-semibold lg:col-span-12">Raporlar ve araçlar</h2>
+        <CollapsibleSection id="kayit-arama" label="Genel arama ve dışa aktarım" description="Finans kayıtlarını ara ve CSV olarak indir."><SearchExport items={searchItems} /></CollapsibleSection>
+        <CollapsibleSection id="kredi-notu" label="Kredi notum" description="Kredi notu kayıtlarını takip et." defaultOpen={params.get('new') === '1'}><CreditScorePanel /></CollapsibleSection>
+        <CollapsibleSection id="enflasyon" label="Varlık dağılımı ve enflasyon" description="Varlıklarının enflasyon karşısındaki durumuna bak."><InflationShieldPanel data={data} /></CollapsibleSection>
 
-        <CollapsibleSection id="yil-sonu" label="Yıl sonu özeti">
+        <CollapsibleSection id="yil-sonu" label="Yıl sonu özeti" description="Yıllık harcama ve birikim raporu.">
           <YearEndReport data={data} snapshots={snapshots} />
         </CollapsibleSection>
 
-        <CollapsibleSection id="zekat" label="Zekât hesaplayıcı">
+        <CollapsibleSection id="zekat" label="Zekât hesaplayıcı" description="Varlıklarına göre zekât tutarını hesapla.">
           <ZakatPanel data={data} ratesSnapshot={ratesSnapshot} />
         </CollapsibleSection>
       </div>

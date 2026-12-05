@@ -2,7 +2,7 @@ import { useBalancePrivacy } from '../hooks/useBalancePrivacy'
 import { QueryError } from '../components/ui/query-error'
 import { lazy, Suspense, useCallback, useMemo, useRef, useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { Check, ChevronDown, ChevronUp, Plus, ShoppingCart, Trash2, Undo2 } from 'lucide-react'
+import { Check, ChevronDown, ChevronUp, Plus, Trash2, Undo2 } from 'lucide-react'
 import { SimpleModal } from '../components/SimpleModal'
 import { useAuth } from '../auth/useAuth'
 import { useConfirmDialog } from '../components/ui/use-confirm-dialog'
@@ -196,19 +196,19 @@ export function WishlistPage() {
 
   return (
     <div className="flex flex-col gap-5">
-      {/* Şerit: kahraman = bekleyen isteklerin tahmini toplamı. */}
-      <HeroNumber
-        label="Alınacaklar"
-        value={pendingTotal}
-        description={`${pending.length} bekleyen · ${purchased.length} tamamlanan · tahmini fiyatlarla${
-          staleCount > 0 ? ` · ${staleCount} madde 30 günü geçti` : ''
-        }`}
-      />
+      {items.length > 0 ? (
+        <div className="rounded-2xl border border-line bg-raised p-4 sm:p-5">
+          <HeroNumber compact label="Bekleyen ürünlerin tahmini toplamı" value={pendingTotal}
+            description={`${pending.length} bekleyen · ${purchased.length} alınan${staleCount > 0 ? ` · ${staleCount} ürün 30 günü geçti` : ''}`}
+          />
+        </div>
+      ) : null}
 
       {/* Yeni madde ekleme */}
-      <Card className="border-primary/15">
+      <Card>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
+            <h2 className="text-lg font-semibold tracking-tight text-ink">Ürün ekle</h2>
             <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_10rem]">
               <label className="space-y-1 text-sm font-semibold">
                 <span>Alınacak ürün</span>
@@ -257,8 +257,7 @@ export function WishlistPage() {
         </CardContent>
       </Card>
 
-      <div className="space-y-2 text-xs leading-relaxed text-ink-muted">
-        <p>Liste özetleri her ürün için ayrı, bugünkü tahmini fiyatla peşin alıma göredir. Ürünü açarak kart ve taksit seçeneklerini değerlendirebilirsin. Tampon, ayrılmış para ve kayıtlı planlar hesaba katılır; gelecekteki yeni harcamalar dahil değildir.</p>
+      <div className="space-y-2 text-sm leading-relaxed text-ink-muted">
         {!planContext ? (
           <div role="status">
             <p>Finansal veriler henüz doğrulanamadı. Bütçe değerlendirmesi hazır değil; listeye ekleyebilirsin.</p>
@@ -278,23 +277,31 @@ export function WishlistPage() {
       )}
 
       {pending.length > 0 && (
-        <ul className="flex flex-col gap-1.5">
-          {pending.map((item) => (
-            <WishlistRow
-              key={item.id}
-              item={item}
-              plan={
-                planContext
-                  ? buildWishlistPlan({ price: item.estimated_price, ...planContext })
-                  : null
-              }
-              onToggle={() => toggleMutation.mutate({ id: item.id, purchased: true })}
-              onDelete={() => handleDelete(item)}
-              onEvaluate={() => setDecisionId(item.id)}
-              busy={toggleMutation.isPending || deleteMutation.isPending}
-            />
-          ))}
-        </ul>
+        <section className="space-y-2" aria-labelledby="wishlist-pending">
+          <h2 id="wishlist-pending" className="text-lg font-semibold tracking-tight text-ink">Bekleyen ürünler</h2>
+          <p className="text-sm text-ink-muted">Kart ve taksit seçeneklerini hesaplamak için ürünü aç.</p>
+          <details className="text-xs text-ink-muted">
+            <summary className="min-h-11 cursor-pointer py-3 font-medium text-primary">Liste tahmini nasıl hesaplanır?</summary>
+            <p>Her ürün bugünkü tahmini fiyatla peşin alınacakmış gibi ayrı ayrı değerlendirilir. Tampon, ayrılan para ve kayıtlı planlar hesaba katılır.</p>
+          </details>
+          <ul className="flex flex-col gap-1.5">
+            {pending.map((item) => (
+              <WishlistRow
+                key={item.id}
+                item={item}
+                plan={
+                  planContext
+                    ? buildWishlistPlan({ price: item.estimated_price, ...planContext })
+                    : null
+                }
+                onToggle={() => toggleMutation.mutate({ id: item.id, purchased: true })}
+                onDelete={() => handleDelete(item)}
+                onEvaluate={() => setDecisionId(item.id)}
+                busy={toggleMutation.isPending || deleteMutation.isPending}
+              />
+            ))}
+          </ul>
+        </section>
       )}
 
       {/* Alınanlar */}
@@ -303,7 +310,8 @@ export function WishlistPage() {
           <button
             type="button"
             onClick={() => setShowPurchased((v) => !v)}
-            className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ink-muted transition hover:text-ink"
+            aria-expanded={showPurchased}
+            className="mb-2 flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ink-muted transition hover:text-ink"
           >
             {showPurchased ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
             Alınanlar ({purchased.length})
@@ -403,26 +411,13 @@ function WishlistRow({
         {!purchased && plan ? <div className="mt-2"><WishlistAssessment plan={plan} compact /><details><summary className="min-h-11 cursor-pointer py-3 text-xs text-primary">Değerlendirme ayrıntıları</summary><WishlistAssessment plan={plan} /></details></div> : null}
       </div>
 
-      <div className="hover-actions flex shrink-0 items-center gap-2 opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100">
-        {/* Karar–Liste köprüsünün ters yönü: fiyatlı bekleyen madde karar
-            ekranına tutarıyla taşınır (?tutar= tek seferlik form doldurur). */}
-        {!purchased ? (
-          <button
-            type="button"
-            onClick={onEvaluate}
-            className="tap-target grid size-8 place-items-center rounded-lg text-ink-muted transition hover:bg-black/[.03] dark:hover:bg-white/[.04] hover:text-ink"
-            aria-label={`"${item.name}" alışverişini değerlendir`}
-            title="Alsam mı?"
-          >
-            <ShoppingCart size={14} />
-          </button>
-        ) : null}
+      <div className="flex shrink-0 items-center gap-1">
         {purchased && (
           <button
             type="button"
             onClick={onToggle}
             disabled={busy}
-            className="tap-target grid size-8 place-items-center rounded-lg text-ink-muted transition hover:bg-black/[.03] dark:hover:bg-white/[.04] hover:text-ink"
+            className="grid size-11 place-items-center rounded-lg text-ink-muted transition hover:bg-black/[.03] dark:hover:bg-white/[.04] hover:text-ink"
             aria-label="Geri al"
           >
             <Undo2 size={14} />
@@ -432,7 +427,7 @@ function WishlistRow({
           type="button"
           onClick={onDelete}
           disabled={busy}
-          className="tap-target grid size-8 place-items-center rounded-lg text-ink-muted transition hover:bg-destructive/10 hover:text-destructive"
+          className="grid size-11 place-items-center rounded-lg text-ink-muted transition hover:bg-destructive/10 hover:text-destructive"
           aria-label="Sil"
         >
           <Trash2 size={14} />

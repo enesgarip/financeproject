@@ -1,0 +1,42 @@
+.login-product-panel {
+  background: radial-gradient(ellipse at 68% 20%, #2453a5, transparent 60%), #102751;
+}
+
+.login-product-graphic {
+  overflow: hidden;
+  background-image:
+    linear-gradient(rgb(203 223 255 / 12%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(203 223 255 / 12%) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(black 20%, transparent 70%);
+}
+
+.login-product-orbits {
+  position: absolute;
+  top: 5%;
+  left: 22%;
+  width: min(38vw, 590px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(220 234 255 / 44%);
+  border-radius: 50%;
+  background: linear-gradient(140deg, rgb(130 172 255 / 14%), transparent 64%);
+  box-shadow:
+    0 0 0 26px rgb(212 228 255 / 5%),
+    0 0 0 52px rgb(212 228 255 / 6%),
+    0 0 0 78px rgb(212 228 255 / 5%),
+    0 0 0 104px rgb(212 228 255 / 4%);
+}
+
+.login-product-orbits::before,
+.login-product-orbits::after {
+  position: absolute;
+  inset: 8%;
+  border: 1px solid rgb(220 234 255 / 30%);
+  border-radius: 50%;
+  content: '';
+}
+
+.login-product-orbits::after {
+  inset: 18%;
+  background: radial-gradient(circle at 65% 45%, rgb(130 172 255 / 36%), transparent 63%);
+}

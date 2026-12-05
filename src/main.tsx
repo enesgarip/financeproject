@@ -5,6 +5,7 @@ import './index.css'
 import { App } from './App'
 import { AppErrorBoundary } from './components/AppErrorBoundary'
 import { ErrorFallback } from './components/ErrorFallback'
+import { applyTheme, readThemePreference } from './hooks/useTheme'
 import { installNavigationSafety } from './lib/navigationSafety'
 
 // Üç saniyelik kör pencere yok; ağır taşıyıcı yine ayrı chunk'ta kalır.
@@ -12,10 +13,10 @@ if (import.meta.env.PROD) {
   void import('./lib/errorReport').then((mod) => mod.installClientErrorReporting()).catch(() => undefined)
 }
 
-let storedTheme: string | null = null
-try { storedTheme = localStorage.getItem('theme') } catch { /* Tercih okunamıyorsa sistem teması. */ }
+const theme = readThemePreference()
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-document.documentElement.classList.toggle('dark', storedTheme ? storedTheme === 'dark' : prefersDark)
+const isDark = theme === 'dark' || (theme === 'system' && prefersDark)
+applyTheme(isDark)
 
 // Popstate koruması router'dan önce kurulmalı; aksi halde router alanları
 // unmount eder, kirli alan temizliği onay sorulmadan girişleri kaybettirir.

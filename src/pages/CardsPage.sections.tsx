@@ -23,10 +23,10 @@ export function CardSectionNav({ section, onSelect, counts }: {
   counts: Partial<Record<CardSection, number>>
 }) {
   return (
-    <nav className="grid grid-cols-2 gap-1 rounded-2xl bg-track p-1" aria-label="Hesap veya kart seçimi">
+    <nav className="grid grid-cols-2 gap-1 rounded-xl border border-line bg-track p-1 sm:w-fit sm:min-w-96" aria-label="Hesap veya kart seçimi">
       {cardSections.map((item) => (
         <button key={item.id} type="button" onClick={() => onSelect(item.id)} aria-pressed={section === item.id}
-          className={cn('min-h-11 rounded-xl px-3 py-2.5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary', section === item.id ? 'bg-raised text-primary shadow-sm' : 'text-ink-muted hover:bg-raised/60')}>
+          className={cn('min-h-11 rounded-lg border px-3 py-2.5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary', section === item.id ? 'border-line bg-raised text-primary shadow-sm' : 'border-transparent text-ink-muted hover:bg-raised/60')}>
           <span className="flex items-center justify-between gap-2 text-[13px] font-semibold leading-snug sm:text-sm"><span className="flex min-w-0 items-center gap-2"><item.icon size={17} className="hidden shrink-0 sm:block" aria-hidden="true" /><span>{item.label}</span></span><span className="shrink-0 rounded-md bg-primary/8 px-1.5 py-0.5 text-xs">{counts[item.id] ?? 0}</span></span>
         </button>
       ))}

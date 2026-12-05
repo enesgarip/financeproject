@@ -1,13 +1,13 @@
 import { useInvalidateFinanceSnapshot } from '../app/useFinanceSnapshot'
 import { useInvalidateCrudRows } from '../app/useCrudRows'
 import { QueryError } from '../components/ui/query-error'
-import { Activity, CheckCircle2, RefreshCw, Settings, Undo2, Wrench } from 'lucide-react'
+import { Activity, CheckCircle2, RefreshCw, Undo2, Wrench } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router'
 import { FinancePaymentDrawer } from '../components/finance/FinancePaymentDrawer'
 import { BreakdownBar, HeroNumber } from '../components/serit'
 import { LiveReconciliationPanel } from '../components/finance/LiveReconciliationPanel'
 import { Badge } from '../components/ui/badge'
+import { Button } from '../components/ui/button'
 import { Card as SurfaceCard, CardContent } from '../components/ui/card'
 import {
   acknowledgeDataHealthIssues,
@@ -194,26 +194,26 @@ export function DataHealthPage() {
     info: visibleIssues.filter((issue) => issue.severity === 'info').length,
   }
   const integrityStats = {
-    sameFingerprint: visibleIssues.filter((issue) => issue.kind === 'duplicateTransactionCandidate' && issue.payload?.duplicateLevel === 'same_fingerprint').length,
-    possibleDuplicates: visibleIssues.filter((issue) => issue.kind === 'duplicateTransactionCandidate' && issue.payload?.duplicateLevel === 'possible').length,
+    sameFingerprint: issues.filter((issue) => issue.kind === 'duplicateTransactionCandidate' && issue.payload?.duplicateLevel === 'same_fingerprint').length,
+    possibleDuplicates: issues.filter((issue) => issue.kind === 'duplicateTransactionCandidate' && issue.payload?.duplicateLevel === 'possible').length,
     // ID'ler etkilenen kayıt kümesinin imzasıyla bittiği için önekle aranır.
-    missingDescriptions: visibleIssues.find((issue) => issue.id.startsWith('card-expense-missing-description'))?.payload?.ids?.length ?? 0,
-    missingCategories: visibleIssues.find((issue) => issue.id.startsWith('card-expense-missing-category'))?.payload?.ids?.length ?? 0,
+    missingDescriptions: issues.find((issue) => issue.id.startsWith('card-expense-missing-description'))?.payload?.ids?.length ?? 0,
+    missingCategories: issues.find((issue) => issue.id.startsWith('card-expense-missing-category'))?.payload?.ids?.length ?? 0,
   }
   const derivedFieldStats = useMemo(() => {
     const creditCards = data.cards.filter((c) => c.card_type === 'kredi_karti')
     const bankCards = data.cards.filter((c) => c.card_type === 'banka_karti')
-    const debtDriftCount = visibleIssues.filter((issue) => issue.id.startsWith('card-ledger-drift-')).length
-    const balanceDriftCount = visibleIssues.filter((issue) => issue.id.startsWith('account-ledger-drift-')).length
+    const debtDriftCount = issues.filter((issue) => issue.id.startsWith('card-ledger-drift-')).length
+    const balanceDriftCount = issues.filter((issue) => issue.id.startsWith('account-ledger-drift-')).length
     // `card-split-{cardId}` (kırılım sınırlandırma ihlali) ve
     // `card-split-drift-{cardId}` (ledger projeksiyonuyla fark) İKİ AYRI
     // bulgudur ama aynı kart için birlikte ateşlenebilir. Tek önekle sayıldığında
     // tek kredi kartlı kullanıcıda splitOk = 1 − 2 = −1 görünüyordu; bu yüzden
     // sayım bulgu değil ETKİLENEN KART üzerinden yapılır.
-    const splitDriftIssues = visibleIssues.filter((issue) => issue.id.startsWith('card-split-'))
+    const splitDriftIssues = issues.filter((issue) => issue.id.startsWith('card-split-'))
     const splitDriftCardIds = new Set(splitDriftIssues.map((issue) => issue.payload?.cardId ?? issue.id))
     const splitDriftCount = splitDriftCardIds.size
-    const loanDriftCount = visibleIssues.filter((issue) => issue.id.startsWith('loan-totals-')).length
+    const loanDriftCount = issues.filter((issue) => issue.id.startsWith('loan-totals-')).length
     return {
       // "Ok" sayaçları hiçbir durumda negatife düşmez: bir kayıt için birden
       // fazla bulgu üretilebildiği için çıkarma tek başına güvenli değil.
@@ -228,7 +228,7 @@ export function DataHealthPage() {
       totalChecked: creditCards.length + bankCards.length + data.loans.length,
       totalDrift: debtDriftCount + balanceDriftCount + splitDriftCount + loanDriftCount,
     }
-  }, [data.cards, data.loans, visibleIssues])
+  }, [data.cards, data.loans, issues])
 
   async function handleFix(issue: HealthIssue) {
     setFixingId(issue.id)
@@ -447,155 +447,87 @@ export function DataHealthPage() {
   }
 
   if (loadFailed) return <QueryError title="Veri kontrolü yapılamadı" message={error} onRetry={() => void loadData()} />
+  const actionBusy = loading || Boolean(fixingId) || undoing || acknowledgementBusy
   return (
     <>
-      <section className="space-y-4">
-        {/* Kahraman yalnız veri bütünlüğü bulgularını sayar. Rutin banka
-            doğrulaması ayrı başlıkta gösterilir; "0" iki kavramı karıştırmaz. */}
-        <div>
-          <HeroNumber
-            label="Veri kontrolü"
-            value={visibleIssues.length}
-            tone={stats.errors > 0 ? 'danger' : visibleIssues.length > 0 ? 'warning' : 'brand'}
-            unitOverride="veri hatası"
-            description={
-              loading
-                ? 'Kontroller çalışıyor…'
-                : visibleIssues.length === 0
-                  ? `${coverage.areasChecked} alanda veri tutarsızlığı bulunmadı. Rutin banka doğrulamalarını aşağıdan ayrıca yapabilirsin.`
-                  : `${stats.errors} hata · ${stats.warnings} uyarı · ${stats.info} bilgi · ${coverage.cleanAreas}/${coverage.areasChecked} alan temiz`
-            }
-          />
-
-          {visibleIssues.length > 0 ? (
-            <div className="mt-4">
-              <BreakdownBar
-                height={6}
-                showValues={false}
-                segments={[
-                  { label: 'Kritik', value: stats.errors, tone: 'danger' },
-                  { label: 'Uyarı', value: stats.warnings, tone: 'warning' },
-                  { label: 'Bilgi', value: stats.info, tone: 'info' },
-                ]}
+      <section className="space-y-5">
+        <SurfaceCard>
+          <CardContent className="space-y-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <HeroNumber
+                label="Kontrol sonucu"
+                value={visibleIssues.length}
+                unavailable={loading}
+                tone={stats.errors > 0 ? 'danger' : visibleIssues.length > 0 ? 'warning' : 'brand'}
+                unitOverride="açık bulgu"
+                description={loading
+                  ? <span role="status">Kontroller çalışıyor…</span>
+                  : `${coverage.areasChecked} alan kontrol edildi.`}
               />
-            </div>
-          ) : null}
-        </div>
-
-        <div className="border-t border-line pt-4">
-          <div className="space-y-3">
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => void loadData()}
-                disabled={loading || Boolean(fixingId) || undoing || acknowledgementBusy}
-                className="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-raised px-3 py-2 text-sm font-semibold text-ink transition hover:bg-black/[.03] dark:hover:bg-white/[.04] disabled:opacity-50"
-              >
-                <RefreshCw size={15} />
+              <Button variant="outline" type="button" onClick={() => void loadData()} disabled={actionBusy}>
+                <RefreshCw aria-hidden="true" />
                 Yenile
-              </button>
-              <button
-                type="button"
-                onClick={() => void openFixAllPreview()}
-                disabled={loading || Boolean(fixingId) || undoing || acknowledgementBusy || safeRepairPlan.length === 0}
-                className="inline-flex items-center gap-2 rounded-xl bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 active:scale-[0.97] disabled:opacity-50"
-              >
-                <Wrench size={15} />
-                Önizle ve güvenli çözümleri uygula
-              </button>
-              {snoozedIssueIds.length > 0 ? (
-                <button
-                  type="button"
-                  onClick={() => setSnoozedIssueIds([])}
-                  disabled={loading || Boolean(fixingId) || undoing || acknowledgementBusy}
-                  className="inline-flex items-center gap-2 rounded-xl border border-info/25 bg-info/8 px-3 py-2 text-sm font-semibold text-info transition hover:bg-info/12 disabled:opacity-50"
-                >
-                  <Activity size={15} />
-                  {snoozedIssueIds.length} gizlenen uyarıyı geri getir
-                </button>
-              ) : null}
-              {dismissedIssueIds.length > 0 ? (
-                <button
-                  type="button"
-                  onClick={() => void undismissAll()}
-                  disabled={loading || Boolean(fixingId) || undoing || acknowledgementBusy}
-                  className="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-page px-3 py-2 text-sm font-semibold text-ink-muted transition hover:bg-black/[.03] dark:hover:bg-white/[.04] disabled:opacity-50"
-                >
-                  <Activity size={15} />
-                  {dismissedIssueIds.length} kapatılan uyarıyı geri getir
-                </button>
-              ) : null}
-              {undoStack[0] ? (
-                <button
-                  type="button"
-                  onClick={() => void handleUndo(undoStack[0])}
-                  disabled={loading || Boolean(fixingId) || undoing || acknowledgementBusy}
-                  className="inline-flex items-center gap-2 rounded-xl border border-warning/25 bg-warning/8 px-3 py-2 text-sm font-semibold text-warning transition hover:bg-warning/12 disabled:opacity-50"
-                >
-                  <Undo2 size={15} />
-                  {undoing ? 'Geri alınıyor...' : 'Son düzeltmeyi geri al'}
-                </button>
-              ) : null}
-              <Link
-                to="/veri-sagligi/islemler"
-                className="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-raised px-3 py-2 text-sm font-semibold text-ink transition hover:bg-black/[.03] dark:hover:bg-white/[.04]"
-              >
-                <Settings size={15} />
-                Bakım
-              </Link>
+              </Button>
             </div>
-            {message ? <p className="rounded-xl border border-success/20 bg-success/8 p-3 text-sm font-medium text-success">{message}</p> : null}
-            {error ? <p className="rounded-xl border border-destructive/20 bg-destructive/8 p-3 text-sm font-medium text-destructive">{error}</p> : null}
-          </div>
-        </div>
 
+            {!loading && visibleIssues.length > 0 ? (
+              <div className="max-w-lg">
+                <BreakdownBar
+                  height={6}
+                  showValues={false}
+                  segments={[
+                    { label: 'Hata', value: stats.errors, tone: 'danger' },
+                    { label: 'Uyarı', value: stats.warnings, tone: 'warning' },
+                    { label: 'Bilgi', value: stats.info, tone: 'info' },
+                  ]}
+                />
+                <p className="mt-2 text-sm text-ink-muted">{stats.errors} hata · {stats.warnings} uyarı · {stats.info} bilgi</p>
+              </div>
+            ) : null}
 
-        {!loading ? (
-          <SurfaceCard variant="default">
-            <CardContent className="space-y-3 p-4">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <h2 className="font-bold text-ink">Türetilmiş alan tutarlılığı</h2>
-                  <p className="mt-1 text-sm text-ink-muted">Veritabanındaki özet alanları (borç, bakiye, kredi kalanı) kaynak verilerle eşleşiyor mu?</p>
-                </div>
-                <Badge variant={derivedFieldStats.totalDrift > 0 ? 'warning' : 'success'}>
-                  {derivedFieldStats.totalDrift === 0 ? 'Tutarlı' : `${derivedFieldStats.totalDrift} sapma`}
-                </Badge>
+            {safeRepairPlan.length > 0 || undoStack[0] ? (
+              <div className="flex flex-wrap gap-2">
+                {safeRepairPlan.length > 0 ? (
+                  <Button
+                    type="button"
+                    onClick={() => void openFixAllPreview()}
+                    disabled={actionBusy}
+                    className="min-h-11 min-w-0 whitespace-normal text-left"
+                  >
+                    <Wrench aria-hidden="true" />
+                    Önizle ve güvenli çözümleri uygula
+                  </Button>
+                ) : null}
+                {undoStack[0] ? (
+                  <Button variant="outline" type="button" onClick={() => void handleUndo(undoStack[0])} disabled={actionBusy}>
+                    <Undo2 aria-hidden="true" />
+                    {undoing ? 'Geri alınıyor…' : 'Son düzeltmeyi geri al'}
+                  </Button>
+                ) : null}
               </div>
-              <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
-                <HealthStat label="Kart borcu" value={derivedFieldStats.debtOk} tone={derivedFieldStats.debtDrift > 0 ? 'warning' : 'neutral'} />
-                <HealthStat label="Hesap bakiye" value={derivedFieldStats.balanceOk} tone={derivedFieldStats.balanceDrift > 0 ? 'warning' : 'neutral'} />
-                <HealthStat label="Borç kırılımı" value={derivedFieldStats.splitOk} tone={derivedFieldStats.splitDrift > 0 ? 'warning' : 'neutral'} />
-                <HealthStat label="Kredi özeti" value={derivedFieldStats.loanOk} tone={derivedFieldStats.loanDrift > 0 ? 'warning' : 'neutral'} />
-              </div>
-            </CardContent>
-          </SurfaceCard>
-        ) : null}
+            ) : null}
 
-        {!loading ? (
-          <SurfaceCard variant="default">
-            <CardContent className="space-y-3 p-4">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <h2 className="font-bold text-ink">İşlem güvenilirliği</h2>
-                  <p className="mt-1 text-sm text-ink-muted">Kart harcamalarında tekrar olasılığı ve eksik sınıflandırma sinyalleri.</p>
-                </div>
-                <Badge variant={integrityStats.sameFingerprint > 0 || integrityStats.possibleDuplicates > 0 ? 'warning' : 'success'}>
-                  Kayıt kontrolü
-                </Badge>
+            {snoozedIssueIds.length > 0 || dismissedIssueIds.length > 0 ? (
+              <div className="flex flex-wrap gap-2 border-t border-line pt-2">
+                {snoozedIssueIds.length > 0 ? (
+                  <Button variant="ghost" size="sm" type="button" onClick={() => setSnoozedIssueIds([])} disabled={actionBusy}>
+                    {snoozedIssueIds.length} gizlenen uyarıyı geri getir
+                  </Button>
+                ) : null}
+                {dismissedIssueIds.length > 0 ? (
+                  <Button variant="ghost" size="sm" type="button" onClick={() => void undismissAll()} disabled={actionBusy}>
+                    {dismissedIssueIds.length} kapatılan uyarıyı geri getir
+                  </Button>
+                ) : null}
               </div>
-              <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
-                <HealthStat label="Aynı işlem izi" value={integrityStats.sameFingerprint} tone={integrityStats.sameFingerprint > 0 ? 'warning' : 'neutral'} />
-                <HealthStat label="Olası tekrar" value={integrityStats.possibleDuplicates} tone={integrityStats.possibleDuplicates > 0 ? 'info' : 'neutral'} />
-                <HealthStat label="Açıklamasız" value={integrityStats.missingDescriptions} tone={integrityStats.missingDescriptions > 0 ? 'info' : 'neutral'} />
-                <HealthStat label="Kategorisiz" value={integrityStats.missingCategories} tone={integrityStats.missingCategories > 0 ? 'info' : 'neutral'} />
-              </div>
-            </CardContent>
-          </SurfaceCard>
-        ) : null}
+            ) : null}
+            {message ? <p role="status" className="rounded-xl border border-success/20 bg-success/8 p-3 text-sm font-medium text-success">{message}</p> : null}
+            {error ? <p role="alert" className="rounded-xl border border-destructive/20 bg-destructive/8 p-3 text-sm font-medium text-destructive">{error}</p> : null}
+          </CardContent>
+        </SurfaceCard>
 
         {loading ? (
-          <div className="skeleton-shimmer h-32 rounded-2xl" />
+          <div className="skeleton-shimmer h-32 rounded-2xl" aria-hidden="true" />
         ) : visibleIssues.length === 0 && issues.length > 0 ? (
           <SurfaceCard variant="default" className="border-info/20">
             <CardContent className="flex items-center gap-3 p-4">
@@ -621,7 +553,8 @@ export function DataHealthPage() {
             </CardContent>
           </SurfaceCard>
         ) : (
-          <div className="grid gap-3">
+          <section className="grid gap-3" aria-labelledby="open-findings-heading">
+            <h2 id="open-findings-heading" className="font-display text-lg font-bold">İncelenecek bulgular</h2>
             {visibleIssues.map((issue) => (
               <HealthIssueCard
                 key={issue.id}
@@ -638,13 +571,56 @@ export function DataHealthPage() {
                 onDismiss={(issueId) => void dismissIssue(issueId)}
               />
             ))}
-          </div>
+          </section>
         )}
+        {!loading ? (
+          <SurfaceCard variant="default">
+            <CardContent className="space-y-3 p-4">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h2 className="font-bold text-ink">Türetilmiş alan tutarlılığı</h2>
+                  <p className="mt-1 text-sm text-ink-muted">Kart borcu, hesap bakiyesi ve kredi özetinin kaynak kayıtlarla karşılaştırması.</p>
+                </div>
+                {derivedFieldStats.totalChecked > 0 ? (
+                  <Badge variant={derivedFieldStats.totalDrift > 0 ? 'warning' : 'success'}>
+                    {derivedFieldStats.totalDrift === 0 ? 'Tutarlı' : `${derivedFieldStats.totalDrift} sapma`}
+                  </Badge>
+                ) : null}
+              </div>
+              <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+                <HealthStat label="Kart borcu" value={derivedFieldStats.debtOk} tone={derivedFieldStats.debtDrift > 0 ? 'warning' : 'neutral'} />
+                <HealthStat label="Hesap bakiyesi" value={derivedFieldStats.balanceOk} tone={derivedFieldStats.balanceDrift > 0 ? 'warning' : 'neutral'} />
+                <HealthStat label="Borç kırılımı" value={derivedFieldStats.splitOk} tone={derivedFieldStats.splitDrift > 0 ? 'warning' : 'neutral'} />
+                <HealthStat label="Kredi özeti" value={derivedFieldStats.loanOk} tone={derivedFieldStats.loanDrift > 0 ? 'warning' : 'neutral'} />
+              </div>
+            </CardContent>
+          </SurfaceCard>
+        ) : null}
+
+        {!loading ? (
+          <SurfaceCard variant="default">
+            <CardContent className="space-y-3 p-4">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h2 className="font-bold text-ink">İşlem güvenilirliği</h2>
+                  <p className="mt-1 text-sm text-ink-muted">Kart harcamalarında olası tekrarları ve eksik bilgileri gösterir.</p>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+                <HealthStat label="Aynı işlem izi" value={integrityStats.sameFingerprint} tone={integrityStats.sameFingerprint > 0 ? 'warning' : 'neutral'} />
+                <HealthStat label="Olası tekrar" value={integrityStats.possibleDuplicates} tone={integrityStats.possibleDuplicates > 0 ? 'info' : 'neutral'} />
+                <HealthStat label="Açıklamasız" value={integrityStats.missingDescriptions} tone={integrityStats.missingDescriptions > 0 ? 'info' : 'neutral'} />
+                <HealthStat label="Kategorisiz" value={integrityStats.missingCategories} tone={integrityStats.missingCategories > 0 ? 'info' : 'neutral'} />
+              </div>
+            </CardContent>
+          </SurfaceCard>
+        ) : null}
+
         {!loading && data.cards.length > 0 ? (
           <section aria-labelledby="bank-verification-heading" className="border-t border-line pt-4">
             <div className="mb-3">
               <h2 id="bank-verification-heading" className="font-bold text-ink">Rutin banka doğrulaması</h2>
-              <p className="mt-1 text-sm text-ink-muted">Veri hatasından bağımsızdır: uygulamadaki rakamı bankada gördüğün güncel bakiye veya borçla karşılaştır.</p>
+              <p className="mt-1 text-sm text-ink-muted">Uygulamadaki tutarı bankada gördüğün güncel bakiye veya borçla karşılaştır.</p>
             </div>
             <LiveReconciliationPanel
               cards={data.cards}

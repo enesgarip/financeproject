@@ -25,7 +25,7 @@ import {
 } from '../../utils/obligations'
 import { Badge } from '../ui/badge'
 import { Button } from '../ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card'
+import { Card, CardContent, CardHeader } from '../ui/card'
 import { Skeleton } from '../ui/skeleton'
 
 type ObligationsCalendarProps = {
@@ -165,17 +165,17 @@ function SummaryStat({ label, value, tone = 'neutral', hint }: { label: string; 
   const toneClass = tone === 'danger' ? 'text-destructive' : tone === 'success' ? 'text-success' : 'text-ink'
 
   return (
-    <div className="min-w-0 rounded-lg border border-line-strong bg-page px-3 py-2.5">
-      <p className="finance-label">{label}{hint ? <HelpTooltip title={label} content={hint} className="-my-1.5" /> : null}</p>
-      <p className={cn('finance-value mt-1 break-words text-sm font-semibold tabular-nums', toneClass)}>{value}</p>
+    <div className="min-w-0 rounded-xl bg-secondary/65 px-3 py-3 sm:px-4">
+      <p className="text-xs font-medium text-ink-muted">{label}{hint ? <HelpTooltip title={label} content={hint} className="-my-1.5" /> : null}</p>
+      <p className={cn('finance-value mt-1.5 break-words text-base font-semibold tabular-nums sm:text-xl', toneClass)}>{value}</p>
     </div>
   )
 }
 
-function ObligationRow({ item, formatAmount, onPayObligation }: { item: FinanceObligation; formatAmount: (value: number | null | undefined) => string; onPayObligation?: (item: FinanceObligation) => void }) {
+function ObligationRow({ item, formatAmount, onPayObligation, showDate = false }: { item: FinanceObligation; formatAmount: (value: number | null | undefined) => string; onPayObligation?: (item: FinanceObligation) => void; showDate?: boolean }) {
   const Icon = OBLIGATION_ICONS[item.kind]
   return (
-    <article className="flex min-w-0 flex-col gap-3 rounded-lg border border-line-strong bg-raised px-3 py-3 sm:flex-row sm:items-center sm:justify-between">
+    <article className="flex min-w-0 flex-col gap-2 border-b border-line px-1 py-3 last:border-b-0 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
       <div className="flex min-w-0 items-start gap-3">
         <div className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
           <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
@@ -187,15 +187,17 @@ function ObligationRow({ item, formatAmount, onPayObligation }: { item: FinanceO
             {item.settled ? <Badge variant="success">Ödendi</Badge> : null}
             {item.isEstimate ? <Badge variant="outline">Tahmini</Badge> : null}
           </div>
-          <p className="mt-1 text-xs font-medium text-ink-muted">{item.subtitle}</p>
+          <p className="mt-1 text-xs text-ink-muted">
+            {showDate ? <><time dateTime={item.date}>{formatDate(item.date)}</time> · </> : null}{item.subtitle}
+          </p>
         </div>
       </div>
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 sm:justify-end">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 pl-12 sm:justify-end sm:pl-0">
         <span className={cn('finance-value text-sm font-black tabular-nums', item.settled ? 'text-ink-muted line-through' : item.direction === 'inflow' ? 'text-success' : 'text-ink')}>
           {item.direction === 'inflow' ? '+' : ''}{formatAmount(item.amount)}
         </span>
         {item.settled ? null : item.action && onPayObligation ? (
-          <Button type="button" size="sm" variant={item.direction === 'inflow' ? 'success' : 'default'} onClick={() => onPayObligation(item)}>
+          <Button type="button" size="sm" variant="outline" onClick={() => onPayObligation(item)}>
             {obligationActionLabel(item)}
           </Button>
         ) : (
@@ -248,20 +250,16 @@ export function ObligationsCalendar({ data, loading = false, onPayObligation, on
 
   return (
     <Card variant="elevated" className="overflow-hidden">
-      <CardHeader className="gap-3">
+      <CardHeader className="gap-4 border-b border-line">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
-            <p className="finance-label">Ödemeler ve tahsilatlar</p>
-            <CardTitle className="mt-1 flex min-w-0 items-center gap-2 text-lg">
-              <CalendarDays size={20} strokeWidth={1.8} className="text-primary" aria-hidden="true" />
-              <span className="truncate capitalize">{MONTH_LABEL.format(visibleMonth)}</span>
-            </CardTitle>
+            <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">{MONTH_LABEL.format(visibleMonth)}</h2>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1">
             <Button type="button" variant="outline" size="icon-sm" onClick={() => moveMonth(-1)} aria-label="Önceki ay">
               <ChevronLeft />
             </Button>
-            <Button type="button" variant="secondary" size="sm" onClick={jumpToToday}>
+            <Button type="button" variant="ghost" size="sm" onClick={jumpToToday}>
               Bugün
             </Button>
             <Button type="button" variant="outline" size="icon-sm" onClick={() => moveMonth(1)} aria-label="Sonraki ay">
@@ -269,16 +267,16 @@ export function ObligationsCalendar({ data, loading = false, onPayObligation, on
             </Button>
           </div>
         </div>
-        <div className="flex gap-2" role="group" aria-label="Ödeme görünümü">
-          <Button type="button" variant={view === 'agenda' ? 'default' : 'outline'} onClick={() => chooseView('agenda')} aria-pressed={view === 'agenda'}><ListChecks aria-hidden="true" />Yaklaşanlar</Button>
-          <Button type="button" variant={view === 'calendar' ? 'default' : 'outline'} onClick={() => chooseView('calendar')} aria-pressed={view === 'calendar'}><CalendarDays aria-hidden="true" />Takvim</Button>
+        <div className="flex flex-wrap gap-1" role="group" aria-label="Ödeme görünümü">
+          <Button type="button" size="sm" variant={view === 'agenda' ? 'secondary' : 'ghost'} onClick={() => chooseView('agenda')} aria-pressed={view === 'agenda'}><ListChecks aria-hidden="true" />Yaklaşanlar</Button>
+          <Button type="button" size="sm" variant={view === 'calendar' ? 'secondary' : 'ghost'} onClick={() => chooseView('calendar')} aria-pressed={view === 'calendar'}><CalendarDays aria-hidden="true" />Takvim</Button>
         </div>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         {loading ? (
           <div className="flex flex-col gap-3">
             <div className="grid grid-cols-2 gap-2">
-              {Array.from({ length: 4 }, (_, index) => <Skeleton key={index} className="h-16 rounded-lg" />)}
+              {Array.from({ length: 2 }, (_, index) => <Skeleton key={index} className="h-16 rounded-lg" />)}
             </div>
             <Skeleton className="h-[28rem] rounded-lg" />
           </div>
@@ -295,8 +293,15 @@ export function ObligationsCalendar({ data, loading = false, onPayObligation, on
             </div>
 
             {view === 'agenda' ? (
-              <section aria-label="Yaklaşan ödemeler">
-                {agendaGroups.length === 0 ? <p className="py-4 text-sm text-ink-muted">Bu ay bekleyen ödeme veya tahsilat yok.</p> : agendaGroups.map(group => <div key={group.label} className="mb-4 last:mb-0"><h3 className="mb-2 text-sm font-semibold">{group.label}</h3><div className="space-y-2">{group.items.map(item => <div key={item.id}><p className="mb-1 text-xs text-ink-muted">{formatDate(item.date)}</p><ObligationRow item={item} formatAmount={formatAmount} onPayObligation={onPayObligation} /></div>)}</div></div>)}
+              <section aria-label="Yaklaşan ödemeler" className="space-y-4">
+                {agendaGroups.length === 0 ? (
+                  <p className="py-4 text-sm text-ink-muted">Bu ay bekleyen ödeme veya tahsilat yok.</p>
+                ) : agendaGroups.map((group) => (
+                  <div key={group.label}>
+                    <h3 className="border-b border-line pb-2 text-sm font-semibold text-ink">{group.label}</h3>
+                    {group.items.map((item) => <ObligationRow key={item.id} item={item} showDate formatAmount={formatAmount} onPayObligation={onPayObligation} />)}
+                  </div>
+                ))}
               </section>
             ) : <>
             <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-black uppercase text-ink-muted sm:gap-2">

@@ -26,19 +26,19 @@ function AnalysisSkeleton() {
       aria-live="polite"
       aria-busy="true"
       aria-label="Analiz verileri yükleniyor"
-      className="grid gap-5 lg:grid-cols-12"
+      className="grid gap-5 xl:grid-cols-12"
     >
       <span className="sr-only">Analiz verileri yükleniyor</span>
-      <div className="lg:col-span-12">
+      <div className="xl:col-span-7">
         <SkeletonHero />
       </div>
-      <div className="lg:col-span-6">
+      <div className="xl:col-span-5">
         <SkeletonCard lines={4} />
       </div>
-      <div className="lg:col-span-6">
+      <div className="xl:col-span-6">
         <SkeletonCard lines={4} />
       </div>
-      <div className="lg:col-span-12">
+      <div className="xl:col-span-6">
         <SkeletonCard lines={6} />
       </div>
     </div>
@@ -67,11 +67,11 @@ export function AnalysisPage() {
     <section className="space-y-6">
       {goalsIncomplete ? <p role="alert" className="text-sm text-ink-muted">Bazı hedef kaynakları veya güncel fiyatları doğrulanamadı; hedef tutarlarını eksik veriyle değerlendirmeyin.</p> : null}
       {auxiliaryError ? <QueryError title="Geçmiş veriler yüklenemedi" message="Trend ve fiyat karşılaştırmaları şu an doğrulanamıyor." onRetry={() => void retryAuxiliary()} /> : null}
-      <div className="grid items-start gap-5 lg:grid-cols-12">
-        <FeatureSection id="aylik-rapor" className="lg:col-span-12">
+      <div className="grid items-start gap-5 lg:grid-cols-12 [&>*]:min-w-0">
+        <FeatureSection id="aylik-rapor" className="lg:col-span-12 xl:col-span-7">
           <MonthlyReport data={data} snapshots={auxiliaryError || auxiliaryLoading ? undefined : snapshots} />
         </FeatureSection>
-        <AnalysisHero data={data} snapshots={snapshots} historyStatus={auxiliaryError ? "error" : auxiliaryLoading ? "loading" : "ready"} />
+        <AnalysisHero data={data} snapshots={snapshots} historyStatus={auxiliaryError ? 'error' : auxiliaryLoading ? 'loading' : 'ready'} />
         <SchemaMigrationNotice missingTables={missingTables} />
         <FeatureSection id="ay-kapanisi" className="lg:col-span-12"><MonthCloseAssistant data={data} missingTables={missingTables} /></FeatureSection>
         {/* 7+5 çiftleri: kategori dağılımı ve abonelikler yan yana; fiyat radarı

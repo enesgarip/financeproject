@@ -1,5 +1,13 @@
 # Kullanım istatistikleri
 
+## Güncel görünüm · Aralık 2026
+
+Dönem seçiminden sonra özet kartları son 7 veya 30 günün değerlerini gösterir.
+Önceki eşit dönem verisi varsa karşılaştırma aynı kartta görünür. İşlem
+sayaçlarının ayrıntısı açılır bölümdedir. Başlangıç noktaları, akış durumu
+ve SMS ölçümleri kendi bağlamında gösterilir.
+[Arayüz mimarisi](UI_ARCHITECTURE.md)
+
 3 Aralık gezinme düzeninde kalıcı alt bar harcama düğmesi kaldırıldı; yeni
 girişler başlıktaki mevcut hızlı işlem menüsünden ölçülür. Geçmiş `bottom-nav`
 kaynağı ve rapor etiketi tarihsel veriyi anlamlandırmak için korunur. Kart

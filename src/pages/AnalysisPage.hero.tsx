@@ -9,7 +9,7 @@ import type { NetWorthSnapshot } from '../types/database'
 import { buildFinancialPosition, type FinanceSummaryInput } from '../utils/financeSummary'
 import { aggregateNetWorthByMonth } from '../utils/netWorthSeries'
 import { diffTL } from '../utils/money'
-import { Delta, HeroNumber, LineGroup, LineRow, SectionEyebrow } from '../components/serit'
+import { Delta, HeroNumber, LineGroup, LineRow } from '../components/serit'
 
 const TREND_MONTHS = 12
 
@@ -33,19 +33,21 @@ export function AnalysisHero({
   const deltaPct = previous !== null && previous !== 0 ? (delta! / Math.abs(previous)) * 100 : undefined
 
   return (
-    <section className="lg:col-span-12">
+    <section aria-label="Net değer" className="min-w-0 rounded-2xl border border-line-strong bg-raised p-4 sm:p-5 lg:col-span-12 xl:col-span-5">
       <HeroNumber
         label="Net değer"
         value={position.netWorth}
-        description={
-          historyStatus === 'error' ? 'Geçmiş yüklenemedi; trend karşılaştırması bilinmiyor.' : historyStatus === 'loading' ? 'Trend yükleniyor…' : monthly.length < 2 ? 'Trend için en az iki aylık fotoğraf gerekiyor; her gün bir fotoğraf alınıyor.' : undefined
-        }
       />
-
-      {delta === null ? null : <Delta value={delta} percent={deltaPct} suffix="geçen ay sonuna göre" />}
-
-      <div className="mt-6">
-        <SectionEyebrow className="mb-1">Bileşenler</SectionEyebrow>
+      <div className="mt-2">
+        {historyStatus === 'loading'
+          ? <p className="text-sm text-ink-muted">Geçmiş yükleniyor…</p>
+          : historyStatus === 'error'
+            ? <p className="text-sm text-ink-muted">Geçmiş yüklenemedi.</p>
+            : delta === null
+              ? <p className="text-sm text-ink-muted">Aylık karşılaştırma için yeterli geçmiş yok.</p>
+              : <Delta value={delta} percent={deltaPct} suffix="geçen ay sonuna göre" />}
+      </div>
+      <div className="mt-4">
         <LineGroup>
           <LineRow title="Varlıklar" subtitle="Nakit, yatırım ve banka" amount={position.totalAssets} />
           <LineRow

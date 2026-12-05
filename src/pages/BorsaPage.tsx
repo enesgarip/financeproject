@@ -4,10 +4,11 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useCrudRows } from '../app/useCrudRows'
 import { CrudPage, type FormField } from '../components/CrudPage'
 import { RatesBanner } from '../components/finance/RatesBanner'
-import { Delta, HeroNumber, LineGroup, LineRow, SERIT_TEXT } from '../components/serit'
+import { HeroNumber, LineGroup, LineRow, SERIT_TEXT } from '../components/serit'
 import { QueryError } from '../components/ui/query-error'
 import { Badge } from '../components/ui/badge'
 import { Input } from '../components/ui/input'
+import { Button } from '../components/ui/button'
 import { useBalancePrivacy } from '../hooks/useBalancePrivacy'
 import { useStockPrices } from '../hooks/useStockPrices'
 import { fetchStockHistory, normalizeTicker, type StockHistory, type StockPrices } from '../lib/stockQuotesClient'
@@ -147,7 +148,10 @@ function BorsaOverview({
 
   const positions = useMemo(() => projectStockPositions(trades.filter(row => row.trade_date <= today)), [trades, today])
   const valuations = useMemo(
-    () => symbols.map((symbol) => valueStockPosition(positions.get(symbol)!, prices[symbol])).filter((v) => v.position.quantity > 0 || v.position.realized !== 0),
+    () => symbols.flatMap((symbol) => {
+      const position = positions.get(symbol)
+      return position && (position.quantity > 0 || position.realized !== 0) ? [valueStockPosition(position, prices[symbol])] : []
+    }),
     [positions, prices, symbols],
   )
   const drift = useMemo(() => stockLedgerDrift(positions, assets.filter((a) => a.category === 'Hisse')), [positions, assets])
@@ -167,43 +171,69 @@ function BorsaOverview({
   const totalUnrealized = valuations.every((v) => v.unrealized !== null || v.position.quantity === 0)
     ? sumTL(valuations.map((v) => v.unrealized ?? 0))
     : null
-  const sinceInception = stockPeriodPerformance(trades, { start: null, end: today, pricesAtStart: {}, pricesAtEnd: prices })
+  const missingPrices = [...new Set([...perf.missingStartPrices, ...perf.missingEndPrices])]
 
   if (trades.length === 0) return null
 
   return (
-    <section className="space-y-5">
-      {portfolioValue === null ? (
-        <div>
-          <p className="uppercase text-ink-faint" style={{ fontSize: 12, letterSpacing: '0.1em', lineHeight: '16px' }}>Portföy değeri</p>
-          <p className="mt-2 text-[22px] font-semibold leading-tight text-ink lg:text-[26px]">Fiyat bekleniyor</p>
-          <p className="mt-1.5 text-[13px] text-ink-muted">{symbols.length} sembol · canlı BIST fiyatı gelince değer hesaplanacak.</p>
+    <section aria-label="Hisse portföyü" className="space-y-4">
+      <div className="overflow-hidden rounded-2xl border border-line-strong bg-raised">
+        <div className="border-b border-line bg-primary/5 p-5 sm:p-6">
+          <HeroNumber label="Portföy değeri" value={portfolioValue} unavailable={portfolioValue === null}
+            description={portfolioValue === null ? 'Güncel fiyat bekleniyor.' : `${symbols.length} sembol · ${trades.length} kayıtlı işlem`} />
         </div>
-      ) : (
-        <HeroNumber label="Portföy değeri" value={portfolioValue} description={`${symbols.length} sembol · ${trades.length} işlem · canlı BIST fiyatıyla`} />
-      )}
 
-      {sinceInception.missingEndPrices.length === 0 ? (
-        <Delta value={sinceInception.gain} percent={sinceInception.gainPct ?? undefined} suffix="baştan beri (gerçekleşmiş + gerçekleşmemiş)" />
-      ) : null}
-
-      <LineGroup>
-        <LineRow title="Maliyet (elde kalan)" subtitle="ortalama alış × adet, komisyon dahil" amount={totalCost} />
-        <LineRow title="Gerçekleşmiş K/Z" subtitle="satışlardan" amount={totalRealized} />
-        {totalUnrealized === null ? null : <LineRow title="Gerçekleşmemiş K/Z" subtitle="canlı fiyata göre" amount={totalUnrealized} />}
-      </LineGroup>
+        <dl className="grid grid-cols-2 gap-4 p-5 sm:grid-cols-3 sm:px-6">
+          {[
+            { label: 'Elde kalanların maliyeti', value: totalCost },
+            { label: 'Satışlardan kâr/zarar', value: totalRealized },
+            { label: 'Elde kalanların kâr/zararı', value: totalUnrealized },
+          ].map(({ label, value }) => (
+            <div key={label} className="min-w-0">
+              <dt className="text-xs font-medium text-ink-muted">{label}</dt>
+              <dd className="serit-num mt-1 break-words text-sm font-semibold">{value === null ? 'Fiyat bekleniyor' : formatAmount(value)}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
 
       {drift.length > 0 ? (
         <p className="rounded-lg bg-warning/8 px-3 py-2 text-[12.5px] ring-1 ring-warning/20" style={{ color: SERIT_TEXT.warning }}>
           Defter ile Varlıklar satırı uyuşmuyor:{' '}
-          {drift.map((d) => `${d.symbol} defterde ${formatNumber(d.ledger)}, varlıkta ${formatNumber(d.asset)} adet`).join(' · ')}.
+          {drift.map((d) => hidden ? d.symbol : `${d.symbol} defterde ${formatNumber(d.ledger)}, varlıkta ${formatNumber(d.asset)} adet`).join(' · ')}.
           Geçmiş işlemleri girdiysen açılış satırını sil; Varlıklar satırı bugünkü pozisyonu taşır ve elle düzeltilir.
         </p>
       ) : null}
 
-      <div className="rounded-lg bg-raised p-3 ring-1 ring-line-strong">
+      <div className="rounded-2xl border border-line-strong bg-raised p-5 sm:p-6">
+        <h2 className="font-display text-base font-bold text-ink">Sembol bazında pozisyonlar</h2>
+        {valuations.length === 0 ? <p className="mt-2 text-sm text-ink-muted">Gösterilecek pozisyon yok.</p> : null}
+        <LineGroup className="mt-3">
+          {valuations.map(({ position, price, value, unrealized, unrealizedPct }) => (
+            <LineRow
+              key={position.symbol}
+              title={position.symbol}
+              subtitle={[
+                `${hidden ? '••••' : formatNumber(position.quantity)} adet`,
+                position.avgCost === null ? 'maliyet kaydı yok' : `ort. maliyet ${formatAmount(position.avgCost)}`,
+                price === null ? 'fiyat yok' : `güncel fiyat ${formatCurrency(price)}`,
+                position.realized !== 0 ? `satışlardan ${formatAmount(position.realized)}` : null,
+              ].filter(Boolean).join(' · ')}
+              amount={value ?? undefined}
+              trailing={unrealized === null ? undefined : (
+                <span className="text-xs text-ink-muted">
+                  Kâr/zarar <strong className="serit-num font-semibold">{formatAmount(unrealized)}</strong>
+                  {hidden || unrealizedPct === null ? '' : ` (${formatPercent(unrealizedPct, { signed: true })})`}
+                </span>
+              )}
+            />
+          ))}
+        </LineGroup>
+      </div>
+
+      <div className="rounded-2xl border border-line-strong bg-raised p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs font-black uppercase text-ink-muted">Dönem performansı</p>
+          <h2 className="font-display text-base font-bold text-ink">Dönem performansı</h2>
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="Dönem">
             {(Object.keys(PERIOD_LABELS) as PeriodKey[]).map((key) => (
               <button
@@ -211,7 +241,7 @@ function BorsaOverview({
                 type="button"
                 onClick={() => setPeriod(key)}
                 aria-pressed={period === key}
-                className={`rounded-md px-2 py-1 text-[11px] font-bold ${period === key ? 'bg-ink text-page' : 'bg-page text-ink-muted hover:text-ink'}`}
+                className={`min-h-11 rounded-lg px-2.5 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${period === key ? 'bg-primary text-primary-foreground' : 'bg-page text-ink-muted hover:text-ink'}`}
               >
                 {PERIOD_LABELS[key]}
               </button>
@@ -225,6 +255,18 @@ function BorsaOverview({
           </label>
         ) : null}
 
+        <div className="mt-4 rounded-xl bg-page px-4 py-3">
+          <p className="text-xs font-medium text-ink-muted">Toplam kâr/zarar</p>
+          <p className="serit-num mt-1 break-words text-lg font-semibold">
+            {historyPending ? 'Fiyatlar yükleniyor…' : missingPrices.length ? 'Hesaplanamadı' : formatAmount(perf.gain)}
+            {hidden || historyPending || missingPrices.length || perf.gainPct === null ? '' : ` (${formatPercent(perf.gainPct, { signed: true })})`}
+          </p>
+        </div>
+        {!historyPending && missingPrices.length > 0 ? (
+          <p className="mt-2 text-xs font-semibold" style={{ color: SERIT_TEXT.warning }}>
+            Fiyatı bulunamayan sembol: {missingPrices.join(', ')}
+          </p>
+        ) : null}
         <details key={period} open={period !== 'all'} className="mt-2"><summary className="min-h-11 cursor-pointer py-3 text-xs font-semibold text-primary">{period === 'all' ? 'İşlem toplamları ve hesap ayrıntısı' : 'Dönem hesap ayrıntısı'}</summary><div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:grid-cols-3">
           {start ? (
             <div>
@@ -248,52 +290,12 @@ function BorsaOverview({
             <p className="text-ink-muted">Gerçekleşmiş (dönemde)</p>
             <p className="font-black tabular-nums text-ink">{formatAmount(perf.realized)}</p>
           </div>
-          <div>
-            <p className="text-ink-muted">Kazanç</p>
-            <p className={`font-black tabular-nums ${perf.gain > 0 ? 'text-success' : perf.gain < 0 ? 'text-destructive' : 'text-ink'}`}>
-              {historyPending ? '…' : perf.missingStartPrices.length || perf.missingEndPrices.length ? 'Hesaplanamıyor' : (
-                <>
-                  {perf.gain > 0 ? '+' : ''}
-                  {formatAmount(perf.gain)}
-                  {perf.gainPct === null ? '' : ` (${formatPercent(perf.gainPct, { signed: true })})`}
-                </>
-              )}
-            </p>
-          </div>
         </div>
         <p className="mt-2 text-[11px] text-ink-muted">
           Kazanç = bugünkü değer − dönem başı değer − alımlar + satışlar; yüzde tabanı dönem başı + alımlar. Dönemdeki alım kazanç sayılmaz.
         </p>
         </details>
-        {!historyPending && (perf.missingStartPrices.length > 0 || perf.missingEndPrices.length > 0) ? (
-          <p className="mt-1 text-[12px] font-semibold" style={{ color: SERIT_TEXT.warning }}>
-            Fiyatı bulunamayan sembol: {[...new Set([...perf.missingStartPrices, ...perf.missingEndPrices])].join(', ')} — sonuç eksik.
-          </p>
-        ) : null}
       </div>
-
-      <LineGroup>
-        {valuations.map(({ position, price, value, unrealized, unrealizedPct }) => (
-          <LineRow
-            key={position.symbol}
-            title={position.symbol}
-            subtitle={[
-              `${hidden ? '••••' : formatNumber(position.quantity)} adet`,
-              position.avgCost === null ? 'maliyet kayıtsız' : `ort. ${formatAmount(position.avgCost)}`,
-              price === null ? 'fiyat yok' : `güncel ${formatCurrency(price)}`,
-              position.realized !== 0 ? `gerçekleşmiş ${position.realized > 0 ? '+' : ''}${formatAmount(position.realized)}` : null,
-            ].filter(Boolean).join(' · ')}
-            amount={value ?? undefined}
-            trailing={
-              unrealized === null ? null : (
-                <p className="serit-num text-[11px]" style={{ color: unrealized >= 0 ? SERIT_TEXT.brand : SERIT_TEXT.danger }}>
-                  {unrealized > 0 ? '+' : ''}{formatAmount(unrealized)}{unrealizedPct === null ? '' : ` (${formatPercent(unrealizedPct, { signed: true })})`}
-                </p>
-              )
-            }
-          />
-        ))}
-      </LineGroup>
     </section>
   )
 }
@@ -345,6 +347,7 @@ function TradeCard({ trade, realized, menu }: { trade: StockTrade; realized: num
 export function BorsaPage() {
   const [stockParams] = useSearchParams()
   const [showHistory, setShowHistory] = useState(() => stockParams.get('new') === '1')
+  const { hidden } = useBalancePrivacy()
   const assetsQuery = useCrudRows('assets', 'created_at', false)
   const assets: Asset[] = useMemo(() => (assetsQuery.data ?? []) as Asset[], [assetsQuery.data])
   const stockAssets = useMemo(() => assets.filter((asset) => asset.category === 'Hisse'), [assets])
@@ -364,7 +367,7 @@ export function BorsaPage() {
       orderBy="trade_date"
       orderAscending={false}
       emptyTitle="Henüz hisse işlemi yok"
-      emptyDescription={`Varlıklar'daki Al/Sat her hisse işlemini buraya da yazar. Geçmişi geri doldurmak için "Geçmiş işlem ekle" ile tarihli alış/satışlarını gir; bunlar yalnız defteri besler, nakit ve Varlıklar satırı değişmez.${stockAssets.length > 0 ? ` Varlıklar'da ${stockAssets.map((a) => `${formatNumber(a.amount)} ${a.symbol ?? a.name}`).join(', ')} kaydın var.` : ''}`}
+      emptyDescription={`Geçmiş işlem ekleyerek alış ve satışlarını kayda geçir. Bugünkü alım ve satımları Varlık kayıtları üzerinden yapabilirsin.${stockAssets.length > 0 ? ` Varlıklar'da ${stockAssets.map((a) => `${hidden ? '••••' : formatNumber(a.amount)} ${a.symbol ?? a.name}`).join(', ')} kayıtlı.` : ''}`}
       validateForm={(formData, _values, editing, rows) => validateTrade(formData, rows as StockTrade[], editing as StockTrade | null)}
       getInitialValues={(row?: StockTrade) => ({
         symbol: row?.symbol ?? (stockAssets[0]?.symbol ?? ''),
@@ -394,10 +397,24 @@ export function BorsaPage() {
       renderBeforeList={({ loading, rows, reload }) => {
         const trades = rows as StockTrade[]
         return (
-          <div className="space-y-3">
+          <div className="space-y-4">
             <div hidden aria-hidden="true"><RatesBanner onSynced={reload} /></div>
-            <p className="text-xs text-ink-muted">BIST fiyatları Yahoo Finance üzerinden yaklaşık 15 dakika gecikmelidir. Eksik fiyatlar ayrıca belirtilir.</p>
-            <div role="group" aria-label="Hisseler görünümü" className="flex flex-wrap gap-2"><button type="button" aria-pressed={!showHistory} className="min-h-11 rounded-lg border border-line-strong px-3 text-sm aria-pressed:bg-primary/10" onClick={() => setShowHistory(false)}>Pozisyonlar</button><button type="button" aria-pressed={showHistory} className="min-h-11 rounded-lg border border-line-strong px-3 text-sm aria-pressed:bg-primary/10" onClick={() => setShowHistory(true)}>İşlem geçmişi</button><Link className="inline-flex min-h-11 items-center px-3 text-sm font-semibold text-primary" to="/varliklar?view=records">Al / Sat kaydet →</Link></div>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div role="group" aria-label="Hisseler görünümü" className="grid w-fit max-w-full grid-cols-2 gap-1 rounded-xl border border-line bg-track p-1">
+                <Button type="button" variant="ghost" aria-pressed={!showHistory} className="px-3 aria-pressed:border-line aria-pressed:bg-raised aria-pressed:text-primary" onClick={() => setShowHistory(false)}>Pozisyonlar</Button>
+                <Button type="button" variant="ghost" aria-pressed={showHistory} className="px-3 aria-pressed:border-line aria-pressed:bg-raised aria-pressed:text-primary" onClick={() => setShowHistory(true)}>İşlem geçmişi</Button>
+              </div>
+              <Button asChild variant="outline"><Link to="/varliklar?view=records">Al / Sat kaydet →</Link></Button>
+            </div>
+            {showHistory ? <p className="text-sm text-ink-muted">Geçmiş işlem yalnızca hisse defterine yazılır. Hesabı ve varlık bakiyesini birlikte işlemek için Al / Sat kaydet’i kullan.</p> : (
+              <p className="text-xs text-ink-muted">BIST fiyatları yaklaşık 15 dakika gecikmelidir.</p>
+            )}
+            {!loading && !showHistory && trades.length === 0 ? (
+              <section className="rounded-2xl border border-line-strong bg-raised p-5">
+                <h2 className="font-display text-base font-bold text-ink">Henüz hisse işlemi yok</h2>
+                <p className="mt-1 text-sm text-ink-muted">Kayıtlı alış ve satışlar geldikçe pozisyon ve dönem getirisi burada hesaplanır.</p>
+              </section>
+            ) : null}
             <div hidden={showHistory}>{!loading ? <BorsaSection trades={trades} assets={stockAssets} comparisonPending={assetsQuery.isFetching} /> : null}</div>
           </div>
         )

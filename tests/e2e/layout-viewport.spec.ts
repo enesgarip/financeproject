@@ -68,3 +68,33 @@ for (const [group, routes] of Object.entries(groups)) {
     })
   }
 }
+
+test('klavyeyle ana içeriğe geçilir, tema korunur ve yeni sayfa baştan açılır', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 620 })
+  await mockApp(page, 'system')
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Aylık harcamalarım' })).toBeVisible()
+
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('link', { name: 'Ana içeriğe geç' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('main')).toBeFocused()
+
+  const theme = page.getByRole('combobox', { name: 'Tema' })
+  await theme.selectOption('dark')
+  await expect(page.locator('html')).toHaveClass(/dark/)
+  await expect(theme).toHaveValue('dark')
+
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+  await page.getByRole('navigation', { name: 'Ana gezinme' }).getByRole('link', { name: 'Hesaplar' }).click()
+  await expect(page.getByRole('heading', { name: 'Hesaplar ve kartlar' })).toBeVisible()
+  await expect(theme).toHaveValue('dark')
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+
+  await theme.selectOption('system')
+  await expect(page.locator('html')).not.toHaveClass(/dark/)
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await expect(page.locator('html')).toHaveClass(/dark/)
+})

@@ -3,7 +3,7 @@ import { ArrowDownRight, ArrowUpRight, Banknote, Coins, Landmark, LineChart, Min
 import { useEffect, useMemo, useState, type ComponentType, type FormEvent } from 'react'
 import { CrudPage, type FormField } from '../components/CrudPage'
 import { type CompositionSlice } from '../components/charts/CompositionBar'
-import { BreakdownBar, HeroNumber, LineGroup, LineRow, SERIT_TEXT, useSeritAmount } from '../components/serit'
+import { BreakdownBar, HeroNumber, LineGroup, LineRow } from '../components/serit'
 import { buildVizColorMap, orderSlicesCanonically } from '../components/charts/vizPalette'
 import { AssetUsageLabel } from '../components/finance/AssetUsageLabel'
 import { AssetValueHistoryPanel } from '../components/finance/AssetValueHistoryPanel'
@@ -24,9 +24,9 @@ import { useAuth } from '../auth/useAuth'
 import { useOperationResolution } from '../hooks/useOperationResolution'
 import { GOLD_LEDGER_SOURCE } from '../utils/goldLedger'
 import type { MarketRatesSnapshot } from '../utils/marketRates'
-import { diffTL, greaterThanTL, sumTL, roundTL } from '../utils/money'
+import { greaterThanTL, sumTL, roundTL } from '../utils/money'
 import { valuationConfidence } from '../utils/dataConfidence'
-import { assetRateSymbol, effectiveAssetValue, effectiveAssetValueWithSource, stockCostBasis, stockProfit, valueAsset, valueStock } from '../utils/valuation'
+import { assetRateSymbol, effectiveAssetValue, effectiveAssetValueWithSource, stockProfit, valueAsset, valueStock } from '../utils/valuation'
 import { AssetTradeModal, type AssetTradeDraft } from './AssetsPage.tradeModal'
 
 const categoryOptions: Asset['category'][] = ['Nakit', 'Altın', 'Fon', 'Hisse', 'Araç', 'BES', 'Diğer']
@@ -56,17 +56,6 @@ const categoryMeta: Record<Asset['category'], { color: string; icon: ComponentTy
   Araç:  { color: ASSET_COLORS['Araç'],  icon: Wallet },
   BES:   { color: ASSET_COLORS['BES'],   icon: ShieldCheck },
   Diğer: { color: ASSET_COLORS['Diğer'], icon: Landmark },
-}
-
-/* Soft tinted card backgrounds per category (token-based, dark-safe) */
-const categoryCardTint: Record<Asset['category'], string> = {
-  Nakit: 'border-success/20 bg-success/5 dark:bg-success/8',
-  Altın: 'border-warning/20 bg-warning/5 dark:bg-warning/8',
-  Fon:   'border-info/20 bg-info/5 dark:bg-info/8',
-  Hisse: 'border-primary/20 bg-primary/5 dark:bg-primary/8',
-  Araç:  'border-viz-11/25 bg-viz-11/6',
-  BES:   'border-viz-9/25 bg-viz-9/6',
-  Diğer: 'border-line-strong bg-raised',
 }
 
 function isGoldLedgerAsset(row: Asset): boolean {
@@ -252,13 +241,13 @@ function StockPriceSync({ rows, onPrices }: { rows: Asset[]; onPrices: (prices: 
 }
 
 function ProfitBadge({ profit, profitPct }: { profit: number; profitPct: number }) {
-  const { formatAmount } = useBalancePrivacy()
+  const { formatAmount, hidden } = useBalancePrivacy()
   const up = profit >= 0
   return (
     <div className={`mt-3 flex items-center gap-1.5 rounded-xl border px-3 py-2 text-sm ${up ? 'border-success/20 bg-success/8 text-success' : 'border-destructive/20 bg-destructive/8 text-destructive'}`}>
       {up ? <ArrowUpRight size={14} /> : <ArrowDownRight size={14} />}
-      <span className="font-mono font-semibold tabular-nums">
-        {profit >= 0 ? '+' : ''}{formatAmount(profit)} ({formatPercent(profitPct, { signed: true })})
+      <span className="serit-num font-semibold tabular-nums">
+        {hidden ? formatAmount(profit) : `${up ? '+' : ''}${formatAmount(profit)} (${formatPercent(profitPct, { signed: true })})`}
       </span>
     </div>
   )
@@ -270,145 +259,72 @@ function validateAssetForm(formData: FormData): Record<string, string> {
   return {}
 }
 
-function AssetsOverview({ rows, snapshot, stockPrices, bankCash }: { rows: Asset[]; snapshot: MarketRatesSnapshot | null; stockPrices: StockPrices; bankCash: number }) {
-  // Gizlilik maskesi (tutarları gizle) bu hook üzerinden geliyor; ham
-  // formatSeritAmount kullanılırsa maske atlanır ve tutar sızar.
-  const seritAmount = useSeritAmount()
-  if (rows.length === 0) return null
-
+function AssetsOverview({ rows, snapshot, stockPrices, bankCash, bankBalanceKnown }: { rows: Asset[]; snapshot: MarketRatesSnapshot | null; stockPrices: StockPrices; bankCash: number; bankBalanceKnown: boolean }) {
+  const { formatAmount, hidden } = useBalancePrivacy()
   const valueOf = (row: Asset) => effectiveAssetValue(row, snapshot, stockPrices)
   // Toplam, dashboard'daki "Toplam varlık" ile aynı tanımı kullanır (varlık
   // kayıtları + banka bakiyeleri); iki sayfa farklı toplam göstermesin.
   const total = sumTL([...rows.map(valueOf), bankCash])
-  const categoryTotals = categoryOptions
-    .map((category) => ({
-      category,
-      total: sumTL(rows.filter((row) => row.category === category).map(valueOf)),
-    }))
-    .filter((item) => item.total > 0)
-    .sort((a, b) => b.total - a.total)
-
+  const categoryTotals = categoryOptions.map((category) => ({
+    category,
+    total: sumTL(rows.filter((row) => row.category === category).map(valueOf)),
+  }))
   const cashTotal = sumTL([categoryTotals.find((item) => item.category === 'Nakit')?.total ?? 0, bankCash])
-  const topCategory = categoryTotals[0]
-
-  // Aggregate stock profit/loss across all priced holdings with a cost basis.
-  const stockRows = rows.filter((row) => row.category === 'Hisse')
-  const stockCosts: number[] = []
-  const stockValues: number[] = []
-  let hasStockCost = false
-  for (const row of stockRows) {
-    const cost = stockCostBasis(row)
-    if (cost === null) continue
-    hasStockCost = true
-    stockCosts.push(cost)
-    stockValues.push(valueOf(row))
-  }
-  const stockCost = sumTL(stockCosts)
-  const stockValue = sumTL(stockValues)
-  const stockProfitTotal = diffTL(stockValue, stockCost)
-  const stockProfitPct = stockCost > 0 ? (stockProfitTotal / stockCost) * 100 : 0
-
-  // Halka kanonik sırada: renk komşuluğu doğrulanmış kalsın (bkz. vizPalette).
-  const donutData: CompositionSlice[] = orderSlicesCanonically(
+  const composition: CompositionSlice[] = orderSlicesCanonically(
     [
-      ...categoryTotals.map((item) => ({
+      ...categoryTotals.filter((item) => item.total !== 0).map((item) => ({
         name: item.category,
         value: item.total,
         color: categoryMeta[item.category].color,
       })),
-      ...(bankCash > 0 ? [{ name: 'Banka', value: bankCash, color: ASSET_COLORS['Banka'] }] : []),
+      ...(bankBalanceKnown && bankCash !== 0 ? [{ name: 'Banka', value: bankCash, color: ASSET_COLORS['Banka'] }] : []),
     ],
     ASSET_ORDER,
   )
 
-  // Sınıf satırları: kırılım çubuğuyla AYNI sırayı ve rengi kullanır, yoksa
-  // çubuktaki dilimi altındaki satırla eşlemek gözle yapılamaz.
-  const classRows = donutData.map((slice) => {
-    const isBank = slice.name === 'Banka'
-    const categoryRows = isBank ? [] : rows.filter((row) => row.category === slice.name)
-    return {
-      name: slice.name,
-      color: slice.color,
-      value: slice.value,
-      sharePct: total > 0 ? (slice.value / total) * 100 : 0,
-      subtitle: isBank ? 'Banka hesapları' : `${categoryRows.length} kayıt`,
-      profitPct: slice.name === 'Hisse' && hasStockCost ? stockProfitPct : null,
-    }
-  })
+  const positiveSlices = composition.filter((slice) => slice.value > 0)
+  const positiveTotal = sumTL(positiveSlices.map((slice) => slice.value))
 
   return (
-    <section>
-      <HeroNumber
-        label="Toplam varlık"
-        value={total}
-        description={
-          topCategory ? (
-            <>
-              En büyük kalem <span className="font-semibold text-ink">{topCategory.category}</span> · nakit ve banka{' '}
-              <span className="serit-num whitespace-nowrap font-semibold text-ink">{seritAmount(cashTotal).amount} ₺</span>
-            </>
-          ) : undefined
-        }
-      />
-
-      <div className="mt-[18px]">
-        <BreakdownBar
-          segments={donutData.map((slice) => ({
-            label: slice.name,
-            value: slice.value,
-            tone: 'neutral' as const,
-            color: slice.color,
-          }))}
-          showValues={false}
+    <div className="overflow-hidden rounded-2xl border border-line-strong bg-raised">
+      <section aria-label="Varlık özeti" className="border-b border-line bg-primary/5 p-5 sm:p-6">
+        <HeroNumber
+          label="Toplam varlık"
+          value={total}
+          unavailable={!bankBalanceKnown}
+          description={bankBalanceKnown ? <>Banka bakiyeleri ve kayıtlı varlıklar · Nakit ve banka <strong className="serit-num font-semibold text-ink">{formatAmount(cashTotal)}</strong></> : 'Toplam için banka bakiyeleri gerekiyor.'}
         />
-      </div>
-
-      <div className="mt-5">
-        <LineGroup>
-          {classRows.map((item) => (
+      </section>
+      <section aria-labelledby="varlik-dagilimi" className="p-5 sm:p-6">
+        <h2 id="varlik-dagilimi" className="font-display text-base font-bold text-ink">Varlık dağılımı</h2>
+        {composition.length === 0 ? <p className="mt-2 text-sm text-ink-muted">Dağılımda gösterilecek bir bakiye yok.</p> : null}
+        {positiveSlices.length > 0 && !hidden ? (
+          <div className="mt-4">
+            <BreakdownBar segments={positiveSlices.map(({ name, value, color }) => ({ label: name, value, color, tone: 'neutral' }))} showValues={false} />
+            {composition.some((slice) => slice.value < 0) ? <p className="mt-2 text-xs text-ink-muted">Dağılım payı pozitif bakiyeler üzerinden hesaplanır.</p> : null}
+          </div>
+        ) : null}
+        <LineGroup className="mt-3">
+          {composition.map(({ name, value, color }) => (
             <LineRow
-              key={item.name}
-              lead={
-                <span
-                  aria-hidden="true"
-                  className="size-2 shrink-0 rounded-[2px]"
-                  style={{ background: item.color }}
-                />
-              }
-              title={item.name}
-              subtitle={item.subtitle}
-              amount={item.value}
-              /* Sağ sütun HER satırda portföy payıdır. Eskiden yalnız "Hisse"
-                 satırında sessizce K/Z yüzdesine dönüşüyordu: aynı görsel slot iki
-                 anlam taşıyordu ve %8 payı %8 kâr sanmak mümkündü (denetim §5).
-                 K/Z ayrı bir satır olarak, etiketiyle birlikte altına yazılır. */
-              trailing={
-                <div className="mt-0.5 text-right">
-                  <p className="serit-num text-[11px]" style={{ color: SERIT_TEXT.neutral }}>
-                    {formatPercent(item.sharePct)} pay
-                  </p>
-                  {item.profitPct === null ? null : (
-                    <p
-                      className="serit-num text-[11px]"
-                      style={{ color: item.profitPct >= 0 ? SERIT_TEXT.brand : SERIT_TEXT.danger }}
-                    >
-                      {formatPercent(item.profitPct, { signed: true })} K/Z
-                    </p>
-                  )}
-                </div>
-              }
+              key={name}
+              lead={<span aria-hidden="true" className="size-2 shrink-0 rounded-sm" style={{ background: color }} />}
+              title={name}
+              subtitle={name === 'Banka' ? 'Hesap bakiyeleri' : `${rows.filter((row) => row.category === name).length} kayıt`}
+              amount={value}
+              trailing={value > 0 && !hidden ? <span className="serit-num text-xs text-ink-muted">{formatPercent(value / positiveTotal * 100)} pay</span> : undefined}
             />
           ))}
         </LineGroup>
-      </div>
-    </section>
+      </section>
+    </div>
   )
 }
 
 export function AssetsPage() {
   const { user } = useAuth()
-  const [assetParams] = useSearchParams()
-  const [showRecords, setShowRecords] = useState(() => assetParams.get('view') === 'records' || assetParams.get('new') === '1')
+  const [assetParams, setAssetParams] = useSearchParams()
+  const showRecords = assetParams.get('view') === 'records'
   const { formatAmount, hidden } = useBalancePrivacy()
   const { snapshot } = useMarketRates()
   const [stockPrices, setStockPrices] = useState<StockPrices>({})
@@ -553,30 +469,38 @@ export function AssetsPage() {
               onSubmit={(event) => void handleTradeSubmit(event, setError)}
             />
             <StockPriceSync rows={rows as Asset[]} onPrices={setStockPrices} />
-            {accountsError ? (
-              <QueryError
-                title="Banka hesapları yüklenemedi"
-                message={`${accountsError} Aşağıdaki "Toplam varlık" banka bakiyeleri olmadan hesaplandı.`}
-                onRetry={() => void accountsQuery.refetch()}
-              />
+            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div role="group" aria-label="Varlık görünümü" className="grid w-fit max-w-full grid-cols-2 gap-1 rounded-xl border border-line bg-track p-1">
+              {[
+                { label: 'Dağılım', records: false },
+                { label: 'Varlık kayıtları', records: true },
+              ].map(({ label, records }) => (
+                <Button key={label} type="button" variant="ghost" aria-pressed={showRecords === records}
+                  className="px-3 aria-pressed:border-line aria-pressed:bg-raised aria-pressed:text-primary"
+                  onClick={() => {
+                    const next = new URLSearchParams(assetParams)
+                    if (records) next.set('view', 'records')
+                    else next.delete('view')
+                    setAssetParams(next)
+                  }}>{label}</Button>
+              ))}
+            </div>
+            {!showRecords ? <Button asChild variant="outline"><Link to="/varliklar?view=records&new=1"><Plus aria-hidden="true" />Varlık ekle</Link></Button> : null}
+            </div>
+            {showRecords ? <p className="pt-1 text-sm text-ink-muted">Varlık ekle, değerini güncelle veya hesabına bağlı alım ve satış kaydet.</p> : null}
+            {!showRecords && accountsError ? (
+              <QueryError title="Banka hesapları yüklenemedi" message={accountsError} onRetry={() => void accountsQuery.refetch()} />
             ) : null}
-            <RatesBanner
-              onSynced={reload}
-              note={
-                (rows as Asset[]).some((row) => row.category === 'Hisse' && row.symbol)
-                  ? 'BIST fiyatları Yahoo Finance üzerinden ~15 dk gecikmelidir.'
-                  : undefined
-              }
-            />
-            {!loading ? (
+            {!showRecords && !loading ? (
               <AssetsOverview
                 rows={rows as Asset[]}
                 snapshot={snapshot}
                 stockPrices={stockPrices}
-                bankCash={sumTL(accounts.filter((account) => account.card_type === 'banka_karti').map((account) => account.current_balance))}
+                bankCash={sumTL(bankAccounts.map((account) => account.current_balance))}
+                bankBalanceKnown={accountsQuery.isSuccess}
               />
             ) : null}
-            <div className="flex flex-wrap gap-3"><Link to="/varliklar/altin" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary">Altın ayrıntıları →</Link><Link to="/varliklar/borsa" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary">Hisse pozisyonları →</Link><button type="button" aria-expanded={showRecords} onClick={() => setShowRecords((value) => !value)} className="min-h-11 text-sm font-semibold text-primary">{showRecords ? 'Varlık kayıtlarını gizle' : 'Varlık kayıtlarını yönet / Al-Sat'}</button></div>
+            <RatesBanner onSynced={reload} note={(rows as Asset[]).some((row) => row.category === 'Hisse' && row.symbol) ? 'BIST fiyatları yaklaşık 15 dakika gecikmelidir.' : undefined} />
           </div>
         )}
         getInitialValues={(row?: Asset) => ({
@@ -671,14 +595,14 @@ export function AssetsPage() {
           const pl = asset.category === 'Hisse' ? stockProfit(value, asset) : null
 
           return (
-            <article className={`rounded-2xl border p-4 transition-all duration-250 hover:-translate-y-0.5 min-[390px]:p-5 ${categoryCardTint[asset.category]}`}>
+            <article className="rounded-2xl border border-line-strong bg-raised p-4 min-[390px]:p-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">
                   <div className="grid size-10 shrink-0 place-items-center rounded-xl" style={{ backgroundColor: `color-mix(in srgb, ${meta.color} 15%, transparent)`, color: meta.color }}>
                     <Icon className="size-5" />
                   </div>
                   <div className="min-w-0">
-                    <h2 className="truncate text-base font-black text-ink">{asset.name}</h2>
+                    <h2 className="break-words text-base font-bold text-ink">{asset.name}</h2>
                     <p className="mt-0.5 text-xs text-ink-muted">
                       {isGoldLedgerAsset(asset) ? `${asset.category} · defter` : asset.category === 'Hisse' && asset.symbol ? `${asset.category} · ${asset.symbol}` : asset.category}
                     </p>

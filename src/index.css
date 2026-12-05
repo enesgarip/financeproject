@@ -159,7 +159,7 @@
 
   /* Semantic tokens — Mürekkep ve Safir (iki tema birinci sınıf).
      Ana eylem mavi; başarı/pozitif hareket yeşil; tehlike kırmızı. */
-  --background:           #f5f7fb;
+  --background:           #f7f7f3;
   --foreground:           #172239;
   --card:                 #ffffff;
   --card-foreground:      #172239;
@@ -169,7 +169,7 @@
   --primary-foreground:   #ffffff;
   --secondary:            #e9eef8;
   --secondary-foreground: #283c62;
-  --muted:                #edf1f7;
+  --muted:                #efefeb;
   /* Jade eğilimli slate. Beyazda ~5.4:1, muted yüzeyde ~4.9:1 (AA ≥ 4.5). */
   --muted-foreground:     #59667a;
   --accent:               #e7edfc;
@@ -183,8 +183,8 @@
   --info:                 #2b6bb8;
   --info-foreground:      #eff6ff;
   --surface:              #ffffff;
-  --surface-muted:        #f0f3f9;
-  --border:               #dbe1ec;
+  --surface-muted:        #f0f0ec;
+  --border:               #d8dcd6;
   --input:                #cbd4e3;
   --ring:                 #2458d3;
   /* Diyalog/popover karartması TEK token: üç ayrı yerde üç farklı değer vardı
@@ -240,8 +240,8 @@
   --ink-faint:   #606d80;
   /* Eksen etiketi 10px; #8b968e beyazda 3.07:1 idi → 4.78:1. */
   --ink-ghost:   #606d80;
-  --line:        #e1e6ef;  /* liste içi satır ayıracı */
-  --line-strong: #dbe1ec;  /* blok/bölüm ayıracı, kenarlık */
+  --line:        #e4e5df;  /* liste içi satır ayıracı */
+  --line-strong: #d8dcd6;  /* blok/bölüm ayıracı, kenarlık */
   --track:       #e2e8f2;  /* ilerleme çubuğu boş kısmı */
   --chart-idle:  #d4ddec;  /* trend grafiğinde geçmiş çubuklar */
   --accent-soft: #d98466;  /* grafikte ikincil gider */
@@ -410,11 +410,13 @@ body {
   scrollbar-width: auto;
 }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
+@layer base {
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
 }
 
 input[type="number"],
@@ -438,11 +440,32 @@ button:disabled {
 :focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
-  border-radius: 4px;
+}
+
+#ana-icerik {
+  scroll-margin-top: calc(env(safe-area-inset-top) + 6.5rem);
 }
 
 /* ─── FINANCE COMPONENTS ─── */
 @layer components {
+  .shell-tool {
+    display: inline-flex;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.625rem;
+    color: var(--ink-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background-color var(--motion-fast), color var(--motion-fast);
+  }
+
+  .shell-tool:hover {
+    background-color: var(--muted);
+    color: var(--ink);
+  }
+
 
   /* Surfaces */
   .finance-panel {
@@ -645,18 +668,6 @@ button:disabled {
   -webkit-backdrop-filter: blur(12px);
 }
 
-.login-signature-panel {
-  /* Tema token'larını miras alır; yerel marka rengi ikonları ezmez. */
-  background:
-    radial-gradient(circle at 8% 0%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 35%),
-    var(--card);
-}
-
-.login-cash-preview {
-  /* Marka SVG'sindeki sabit safir renkler; beyaz örnek rakam iki temada da okunur. */
-  background: linear-gradient(135deg, #162d69, #2458d3);
-}
-
 @keyframes fade-in-up {
   from {
     opacity: 0;
@@ -700,26 +711,6 @@ details[open] > :not(summary) { animation: route-slide-in var(--motion-normal) b
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* ─── DASHBOARD ANIMATIONS ─── */
-/* Günlük kontrol ekranında kayıtlar gecikmeli belirmez. */
-.dashboard-item { min-width: 0; }
-
-.dashboard-details-wrapper {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition: grid-template-rows var(--motion-normal), opacity var(--motion-normal);
-}
-
-.dashboard-details-wrapper > div {
-  overflow: hidden;
-}
-
-.dashboard-details-wrapper.dashboard-details-open {
-  grid-template-rows: 1fr;
-  opacity: 1;
 }
 
 /* ─── PRINT ─── */

@@ -4,131 +4,69 @@
 
 **English** · [Türkçe](README.tr.md)
 
-**A personal finance app that makes your monthly financial load visible before a due date slips past.**
+**Follow spending, account balances and upcoming payments in one place.**
 
-Denge (Turkish for "balance") is a Turkish-language personal finance PWA that
-brings cash, credit cards, loans, personal debts and planned payments together
-in one place. The goal is not to keep a simple "income–expense list" but to
-**show in advance what will leave your pocket this month and in the months
-ahead** — before the statement closes, before the next installment, before the
-payment day passes.
+Denge is a Turkish-language personal finance app for one person. It brings bank
+accounts, cash, credit cards, loans, personal debts and planned payments into a
+single monthly view. You can see what you spent, which bills are still due and
+how much cash may be available at the end of the month.
 
-`React · TypeScript · Supabase · PWA` — single-user, Turkish lira, Turkish UI.
+`React · TypeScript · Supabase · PWA` · Turkish lira · Turkish interface
 
-![Denge — Finance Overview](docs/screenshots/dashboard.png)
+![Denge finance overview with monthly spending and bill status](docs/screenshots/dashboard.png)
 
-## What does it do?
+## Find what you need
 
-The real challenge in personal finance is not individual purchases but
-**seeing overlapping obligations in time**: the credit-card statement, card
-installments, loan installments, debts to people and recurring payments all
-land in the same month. Denge folds all of them into a single model and
-answers one question:
+| Screen | What you can do |
+| --- | --- |
+| **Özet** | Review recorded monthly spending by category, current-month bills and subscriptions, cash and upcoming due dates. |
+| **Hesaplar** | See bank and cash balances or switch to credit cards. Record movements, inspect statements, import PDFs and review pending authorizations and installments. |
+| **Ödemeler** | See upcoming obligations and collections in a list or calendar. Manage saved plans and spending groups. Open budgeting, savings goals and purchase tools from the same area. |
+| **Varlıklar** | Follow assets, salary history, gold and stock trades, and vehicle running costs. |
+| **Kişiler · Krediler** | Manage personal debts, receivables and tracking-only entries. Review loan repayments and their installment schedules. |
+| **Analiz** | Review income, spending, net worth and transaction history. Check month-end items, export a report or open the assistant. |
+| **Kontrol** | Review data consistency findings, run supported repairs, manage backups and notifications, or inspect usage statistics. |
 
-> _"Am I balanced this month and the following ones — where, when and how much do I need to pay?"_
+On mobile, **Diğer** opens Kişiler, Krediler, Analiz and Kontrol. **İşlem**
+opens common recording tasks from the header, and **Ara ve keşfet** finds
+features by name or task. The app follows the system theme and supports manual
+light and dark themes. The amount visibility control applies across screens.
 
-## Who is it for?
-
-Denge is for people juggling **multiple bank accounts, credit cards and
-installment plans** who want to see their cash balance ahead of time when
-statement cuts, installment schedules and recurring payments stack up within a
-month. In short, it targets single-person use looking for a clear answer to
-_"what will leave my pocket this month and in the months ahead?"_ (Turkish
-lira, Turkish UI).
-
-**Who it is not for:** it is not designed for multi-user company bookkeeping,
-team/role management, or multi-currency investment portfolio tracking.
-
-## Features
-
-- **Accounts & assets** — Bank accounts, cash and investment assets, salary
-  history and gold tracking. Balances are event-sourced.
-- **Credit card management** — Purchases, provisions (pending authorizations),
-  statement cuts, installment purchases and mid-period payments. Debt is broken
-  down into current-period / statement / provision buckets.
-- **Loans & personal debts** — Loan installment plans plus debt/receivable
-  tracking with people, complete with an installment calendar. A separate
-  tracking-only list records payments that are not expected back and does not
-  affect balances, debt or cash-flow projections.
-- **Planning & payment calendar** — Upcoming payments, monthly cash-flow
-  projection, budget alerts, savings goals and installment schedule summaries.
-- **Analysis & net worth** — Net worth, wealth and cash-flow trends;
-  transaction history.
-- **AI Assistant** — Chat about your own financial data in Turkish
-  (`/analiz/asistan`). Questions are sent to Google Gemini together with a
-  compact summary generated from your current in-app data; history persists
-  across devices.
-- **Decision tools** — "Should I buy it?" (a purchase's impact on future
-  months), shopping list (30-day cooling-off rule + "when can I buy it"),
-  spending contexts (pet / event / project budgets).
-- **Vehicles & TCO** — Per-vehicle expenses, fuel logging, reminders and a
-  total-cost-of-ownership report card.
-- **Data health & backup** — An audit surface that detects inconsistencies and
-  offers safe correction flows (deterministic, ownership- and type-checked
-  repairs); single-file JSON backup/restore, notification preferences.
-- **PWA** — Installable to the home screen, offline shell, quick shortcuts
-  (add expense, planned payments, analysis), light/dark themes, Web Push
-  notifications.
-- **Subscription matching** — See the matched billing month, bank date and
-  actual amount. Monthly card instructions use automatic tracking; manually
-  paid plans retain their payment action.
-
-## Status
-
-- **Stable (core):** accounts & assets, credit-card debt / statements /
-  installments, loans, personal debts & receivables, payment calendar,
-  analysis & net worth, data health, Web Push notifications (preferences +
-  quiet hours).
-- **Import & automation:** SMS processing uses a Supabase Edge Function;
-  DenizBank and YapıKredi statement parsers run locally in the browser, with an
-  optional AI fallback for unsupported statements. Whole-statement line-total
-  validation uses two independent checksums calibrated on real statements
-  (see `docs/BACKLOG.md`). The AI assistant is a recent addition (Gemini free
-  tier).
-
-## Visual language: Şerit / Ink and Sapphire
-
-The UI uses the **Şerit** ("stripe") visual language introduced with the
-2026-08 redesign: rows separated by hairlines instead of stacked shadowed
-boxes, a single hero number per screen, mono + tabular numerals for financial
-figures; a card only where a block earns one. Since 16 October 2026, the color
-identity is **Ink and Sapphire (Mürekkep ve Safir)**: cool light surfaces,
-ink/navy dark surfaces and sapphire primary actions. Green marks positive
-financial movement and success. The app follows the system theme and supports
-manual light/dark selection.
-
-On phones, upcoming due dates appear near the main balance, a labeled expense
-action sits above navigation, and the expense form puts account, amount,
-description and save first. Payments offers Upcoming/Calendar views of the
-same obligations. Accessible icon labels, wrapped text and reduced-motion
-support are part of the shared design. Rules:
-[`docs/UI_ARCHITECTURE.md`](docs/UI_ARCHITECTURE.md) (Turkish).
+Denge supports home-screen installation, an offline app shell and Web Push.
+Card and bill matching uses SMS processing and statement imports where
+supported. DenizBank and Yapı Kredi statement parsing runs in the browser,
+with a Gemini fallback for unsupported formats. Monthly card instructions
+show the matched billing month, bank transaction date and amount. Plans paid
+by hand keep their recording action.
+See the interface and route guides for implementation details.
+[UI architecture](docs/UI_ARCHITECTURE.md) · [Route map](docs/PROJECT_CONTEXT.md#route-model)
 
 ## Screenshots
 
-> The screenshots below were taken in a local development environment with
-> **representative demo data**, refreshed on 16 October 2026. No production
-> account or financial data is used. [Capture details](docs/screenshots/README.md).
+Captured on 5 December 2026 from the running app with synthetic demo data.
+[All screenshots and reproduction instructions](docs/screenshots/README.md)
 
-| Phone overview | Dark theme |
+| Phone overview | Dark overview |
 | --- | --- |
-| ![Mobile overview](docs/screenshots/dashboard-mobile.png) | ![Dark overview](docs/screenshots/dashboard-dark.png) |
+| ![Phone overview](docs/screenshots/dashboard-mobile.png) | ![Dark overview](docs/screenshots/dashboard-dark.png) |
 
-| Accounts & cards | Loans & installments |
+| Accounts and cards | Assets |
 | --- | --- |
-| ![Accounts](docs/screenshots/accounts.png) | ![Loans](docs/screenshots/loans.png) |
-| **Payment calendar** | **Analysis & month close** |
-| ![Payment calendar](docs/screenshots/payments.png) | ![Analysis](docs/screenshots/analysis.png) |
-| **AI Assistant** | **Should I buy it?** |
-| ![AI Assistant](docs/screenshots/assistant.png) | ![Should I buy it](docs/screenshots/decision.png) |
+| ![Accounts and cards](docs/screenshots/accounts.png) | ![Assets](docs/screenshots/assets.png) |
+| **Upcoming payments** | **Analysis** |
+| ![Upcoming payments](docs/screenshots/payments.png) | ![Analysis](docs/screenshots/analysis.png) |
+| **Budget and goals** | **Data checks** |
+| ![Budget and goals](docs/screenshots/planning.png) | ![Data checks](docs/screenshots/control.png) |
+
+[Sign-in](docs/screenshots/login.png) · [Credit cards](docs/screenshots/credit-cards.png) · [Loans](docs/screenshots/loans.png) · [Assistant](docs/screenshots/assistant.png) · [Purchase decision](docs/screenshots/decision.png)
 
 ## Privacy & security
 
 > - Finance records are stored in **your own Supabase project**. Using the AI
 >   assistant sends your question and a financial summary to Google Gemini;
 >   AI receipt/statement parsing sends the selected content through an Edge Function.
-> - Row Level Security (RLS) on every table: every row is scoped by
->   `user_id = auth.uid()`.
+> - Row Level Security (RLS) on every table: policies scope financial records to
+>   the signed-in account.
 > - Only the **anon key** ever reaches the client; the **service role** key is
 >   never shipped to it.
 > - Frontend filtering is never trusted — authorization is enforced in the

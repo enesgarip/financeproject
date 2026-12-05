@@ -1,19 +1,18 @@
 # Denge — Türkçe arayüz sözlüğü
 
-## Günlük gezinme — 3 Aralık 2026
+## Günlük gezinme
 
-Ana sıra Özet, Hesaplar, Ödemeler, Varlıklar'dır. Diğer; Kişiler, Krediler,
-Analiz ve Kontrol hedeflerini toplar. İşlem başlıktaki kayıt menüsüdür;
-Harcama ekle bu menüde kalır. Eski Borçlar ana menü girişi yerine kişiler ve
-kredilere doğrudan erişilir; sayfa/sekme adları ve eski adresler korunur.
+Masaüstünde **Günlük** sırası Özet, Hesaplar, Ödemeler ve Varlıklar'dır.
+**Yönetim** grubu Kişiler, Krediler, Analiz ve Kontrol'ü gösterir. Mobil
+**Diğer** aynı yönetim hedeflerini açar. **İşlem** başlıktaki kayıt menüsü,
+**Ara ve keşfet** özellik aramasıdır. Harcama ekle, İşlem içindeki görev
+adıdır.
 
-## Günlük kullanım adları — 2 Aralık 2026
-
-Ana menüde Plan yerine Ödemeler kullanılır; aynı ad sayfa ve keşif yolunda
-da geçer. Seyrek planlama araçlarının grubu Diğer araçlar'dır. Grup içinde
-bir sayfa açıldığında kapalı başlık o sayfanın adını gösterir. Diğer menü
-adları, finans kavramları ve rotalar korunur. Önceki tarihli ad koruma notları
-bu değişiklik için güncel sözleşme değildir.
+Ödemeler, ödeme takvimi ve kayıtlı planlara açılan ana hedefin adıdır.
+Bütçe ve hedefler, Alsam mı? ve Alınacaklar Ödemeler'in araçlarıdır.
+Asistan, Analiz'in araçları arasındadır. Etkin araç, kapalı araç
+menüsünün adında görünür.
+[Güncel rota listesi](PROJECT_CONTEXT.md#route-model)
 
 ## Sadeleştirme dili — 26 Ekim 2026
 

@@ -1,3 +1,4 @@
+import { CircleAlert } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { useForeignCardSms } from '../../app/useForeignCardSms'
@@ -94,11 +95,14 @@ function ReviewNotice({ cards, reconciliations, healthIssueIds, subscriptionIds,
 
   if (topics.length === 0) return null
   return (
-    <section aria-label="İncelenecekler" className="rounded-xl border border-warning/30 bg-warning/5 px-4 py-3 text-sm lg:col-span-12">
-      <h2 ref={headingRef} tabIndex={-1} className="font-semibold text-ink">İncelenecekler · {topics.length} başlık</h2>
-      <ul className="mt-2 divide-y divide-line">
+    <section aria-label="İncelenecekler" className="rounded-2xl border border-warning/30 bg-warning/5 px-4 py-3 text-sm">
+      <h2 ref={headingRef} tabIndex={-1} className="flex items-center gap-2 font-bold text-ink">
+        <CircleAlert size={17} className="shrink-0 text-warning" aria-hidden="true" />
+        İncelenecekler · {topics.length} başlık
+      </h2>
+      <ul className="mt-2 grid gap-x-4 divide-y divide-line @min-[50rem]/ozet:grid-cols-2 @min-[50rem]/ozet:divide-y-0">
         {topics.map(topic => (
-          <li key={topic.id} className="flex flex-wrap items-start justify-between gap-x-3 py-2">
+          <li key={topic.id} className="flex flex-wrap items-start justify-between gap-x-3 py-2 @min-[50rem]/ozet:border-t @min-[50rem]/ozet:border-line">
             <div>
               {topic.count > 0 && !(topic.id === 'sms' && query.isError) ? <p>{topic.describe(topic.count)}</p> : null}
               {topic.warning ? <p>{topic.warning}</p> : null}

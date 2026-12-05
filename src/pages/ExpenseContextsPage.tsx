@@ -62,6 +62,7 @@ export function ExpenseContextsPage() {
   const contexts = query.data?.contexts ?? []
   const activeContexts = contexts.filter((context) => !context.completed_at)
   const [showCompleted, setShowCompleted] = useState(false)
+  const visibleSummaries = (query.data?.summaries ?? []).filter((summary) => Boolean(summary.context.completed_at) === showCompleted)
 
   const refresh = useCallback(async () => { await invalidate() }, [invalidate])
 
@@ -70,47 +71,67 @@ export function ExpenseContextsPage() {
   return (
     <div className="flex flex-col gap-5">
       {query.isError ? <Alert variant="warning">Gider grupları yüklenemedi. Sayfayı yenilemeyi dene.</Alert> : null}
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Gider grubu görünümü"><button type="button" aria-pressed={!showCompleted} onClick={() => setShowCompleted(false)} className="min-h-11 rounded-lg border border-line-strong px-3 text-sm aria-pressed:bg-primary/10">Aktif gruplar</button><button type="button" aria-pressed={showCompleted} onClick={() => setShowCompleted(true)} className="min-h-11 rounded-lg border border-line-strong px-3 text-sm aria-pressed:bg-primary/10">Tamamlanan gruplar</button></div>
-          <section className="grid gap-4 lg:grid-cols-2" aria-label={showCompleted ? 'Tamamlanan grupların geçmişi' : 'Aktif grupların özeti'}>
-            {(query.data?.summaries ?? []).filter((summary) => Boolean(summary.context.completed_at) === showCompleted).map((summary) => (
-              <ContextSummaryCard
-                key={summary.context.id}
-                summary={summary}
-                onDelete={async (id) => {
-                  const result = await deleteContextExpense(id)
-                  if (!result.ok) return toast.error('Silinemedi', result.error.message)
-                  await refresh()
-                }}
-              />
-            ))}
-          </section>
-      {activeContexts.length > 0 && !showCompleted ? (
-        <>
-          <DeferredDetails summary="Gider ekle" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold text-primary"><ManualContextExpenseForm
-            key={activeContexts.map((context) => context.id).join(':')}
-            contexts={activeContexts}
-            userId={user?.id}
-            onChanged={async () => { await refresh(); toast.success('Gider eklendi.') }}
-            onError={(message) => toast.error('Gider eklenemedi', message)}
-          />
-          </DeferredDetails><FeatureDetails id="kart-iliskilendir" summary="Kart hareketi ilişkilendir" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold text-primary"><ContextCardTagging
-            contexts={contexts}
-            onChanged={refresh}
-            onError={(message) => toast.error('Harcama ilişkilendirilemedi', message)}
-          />
-          </FeatureDetails>
-        </>
+      <div className="flex w-fit flex-wrap gap-1 rounded-xl bg-raised p-1" role="group" aria-label="Gider grubu görünümü">
+        {([false, true] as const).map((completed) => (
+          <button key={String(completed)} type="button" aria-pressed={showCompleted === completed} onClick={() => setShowCompleted(completed)} className="min-h-11 rounded-lg px-3 text-sm font-semibold text-ink-muted hover:bg-muted aria-pressed:bg-accent aria-pressed:text-primary">
+            {completed ? 'Tamamlanan gruplar' : 'Aktif gruplar'}
+          </button>
+        ))}
+      </div>
+      {visibleSummaries.length > 0 ? (
+        <section className="grid gap-4 lg:grid-cols-2" aria-label={showCompleted ? 'Tamamlanan grupların geçmişi' : 'Aktif grupların özeti'}>
+          {visibleSummaries.map((summary) => (
+            <ContextSummaryCard
+              key={summary.context.id}
+              summary={summary}
+              onDelete={async (id) => {
+                const result = await deleteContextExpense(id)
+                if (!result.ok) return toast.error('Silinemedi', result.error.message)
+                await refresh()
+              }}
+            />
+          ))}
+        </section>
+      ) : !query.isError ? (
+        <p className="rounded-xl border border-line bg-raised p-4 text-sm text-ink-muted">
+          {showCompleted ? 'Henüz tamamlanan grup yok.' : 'Henüz aktif gider grubu yok. Yeni bir grup ekleyebilir veya tamamlanan bir grubu yeniden açabilirsin.'}
+        </p>
       ) : null}
-      <DeferredDetails summary="Gider gruplarını yönet" defaultOpen={contexts.length === 0} summaryClassName="min-h-11 cursor-pointer py-3 font-semibold text-primary">      <ContextManager
-        contexts={contexts}
-        userId={user?.id}
-        onChanged={refresh}
-        onError={(message) => toast.error('Kayıt değiştirilemedi', message)}
-        confirm={confirm}
-        showCompleted={showCompleted}
-        onShowCompleted={setShowCompleted}
-      />
-</DeferredDetails>
+
+      <section aria-labelledby="gider-grubu-islemleri" className="rounded-2xl border border-line bg-raised px-4 py-3 sm:px-5">
+        <h2 id="gider-grubu-islemleri" className="mb-2 font-display font-bold">Grup işlemleri</h2>
+        <div className="divide-y divide-line">
+          {activeContexts.length > 0 && !showCompleted ? <>
+            <DeferredDetails summary="Gider ekle" summaryClassName="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary">
+              <ManualContextExpenseForm
+                key={activeContexts.map((context) => context.id).join(':')}
+                contexts={activeContexts}
+                userId={user?.id}
+                onChanged={async () => { await refresh(); toast.success('Gider eklendi.') }}
+                onError={(message) => toast.error('Gider eklenemedi', message)}
+              />
+            </DeferredDetails>
+            <FeatureDetails id="kart-iliskilendir" summary="Kart hareketi ilişkilendir" summaryClassName="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary">
+              <ContextCardTagging
+                contexts={contexts}
+                onChanged={refresh}
+                onError={(message) => toast.error('Harcama ilişkilendirilemedi', message)}
+              />
+            </FeatureDetails>
+          </> : null}
+          <DeferredDetails summary="Gider gruplarını yönet" defaultOpen={contexts.length === 0} summaryClassName="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary">
+            <ContextManager
+              contexts={contexts}
+              userId={user?.id}
+              onChanged={refresh}
+              onError={(message) => toast.error('Kayıt değiştirilemedi', message)}
+              confirm={confirm}
+              showCompleted={showCompleted}
+              onShowCompleted={setShowCompleted}
+            />
+          </DeferredDetails>
+        </div>
+      </section>
       {confirmDialog}
     </div>
   )

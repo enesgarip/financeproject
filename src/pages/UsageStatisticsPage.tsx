@@ -76,10 +76,9 @@ function UsageResults({ data }: { data: UsageInsights }) {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader><CardTitle><h2>İşlemler</h2></CardTitle></CardHeader>
-        <CardContent>
-          <ul className="divide-y divide-line">
+      <details className="rounded-xl border border-line-strong bg-raised px-4">
+        <summary className="min-h-11 cursor-pointer py-4 text-sm font-semibold">İşlem sayaçları</summary>
+          <ul className="divide-y divide-line border-t border-line pb-2">
             {Object.entries(usageActions).map(([id, action]) => {
               const metrics = [
                 ['Açılış', action.opens ? count('opened', id) : null],
@@ -103,8 +102,7 @@ function UsageResults({ data }: { data: UsageInsights }) {
               )
             })}
           </ul>
-        </CardContent>
-      </Card>
+      </details>
 
       <Card>
         <CardHeader><CardTitle><h2>Ara ve keşfet</h2></CardTitle></CardHeader>
@@ -135,20 +133,20 @@ export function UsageStatisticsPage() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-ink-muted">Gün sayıları İstanbul saatine göre hesaplanır.</p>
-        <div className="flex gap-2" role="group" aria-label="İstatistik dönemi">
+        <div className="flex gap-1 rounded-xl border border-line bg-raised p-1" role="group" aria-label="İstatistik dönemi">
           {periods.map(period => (
             <button
               key={period}
               type="button"
               aria-pressed={period === days}
               onClick={() => setDays(period)}
-              className="min-h-11 rounded-lg border border-line-strong px-3 text-sm font-semibold aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-primary"
+              className="min-h-11 rounded-lg px-3 text-sm font-semibold text-ink-muted transition hover:bg-page hover:text-ink aria-pressed:bg-primary/10 aria-pressed:text-primary"
             >
               Son {period} gün
             </button>
           ))}
         </div>
+        <p className="text-sm text-ink-muted">Dönemler İstanbul saatine göre hesaplanır.</p>
       </div>
       {usage.isPending ? <p role="status" className="text-sm text-ink-muted">Kullanım istatistikleri yükleniyor…</p> : null}
       {usage.isError ? <QueryError title="Kullanım istatistikleri yüklenemedi" message={usage.error.message} retrying={usage.isFetching} onRetry={() => void usage.refetch()} /> : null}

@@ -1,5 +1,6 @@
 import { FeatureDetails, FeatureSection } from '../components/FeatureSection'
 import { useMemo, useState } from 'react'
+import { Link, useSearchParams } from 'react-router'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '../auth/useAuth'
 import { useFinanceSnapshot, useInvalidateFinanceSnapshot } from '../app/useFinanceSnapshot'
@@ -9,6 +10,7 @@ import { fetchAccountEventsSince } from '../data/repositories/financePanelsRepo'
 import { contributeToGoalBucket } from '../data/repositories/kasaBucketsRepo'
 import { KasaModuPanel } from '../components/finance/KasaModuPanel'
 import { SavingsGoalsPanel } from '../components/finance/SavingsGoalsPanel'
+import { Button } from '../components/ui/button'
 import { QueryError } from '../components/ui/query-error'
 import { SkeletonCard, SkeletonHero } from '../components/ui/skeleton'
 import type { Budget } from '../types/database'
@@ -48,6 +50,7 @@ function monthStartValue(value: FormDataEntryValue | null) {
 }
 
 export function PlanningPage() {
+  const [, setSearchParams] = useSearchParams()
   const { formatAmount } = useBalancePrivacy()
   const snapshotQuery = useFinanceSnapshot()
   const invalidateSnapshot = useInvalidateFinanceSnapshot()
@@ -315,31 +318,39 @@ export function PlanningPage() {
   }
 
   return (
-    <section className="space-y-8">
-      {/* Şerit (`4d`): kahraman "harcanan / limit" biçiminde ay bütçesi; bölen
-          `ink-faint`, altında 4px çubuk ve hız yorumu. */}
-      {budgetTotals ? (
-        <div>
-          <p className="uppercase text-ink-faint" style={{ fontSize: 12, letterSpacing: '0.1em', lineHeight: '16px' }}>
-            Ay bütçesi
-          </p>
-          <div className="mt-2 grid min-w-0 gap-3 sm:grid-cols-2" aria-label="Ay bütçesi harcama ve limit">
-            {[['Harcanan', budgetTotals.spent], ['Limit', budgetTotals.limit]].map(([label, amount]) => <div className="min-w-0" key={label}>
-              <p className="text-xs text-ink-muted">{label}</p>
-              <p className="serit-num whitespace-nowrap text-[clamp(1.1rem,5.5vw,2.5rem)] font-semibold leading-tight tracking-tight text-ink">{seritAmount(Number(amount)).amount}<span className="ml-1 text-base text-ink-muted">₺</span></p>
-            </div>)}
-          </div>
-          <div className="mt-4 h-1 overflow-hidden rounded-full bg-track">
-            <div
-              className="h-full rounded-full transition-[width] duration-200 ease-out"
-              style={{
-                width: `${Math.min(100, budgetTotals.usageRate)}%`,
-                background: SERIT_FILL[budgetTotals.tone],
-              }}
-            />
-          </div>
-          <p className="mt-2.5 text-[13px] text-ink-muted">{budgetTotals.pace}</p>
-        </div>
+    <section className="space-y-6">
+      <nav className="flex flex-wrap gap-x-4 border-b border-line" aria-label="Planlama başlıkları">
+        {canManageBudgets ? <Link to="#ay-butcesi" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline">Bu ayın bütçesi</Link> : null}
+        {canManageGoals ? <Link to="#birikim-hedefleri" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline">Birikim hedefleri</Link> : null}
+        <Link to="#kasa" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline">Ayrılan para</Link>
+      </nav>
+
+      {canManageBudgets ? (
+        <FeatureSection id="ay-butcesi" className="space-y-4">
+          {budgetTotals ? (
+            <div className="rounded-2xl border border-line bg-raised p-4 sm:p-5">
+              <h2 className="text-lg font-semibold tracking-tight text-ink">Ay bütçesi</h2>
+              <div className="mt-3 grid min-w-0 gap-2 sm:grid-cols-2" aria-label="Ay bütçesi harcama ve limit">
+                {[{ label: 'Harcanan', amount: budgetTotals.spent }, { label: 'Limit', amount: budgetTotals.limit }].map(({ label, amount }) => (
+                  <div className="min-w-0 rounded-xl bg-secondary/65 p-3" key={label}>
+                    <p className="text-xs text-ink-muted">{label}</p>
+                    <p className="serit-num mt-1 break-words text-[clamp(1.1rem,5.5vw,2rem)] font-semibold leading-tight tracking-tight text-ink">{seritAmount(amount).amount}<span className="ml-1 text-sm text-ink-muted">₺</span></p>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-track" aria-hidden="true">
+                <div
+                  className="h-full rounded-full transition-[width] duration-200 ease-out"
+                  style={{
+                    width: `${Math.min(100, budgetTotals.usageRate)}%`,
+                    background: SERIT_FILL[budgetTotals.tone],
+                  }}
+                />
+              </div>
+              <p className="mt-2.5 text-[13px] text-ink-muted">{budgetTotals.pace}</p>
+            </div>
+          ) : <h2 className="text-lg font-semibold tracking-tight text-ink">Ay bütçesi</h2>}
+        </FeatureSection>
       ) : null}
 
       {canManageBudgets ? (
@@ -387,21 +398,19 @@ export function PlanningPage() {
                     ) : null}
                   </div>
                 ) : null}
-              {/* Liste gizliyken CrudPage'in arama/ekle çubuğu da gizlenir; bu
-                  düğme hem ilk bütçeyi eklemenin hem düzenle/sil'in kapısı. */}
-              <div className="mb-2 flex justify-end">
-                <button
-                  type="button"
-                  aria-expanded={manageBudgets}
-                  onClick={() => setManageBudgets((value) => !value)}
-                  className="min-h-11 text-sm font-semibold text-primary"
-                >
-                  {manageBudgets
-                    ? 'Kayıt listesini gizle'
-                    : (rows as Budget[]).length > 0
-                      ? 'Kayıtları yönet (ekle / düzenle / sil)'
-                      : 'Bütçe ekle'}
-                </button>
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-sm font-semibold text-ink">Kategori limitleri</h3>
+                {rows.length ? (
+                  <Button type="button" variant="outline" size="sm" aria-expanded={manageBudgets} onClick={() => setManageBudgets((value) => !value)}>
+                    {manageBudgets ? 'Kayıt listesini gizle' : 'Bütçe kayıtlarını yönet'}
+                  </Button>
+                ) : (
+                  <Button type="button" size="sm" onClick={() => setSearchParams((previous) => {
+                    const next = new URLSearchParams(previous)
+                    next.set('new', '1')
+                    return next
+                  }, { preventScrollReset: true })}>Bütçe ekle</Button>
+                )}
               </div>
               <BudgetProgress
                 budgets={rows as Budget[]}
@@ -516,9 +525,9 @@ export function PlanningPage() {
         /></FeatureSection>
       ) : null}
 
-      <FeatureDetails id="kasa" summary="Bağımsız ayrılan parayı yönet" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold text-primary"><KasaModuPanel liquidCash={liquidCash} /></FeatureDetails>
-
-
+      <FeatureDetails id="kasa" summary="Bağımsız ayrılan parayı yönet" className="rounded-2xl border border-line bg-raised px-4 sm:px-5" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold text-primary">
+        <div className="pb-4"><KasaModuPanel liquidCash={liquidCash} /></div>
+      </FeatureDetails>
     </section>
   )
 }

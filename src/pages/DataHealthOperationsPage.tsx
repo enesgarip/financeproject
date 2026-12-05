@@ -1,6 +1,6 @@
 import { DeferredDetails } from '../components/ui/deferred-details'
 import { FeatureDetails, FeatureSection } from '../components/FeatureSection'
-import { DatabaseZap, Download, Settings, Upload } from 'lucide-react'
+import { DatabaseZap, Download, Upload } from 'lucide-react'
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useLocation } from 'react-router'
@@ -12,6 +12,7 @@ import { AutomationCoveragePanel } from '../components/finance/AutomationCoverag
 import { ClientErrorsPanel } from '../components/finance/ClientErrorsPanel'
 import { SmsLogPanel } from '../components/finance/SmsLogPanel'
 import { Alert } from '../components/ui/alert'
+import { Button } from '../components/ui/button'
 import { Card as SurfaceCard, CardContent, CardHeader, CardTitle } from '../components/ui/card'
 import {
   buildBackupPayload,
@@ -184,81 +185,84 @@ export function DataHealthOperationsPage() {
     }
   }
 
+  const operationBusy = exporting || csvExporting || resetting || restoring
+
   return (
     <>
       <section className="space-y-4">
-        <p className="text-[13px] text-ink-muted">
-          Finans verisinin taşınabilirliğini, bildirimleri ve otomatik veri giriş kapsamını tek yerde yönet.
-        </p>
-        <FeatureSection id="yedek"><SurfaceCard variant="elevated" className="overflow-hidden">
-          <div className="pointer-events-none -mt-4 mb-1 h-[2px] bg-gradient-to-r from-success via-info to-destructive opacity-80" />
-          <CardHeader className="pb-2">
-            <CardTitle className="flex items-center gap-2 text-lg">
-              <Settings size={20} className="text-primary" />
-              Yedek ve geri yükleme
-            </CardTitle>
-            <p className="text-sm text-ink-muted">Yedek, geri yükleme, bildirim ve sıfırlama işlemleri.</p>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="grid gap-2 min-[640px]:grid-cols-2">
-              <button
-                type="button"
-                onClick={() => void handleFullExport()}
-                disabled={exporting || resetting || restoring}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-success/25 bg-success/8 px-3 py-2.5 text-sm font-semibold text-success transition hover:bg-success/12 disabled:opacity-50"
-              >
-                <Download size={15} />
-                {exporting ? 'Yedek alınıyor...' : 'JSON yedek'}
-              </button>
-              <button
-                type="button"
-                onClick={() => restoreFileRef.current?.click()}
-                disabled={exporting || resetting || restoring}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-info/25 bg-info/8 px-3 py-2.5 text-sm font-semibold text-info transition hover:bg-info/12 disabled:opacity-50"
-              >
-                <Upload size={15} />
-                Yedekten geri yükle
-              </button>
-              <input ref={restoreFileRef} type="file" accept="application/json,.json" onChange={handleRestoreFile} className="hidden" aria-label="Geri yüklenecek yedek dosyasını seç" />
-              <button
-                type="button"
-                onClick={() => void handleCsvExport()}
-                disabled={csvExporting || resetting || restoring}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-line-strong bg-raised px-3 py-2.5 text-sm font-semibold text-ink transition hover:bg-black/[.03] dark:hover:bg-white/[.04] disabled:opacity-50"
-              >
-                <Download size={15} />
-                {csvExporting ? 'CSV hazırlanıyor...' : 'Kontrol verisi CSV'}
-                <span className="block text-xs">Kısmi dışa aktarım; tam yedek için JSON kullan.</span>
-              </button>
+        {message ? <Alert variant="success" role="status">{message}</Alert> : null}
+        {error && !resetOpen && !restoreParsed ? <Alert variant="destructive" role="alert">{error}</Alert> : null}
 
-            </div>
-            {message ? <Alert variant="success">{message}</Alert> : null}
-            {error ? <Alert variant="destructive">{error}</Alert> : null}
-          </CardContent>
-        </SurfaceCard></FeatureSection>
+        <FeatureSection id="yedek">
+          <SurfaceCard>
+            <CardHeader>
+              <CardTitle><h2>Yedek ve geri yükleme</h2></CardTitle>
+            </CardHeader>
+            <CardContent className="divide-y divide-line">
+              <div className="grid items-center gap-3 pb-4 sm:grid-cols-[minmax(0,1fr)_auto]">
+                <div>
+                  <h3 className="text-sm font-semibold">Tam yedek al</h3>
+                  <p className="mt-1 text-sm text-ink-muted">Finans kayıtlarını geri yüklenebilir bir JSON dosyası olarak indir.</p>
+                </div>
+                <Button type="button" onClick={() => void handleFullExport()} disabled={operationBusy}>
+                  <Download aria-hidden="true" />
+                  {exporting ? 'Yedek alınıyor…' : 'JSON yedek'}
+                </Button>
+              </div>
+              <div className="grid items-center gap-3 py-4 sm:grid-cols-[minmax(0,1fr)_auto]">
+                <div>
+                  <h3 className="text-sm font-semibold">Mevcut kayıtları değiştir</h3>
+                  <p className="mt-1 text-sm text-ink-muted">Bir JSON yedeği seç ve geri yüklemeden önce içeriğini kontrol et.</p>
+                </div>
+                <Button type="button" variant="outline" onClick={() => restoreFileRef.current?.click()} disabled={operationBusy}>
+                  <Upload aria-hidden="true" />
+                  Yedekten geri yükle
+                </Button>
+                <input ref={restoreFileRef} type="file" accept="application/json,.json" onChange={handleRestoreFile} className="hidden" aria-label="Geri yüklenecek yedek dosyasını seç" />
+              </div>
+              <div className="grid items-center gap-3 pt-4 sm:grid-cols-[minmax(0,1fr)_auto]">
+                <div>
+                  <h3 className="text-sm font-semibold">Kontrol kayıtlarını dışa aktar</h3>
+                  <p className="mt-1 text-sm text-ink-muted">İncelemek için seçili kontrol kayıtlarını bir tablo dosyası olarak indir.</p>
+                </div>
+                <Button type="button" variant="outline" onClick={() => void handleCsvExport()} disabled={operationBusy}>
+                  <Download aria-hidden="true" />
+                  {csvExporting ? 'CSV hazırlanıyor…' : 'Kontrol verisi CSV'}
+                </Button>
+              </div>
+            </CardContent>
+          </SurfaceCard>
+        </FeatureSection>
 
-        <FeatureDetails id="bildirimler" summary="Bildirim ayarları" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold text-primary"><NotificationSettings /></FeatureDetails>
-        <FeatureDetails id="otomasyon" summary="Otomasyon ve teşhis" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold text-primary"><div className="space-y-4"><AutomationCoveragePanel /><SmsLogPanel /><ClientErrorsPanel /></div></FeatureDetails>
-        <DeferredDetails summary="Verileri sıfırlama" className="border-t border-line pt-3" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold text-destructive"><p className="mb-3 text-sm text-ink-muted">Tüm finans kayıtlarını kaldırma işlemi. Mevcut doğrulama ve yedek alma adımları uygulanır.</p>              <button
-                type="button"
-                onClick={() => {
-                  setResetConfirm('')
-                  setResetOpen(true)
-                }}
-                disabled={exporting || csvExporting || resetting || restoring}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-destructive/25 bg-destructive/8 px-3 py-2.5 text-sm font-semibold text-destructive transition hover:bg-destructive/12 disabled:opacity-50"
-              >
-                <DatabaseZap size={15} />
-                Tüm veriyi sil
-              </button></DeferredDetails>
+        <FeatureDetails id="bildirimler" summary="Bildirim ayarları" className="rounded-xl border border-line bg-raised px-4" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold"><div className="pb-4"><NotificationSettings /></div></FeatureDetails>
+        <FeatureDetails id="otomasyon" summary="Otomasyon ve teşhis" className="rounded-xl border border-line bg-raised px-4" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold"><div className="space-y-4 pb-4"><AutomationCoveragePanel /><SmsLogPanel /><ClientErrorsPanel /></div></FeatureDetails>
+        <DeferredDetails summary="Verileri sıfırlama" className="mt-6 rounded-xl border border-destructive/20 bg-raised px-4" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold text-destructive">
+          <div className="space-y-3 pb-4">
+            <p className="text-sm text-ink-muted">Tüm finans kayıtları silinir. Silme işlemi başlamadan önce tam JSON yedeği indirilir.</p>
+            <Button
+              type="button"
+              variant="destructive"
+              onClick={() => {
+                setError('')
+                setResetConfirm('')
+                setResetOpen(true)
+              }}
+              disabled={operationBusy}
+            >
+              <DatabaseZap aria-hidden="true" />
+              Tüm veriyi sil
+            </Button>
+          </div>
+        </DeferredDetails>
       </section>
 
       <ResetDataModal
         open={resetOpen}
-        onClose={() => setResetOpen(false)}
+        onClose={() => { setResetOpen(false); setError('') }}
         resetConfirm={resetConfirm}
         onResetConfirmChange={setResetConfirm}
         resetting={resetting}
+        error={error}
         onSubmit={handleResetAllData}
       />
 
@@ -268,7 +272,8 @@ export function DataHealthOperationsPage() {
         restoreConfirm={restoreConfirm}
         onRestoreConfirmChange={setRestoreConfirm}
         restoreStep={restoreStep}
-        onClose={() => { if (!restoring) setRestoreParsed(null) }}
+        error={error}
+        onClose={() => { if (!restoring) { setRestoreParsed(null); setError('') } }}
         onSubmit={handleRestore}
       />
     </>

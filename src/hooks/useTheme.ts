@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react'
 export type ThemePreference = 'system' | 'light' | 'dark'
 const THEME_KEY = 'denge:theme-preference'
 
-function readPreference(): ThemePreference {
+export function readThemePreference(): ThemePreference {
   try {
     const stored = localStorage.getItem(THEME_KEY)
     return stored === 'light' || stored === 'dark' ? stored : 'system'
@@ -12,9 +12,17 @@ function readPreference(): ThemePreference {
   }
 }
 
+export function applyTheme(isDark: boolean) {
+  document.documentElement.classList.toggle('dark', isDark)
+  document.documentElement.style.colorScheme = isDark ? 'dark' : 'light'
+  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
+    meta.content = isDark ? '#101623' : '#f7f7f3'
+  })
+}
+
 /** Eski `theme` anahtarı otomatik yazılıyordu; açık kullanıcı tercihi sayılmaz. */
 export function useTheme() {
-  const [preference, setPreference] = useState(readPreference)
+  const [preference, setPreference] = useState(readThemePreference)
   const [systemDark, setSystemDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches)
   const isDark = preference === 'dark' || (preference === 'system' && systemDark)
 
@@ -32,19 +40,14 @@ export function useTheme() {
 
   useEffect(() => {
     const sync = (event: StorageEvent) => {
-      if (event.key === THEME_KEY || event.key === null) setPreference(readPreference())
+      if (event.key === THEME_KEY || event.key === null) setPreference(readThemePreference())
     }
     window.addEventListener('storage', sync)
     return () => window.removeEventListener('storage', sync)
   }, [])
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', isDark)
-    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light'
-    // Tarayıcı/PWA üst bandı da elle seçilmiş tema dahil aynı zemini izler.
-    document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
-      meta.content = isDark ? '#101623' : '#f5f7fb'
-    })
+    applyTheme(isDark)
   }, [isDark])
 
   const chooseTheme = useCallback((next: ThemePreference) => {
