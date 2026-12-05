@@ -866,25 +866,32 @@ export function checkCardExpenseDuplicates(cards: Card[], cardExpenses: CardExpe
     `${expense.card_id}|${expense.spent_at}|${expense.status}|${toKurus(expense.amount)}`
   ))) {
     if (rows.length <= 1) continue
-    const ids = rows.map((row) => row.id).sort()
-    if (exactDuplicateIdSets.has(ids.join('|'))) continue
 
     let maxSimilarity = 0
-    let hasComparablePair = false
+    let hasBlankDescription = false
+    const candidateIds = new Set<string>()
     for (let left = 0; left < rows.length; left++) {
       for (let right = left + 1; right < rows.length; right++) {
         if (separatePdfOccurrences(rows[left], rows[right], archivesById)) continue
         if (descriptionsProveDistinct(rows[left].description, rows[right].description)) continue
-        hasComparablePair = true
-        maxSimilarity = Math.max(maxSimilarity, descriptionSimilarity(rows[left].description, rows[right].description))
+        const hasBlankPair = !normalizedTransactionDescription(rows[left].description)
+          || !normalizedTransactionDescription(rows[right].description)
+        const similarity = descriptionSimilarity(rows[left].description, rows[right].description)
+        if (similarity < 0.3 && !hasBlankPair) continue
+        candidateIds.add(rows[left].id)
+        candidateIds.add(rows[right].id)
+        hasBlankDescription ||= hasBlankPair
+        maxSimilarity = Math.max(maxSimilarity, similarity)
       }
     }
 
-    if (!hasComparablePair) continue
-    const hasBlankDescription = rows.some((row) => !normalizedTransactionDescription(row.description))
-    if (maxSimilarity < 0.3 && !hasBlankDescription) continue
+    // Tek bir benzer çift, aynı gün/tutardaki diğer taksitleri aday yapmaz.
+    const candidates = rows.filter((row) => candidateIds.has(row.id))
+    if (candidates.length <= 1) continue
+    const ids = [...candidateIds].sort()
+    if (exactDuplicateIdSets.has(ids.join('|'))) continue
 
-    const card = cardsById.get(rows[0]?.card_id ?? '')
+    const card = cardsById.get(candidates[0]?.card_id ?? '')
     issues.push({
       id: `card-expense-duplicate-possible-${ids.join('-')}`,
       area: 'Kartlar',
@@ -894,8 +901,8 @@ export function checkCardExpenseDuplicates(cards: Card[], cardExpenses: CardExpe
       details: [
         `Güven: %${Math.round((hasBlankDescription ? 0.55 : 0.65 + maxSimilarity * 0.25) * 100)}`,
         `Grup: ${looseKey}`,
-        ...rows.slice(0, 5).map(cardExpenseDetail),
-        rows.length > 5 ? `+${rows.length - 5} kayıt daha` : null,
+        ...candidates.slice(0, 5).map(cardExpenseDetail),
+        candidates.length > 5 ? `+${candidates.length - 5} kayıt daha` : null,
       ].filter((item): item is string => Boolean(item)),
       fixable: false,
       kind: 'duplicateTransactionCandidate',

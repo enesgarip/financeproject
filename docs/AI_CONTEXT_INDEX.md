@@ -40,6 +40,14 @@ Postgres doğrulamasını ekle. Ayrıntılar [doğrulama tablosunda](#verificati
 
 ## Tarihli değişiklik kayıtları
 
+5 Aralık ekstre/devir tekrar uyarısı: `utils/transactionFingerprint.ts`
+alışveriş taksitinin `Peş. Taksit N.Tk` ve bileşen son ekini yalnız benzerlik
+hesabından çıkarır; kalıcı işlem izi değişmez. `pages/DataHealth.checks.ts`
+yalnız şüpheli çiftlere katılan kayıtları bulguya alır; eşit tarih/tutar diğer
+taksitleri aday yapmaz. Kabul: `utils/transactionFingerprint.test.ts`,
+`pages/DataHealth.logic.test.ts`. Sözleşme: `docs/DATA_HEALTH_ARCHITECTURE.md`,
+`docs/CARD_DEBT_TRANSITIONS.md`. Borç, ödeme ve ledger kayıtları değişmez.
+
 23 Kasım hesap/kart akışı: limit özeti mevcut `buildCreditLimitGroups`
 gruplarını toplar; ortak limit bir kez, kullanılabilir limit grup bazında
 sayılır. Aşım ayrı, tanımsız limitte oran belirsizdir; gizlilik oran/çubuğu da

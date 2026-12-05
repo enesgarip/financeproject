@@ -1155,6 +1155,58 @@ describe('buildIssues orphan statement debt', () => {
 })
 
 describe('buildIssues card expense duplicate analysis', () => {
+  function purchaseInstallments() {
+    return [
+      ['first', 'HALK ELEKTRO/RITIM Peş. Taksit 1.Tk Anapara'],
+      ['other-merchant', 'ÇİÇEK ELEKTRONİK Peş. Taksit 3.Tk Anapara'],
+      ['second', 'HALK ELEKTRO/RITIM Peş. Taksit 2.Tk Anapara'],
+      ['third', 'HALK ELEKTRO/RITIM Peş. Taksit 3.Tk Anapara'],
+    ].map(([id, description], index) => cardExpense({
+      id, description, amount: 10000.02, spent_at: '2026-09-19',
+      source: index === 0 ? 'statement_import' : 'carryover',
+    }))
+  }
+
+  it('does not flag different merchants and installment sequences sharing a bank suffix', () => {
+    const data = { ...emptyData, cards: [creditCard()], cardExpenses: purchaseInstallments() }
+    const before = structuredClone(data)
+    expect(buildIssues(data).filter((issue) => issue.kind === 'duplicateTransactionCandidate')).toEqual([])
+    expect(data).toEqual(before)
+  })
+
+  it('includes only the suspicious pair when a real candidate shares the installment group', () => {
+    const expenses = purchaseInstallments()
+    expenses.push(cardExpense({
+      ...expenses[3], id: 'third-copy', description: 'HALK ELEKTRO/RITIM POS Peş. Taksit 3.Tk Anapara',
+    }))
+    const issues = buildIssues({ ...emptyData, cards: [creditCard()], cardExpenses: expenses })
+      .filter((issue) => issue.kind === 'duplicateTransactionCandidate')
+    expect(issues).toHaveLength(1)
+    expect(issues[0].payload?.ids).toEqual(['third', 'third-copy'])
+    expect(issues[0].payload?.duplicateLevel).toBe('possible')
+    expect(issues[0].details?.join(' ')).not.toMatch(/ÇİÇEK|1\.Tk|2\.Tk/)
+  })
+
+  it('does not expand a qualifying pair to unrelated same-day expenses', () => {
+    const issues = buildIssues({ ...emptyData, cardExpenses: [
+      cardExpense({ id: 'market', description: 'Migros Sanal POS' }),
+      cardExpense({ id: 'market-copy', description: 'Migros' }),
+      cardExpense({ id: 'unrelated', description: 'Türk Telekom' }),
+    ] }).filter((issue) => issue.kind === 'duplicateTransactionCandidate')
+    expect(issues).toHaveLength(1)
+    expect(issues[0].payload?.ids).toEqual(['market', 'market-copy'])
+  })
+
+  it('keeps exact duplicates without a redundant loose warning when unrelated rows share the group', () => {
+    const expenses = purchaseInstallments()
+    expenses.push(cardExpense({ ...expenses[3], id: 'third-copy' }))
+    const issues = buildIssues({ ...emptyData, cardExpenses: expenses })
+      .filter((issue) => issue.kind === 'duplicateTransactionCandidate')
+    expect(issues).toHaveLength(1)
+    expect(issues[0].payload?.ids).toEqual(['third', 'third-copy'])
+    expect(issues[0].payload?.duplicateLevel).toBe('same_fingerprint')
+  })
+
   function statementOccurrences() {
     return [0, 1].map((occurrence) => cardExpense({
       id: `pdf-${occurrence}`, description: 'ATÖLYE POS', source: 'statement_import',
