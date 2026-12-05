@@ -47,6 +47,9 @@ yalnız şüpheli çiftlere katılan kayıtları bulguya alır; eşit tarih/tuta
 taksitleri aday yapmaz. Kabul: `utils/transactionFingerprint.test.ts`,
 `pages/DataHealth.logic.test.ts`. Sözleşme: `docs/DATA_HEALTH_ARCHITECTURE.md`,
 `docs/CARD_DEBT_TRANSITIONS.md`. Borç, ödeme ve ledger kayıtları değişmez.
+Yayın CI'ındaki mevcut mobil liste beklentisi `tests/e2e/simplification.spec.ts`
+içinde hesap özeti/ilk satır ve seçili hesaba kaydırarak erişim olarak doğrulanır;
+alfabetik sıradaki ikinci hesabın ilk ekrana sığması şart değildir.
 
 23 Kasım hesap/kart akışı: limit özeti mevcut `buildCreditLimitGroups`
 gruplarını toplar; ortak limit bir kez, kullanılabilir limit grup bazında

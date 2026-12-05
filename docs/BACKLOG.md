@@ -10,6 +10,9 @@
   gruba eklenmez. Aynı aday kümesi için birebir ve olası uyarı birlikte üretilmez.
 - [x] Dört satırlık ekstre/devir regresyonu, gerçek tekrar adayının korunması,
   aday kapsamı ve kalıcı işlem izi testleri eklendi. Finansal yazma yoktur.
+- [x] Yayın CI'ında mevcut mobil erişim testinin ilk ekranda ikinci hesabı
+  beklediği görüldü. Test, hesap özeti/ilk satır görünürlüğünü ve seçili hesaba
+  kaydırarak erişimi doğrular; ürün yerleşimi ve hesap sırası değişmez.
 - [x] Güncel main üzerine alındıktan sonra `npm run verify`: 2.019 test ve
   16 guard, lint, %95,53 satır / %86,26 branch kapsamı,
   0 production bağımlılık açığı, build, 1078,1 / 1167 kB gzip ve altı edge tipi geçti.
