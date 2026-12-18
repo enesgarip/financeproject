@@ -1,6 +1,6 @@
 # Priority Backlog
 
-Aynı TL kart SMS’i farklı teslim kimlikleriyle yeniden geldiğinde tek provizyon oluşturulur. İptal edilen provizyon tekrar açılmaz.
+DenizBank maskeli TRY ve son dört haneli TL mesajları aynı kart, saniye, işyeri ve tutarda tek işlem sayılır. Aynı TL kart SMS’i farklı teslim kimlikleriyle yeniden geldiğinde tek provizyon oluşturulur. İptal edilen provizyon tekrar açılmaz.
 
 SMS geçmişi aynı içerik ve sonuçları teslim sayısıyla gruplar. Türkçe banka metinleri için ayrıştırma kapsamı genişletildi. Kayıtlı planlar ve eşleşmeler birlikte yenilenebilir.
 

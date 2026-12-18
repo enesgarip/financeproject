@@ -112,7 +112,7 @@ export function SmsLogPanel() {
                   {log.summary ?? (log.status === 'error' ? log.error_message : '—')}
                 </p>
                 {count > 1 ? (
-                  <p className="text-xs font-semibold text-ink">Aynı mesaj {count} kez işlendi. Bu sayı tahsilat sayısını göstermez.</p>
+                  <p className="text-xs font-semibold text-ink">Benzer bildirim sayısı {count}. Bu sayı tahsilat sayısını göstermez.</p>
                 ) : null}
                 {log.status === 'error' && log.summary && log.error_message ? (
                   <p className="text-xs text-destructive">{log.error_message}</p>

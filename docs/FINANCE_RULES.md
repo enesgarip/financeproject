@@ -28,7 +28,7 @@ düzenlenir; kullanım provizyonları kapsayan `buildBudgetUsage` hesabıdır.
 Çıpalı limit, açık bilgilendirmeyle sabit limite geçer. Para/ledger hesapları
 korunur. Sözleşme: `docs/SIMPLIFICATION_FLOWS_2026-11-08.md`.
 
-SMS geçmişinde aynı kullanıcı, normalize mesaj metni, tür, durum, özet, tutar ve hata bilgisine sahip bildirimler son 20 kayıt içinde birlikte gösterilir. Teslim sayısı finansal kayıt sayısı değildir. Türkçe karakter ve saat eki desteği kaynak olay kimliğini değiştirmez.
+SMS geçmişinde aynı kullanıcı, SMS işlem kimliği, tür, durum, özet, tutar ve hata bilgisine sahip bildirimler son 20 kayıt içinde birlikte gösterilir. Teslim sayısı finansal kayıt sayısı değildir. Türkçe karakter ve saat eki desteği kaynak olay kimliğini değiştirmez.
 
 ## Yapı Kredi gelen transfer SMS'i (2026-11-07)
 
@@ -443,9 +443,9 @@ On the cards page:
   key; it must not change card debt or ledger balances by itself.
 - `card_expenses.source_event_id`, namespaced by user and `source`, is the retry
   idempotency key. Reusing it returns the existing expense without repeating card,
-  installment, ledger, payment, or transaction-history effects. Different SMS messages remain separate even when every coarse fingerprint field is identical.
+  installment, ledger, payment, or transaction-history effects. A matching coarse fingerprint alone cannot suppress a new charge.
   For TL card SMS, `record_card_sms_delivery` serializes both the caller ID and
-  the SHA-256 of the full whitespace-normalized message. Identical deliveries
+  the SHA-256 of the whitespace-normalized message. For the two DenizBank TL purchase templates with second precision, the hash instead uses the last four digits, full timestamp, exact whitespace-normalized merchant and two-decimal TRY amount. Matching deliveries
   share a single expense even after cancellation or a change in caller ID.
   The clipboard uses the same hash. Account and FX paths keep their own rules.
 - Credit-card-funded `bank_auto` payments are informational; BM-5 removed the

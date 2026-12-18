@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   accountSmsNeedsExternalEventId,
+  cardSmsIdentity,
   normalizeSmsWhitespace,
   parseDenizbankAccountSms,
   parseDenizbankCardTransactionSms,
@@ -324,5 +325,20 @@ describe('Türkçe banka bildirimleri', () => {
   })
   it('Yapı Kredi mesajındaki Türkçe iş yeri metnini korur', () => {
     expect(parseSms('1234 ile biten World kartınızla 31.07.2026 saat 18:30’da, ŞOK MARKET iş yerinden 78,90 TL işlem')).toMatchObject({ merchant: 'ŞOK MARKET', amount: 78.9 })
+  })
+})
+
+describe('DenizBank iki farklı alışveriş bildirimi', () => {
+  const masked = 'Degerli Musterimiz, 123456******4321 kartinizla 18.12.2026 20:50:33 tarihinde IYZICO/AMAZON.COM.TR isyerinden yapilan 1578.9 TRY tutarindaki islem bilginiz disindaysa bankanizi arayiniz. B002'
+  const short = 'Degerli Musterimiz, 18.12.2026 20:50:33 tarihinde 4321 ile biten kartinizla, IYZICO/AMAZON.COM.TR firmasindan, 1578,9 TL islem yapilmistir. Bilgi: B002'
+  it('farklı şablon ve ondalık ayraçları tek kimliğe çevirir', () => {
+    expect(parseSms(masked)).toEqual(parseSms(short))
+    expect(parseSms(short)).toMatchObject({ amount: 1578.9, spentAt: '2026-12-18T20:50:33+03:00' })
+    expect(cardSmsIdentity(masked)).toBe(cardSmsIdentity(short))
+    expect(cardSmsIdentity(masked)).toBe(cardSmsIdentity(short.replace('1578,9', '1.578,90')))
+  })
+  it.each([['4321', '4322'], ['20:50:33', '20:50:34'], ['18.12', '19.12'],
+    ['1578,9', '1578,91'], ['AMAZON', 'MAGAZA'], ['TL', 'USD']])('%s değişince ayırır', (from, to) => {
+    expect(cardSmsIdentity(masked)).not.toBe(cardSmsIdentity(short.replace(from, to)))
   })
 })

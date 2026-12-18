@@ -1,6 +1,6 @@
 # Known Risks
 
-TL kart SMS’lerinde aynı tam metin farklı telefon kimliklerinde de bir kez işlenir. Banka iki gerçek alışveriş için saati de dahil tamamen aynı metni gönderirse ikinci harcama ayırt edilemez. Eski sürümde yalnız telefon kimliğiyle kaydedilmiş bir harcama, ilk tekrar farklı kimlikle gelirse geriye dönük tanınamayabilir.
+TL kart SMS’lerinde aynı tam metin farklı telefon kimliklerinde de bir kez işlenir. DenizBank’ın iki saniye hassasiyetli TL alışveriş şablonunda aynı kart, saniye, işyeri ve tutara sahip iki gerçek alışveriş birbirinden ayırt edilemez. Diğer TL şablonlarında tam metnin aynı olması bu riski taşır. Eski sürümde yalnız telefon kimliğiyle kaydedilmiş bir harcama, ilk tekrar farklı kimlikle gelirse geriye dönük tanınamayabilir.
 
 9 Kasım: JSON restore artık eski REST reset/replay yoluna düşmez.
 Ağ yanıtı kaybolursa uygulanmış olabilir; kalıcı UUID/hash ve aynı dosyayla

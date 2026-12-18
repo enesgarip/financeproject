@@ -212,6 +212,15 @@ export function parseYapikrediIncomingAccountSms(text: string): ParsedAccountSms
   }
 }
 
+// DenizBank aynı alışverişi maskeli kart ve son dört hane şablonlarıyla bildirir.
+// Yalnız saniyeli TL alışverişlerinde şablon dışındaki ortak banka verisini kullan.
+export function cardSmsIdentity(text: string): string {
+  const purchase = parseDenizbankCardSms(text) ?? parseDenizbankMaskedCardSms(text)
+  if (!purchase || purchase.currency) return normalizeSmsWhitespace(text)
+  return JSON.stringify(['denizbank-try-v1', purchase.lastFour, purchase.spentAt,
+    purchase.merchant, purchase.amount.toFixed(2)])
+}
+
 export function parseSms(text: string): ParsedSms | null {
   return (
     parseDenizbankCardSms(text) ??
