@@ -1,6 +1,6 @@
 import { readAllRows, sortRowsBy } from './readAllRows'
 import { supabase } from '../../lib/supabase'
-import type { InsertFor, RowFor, CrudTableName, TableName, UpdateFor } from '../../types/database'
+import type { AssetCategory, InsertFor, RowFor, CrudTableName, TableName, UpdateFor } from '../../types/database'
 import { resultFromSupabase, voidResultFromSupabase, type Result } from '../result'
 
 export async function fetchCrudRows<T extends CrudTableName>(
@@ -39,12 +39,13 @@ export async function saveCrudRow<T extends TableName>(
   )
 }
 
-export async function deleteStockAssets(ids: string[]): Promise<Result<number>> {
+export async function deleteAssetsByCategory(category: Exclude<AssetCategory, 'Altın'>, ids: string[]): Promise<Result<number>> {
   if (!ids.length) return resultFromSupabase(0, null)
   const { count, error } = await supabase.from('assets')
     .delete({ count: 'exact' })
-    .eq('category', 'Hisse')
+    .eq('category', category)
+    .neq('category', 'Altın')
     .or('source.is.null,source.neq.gold_ledger')
     .in('id', ids)
-  return resultFromSupabase(count ?? 0, error, 'Hisseler silinemedi.')
+  return resultFromSupabase(count ?? 0, error, 'Varlıklar silinemedi.')
 }

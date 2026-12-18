@@ -1,6 +1,6 @@
 # AI Context Index
 
-Hisse toplu silme akışı `src/pages/AssetsPage.stockBulkDelete.tsx`, `src/data/repositories/crudRepo.ts` ve `src/pages/AssetsPage.stockBulkDelete.test.tsx` dosyalarında.
+Varlık türüne göre toplu silme akışı `src/pages/AssetsPage.bulkDelete.tsx`, `src/data/repositories/crudRepo.ts` ve `src/pages/AssetsPage.bulkDelete.test.tsx` dosyalarında.
 
 4 Aralık varlık kullanım etiketi: `src/components/finance/AssetUsageLabel.tsx`, `src/pages/AssetsPage.tsx`; `assets.usage_label` yalnız açıklayıcıdır. Kabul: `src/components/finance/AssetUsageLabel.test.tsx`, `tests/e2e/asset-usage-label.spec.ts`, `supabase/tests/asset_usage_label.sql`. Sözleşme `docs/FINANCE_RULES.md`, migration `20261204190000_asset_usage_label.sql`.
 
