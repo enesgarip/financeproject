@@ -126,7 +126,7 @@ type CrudPageProps<T extends CrudTableName> = {
       rowActions: ReactNode
     },
   ) => ReactNode
-  renderBeforeList?: (helpers: { loading: boolean; rows: RowFor<T>[]; reload: () => Promise<void>; setError: (message: string) => void }) => ReactNode
+  renderBeforeList?: (helpers: { loading: boolean; rows: RowFor<T>[]; visibleRows: RowFor<T>[]; reload: () => Promise<void>; setError: (message: string) => void }) => ReactNode
   renderAfterList?: (helpers: { loading: boolean; rows: RowFor<T>[]; reload: () => Promise<void>; setError: (message: string) => void }) => ReactNode
   /** false ise dahili kayıt listesi (kart ızgarası) gizlenir; sayfa içi sekmeler için kullanılır. */
   showList?: boolean
@@ -423,7 +423,7 @@ export function CrudPage<T extends CrudTableName>({
           Sayfa başlığı/açıklaması artık kabukta (Layout) — burada tekrarlanmıyor,
           `pageTitle`/`pageLabel`/`pageDescription` yalnız erişilebilirlik başlığı
           ve arama etiketi için taşınıyor. */}
-      {renderBeforeList ? renderBeforeList({ loading, rows, reload, setError }) : null}
+      {renderBeforeList ? renderBeforeList({ loading, rows, visibleRows, reload, setError }) : null}
 
       {/* Arama + ekleme çubuğu listeyle birlikte yaşar: liste gizliyken (Hesaplar
           sayfasının özet/işlem/ekstre sekmeleri) bu çubuk da görünmez — yoksa her
