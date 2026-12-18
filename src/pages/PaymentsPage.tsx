@@ -428,6 +428,12 @@ export function PaymentsPage() {
                   <Button type="button" variant={!showPlans ? 'outline' : 'ghost'} aria-pressed={!showPlans} onClick={() => changeView(false)}>Vadeler</Button>
                   <Button type="button" variant={showPlans ? 'outline' : 'ghost'} aria-pressed={showPlans} onClick={() => changeView(true)}>Kayıtlı planlar</Button>
                 </div>
+                {showPlans ? (
+                  <Button type="button" variant="outline" disabled={loading || snapshotQuery.isFetching}
+                    onClick={() => void invalidateSnapshot()}>
+                    {snapshotQuery.isFetching ? "Yenileniyor…" : "Planları ve eşleşmeleri yenile"}
+                  </Button>
+                ) : null}
                 {!showPlans ? <Button type="button" onClick={() => changeView(true, true)}><Plus aria-hidden="true" />Planlı ödeme ekle</Button> : null}
               </div>
               <div hidden={showPlans}><ObligationsCalendar

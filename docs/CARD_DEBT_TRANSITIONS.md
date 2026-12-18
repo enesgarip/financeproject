@@ -1,5 +1,7 @@
 # Card Debt Transitions
 
+TL kart mesajlarında `record_card_sms_delivery` kullanıcıya ait teslim kimliğini ve boşlukları düzenlenmiş tam SMS metninin SHA-256 değerini kilitler. İlk teslimde olağan kart kaydı çalışır. Tekrarda provizyon, borç, işlem geçmişi ve plan vadesi değişmez. İptal edilmiş harcamanın anahtarları korunur.
+
 Aralık arayüz güncellemesinde ödenecek ekstre birincil tutar olarak
 gösterilir. Dönem içi harcama, gelecek taksit ve provizyon ayrı dökümler
 açar. Her görünüm mevcut ödeme ve borç geçişi kurallarını kullanır.

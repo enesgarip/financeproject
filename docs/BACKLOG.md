@@ -1,5 +1,9 @@
 # Priority Backlog
 
+Aynı TL kart SMS’i farklı teslim kimlikleriyle yeniden geldiğinde tek provizyon oluşturulur. İptal edilen provizyon tekrar açılmaz.
+
+SMS geçmişi aynı içerik ve sonuçları teslim sayısıyla gruplar. Türkçe banka metinleri için ayrıştırma kapsamı genişletildi. Kayıtlı planlar ve eşleşmeler birlikte yenilenebilir.
+
 Altın dışındaki varlıklar tür bazında toplu silinebilir. Arama sonuçlarından seçim ve kalıcı silme onayı destekleniyor.
 
 ## 2026-12-05 — Ekstre taksitlerinde yanlış tekrar uyarısı

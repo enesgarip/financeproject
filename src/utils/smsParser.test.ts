@@ -311,3 +311,18 @@ describe('parseSms', () => {
     expect(parseSms('Kredi karti borcunuz 1.500 TL.')).toBeNull()
   })
 })
+
+describe('Türkçe banka bildirimleri', () => {
+  it('otomatik ödeme kurumunu ve referansı kesmeden okur', () => {
+    const sms = '9032 ile biten kartınızla, 31.07.2026 09:13:42 tarihinde, 1.203,50 TL tutarında, İSKİ 123456 kurumuna ait otomatik ödeme talimatınız gerçekleştirilmiştir.'
+    expect(parseSms(sms)).toMatchObject({ type: 'card', merchant: 'İSKİ 123456', amount: 1203.5 })
+    expect(parseSms(sms.replace('gerçekleştirilmiştir', 'gerçekleştirilememiştir'))).toBeNull()
+  })
+  it('saat ekini ve büyük harfli çıkış yönünü tanır', () => {
+    const sms = '31.07.2026 16:45:03’te ÖRNEK AŞ alıcısına 123-45 numaralı hesabınızDAN 29,90 TL tutarında FAST işlemi'
+    expect(parseSms(sms)).toMatchObject({ type: 'account', counterparty: 'ÖRNEK AŞ', direction: 'out', amount: 29.9 })
+  })
+  it('Yapı Kredi mesajındaki Türkçe iş yeri metnini korur', () => {
+    expect(parseSms('1234 ile biten World kartınızla 31.07.2026 saat 18:30’da, ŞOK MARKET iş yerinden 78,90 TL işlem')).toMatchObject({ merchant: 'ŞOK MARKET', amount: 78.9 })
+  })
+})

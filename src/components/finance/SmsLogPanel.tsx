@@ -1,3 +1,5 @@
+import { Link } from 'react-router'
+import { groupSmsLogs } from '../../utils/smsLogGroups'
 import { CheckCircle2, ChevronDown, MessageSquareText, XCircle } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { fetchSmsLog } from '../../data/repositories/smsLogRepo'
@@ -46,6 +48,7 @@ export function SmsLogPanel() {
     void load()
   }, [open, logs, load])
 
+  const groups = groupSmsLogs(logs ?? [])
   const errorCount = logs?.filter((l) => l.status === 'error').length ?? 0
 
   return (
@@ -83,7 +86,12 @@ export function SmsLogPanel() {
             <p className="text-xs text-ink-muted">Henüz işlenmiş bir SMS yok.</p>
           ) : null}
 
-          {logs?.map((log) => (
+          {groups.some(({ log, count }) => count > 1 && log.sms_type === "card_expense" && log.status === "success") ? (
+            <Link to="/veri-sagligi" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary">
+              Kart harcamalarında olası tekrarları incele
+            </Link>
+          ) : null}
+          {groups.map(({ log, count }) => (
             <div
               key={log.id}
               className="flex items-start gap-2.5 rounded-xl border border-line-strong bg-page p-2.5"
@@ -100,9 +108,12 @@ export function SmsLogPanel() {
                     {formatLogDate(log.created_at)}
                   </span>
                 </div>
-                <p className="truncate text-xs text-ink-muted">
+                <p className="break-words text-xs text-ink-muted">
                   {log.summary ?? (log.status === 'error' ? log.error_message : '—')}
                 </p>
+                {count > 1 ? (
+                  <p className="text-xs font-semibold text-ink">Aynı mesaj {count} kez işlendi. Bu sayı tahsilat sayısını göstermez.</p>
+                ) : null}
                 {log.status === 'error' && log.summary && log.error_message ? (
                   <p className="text-xs text-destructive">{log.error_message}</p>
                 ) : null}

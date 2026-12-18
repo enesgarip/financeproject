@@ -1,5 +1,7 @@
 # Known Risks
 
+TL kart SMS’lerinde aynı tam metin farklı telefon kimliklerinde de bir kez işlenir. Banka iki gerçek alışveriş için saati de dahil tamamen aynı metni gönderirse ikinci harcama ayırt edilemez. Eski sürümde yalnız telefon kimliğiyle kaydedilmiş bir harcama, ilk tekrar farklı kimlikle gelirse geriye dönük tanınamayabilir.
+
 9 Kasım: JSON restore artık eski REST reset/replay yoluna düşmez.
 Ağ yanıtı kaybolursa uygulanmış olabilir; kalıcı UUID/hash ve aynı dosyayla
 sonuç doğrulanır. Yerel depolama kapalıysa idempotent para isteği gönderilmez.

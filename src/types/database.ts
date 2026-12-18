@@ -990,6 +990,19 @@ export type Database = {
         Args: { p_expense_id: string }
         Returns: CardExpense
       }
+      record_card_sms_delivery: {
+        Args: {
+          p_card_id: string
+          p_amount: number
+          p_description: string
+          p_spent_at: string
+          p_category: string
+          p_user_id: string
+          p_source_event_id: string
+          p_message_hash: string
+        }
+        Returns: { expense_id: string; replayed: boolean }
+      }
       record_sms_card_expense: {
         Args: {
           p_card_id: string
