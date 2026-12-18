@@ -1,6 +1,6 @@
 # Priority Backlog
 
-Varlıklar ekranında hisse toplu silme tamamlandı. Arama sonuçlarından seçim ve kalıcı silme onayı destekleniyor.
+Altın dışındaki varlıklar tür bazında toplu silinebilir. Arama sonuçlarından seçim ve kalıcı silme onayı destekleniyor.
 
 ## 2026-12-05 — Ekstre taksitlerinde yanlış tekrar uyarısı
 

@@ -1,4 +1,4 @@
-import { StockBulkDelete } from './AssetsPage.stockBulkDelete'
+import { AssetBulkDelete } from './AssetsPage.bulkDelete'
 import { Link, useSearchParams } from 'react-router'
 import { ArrowDownRight, ArrowUpRight, Banknote, Coins, Landmark, LineChart, Minus, Plus, ShieldCheck, TrendingUp, Wallet } from 'lucide-react'
 import { useEffect, useMemo, useState, type ComponentType, type FormEvent } from 'react'
@@ -503,8 +503,8 @@ export function AssetsPage() {
             ) : null}
             <RatesBanner onSynced={reload} note={(rows as Asset[]).some((row) => row.category === 'Hisse' && row.symbol) ? 'BIST fiyatları yaklaşık 15 dakika gecikmelidir.' : undefined} />
             {showRecords && !loading && (
-              <StockBulkDelete
-                stocks={visibleRows.filter((row) => row.category === 'Hisse' && !isGoldLedgerAsset(row))}
+              <AssetBulkDelete
+                assets={visibleRows}
                 onDeleted={async () => { await Promise.all([reload(), invalidateSnapshot()]) }}
                 setPageError={setError}
               />
