@@ -1,5 +1,7 @@
 # AI Context Index
 
+İptal edilen SMS kopyası için eşleşme kanıtı `supabase/migrations/20261218155900_payment_sms_evidence.sql` ve `supabase/tests/payment_sms_evidence.sql` dosyalarında.
+
 DenizBank çift bildirim örneği `src/utils/smsParser.test.ts` dosyasında. TL kart SMS tekrar kontrolü için `supabase/migrations/20261218160000_card_sms_delivery.sql`, `supabase/functions/parse-sms/index.ts` ve `supabase/tests/card_sms_delivery.sql` dosyalarına bak.
 
 SMS ayrıştırma ve tekrar görünümü `src/utils/smsParser.ts`, `supabase/functions/parse-sms/index.ts`, `src/utils/smsLogGroups.ts` ve `src/components/finance/SmsLogPanel.tsx` dosyalarında.

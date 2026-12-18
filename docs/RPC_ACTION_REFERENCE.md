@@ -1,5 +1,7 @@
 # Supabase RPC Action Reference
 
+`fetch_finance_snapshot` resolves a cancelled SMS expense reference through `private.payment_sms_evidence` only for a uniquely verified active twin. This projection leaves the underlying history unchanged.
+
 28 Kasım işlem takibi (`docs/ACTIVITY_TRACKING.md`):
 
 | RPC | Kullanıcı eylemi | Sözleşme |

@@ -1,5 +1,7 @@
 # Card Debt Transitions
 
+İptal edilen SMS kopyasının yerine etkin kopyayı gösterme işlemi yalnız okuma sırasında çalışır. Kart borcu, provizyon, plan vadesi ve geçmiş satırı değişmez. Açıkça geri alınan ödemeler geçmişteki ters kayıt üzerinden geri alınmış kalır.
+
 TL kart mesajlarında `record_card_sms_delivery` kullanıcıya ait teslim kimliğini ve SMS kimliğinin SHA-256 değerini kilitler. DenizBank maskeli TRY ve son dört haneli TL alışveriş şablonlarında kimlik kartın son dört hanesi, saniyeli tarih ve saat, işyeri ve kuruş hassasiyetindeki TL tutarıyla üretilir. Diğer TL mesajlarında boşlukları düzenlenmiş tam metin kullanılır. İlk teslimde olağan kart kaydı çalışır. Tekrarda provizyon, borç, işlem geçmişi ve plan vadesi değişmez. İptal edilmiş harcamanın anahtarları korunur.
 
 Aralık arayüz güncellemesinde ödenecek ekstre birincil tutar olarak

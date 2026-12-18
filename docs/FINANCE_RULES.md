@@ -1,5 +1,7 @@
 # Finance Rules
 
+Finans özeti, iptal edilmiş bir kart talimatı harcamasına tek bir geçerli karşılık bulursa eşleşme bağlantısını okuma sırasında çözer. Aynı kullanıcı, kart, tarih, tutar ve işyeri gerekir. İki farklı DenizBank şablonunda SMS metni özeti, kart son dört hanesi ve saniye hassasiyetinde işlem zamanı doğrulanır. Başka plana bağlı, belirsiz veya kanıtsız harcama kullanılmaz.
+
 ## Varlık kullanım etiketi
 
 `assets.usage_label` isteğe bağlı tek seçimdir: `spendable` (Harcanabilir), `emergency` (Acil durumda kullanılabilir), `long_term` (Uzun vadeli). NULL / eski kayıtta eksik alan Belirtilmedi gösterilir. Bu etiket değerleme, likidite, rezerv, hedef ve harcanabilir tutar hesaplarını değiştirmez. Altın defteri dahil varlık kartından yalnız bu alan güncellenir; miktar ve değer korunur. Yedek/restore mevcut dinamik kolon sözleşmesiyle alanı taşır.
