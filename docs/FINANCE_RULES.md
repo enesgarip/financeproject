@@ -1,5 +1,7 @@
 # Finance Rules
 
+İki SMS metni doğrulanamıyorsa alternatif kanıt yalnız sabit eşleştirme tutarı ve vade günü tam uyduğunda geçerlidir. Aynı kullanıcı, kart, tarih, işyeri ve tutarda aynı dakika açılan iki tek çekim SMS provizyonu gerekir. İlkine bağlı ödeme iptal edilen kopyayı gösterirken diğeri tam tutarla kesinleşmiş olmalıdır. Her iki işlem için kart geçmişi kontrol edilir. Tek bir benzersiz eşleşme yoksa bağlantı değiştirilmez.
+
 Finans özeti, iptal edilmiş bir kart talimatı harcamasına tek bir geçerli karşılık bulursa eşleşme bağlantısını okuma sırasında çözer. Aynı kullanıcı, kart, tarih, tutar ve işyeri gerekir. İki farklı DenizBank şablonunda SMS metni özeti, kart son dört hanesi ve saniye hassasiyetinde işlem zamanı doğrulanır. Başka plana bağlı, belirsiz veya kanıtsız harcama kullanılmaz.
 
 ## Varlık kullanım etiketi

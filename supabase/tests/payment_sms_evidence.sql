@@ -55,4 +55,31 @@ do $$ begin
   if exists(select 1 from private.payment_sms_evidence v join public.transaction_history h on h.id=v.history_id
     where h.source_id='a5000000-0000-4000-8000-000000000001') then raise exception 'Kanıtsız eşleşme'; end if;
 end $$;
+-- SMS kanıtı eksik. Sabit tutar tek başına yetmez, ikinci provizyon kesinleşmeli.
+update public.payments set match_amount=250 where id='a5000000-0000-4000-8000-000000000001';
+set local role authenticated;
+do $$
+declare
+  c uuid := 'c5000000-0000-4000-8000-000000000001';
+  p uuid := 'a5000000-0000-4000-8000-000000000001';
+  live uuid;
+  linked uuid;
+begin
+  select id into strict live from public.card_expenses where card_id=c and status='provision';
+  if exists(select 1 from private.payment_sms_evidence where expense_id=live)
+    then raise exception 'Bekleyen provizyon kanıtsız eşleşti'; end if;
+  perform public.post_card_provision(live);
+  select (item->>'matched_card_expense_id')::uuid into strict linked
+    from jsonb_array_elements(public.fetch_finance_snapshot('2026-10-01','2026-10-01',120)->'transaction_history') item
+    where item->>'source_id'=p::text;
+  if linked is distinct from live or not exists(
+    select 1 from public.cards where id=c and debt_amount=250 and provision_amount=0)
+    then raise exception 'Sabit talimatın kesinleşen kopyası doğrulanamadı'; end if;
+end $$;
+reset role;
+update public.payments set match_amount=251 where id='a5000000-0000-4000-8000-000000000001';
+do $$ begin
+  if exists(select 1 from private.payment_sms_evidence v join public.transaction_history h on h.id=v.history_id
+    where h.source_id='a5000000-0000-4000-8000-000000000001') then raise exception 'Farklı tutar eşleşti'; end if;
+end $$;
 rollback;
