@@ -1,3 +1,4 @@
+import { StockBulkDelete } from './AssetsPage.stockBulkDelete'
 import { Link, useSearchParams } from 'react-router'
 import { ArrowDownRight, ArrowUpRight, Banknote, Coins, Landmark, LineChart, Minus, Plus, ShieldCheck, TrendingUp, Wallet } from 'lucide-react'
 import { useEffect, useMemo, useState, type ComponentType, type FormEvent } from 'react'
@@ -450,7 +451,7 @@ export function AssetsPage() {
         afterDelete={invalidateSnapshot}
         emptyTitle="Henüz varlık yok"
         emptyDescription="Nakit, fon, hisse veya diğer varlıklarını buradan ekleyebilirsin. Altın işlemleri ayrı Altın sekmesinde tutulur."
-        renderBeforeList={({ loading, rows, reload, setError }) => (
+        renderBeforeList={({ loading, rows, visibleRows, reload, setError }) => (
           <div className="space-y-3">
             <AssetTradeModal
               trade={trade}
@@ -501,6 +502,13 @@ export function AssetsPage() {
               />
             ) : null}
             <RatesBanner onSynced={reload} note={(rows as Asset[]).some((row) => row.category === 'Hisse' && row.symbol) ? 'BIST fiyatları yaklaşık 15 dakika gecikmelidir.' : undefined} />
+            {showRecords && !loading && (
+              <StockBulkDelete
+                stocks={visibleRows.filter((row) => row.category === 'Hisse' && !isGoldLedgerAsset(row))}
+                onDeleted={async () => { await Promise.all([reload(), invalidateSnapshot()]) }}
+                setPageError={setError}
+              />
+            )}
           </div>
         )}
         getInitialValues={(row?: Asset) => ({

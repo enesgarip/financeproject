@@ -38,3 +38,13 @@ export async function saveCrudRow<T extends TableName>(
     'Kayıt kaydedilemedi.',
   )
 }
+
+export async function deleteStockAssets(ids: string[]): Promise<Result<number>> {
+  if (!ids.length) return resultFromSupabase(0, null)
+  const { count, error } = await supabase.from('assets')
+    .delete({ count: 'exact' })
+    .eq('category', 'Hisse')
+    .or('source.is.null,source.neq.gold_ledger')
+    .in('id', ids)
+  return resultFromSupabase(count ?? 0, error, 'Hisseler silinemedi.')
+}

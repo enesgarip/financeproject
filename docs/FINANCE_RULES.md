@@ -245,6 +245,8 @@ This file records the current business rules inferred from the codebase. If code
   - Ledger-managed gold asset rows stay outside this flow; gold is managed from
     the Gold page/ledger.
 
+Varlıklarda toplu silme yalnızca görünür Hisse kayıtlarından onaylananları kaldırır. Satış oluşturmaz ve banka bakiyesini değiştirmez. stock_trades kayıtları korunur, bağlı değer geçmişi ve hedef kaynak bağlantıları silinir.
+
 ## Market Rates & Auto-Valuation
 
 Altın ekranı özeti `src/utils/goldHoldings.ts` tarafından üretilir. İşlem
