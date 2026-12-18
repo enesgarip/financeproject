@@ -53,13 +53,13 @@ function toIsoDate(datePart: string, timePart: string): string {
 // -- Kart harcama SMS'leri --
 
 const DENIZBANK_CARD_REGEX =
-  /(\d{2}\.\d{2}\.\d{4})\s+(\d{2}:\d{2}:\d{2})\s+tarihinde\s+(\d{4})\s+ile\s+biten\s+kartinizla,\s+(.+?)\s+firmasindan,\s+([\d.,]+)\s+(TL|TRY|USD|EUR|GBP)\s+islem/i
+  /(\d{2}\.\d{2}\.\d{4})\s+(\d{2}:\d{2}:\d{2})\s+tarihinde\s+(\d{4})\s+ile\s+biten\s+kart[ıi]n[ıi]zla,\s+(.+?)\s+firmas[ıi]ndan,\s+([\d.,]+)\s+(TL|TRY|USD|EUR|GBP)\s+[iİ][şs]lem/i
 
 const DENIZBANK_MASKED_CARD_REGEX =
-  /\d{6}\*+(\d{4})\s+kartinizla\s+(\d{1,2}\.\d{1,2}\.\d{4})\s+(\d{2}:\d{2}:\d{2})\s+tarihinde\s+(.+?)\s+isyerinden\s+yapilan\s+([\d.,]+)\s+TRY\s+tutarindaki\s+islem/i
+  /\d{6}\*+(\d{4})\s+kart[ıi]n[ıi]zla\s+(\d{1,2}\.\d{1,2}\.\d{4})\s+(\d{2}:\d{2}:\d{2})\s+tarihinde\s+(.+?)\s+[iİ][şs]yerinden\s+yap[ıi]lan\s+([\d.,]+)\s+TRY\s+tutar[ıi]ndaki\s+[iİ][şs]lem/i
 
 const DENIZBANK_CARD_TRANSACTION_REGEX =
-  /(\d{4})\s+ile\s+biten\s+kartinizla,?\s+(\d{1,2}\.\d{1,2}\.\d{4})\s+(\d{2}:\d{2}:\d{2})\s+tarihinde,?\s*([\d.,]+)\s+TL\s+tutarinda,?\s*(.+?)\s+kurumuna\s+ait\s+otomatik\s+odeme\s+talimatiniz\s+gerceklestirilmistir/i
+  /(\d{4})\s+ile\s+biten\s+kart[ıi]n[ıi]zla,?\s+(\d{1,2}\.\d{1,2}\.\d{4})\s+(\d{2}:\d{2}:\d{2})\s+tarihinde,?\s*([\d.,]+)\s+TL\s+tutar[ıi]nda,?\s*(.+?)\s+kurumuna\s+ait\s+otomatik\s+[öo]deme\s+talimat[ıi]n[ıi]z\s+ger[çc]ekle[şs]tirilmi[şs]tir/i
 
 type ParsedCardSms = {
   type: 'card'
@@ -126,7 +126,7 @@ function parseDenizbankCardTransactionSms(text: string): ParsedCardSms | null {
 }
 
 const YAPIKREDI_CARD_REGEX =
-  /(\d{4})\s+ile\s+biten\s+.+?\s+kartinizla\s+(\d{2}\.\d{2}\.\d{4})\s+saat\s+(\d{2}:\d{2})'de,\s*(.+?)\s+is\s+yerinden\s+([\d.,]+)\s+TL\s+islem/i
+  /(\d{4})\s+ile\s+biten\s+.+?\s+kart[ıi]n[ıi]zla\s+(\d{2}\.\d{2}\.\d{4})\s+saat\s+(\d{2}:\d{2})['’][dt][ae],\s*(.+?)\s+[iİ][şs]\s+yerinden\s+([\d.,]+)\s+TL\s+[iİ][şs]lem/i
 
 function parseYapikrediCardSms(text: string): ParsedCardSms | null {
   const normalized = normalizeSmsWhitespace(text)
@@ -149,10 +149,10 @@ function parseYapikrediCardSms(text: string): ParsedCardSms | null {
 // -- Hesap hareketi SMS'leri --
 
 const DENIZBANK_ACCOUNT_REGEX =
-  /(\d{2}\.\d{2}\.\d{4})\s+(\d{2}:\d{2}(?::\d{2})?)'da\s+(.+?)\s+(?:alicisina|gondericisinden)\s+([\d-]+)\s+numarali\s+hesabiniz(dan|a)\s+([\d.,]+)\s+TL\s+tutarinda\s+(\w+)\s+islemi/i
+  /(\d{2}\.\d{2}\.\d{4})\s+(\d{2}:\d{2}(?::\d{2})?)['’][dt][ae]\s+(.+?)\s+(?:al[ıi]c[ıi]s[ıi]na|g[öo]ndericisinden)\s+([\d-]+)\s+numaral[ıi]\s+hesab[ıi]n[ıi]z(dan|a)\s+([\d.,]+)\s+TL\s+tutar[ıi]nda\s+(\w+)\s+[iİ][şs]lemi/i
 
 const DENIZBANK_INCOMING_ACCOUNT_REGEX =
-  /(\d{1,2}\.\d{1,2}\.\d{4})\s+(\d{2}:\d{2}(?::\d{2})?)'da\s+(.+?)\s+gondericisinden\s+([\d-]+)\s+numarali\s+hesabiniza\s+(FAST|HAVALE|EFT)\s+ile\s+([\d.,]+)\s+(?:TL|TRY)\s+tutarinda\s+para\s+girisi\s+gerceklesmistir/i
+  /(\d{1,2}\.\d{1,2}\.\d{4})\s+(\d{2}:\d{2}(?::\d{2})?)['’][dt][ae]\s+(.+?)\s+g[öo]ndericisinden\s+([\d-]+)\s+numaral[ıi]\s+hesab[ıi]n[ıi]za\s+(FAST|HAVALE|EFT)\s+ile\s+([\d.,]+)\s+(?:TL|TRY)\s+tutar[ıi]nda\s+para\s+giri[şs]i\s+ger[çc]ekle[şs]mi[şs]tir/i
 
 type ParsedAccountSms = {
   type: 'account'
@@ -179,7 +179,7 @@ function parseDenizbankAccountSms(text: string): ParsedAccountSms | null {
     accountNumber: accountNumber!,
     counterparty: counterparty!.trim(),
     amount,
-    direction: dirSuffix === 'dan' ? 'out' : 'in',
+    direction: dirSuffix?.toLowerCase() === 'dan' ? 'out' : 'in',
     transactionType: txType!,
   }
 }
@@ -225,6 +225,15 @@ function parseYapikrediIncomingAccountSms(text: string): ParsedAccountSms | null
     direction: 'in',
     transactionType: transactionType!.toUpperCase(),
   }
+}
+
+// DenizBank aynı alışverişi maskeli kart ve son dört hane şablonlarıyla bildirir.
+// Yalnız saniyeli TL alışverişlerinde şablon dışındaki ortak banka verisini kullan.
+function cardSmsIdentity(text: string): string {
+  const purchase = parseDenizbankCardSms(text) ?? parseDenizbankMaskedCardSms(text)
+  if (!purchase || purchase.currency) return normalizeSmsWhitespace(text)
+  return JSON.stringify(['denizbank-try-v1', purchase.lastFour, purchase.spentAt,
+    purchase.merchant, purchase.amount.toFixed(2)])
 }
 
 function parseSms(text: string): ParsedSms | null {
@@ -539,7 +548,7 @@ async function handleCardSms(
     return jsonResponse({ ok: true, type: 'foreign_card_pending', amount: parsed.amount, currency: parsed.currency, merchant: parsed.merchant, spentAt: parsed.spentAt })
   }
 
-  const rpcUrl = `${supabaseUrl}/rest/v1/rpc/record_sms_card_expense`
+  const rpcUrl = `${supabaseUrl}/rest/v1/rpc/record_card_sms_delivery`
   const rpcRes = await fetch(rpcUrl, {
     method: 'POST',
     headers,
@@ -551,6 +560,7 @@ async function handleCardSms(
       p_category: category,
       p_user_id: card.user_id,
       p_source_event_id: sourceEventId,
+      p_message_hash: await sha256Hex(cardSmsIdentity(rawSms)),
     }),
   })
 
@@ -568,6 +578,7 @@ async function handleCardSms(
     return jsonResponse({ error: 'Harcama kaydedilemedi.', detail: errBody }, 502)
   }
 
+  const delivery = await rpcRes.json() as { replayed: boolean }
   await logSms(supabaseUrl, headers, {
     userId: card.user_id,
     smsType: 'card_expense',
@@ -580,6 +591,7 @@ async function handleCardSms(
   return jsonResponse({
     ok: true,
     type: 'card_expense',
+    replayed: delivery.replayed,
     card: card.card_name,
     merchant: parsed.merchant,
     amount: parsed.amount,

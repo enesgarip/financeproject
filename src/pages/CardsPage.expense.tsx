@@ -18,7 +18,7 @@ import { useInvalidateExpenseContexts } from '../app/useExpenseContexts'
 import type { Car, Card, CardExpense, CardExpenseStatus, ExpenseContext } from '../types/database'
 import { buildRepeatSuggestions, type RepeatSuggestion } from '../utils/expenseRepeat'
 import { buildClipboardPrefill } from '../utils/clipboardExpense'
-import { normalizeSmsWhitespace } from '../utils/smsParser'
+import { cardSmsIdentity } from '../utils/smsParser'
 import { buildCardTimingChoices } from '../utils/cardTimingChoice'
 import { getCardStatementPeriod } from '../utils/cardStatement'
 import { buildPurchaseTimingHint } from '../utils/purchaseTiming'
@@ -306,7 +306,7 @@ export function QuickExpensePanel({
       // düzenlenebilir, banka hesabında effectiveStatus zaten 'posted'a düşer.
       setExpenseStatus('provision')
       setPrefilledBySms(true)
-      setSmsEventId(await sha256Hex(normalizeSmsWhitespace(text)))
+      setSmsEventId(await sha256Hex(cardSmsIdentity(text)))
       return
     }
     if (prefill.kind === 'sms-account-out') {

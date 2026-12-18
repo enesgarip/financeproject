@@ -6,11 +6,11 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { BalancePrivacyProvider } from '../hooks/useBalancePrivacy'
 import type { Card, Payment, TransactionHistory } from '../types/database'
 
-const mocks = vi.hoisted(() => ({ rows: [] as Payment[], snapshot: {} as Record<string, unknown>, open: vi.fn() }))
+const mocks = vi.hoisted(() => ({ rows: [] as Payment[], snapshot: {} as Record<string, unknown>, open: vi.fn(), refresh: vi.fn() }))
 vi.mock('../auth/useAuth', () => ({ useAuth: () => ({ user: null }) }))
 vi.mock('../app/useFinanceSnapshot', () => ({
   useFinanceSnapshot: () => ({ data: mocks.snapshot, isPending: false, error: null }),
-  useInvalidateFinanceSnapshot: () => vi.fn(),
+  useInvalidateFinanceSnapshot: () => mocks.refresh,
 }))
 vi.mock('../data/repositories/cardsRepo', () => ({ fetchCards: vi.fn(), reconcileCardPaymentExpenses: vi.fn() }))
 vi.mock('../data/repositories/financeSnapshotRepo', () => ({ snapshotWindowStart: () => new Date('2024-10-01T00:00:00') }))
@@ -45,6 +45,8 @@ it('eşleşen ayı plan ilerlese de gösterir; ay değişimini izler ve manuel p
   const view = render(<MemoryRouter><BalancePrivacyProvider><PaymentsPage /></BalancePrivacyProvider></MemoryRouter>)
   expect(screen.queryByRole('heading', { name: 'Netflix' })).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'Kayıtlı planlar' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Planları ve eşleşmeleri yenile' }))
+  expect(mocks.refresh).toHaveBeenCalledOnce()
   const article = screen.getByRole('heading', { name: 'Netflix' }).closest('article')!
   expect(within(article).getByText('Ekim 2026 · Eşleşti')).toBeTruthy()
   expect(within(article).getByText(/Sıradaki: 12 Kas 2026/)).toBeTruthy()

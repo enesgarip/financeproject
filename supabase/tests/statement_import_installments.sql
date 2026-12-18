@@ -437,7 +437,9 @@ do $scope$
 declare
   v_user uuid := '11111111-1111-1111-1111-111111111111';
   v_card uuid;
-  v_bank_cut date := date '2026-11-13';
+  -- Devir RPC'si current_date kullanır. Son geçmiş 14'ü seçerek ikinci
+  -- taksiti gerçekleşmiş, üçüncüyü gelecekte tut.
+  v_bank_cut date := date_trunc('month', current_date - 13)::date + 12;
   v_provisional_archive uuid;
   v_later_expense uuid;
   v_later_plan uuid;
@@ -446,9 +448,11 @@ declare
   v_bank_account uuid;
   v_open_archive uuid;
   v_archive_status text;
-  v_import jsonb := '[{"kind":"expense","amount":100,"spentAt":"2026-11-13","installmentCount":1,"description":"PDF kesim günü","sourceEventId":"scope-cutoff"}]';
+  v_import jsonb := jsonb_build_array(jsonb_build_object(
+    'kind','expense','amount',100,'spentAt',v_bank_cut,'installmentCount',1,
+    'description','PDF kesim günü','sourceEventId','scope-cutoff'));
 begin
-  perform set_config('app.today', '2026-11-17', true);
+  perform set_config('app.today', (v_bank_cut + 4)::text, true);
   insert into public.cards (user_id, bank_name, card_name, card_type, credit_limit, statement_day, due_day)
   values (v_user, 'SI', 'SI kesim sınırı', 'kredi_karti', 50000, 14, 24) returning id into v_card;
 
@@ -520,7 +524,7 @@ begin
 
   insert into public.cards (user_id, bank_name, card_name, card_type, credit_limit, statement_day, due_day)
   values (v_user, 'SI', 'SI kesim sınırını aşan plan', 'kredi_karti', 50000, 14, 24) returning id into v_card;
-  select id into v_later_plan from public.add_card_expense(v_card, 200, 'İki döneme yayılan plan', date '2026-10-14', 2);
+  select id into v_later_plan from public.add_card_expense(v_card, 200, 'İki döneme yayılan plan', (v_bank_cut + 1 - interval '1 month')::date, 2);
   select id into v_provisional_archive from public.cut_card_statement(v_card);
   begin
     perform public.replace_card_statement_import(v_card, v_bank_cut, v_bank_cut + 10, 100, v_import);
@@ -533,7 +537,7 @@ begin
     raise exception 'FAIL scope: reddedilen aktarım taksitleri veya borcu değiştirdi';
   end if;
 
-  perform public.set_statement_reconciliation(v_card, 2026, 11, 200, 'Daha yeni banka ekstresi');
+  perform public.set_statement_reconciliation(v_card, extract(year from v_bank_cut)::integer, extract(month from v_bank_cut)::integer, 200, 'Daha yeni banka ekstresi');
   begin
     perform public.replace_card_statement_import(v_card, v_bank_cut, v_bank_cut + 10, 100, v_import);
     raise exception 'FAIL scope: yeni doğrulanmış arşiv değiştirilebildi';
