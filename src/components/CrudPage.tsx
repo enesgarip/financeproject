@@ -83,6 +83,7 @@ type CrudPageProps<T extends CrudTableName> = {
    *  doğrulamak için gerekir (ör. eldekinden fazla altın satılamaz). */
   validateForm?: (formData: FormData, values: Record<string, string>, editing: RowFor<T> | null, rows: RowFor<T>[]) => FormErrors
   afterSave?: (row: RowFor<T>, action: SaveAction, helpers: { reload: () => Promise<void>; setError: (message: string) => void; previousRow: RowFor<T> | null }) => Promise<void> | void
+  deleteDescription?: (row: RowFor<T>) => string | undefined
   validateDelete?: (row: RowFor<T>, rows: RowFor<T>[]) => string | null
   afterDelete?: (row: RowFor<T> | null, helpers: { reload: () => Promise<void>; setError: (message: string) => void }) => Promise<void> | void
   renderTitle: (row: RowFor<T>) => string
@@ -154,6 +155,7 @@ export function CrudPage<T extends CrudTableName>({
   validateForm,
   afterSave,
   afterDelete,
+  deleteDescription,
   validateDelete,
   renderTitle,
   renderSubtitle,
@@ -202,6 +204,7 @@ export function CrudPage<T extends CrudTableName>({
   const [menuOpenId, setMenuOpenId] = useState<string | null>(null)
   const [query, setQuery] = useState('')
   const [deleteId, setDeleteId] = useState<string | null>(null)
+  const deletingRow = deleteId ? rows.find(row => row.id === deleteId) : null
   const [deleting, setDeleting] = useState(false)
   const visibleFields = fields.filter((field) => isFieldVisible(field, formValues))
   const requiredFields = visibleFields.filter(field => field.required && field.type !== 'computed')
@@ -791,7 +794,7 @@ export function CrudPage<T extends CrudTableName>({
       <ConfirmDialog
         open={Boolean(deleteId)}
         title="Kaydı sil"
-        description="Bu kayıt kalıcı olarak silinecek. İşlemi onaylamadan önce doğru kaydı seçtiğinden emin ol."
+        description={(deletingRow && deleteDescription?.(deletingRow)) || 'Bu kayıt kalıcı olarak silinecek. İşlemi onaylamadan önce doğru kaydı seçtiğinden emin ol.'}
         confirmLabel="Sil"
         variant="destructive"
         loading={deleting}

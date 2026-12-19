@@ -5,6 +5,8 @@ import { deleteAssetsByCategory } from '../data/repositories/crudRepo'
 import { GOLD_LEDGER_SOURCE } from '../utils/goldLedger'
 import type { Asset, AssetCategory } from '../types/database'
 
+export const stockDeleteNotice = 'Seçilen hisse kayıtları kalıcı olarak silinir. Bağlı işlemler geçmişte kalır, güncel portföy ve getiri hesabından çıkar. Satış kaydı oluşmaz, banka bakiyen değişmez.'
+
 type Props = {
   assets: Asset[]
   onDeleted: () => Promise<void>
@@ -77,7 +79,7 @@ export function AssetBulkDelete({ assets, onDeleted, setPageError }: Props) {
       >
         {confirming ? (
           <div className="space-y-3 text-sm">
-            <p>Satış kaydı oluşmaz, banka bakiyen değişmez. Hisse alım satım geçmişin korunur.</p>
+            <p>{category === 'Hisse' ? stockDeleteNotice : 'Satış kaydı oluşmaz, banka bakiyen değişmez.'}</p>
             <p>Seçilen varlıklar, değer geçmişleri ve birikim hedefleriyle bağlantıları kalıcı olarak silinir. Bu işlem geri alınamaz.</p>
             {error && <p role="alert" className="text-destructive">{error}</p>}
             <Button variant="outline" disabled={busy} onClick={() => { setError(''); setStep('select') }}>Seçimi değiştir</Button>

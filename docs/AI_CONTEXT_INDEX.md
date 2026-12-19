@@ -1,5 +1,7 @@
 # AI Context Index
 
+Hisse silme sonrası güncel portföy için `BorsaPage.tsx` içindeki `portfolioTrades` ve `BorsaPage.test.tsx` dosyasına bak.
+
 Varlık türü ve ödeme yöntemiyle daraltma için `AssetsPage.tsx`, `PaymentsPage.tsx` ve `tests/e2e/simplification.spec.ts` dosyalarına bak. Planlama konularını `PlanningPage.tsx` yönetir.
 
 Kart kapsamı ve geri dönüş için `src/pages/CardsPage.tsx`, `CardsPage.hooks.ts`, `CardsPage.list.tsx` ve `docs/CARDS_ARCHITECTURE.md` dosyalarına bak. Analiz konuları `src/pages/AnalysisPage.tsx` içinde tanımlıdır.
