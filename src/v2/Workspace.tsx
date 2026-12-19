@@ -1,0 +1,200 @@
+import { ArrowDownLeft, ArrowUpRight, ArrowRightLeft, Bell, CalendarDays, ChartPie, ChevronRight, CircleCheck, Coins, CreditCard, Landmark, ListChecks, Plus, ReceiptText, ShieldCheck, Target, TrendingUp, UsersRound, Wallet, type LucideIcon } from 'lucide-react'
+import { Link } from 'react-router'
+import { useState, type ReactNode } from 'react'
+import type { Card, Asset, TransactionHistory } from '../types/database'
+import type { DashboardUpcomingItem } from '../utils/dashboardUpcoming'
+import type { FocusAction } from '../components/dashboard/DashboardInsights'
+import type { CashFlowSummary, FinancialPositionSummary } from '../utils/financeSummary'
+import { buildActivityFeed } from '../utils/activityFeed'
+import { formatDate } from '../utils/date'
+import { sumTL } from '../utils/money'
+import { useBalancePrivacy } from '../hooks/useBalancePrivacy'
+import { useQuickActions } from '../components/QuickActions'
+
+type Props = {
+  page: string
+  summary: FinancialPositionSummary & { cashFlow: CashFlowSummary }
+  cards: Card[]
+  assets: Asset[]
+  history: TransactionHistory[]
+  actions: FocusAction[]
+  upcoming: DashboardUpcomingItem[]
+  onPay: (obligation: DashboardUpcomingItem['obligation']) => void
+  available: number | null
+  daily: number
+  onboarding: boolean
+  today: string
+  ratesAge: string | null
+}
+
+function Tile({ title, to, children }: { title: string; to?: string; children: ReactNode }) {
+  return <section className="v-tile"><div className="v-heading"><h2>{title}</h2>
+    {to && <Link to={to} aria-label={title + ' · tümü'}>Tümü <ChevronRight size={15}/></Link>}</div>{children}</section>
+}
+
+function Row({ icon: Icon, title, note, value, to, onClick }: {
+  icon: LucideIcon; title: string; note?: string; value?: number | null; to?: string; onClick?: () => void
+}) {
+  const { formatAmount, maskText } = useBalancePrivacy()
+  const body = <>
+    <span className="v-icon"><Icon size={18} aria-hidden/></span>
+    <span className="v-label">{maskText(title)}{note && <small>{maskText(note)}</small>}</span>
+    {value != null && <strong>{formatAmount(value)}</strong>}
+    {(to || onClick) && <ChevronRight className="v-chevron" aria-hidden size={15}/>}
+  </>
+  if (to) return <Link className="v-row" to={to}>{body}</Link>
+  if (onClick) return <button type="button" className="v-row" onClick={onClick}>{body}</button>
+  return <div className="v-row">{body}</div>
+}
+
+const provisionPath = '/kartlar?section=kartlar&view=summary&panel=provizyon'
+const transferPath = '/kartlar?section=hesaplar&task=transfer'
+
+export default function Workspace({ page, summary: s, cards, assets, history, upcoming, actions, onPay, daily, available, onboarding, today, ratesAge }: Props) {
+  const { formatAmount, hidden } = useBalancePrivacy()
+  const [selectedDate, setSelectedDate] = useState('')
+  const dates = [...new Set(upcoming.map(item => item.obligation.date))]
+  const date = dates.includes(selectedDate) ? selectedDate : ''
+  const { toggle } = useQuickActions()
+  const total = (title: string, value: number | null, note: string, to: string) =>
+    <Link className="v-hero" to={to}>
+      <span>{title}<ArrowUpRight size={21} aria-hidden/></span>
+      <strong>{value === null ? 'Takvimi tamamla' : formatAmount(value)}</strong>
+      <small>{note}</small>
+    </Link>
+  const due = (all: boolean) => <Tile title={all ? 'Önümüzdeki 30 gün' : 'Yaklaşan hareketler'} to={all ? undefined : '/?bolum=plan'}>
+    {!upcoming.length && <p>Önümüzdeki 30 gün için kayıtlı vade yok.</p>}
+    {all && dates.length > 1 && <div className="v-calendar" role="group" aria-label="Vade günü">
+      <button aria-pressed={!date} onClick={() => setSelectedDate('')}>Tümü</button>
+      {dates.map(day => {
+        const stamp = new Date(day+'T12:00:00')
+        return <button key={day} aria-pressed={day === date} onClick={() => setSelectedDate(day)}>
+          {stamp.toLocaleDateString('tr-TR',{day:'numeric', month:'short'})}
+          <small>{stamp.toLocaleDateString('tr-TR',{weekday:'short'})}</small>
+        </button>
+      })}
+    </div>}
+    {upcoming.filter(item => !all || !date || item.obligation.date === date).slice(0, all ? undefined : 3).map(item =>
+      <div key={item.id}>
+        <Row icon={item.direction === 'inflow' ? ArrowDownLeft : CalendarDays} title={item.title}
+          note={item.date + (item.obligation.action ? (item.direction === 'inflow' ? ' · Tahsil et' : ' · Öde') : ' · ' + item.subtitle)}
+          value={item.amount} onClick={item.obligation.action ? () => onPay(item.obligation) : undefined}/>
+        {item.children && <details><summary>Kalemleri göster</summary>{item.children.map(child => <Row key={child.id} icon={ReceiptText} title={child.title} note={child.subtitle} value={child.amount}/>)}</details>}
+      </div>)}
+  </Tile>
+  const reminders = (all: boolean) => <Tile title={all ? 'Kontrol listesi' : 'Bugünün odağı'} to={all ? undefined : '/?bolum=bildirim'}>
+    {actions.slice(0, all ? undefined : 2).map(action => <Row key={action.id} icon={action.icon === 'check' ? CircleCheck : Bell} title={action.title} note={all ? action.description : action.cta} to={action.to}/>)}
+    {!actions.length && <p>Bekleyen öneri yok.</p>}
+    {all && <>
+      <Row icon={CreditCard} title="Provizyonları incele" note="Eşleşmeler ve olası tekrarlar" to={provisionPath}/>
+      <Row icon={ListChecks} title="İşlem takibi ve iadeler" to="/kartlar?tracking=1"/>
+      <Row icon={ShieldCheck} title="Veri kontrolü" to="/veri-sagligi"/>
+      <Row icon={Bell} title="Bildirim ayarları" to="/veri-sagligi/islemler#bildirimler"/>
+    </>}
+  </Tile>
+  if (page === 'bildirim') return <div className="v-column">{reminders(true)}</div>
+  if (page === 'hesaplar') return <div className="v-grid">
+    <div className="v-column">
+      {total('Toplam nakit', s.totalCashAssets, 'Banka hesapları ve nakit varlıklar', '/kartlar?section=hesaplar')}
+      <Tile title="Hesaplar" to="/kartlar?section=hesaplar">
+        {cards.filter(c => c.card_type === 'banka_karti').map(c => <Row key={c.id} icon={Landmark} title={c.card_name} note={c.bank_name} value={c.current_balance} to={'/kartlar?section=hesaplar&card=' + c.id}/>)}
+        <Row icon={Plus} title="Hesap ekle" to="/kartlar?section=hesaplar&new=1"/>
+        <Row icon={ArrowRightLeft} title="Para aktar" to={transferPath}/>
+      </Tile>
+    </div>
+    <div className="v-column">
+      <Tile title="Kredi kartları" to="/kartlar?section=kartlar">
+        {cards.filter(c => c.card_type === 'kredi_karti').map(c => <Row key={c.id} icon={CreditCard} title={c.card_name} note={c.bank_name + ' · Borç'} value={c.debt_amount} to={'/kartlar?section=kartlar&card=' + c.id}/>)}
+        <Row icon={Plus} title="Kart ekle" to="/kartlar?section=kartlar&new=1"/>
+        <Row icon={ReceiptText} title="Provizyonlar" value={s.totalCardProvision} to={provisionPath}/>
+      </Tile>
+      <Tile title="Borçlar ve alacaklar">
+        <Row icon={Landmark} title="Kalan krediler" value={s.totalLoanDebt} to="/borclar/krediler"/>
+        <Row icon={UsersRound} title="Kişisel borçlar" value={s.totalPersonalDebts} to="/borclar/kisiler"/>
+        <Row icon={ArrowDownLeft} title="Alacaklar" value={s.totalReceivables} to="/borclar/kisiler"/>
+      </Tile>
+    </div>
+  </div>
+  if (page === 'plan') return <div className="v-grid">
+    <div className="v-column">
+      {total('Kalan ödemeler', s.cashFlow.remainingOutflow, s.cashFlow.monthLabel + ' · Önceki açık borçlar dahil', '/?odak=nakit')}
+      {due(true)}
+    </div>
+    <div className="v-column">
+      <Tile title="Ödeme düzenim">
+        <Row icon={ReceiptText} title="Faturalar ve abonelikler" note="Vadeler ve eşleşmeler" to="/odemeler"/>
+        <Row icon={CalendarDays} title="Kayıtlı planlar" to="/odemeler?view=plans"/>
+        <Row icon={Wallet} title="Maaş ve gelir" to="/varliklar/maas"/>
+      </Tile>
+      <Tile title="Bütçe ve hedefler">
+        <Row icon={ChartPie} title="Ay bütçesi" to="/odemeler/hedefler#ay-butcesi"/>
+        <Row icon={Target} title="Birikim hedefleri" to="/odemeler/hedefler#birikim-hedefleri"/>
+        <Row icon={Coins} title="Ayrılan para" to="/odemeler/hedefler#kasa"/>
+        <Row icon={ListChecks} title="Alışveriş listesi" to="/odemeler/liste"/>
+        <Row icon={Plus} title="Alsam mı?" to="/odemeler/alsam-mi"/>
+      </Tile>
+    </div>
+  </div>
+  if (page === 'portfoy') {
+    const groups = [...new Set(assets.map(a => a.category))].map(name => ({
+      name, value: sumTL(assets.filter(a => a.category === name).map(a => a.estimated_value_try)),
+    })).sort((a,b) => b.value - a.value)
+    return <div className="v-grid">
+      <div className="v-column">
+        {total('Toplam varlık', s.totalAssets, ratesAge ? 'Son kayıtlı kurlar · ' + ratesAge : 'Banka ve nakit dahil · Dağılıma git', '/varliklar')}
+        <Tile title="Varlık kayıtları" to="/varliklar?view=records">
+          {groups.map(({name, value}) => <div key={name}>
+            <Row icon={name === 'Altın' ? Coins : ChartPie} title={name} value={value} to={'/varliklar?view=records&category='+encodeURIComponent(name)}/>
+            {!hidden && value > 0 && s.totalAssets > 0 && <div className="v-meter" aria-hidden><i style={{width: Math.min(100, value / s.totalAssets * 100)+'%'}}/></div>}
+          </div>)}
+          <Row icon={Landmark} title="Banka hesapları" to="/kartlar?section=hesaplar" value={sumTL(cards.filter(c => c.card_type === 'banka_karti').map(c => c.current_balance))}/>
+          <Row icon={Plus} title="Varlık ekle" to="/varliklar?view=records&new=1"/>
+        </Tile>
+      </div>
+      <div className="v-column">
+        <Tile title="Portföy ayrıntıları">
+          <Row icon={Coins} title="Altın" note="Birikim ve maliyet" to="/varliklar/altin"/>
+          <Row icon={TrendingUp} title="Hisseler" note="Pozisyonlar ve dönem getirisi" to="/varliklar/borsa"/>
+          <Row icon={Wallet} title="Araçlarım" to="/varliklar/araclar"/>
+        </Tile>
+        <Tile title="Finansal durum">
+          <Row icon={ChartPie} title="Net değer" value={s.netWorth} to="/analiz"/>
+          <Row icon={TrendingUp} title="Enflasyon karşısında" to="/analiz/detay#enflasyon"/>
+        </Tile>
+      </div>
+    </div>
+  }
+  const recent = buildActivityFeed([], [], history, cards, 'transaction_history').slice(0, 4)
+  return <div className="v-grid v-today">
+    <div className="v-column">
+      {onboarding ? <Link to="/kartlar?section=hesaplar&new=1" className="v-hero"><span>Denge’ye hoş geldin</span><strong>İlk hesabını ekle</strong><small>Günlük planın için bakiyeni kaydet →</small></Link>
+        : total(available !== null && available < 0 ? 'Ay sonu açığı' : 'Ay sonuna kalan', available === null ? null : Math.abs(available),
+          available === null ? 'Kart kesim ve ödeme günlerini kontrol et' : available < 0 ? 'Nakit akışını incele' : 'Günlük pay ' + formatAmount(daily) + ' · ' + formatDate(today),
+          available === null ? '/kartlar?section=kartlar' : '/?odak=nakit')}
+      <div className="v-actions">
+        <button onClick={toggle}><Plus/>İşlem ekle</button>
+        <Link to={transferPath}><ArrowRightLeft/>Aktar</Link>
+        <Link to="/odemeler"><ReceiptText/>Öde</Link>
+      </div>
+      {due(false)}
+      <Tile title="Son işlemler" to="/analiz/detay">
+        {recent.map(item => <Row key={item.id} icon={item.direction === 'inflow' ? ArrowDownLeft : ReceiptText} title={item.title} note={formatDate(item.timestamp.slice(0,10))} value={item.amountTL}/>)}
+        {!recent.length && <p>Kayıtlı işlem yok. Hesap ve kart hareketleri için Tümü’ne dokun.</p>}
+      </Tile>
+    </div>
+    <div className="v-column">
+      {reminders(false)}
+      <Tile title="Genel durum" to="/analiz">
+        <Row icon={Wallet} title="Nakit" value={s.totalCashAssets} to="/?bolum=hesaplar"/>
+        <Row icon={CreditCard} title="Kart borcu" value={s.totalCreditCardDebt} to="/kartlar?section=kartlar"/>
+        <Row icon={ChartPie} title="Net değer" value={s.netWorth} note={ratesAge ?? undefined} to="/?bolum=portfoy"/>
+      </Tile>
+      <Tile title="Ayın özeti">
+        <Row icon={ReceiptText} title="Aylık harcamalar ve faturalar" to="/?overview=1"/>
+        <Row icon={ChartPie} title="Harcama dağılımı" to="/analiz#kategori-analizi"/>
+        <Row icon={CalendarDays} title="Aylık rapor" to="/analiz#aylik-rapor"/>
+        <Row icon={ListChecks} title="Geçmiş ve mutabakat" to="/?odak=gecmis"/>
+      </Tile>
+    </div>
+  </div>
+}

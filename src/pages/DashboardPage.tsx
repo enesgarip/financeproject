@@ -16,7 +16,8 @@ import { ForeignCardSmsNotice } from '../components/dashboard/ForeignCardSmsNoti
 import { MonthlySpendingPanel } from '../components/dashboard/MonthlySpendingPanel'
 import { MonthlyBillsPanel } from '../components/dashboard/MonthlyBillsPanel'
 import { FeatureSection } from '../components/FeatureSection'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { v2 } from '../v2/navigation'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityTrackingPanel } from '../components/finance/ActivityTrackingPanel'
 import { useFinanceSnapshot, useInvalidateFinanceSnapshot } from '../app/useFinanceSnapshot'
 import type {
@@ -109,6 +110,7 @@ const emptyData: DashboardData = {
   accountReconciliations: [],
 }
 
+const Workspace = lazy(() => import('../v2/Workspace'))
 const UPCOMING_DAYS = 30
 const DASHBOARD_HISTORY_MONTHS = 3
 const DASHBOARD_SPENDING_MONTHS = 4
@@ -332,17 +334,17 @@ export function DashboardPage() {
 
   return (
     <section ref={dashboardRef} tabIndex={-1} className="@container/ozet grid min-w-0 gap-4 sm:gap-5">
-      <ForeignCardSmsNotice
+      {(!v2 || !params.has('bolum') || params.get('bolum') === 'bildirim') && <ForeignCardSmsNotice
         cards={error ? [] : data.cards}
         reconciliations={error ? [] : data.accountReconciliations}
         healthIssueIds={error ? [] : healthCounts.issueIds}
         subscriptionIds={error ? [] : subscriptionReviewIds}
         onLastTopicReviewed={() => dashboardRef.current?.focus({ preventScroll: true })}
-      />
+      />}
       {error ? <p role="alert" className="text-sm text-warning">Güncel özet alınamadı. Son başarılı okumadaki veriler gösteriliyor. {userMessage(error)}</p> : null}
       {/* Kapsam/risk uyarılarından sonra günlük odak: harcamalar, kategoriler ve faturalar. */}
 
-      {attentionLine ? (
+      {attentionLine && (!v2 || !params.has('bolum')) ? (
         <div className="min-w-0">
           <p
             role="status"
@@ -361,6 +363,14 @@ export function DashboardPage() {
         </div>
       ) : null}
 
+      {v2 && !hash && !view && !params.has('overview') ? (
+        <Suspense fallback={<SkeletonDashboard />}>
+          <Workspace page={params.get('bolum') ?? 'bugun'} summary={summary} cards={data.cards} assets={data.assets}
+            history={data.transactionHistory} actions={focusActions} upcoming={sortedUpcoming} onPay={handleUpcomingPay}
+            available={safeToSpend.calculationKnown ? safeToSpend.amount : null} daily={dailyAllowance}
+            today={todayStamp} ratesAge={staleRatesLabel} onboarding={isOnboarding}/>
+        </Suspense>
+      ) : <>
       {!view && !error && !isOnboarding && safeToSpend.calculationKnown && (
         <Link to="/?odak=nakit" className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-raised p-4 hover:border-primary">
           <span className="text-sm font-semibold">{safeToSpend.amount < 0 ? 'Ay sonu açığı' : 'Günlük harcama payı'}</span>
@@ -437,6 +447,7 @@ export function DashboardPage() {
           ) : null}
         </div>
       </section>
+      </>}
       <FinancePaymentDrawer {...drawerProps} />
     </section>
   )

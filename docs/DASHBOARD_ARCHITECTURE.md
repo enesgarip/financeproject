@@ -1,5 +1,7 @@
 # Dashboard Architecture Note
 
+[Denge V2](DENGE_V2.md) aynı hesapları ayrı bir gezinme yapısı ve beş ana bölümde sunar.
+
 `MonthFocus` aynı veriyi Tümü, Faturalar, Nakit akışı ve Geçmiş görünümlerinde sunar. `odak` arama parametresi tarayıcı geçmişinde kalır. Bölüm bağlantıları önceliklidir. Kapsam ve hata uyarıları her görünümde kalır.
 
 ## Güncel görünüm · Aralık 2026

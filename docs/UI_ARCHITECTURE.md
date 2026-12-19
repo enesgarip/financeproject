@@ -1,5 +1,7 @@
 # Denge arayüz mimarisi
 
+[Denge V2](DENGE_V2.md) aynı hesapları ayrı bir gezinme yapısı ve beş ana bölümde sunar.
+
 Aralık 2026. Bu belge ortak arayüz kurallarını ve ekranların görevini
 tanımlar. Uygulama kaynakları `src/index.css`, `src/components/Layout.tsx`,
 `src/components/navigation.ts`, `src/components/BottomNav.tsx` ve

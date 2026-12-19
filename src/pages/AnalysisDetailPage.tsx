@@ -1,3 +1,4 @@
+import { v2 } from '../v2/navigation'
 import { ChevronDown } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
@@ -45,6 +46,7 @@ function CollapsibleSection({ id, label, description, children, defaultOpen = fa
 }
 
 export function AnalysisDetailPage() {
+  const { hash } = useLocation()
   const [params] = useSearchParams()
   const { data, error, loading, ratesSnapshot, searchItems, snapshots } = useAnalysisPageData()
   const snapshotQuery = useFinanceSnapshot()
@@ -80,10 +82,15 @@ export function AnalysisDetailPage() {
 
   return (
     <section className="min-w-0 space-y-5">
-      <ActivityFeedPanel data={data} />
+      {(!v2 || (!hash && !params.has('new'))) && <ActivityFeedPanel data={data} />}
+      {v2 && <div className="v-options">
+        <Link to="/analiz">Analiz →</Link><Link to="/odemeler/baglamlar">Gider grupları →</Link>
+        <Link to="/kartlar?tracking=1">İadeler →</Link>
+      </div>}
+      {v2 && !hash && !params.has('new') ? <Link to="/analiz/detay#raporlar" className="inline-flex min-h-11 items-center font-semibold text-primary">Raporlar ve araçlar →</Link> : <>
       <Link to="/borclar/kisiler" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary">Kişi bakiyelerine git →</Link>
       <div className="grid min-w-0 gap-2 lg:grid-cols-12 [&>*]:min-w-0">
-        <h2 className="text-base font-semibold lg:col-span-12">Raporlar ve araçlar</h2>
+        <h2 id="raporlar" className="text-base font-semibold lg:col-span-12">Raporlar ve araçlar</h2>
         <CollapsibleSection id="kayit-arama" label="Genel arama ve dışa aktarım" description="Finans kayıtlarını ara ve CSV olarak indir."><SearchExport items={searchItems} /></CollapsibleSection>
         <CollapsibleSection id="kredi-notu" label="Kredi notum" description="Kredi notu kayıtlarını takip et." defaultOpen={params.get('new') === '1'}><CreditScorePanel /></CollapsibleSection>
         <CollapsibleSection id="enflasyon" label="Varlık dağılımı ve enflasyon" description="Varlıklarının enflasyon karşısındaki durumuna bak."><InflationShieldPanel data={data} /></CollapsibleSection>
@@ -96,6 +103,7 @@ export function AnalysisDetailPage() {
           <ZakatPanel data={data} ratesSnapshot={ratesSnapshot} />
         </CollapsibleSection>
       </div>
+      </>}
     </section>
   )
 }

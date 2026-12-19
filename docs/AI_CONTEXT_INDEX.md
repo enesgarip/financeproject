@@ -1,5 +1,7 @@
 # AI Context Index
 
+V2 arayüzü için [Denge V2](DENGE_V2.md) ve `src/v2` dizinine bak.
+
 Günlük akışlar için `docs/UI_ARCHITECTURE.md` içindeki Günlük kullanım ve ayrıntılar bölümüne bak. Provizyon grupları `CardsPage.statements.tsx`, ödeme bağlantıları `paymentHistory.ts` içinde.
 
 Kişi ve kredi seçimi için `CrudPage.tsx` içindeki `overviewSelector` ile `DebtsPage.tsx` ve `LoansPage.tsx` dosyalarına bak.
