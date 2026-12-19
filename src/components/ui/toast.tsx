@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { AlertCircle, CheckCircle2, Info, X, XCircle } from 'lucide-react'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
@@ -10,6 +11,7 @@ type Toast = {
   title: string
   description?: string
   duration?: number
+  action?: { label: string; to: string }
 }
 
 type ToastContextValue = {
@@ -89,6 +91,11 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: (id: string)
       <span className="mt-0.5 shrink-0">{icon}</span>
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold leading-snug text-ink">{toast.title}</p>
+        {toast.action && (
+          <Link className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4" to={toast.action.to} onClick={dismiss}>
+            {toast.action.label}
+          </Link>
+        )}
         {toast.description ? (
           <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">{toast.description}</p>
         ) : null}

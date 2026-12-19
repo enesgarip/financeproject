@@ -1,4 +1,4 @@
-import { v2 } from '../v2/navigation'
+import { v2 } from '../v2/enabled'
 import { ChevronDown } from 'lucide-react'
 import { NavLink, useLocation } from 'react-router'
 import { cn } from '../lib/utils'

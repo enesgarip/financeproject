@@ -1,4 +1,4 @@
-import { v2 } from '../../v2/navigation'
+import { v2 } from '../../v2/enabled'
 import { useEffect, useState, type ReactNode } from 'react'
 import {
   accountLabelForObligation,

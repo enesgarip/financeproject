@@ -1,4 +1,4 @@
-import { v2 } from '../../v2/navigation'
+import { v2 } from '../../v2/enabled'
 import { ConfirmDialog } from '../ui/confirm-dialog'
 import { useMemo, useState, type ReactNode } from 'react'
 import { useBalancePrivacy } from '../../hooks/useBalancePrivacy'

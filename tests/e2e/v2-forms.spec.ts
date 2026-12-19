@@ -34,6 +34,7 @@ test('V2 · kayıt önizlemesi, düzenleme ve silme hedefi', async ({page}, info
   await form.getByText('Kontrol et',{exact:true}).click()
   await review.getByRole('button',{name:'Kaydet',exact:true}).dblclick()
   await expect(form).toBeHidden()
+  await expect(page.getByText('Değişiklikler kaydedildi.',{exact:true})).toBeVisible()
   expect(writes).toEqual(['PATCH'])
   await page.goto('/varliklar/maas?v2=1&new=1')
   await form.getByLabel(/Net maaş/).fill('55000')
@@ -91,4 +92,7 @@ test('V2 · kart ödemesi SMS kontrolünü bekler ve bakiyeyi ikinci kez düşü
   expect((await payment).postDataJSON()).toMatchObject({
     p_method:'pay_card_debt', p_args:{p_source_card_id:'bank-1',p_skip_source_debit:true},
   })
+  await expect(page.getByText('Ödeme kaydedildi.',{exact:true}).first()).toBeVisible()
+  await page.getByRole('link',{name:'Hareketleri gör',exact:true}).click()
+  await expect(page).toHaveURL(/analiz\/detay/)
 })

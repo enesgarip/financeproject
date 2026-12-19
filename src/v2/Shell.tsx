@@ -1,5 +1,7 @@
 import { ArrowLeft, Bell, ChartPie, ChevronRight, Eye, EyeOff, LogOut, Menu, Plus, Settings2, ShieldCheck, Sparkles, X } from 'lucide-react'
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { ActionFeedback } from '../hooks/useActionFeedback'
+import { useToast } from '../components/ui/toast'
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import { Link, Outlet, useLocation, useNavigate, useNavigationType } from 'react-router'
 import { FeatureExplorerLauncher } from '../components/FeatureExplorerLauncher'
 import { useBalancePrivacy } from '../hooks/useBalancePrivacy'
@@ -25,6 +27,13 @@ export default function Shell({ status, title, preference, chooseTheme }: { stat
   const section = group?.key
   const heading = landing ? group?.name ?? title : label ?? title
   const parent = group ?? sections[0]
+  const { toast } = useToast()
+  const notify = useCallback((title: string, target?: 'activity') => {
+    const action = target === 'activity'
+      ? { label: 'Hareketleri gör', to: '/analiz/detay' }
+      : { label: parent.name + ' bölümüne dön', to: parent.to }
+    toast({ type: 'success', title, action, duration: 8000 })
+  }, [parent, toast])
   const [memory] = useState(createTimelineMemory)
   const navigate = useNavigate()
   const returnToList = pathname==='/kartlar' && state?.fromTimeline && memory.read(state.fromTimeline)
@@ -71,7 +80,7 @@ export default function Shell({ status, title, preference, chooseTheme }: { stat
         }}><Menu size={20}/></button>
       </header>
       <main id="ana-icerik" tabIndex={-1}>
-        <PullToRefresh>{status}<TimelineMemory.Provider value={memory}><Outlet/></TimelineMemory.Provider></PullToRefresh>
+        <PullToRefresh>{status}<TimelineMemory.Provider value={memory}><ActionFeedback.Provider value={notify}><Outlet/></ActionFeedback.Provider></TimelineMemory.Provider></PullToRefresh>
       </main>
     </div>
     {!tucked && <nav aria-label="Mobil gezinme" className="v-dock">{links}</nav>}

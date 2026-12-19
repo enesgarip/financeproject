@@ -1,4 +1,5 @@
-import { v2 } from '../v2/navigation'
+import { useActionFeedback } from '../hooks/useActionFeedback'
+import { v2 } from '../v2/enabled'
 import { RecordReview } from '../v2/RecordReview'
 import { QueryError } from './ui/query-error'
 import { useQueryClient } from '@tanstack/react-query'
@@ -195,6 +196,7 @@ export function CrudPage<T extends CrudTableName>({
   const { user } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
+  const notify = useActionFeedback()
   const queryClient = useQueryClient()
   // Sıralama varsayılanı anahtara da girdiği için TEK yerde çözülür.
   const ascending = orderAscending ?? (orderBy.includes('date') || orderBy.includes('day'))
@@ -466,6 +468,7 @@ export function CrudPage<T extends CrudTableName>({
       setEditing(null)
       setFormErrors({})
       setSaving(false)
+      notify(action === 'create' ? 'Kayıt eklendi.' : 'Değişiklikler kaydedildi.')
       await reload()
     } catch (cause) {
       setFormError(cause instanceof Error ? cause.message : 'Kayıt tamamlanamadı; yeniden dene.')

@@ -1,5 +1,6 @@
 # Priority Backlog
 
+- [x] V2 ilk kullanım, yükleme ve eksik veri durumları ile kayıt sonrası gezinme.
 - [x] V2 kayıt önizlemesi, silme hedefi, ödeme kaynağı ve SMS sorgusu bekleme kontrolü.
 - [x] V2 hareket listesinden hesaba gidip dönüş, son işlem odağı ve tek tek kaldırılan filtreler.
 - [x] V2 ekran dizini, arama konumları, ayrıntı başlıkları ve üst bölüme dönüş.

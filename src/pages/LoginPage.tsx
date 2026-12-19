@@ -1,4 +1,4 @@
-import { v2 } from '../v2/navigation'
+import { v2 } from '../v2/enabled'
 import { useState } from 'react'
 import { ArrowRight, Eye, EyeOff } from 'lucide-react'
 import { Navigate, useLocation, type Location } from 'react-router'

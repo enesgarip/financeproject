@@ -84,3 +84,13 @@ Ortak ödeme ekranında kaynak, tutar, desteklenen işlemlerde ödeme tarihi ve 
 | Değişiklikler | Ödeme kontrolü |
 | --- | --- |
 | ![Maaş düzenleme](screenshots/v2/edit.png) | ![Fatura ödemesi](screenshots/v2/payment.png) |
+
+## İlk kullanım ve geri bildirim
+
+İlk yanıt beklenirken örnek tutar gösterilmez. Yeni profilde Bugün ekranı ilk hesap, gelir, ödeme ve varlık adımlarını sunar. Özet güncellenemezse son başarılı okumaya ait olduğu belirtilir. Hareketler ekranında kart ve hesap kaynakları ayrı değerlendirilir. Yeniden denerken arama ve önceki sonuçlar korunur.
+
+Ortak formda kayıt tamamlandığında ilgili bölüme dönüş, ödeme veya tahsilat doğrulandığında Hareketler bağlantısı sunulur. Geçiş kullanıcıya bırakılır.
+
+| İlk açılış | Kart hareketleri alınamadığında |
+| --- | --- |
+| ![Yeni profil](screenshots/v2/welcome.png) | ![Hareketleri yeniden deneme](screenshots/v2/retry.png) |

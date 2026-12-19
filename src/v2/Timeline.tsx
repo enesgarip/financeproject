@@ -1,3 +1,5 @@
+import { Skeleton } from '../components/ui/skeleton'
+import { EmptyState } from '../components/EmptyState'
 import { ArrowDownLeft, ArrowUpRight, ChevronDown, ReceiptText, RefreshCw, Search, X } from 'lucide-react'
 import { useContext, useLayoutEffect, useRef, useState } from 'react'
 import { TimelineMemory } from './timelineMemory'
@@ -10,14 +12,14 @@ import { useBalancePrivacy } from '../hooks/useBalancePrivacy'
 import { CategorySpendingChart } from '../pages/AnalysisPage.categories'
 
 const sources = { card_ledger: 'Kart', account_ledger: 'Hesap', transaction_history: 'İşlem' }
-type Props = { data: AnalysisData; items: ActivityItem[]; ledgerItems: ActivityItem[]; loading: boolean; failed: boolean; refresh: () => void }
+type Props = { data: AnalysisData; items: ActivityItem[]; ledgerItems: ActivityItem[]; loading: boolean; refreshing: boolean; unavailable: string[]; refresh: () => void }
 
 export function Timeline(props: Props) {
   const { key } = useLocation()
   return <TimelineList key={key} {...props}/>
 }
 
-function TimelineList({ data, items: combined, ledgerItems, loading, failed, refresh }: Props) {
+function TimelineList({ data, items: combined, ledgerItems, loading, refreshing, unavailable, refresh }: Props) {
   const { formatAmount, maskText } = useBalancePrivacy()
   const { key, state } = useLocation()
   const memory = useContext(TimelineMemory)
@@ -52,6 +54,7 @@ function TimelineList({ data, items: combined, ledgerItems, loading, failed, ref
     return () => window.removeEventListener('scroll', remember)
   }, [memory,key,loading,search,account,month,scope,direction,limit,expanded,filtersOpen])
 
+  const failed = unavailable.length > 0
   const items = account || scope==='card_ledger' || scope==='account_ledger' ? ledgerItems : combined
   const cards = new Map(data.cards.map(card=>[card.id,card]))
   const months = [...new Set([...combined, ...ledgerItems].map(item => item.timestamp.slice(0,7)))].sort().reverse()
@@ -76,7 +79,7 @@ function TimelineList({ data, items: combined, ledgerItems, loading, failed, ref
     setLimit(25)
   }
   return <section ref={list} className="v-tile v-time">
-    <div className="v-heading"><h2>Son hareketler</h2><button aria-label="Listeyi yenile" className="shell-tool" disabled={loading} onClick={refresh}><RefreshCw size={18}/></button></div>
+    <div className="v-heading"><h2>Son hareketler</h2><button aria-label="Listeyi yenile" className="shell-tool" disabled={loading || refreshing} onClick={refresh}><RefreshCw size={18}/></button></div>
     <div className="v-options" role="group" aria-label="Hareket görünümü">
       {[['','Tümü'],['account_ledger','Hesap'],['card_ledger','Kart'],['transaction_history','İşlemler'],['categories','Kategori']].map(([id,label]) =>
         <button key={id} aria-pressed={scope === id} onClick={() => { if (scope===id) return
@@ -109,9 +112,26 @@ function TimelineList({ data, items: combined, ledgerItems, loading, failed, ref
           onClick={()=>{chip.clear(''); setLimit(25)}}>{chip.text}<X size={14} aria-hidden/></button>)}
       </div>}
       {!loading && (search||chips.length>0) && <div className="v-range"><span role="status">{filtered.length} sonuç</span><button onClick={reset}>Temizle</button></div>}
-      {failed && <p role="alert">Bazı hareketler alınamadı. Listeyi yenile.</p>}
-      {loading ? <p role="status">Hareketler yükleniyor…</p> : <>
-        {!filtered.length && <p>Bu seçimde hareket yok.</p>}
+      {refreshing && <p role="status">Hareketler yenileniyor…</p>}
+      {!refreshing && failed && <div className="v-retry" role="alert">
+        <div><strong>{unavailable.length===2 ? 'Kart ve hesap' : unavailable[0]} hareketleri güncellenemedi.</strong>
+          <span>Liste eksik veya eski olabilir. Filtrelerin korunur.</span></div>
+        <button onClick={refresh}>Tekrar dene</button>
+      </div>}
+      {loading ? <div role="status" aria-busy="true">
+        <p>Hareketler yükleniyor…</p>
+        {[1,2,3].map(i=><Skeleton key={i} className="mb-3 h-12"/>)}
+      </div> : <>
+        {!failed && !refreshing && !filtered.length && (search || chips.length
+          ? <EmptyState size="sm" variant="transactions" title="Eşleşen hareket yok" description="Aramayı değiştir veya etkin filtreleri temizle."/>
+          : scope ? <EmptyState size="sm" variant="transactions" title="Bu bölümde hareket yok"
+              description="Diğer kaynaklardaki kayıtları da inceleyebilirsin."
+              action={<button className="min-h-11 font-semibold text-primary" onClick={()=>setScope('')}>Tüm hareketleri göster</button>}/>
+          : <EmptyState size="sm" variant="transactions" title="Henüz hareket yok"
+              description="Hesap ve kart işlemlerin tarihe göre burada sıralanır."
+              action={<Link className="inline-flex min-h-11 items-center font-semibold text-primary" to={data.cards.length ? '/kartlar?section=kartlar&panel=manuel' : '/kartlar?section=hesaplar&new=1'}>
+                {data.cards.length ? 'Harcama ekle' : 'İlk hesabını ekle'}
+              </Link>}/>)}
         {[...groupByDate(filtered.slice(0,limit))].map(([day, rows]) => <div key={day}>
           <h3>{formatDate(day)}</h3>
           {rows.map(item => {

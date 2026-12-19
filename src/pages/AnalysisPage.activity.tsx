@@ -1,6 +1,6 @@
-import { v2 } from '../v2/navigation'
+import { v2 } from '../v2/enabled'
 import { Timeline } from '../v2/Timeline'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowDownCircle, ArrowUpCircle, CreditCard, Landmark, Minus, PiggyBank, Receipt, RefreshCw, Repeat } from 'lucide-react'
 import { formatDate } from '../utils/date'
 import { useBalancePrivacy } from '../hooks/useBalancePrivacy'
@@ -44,20 +44,32 @@ export function ActivityFeedPanel({ data }: { data: AnalysisData }) {
   const [loading, setLoading] = useState(true)
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
 
+  const request = useRef<symbol | null>(null)
+  const [unavailable, setUnavailable] = useState<string[]>([])
+  const [loaded, setLoaded] = useState(false)
   const loadLedgers = useCallback(async () => {
+    const id = Symbol()
+    request.current = id
     setLoading(true)
-    const [cl, al] = await Promise.all([
+    const [cl, al] = await Promise.allSettled([
       fetchRecentCardLedgerEvents(200),
       fetchRecentAccountLedgerEvents(200),
     ])
-    setCardLedger(cl)
-    setAccountLedger(al)
+    if (id !== request.current) return
+    const missing: string[] = []
+    if (cl.status === 'fulfilled' && cl.value.ok) setCardLedger(cl.value)
+    else missing.push('Kart')
+    if (al.status === 'fulfilled' && al.value.ok) setAccountLedger(al.value)
+    else missing.push('Hesap')
+    setUnavailable(missing)
+    setLoaded(true)
     setLoading(false)
   }, [])
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadLedgers()
+    return () => { request.current = null }
   }, [loadLedgers])
 
   const allItems = useMemo(() => {
@@ -74,14 +86,14 @@ export function ActivityFeedPanel({ data }: { data: AnalysisData }) {
   ), [allItems, includeTechnical, activeAccount])
   const visibleItems = useMemo(() => displayItems.slice(0, visibleCount), [displayItems, visibleCount])
   const grouped = useMemo(() => groupByDate(visibleItems), [visibleItems])
-  const partialError = cardLedger?.ok === false || accountLedger?.ok === false
+  const partialError = unavailable.length > 0
 
   const ledgerItems = useMemo(() => v2 ? [
     ...buildActivityFeed(cardLedger?.ok ? cardLedger.data : [], [], [], data.cards, 'card_ledger'),
     ...buildActivityFeed([], accountLedger?.ok ? accountLedger.data : [], [], data.cards, 'account_ledger'),
   ].sort((a,b) => b.timestamp.localeCompare(a.timestamp)) : [], [cardLedger, accountLedger, data.cards])
 
-  if (v2) return <Timeline ledgerItems={ledgerItems} items={allItems} data={data} loading={loading} failed={partialError} refresh={() => void loadLedgers()}/>
+  if (v2) return <Timeline ledgerItems={ledgerItems} items={allItems} data={data} loading={!loaded} refreshing={loaded && loading} unavailable={unavailable} refresh={() => void loadLedgers()}/>
 
   return (
     <div className="col-span-full rounded-2xl border border-line-strong bg-raised p-4 ">

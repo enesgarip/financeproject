@@ -1,3 +1,4 @@
+import { useActionFeedback } from './useActionFeedback'
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '../auth/useAuth'
@@ -63,6 +64,7 @@ type FinancePaymentDrawerState = {
 
 export function useFinancePaymentDrawer(source: UsageSource) {
   const { user } = useAuth()
+  const notify = useActionFeedback()
   const queryClient = useQueryClient()
   const submitting = useRef(false)
   const [state, setState] = useState<FinancePaymentDrawerState | null>(null)
@@ -177,9 +179,10 @@ export function useFinancePaymentDrawer(source: UsageSource) {
     clearPaymentAttempt(user.id, current.intent)
     if (!attempt.smsMovementId && (attempt.accountId || current.intent.action === 'pay_payment')) setLastUsed(lastUsedKeyForObligation(current.intent), attempt.accountId ?? 'outside-accounts')
     setState((latest) => latest?.intent.id === current.intent.id ? null : latest)
+    notify(current.intent.action === 'collect_debt' ? 'Tahsilat kaydedildi.' : 'Ödeme kaydedildi.', 'activity')
     await Promise.allSettled([current.reload?.(), current.afterSuccess?.(), invalidateSms()])
     submitting.current = false
-  }, [queryClient, state, trackPaymentAttempt, user])
+  }, [notify, queryClient, state, trackPaymentAttempt, user])
 
   const drawerProps = useMemo(() => ({
     intent: state?.intent ?? null,

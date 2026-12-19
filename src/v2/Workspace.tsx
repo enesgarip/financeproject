@@ -21,6 +21,7 @@ type Props = {
   actions: FocusAction[]
   upcoming: DashboardUpcomingItem[]
   onPay: (obligation: DashboardUpcomingItem['obligation']) => void
+  stale: boolean
   available: number | null
   daily: number
   onboarding: boolean
@@ -51,7 +52,7 @@ function Row({ icon: Icon, title, note, value, to, recentId, onClick }: {
 const provisionPath = '/kartlar?section=kartlar&view=summary&panel=provizyon'
 const transferPath = '/kartlar?section=hesaplar&task=transfer'
 
-export default function Workspace({ page, summary: s, cards, assets, history, upcoming, actions, onPay, daily, available, onboarding, today, ratesAge }: Props) {
+export default function Workspace({ page, summary: s, cards, assets, history, upcoming, actions, onPay, daily, available, stale, onboarding, today, ratesAge }: Props) {
   const { formatAmount, hidden } = useBalancePrivacy()
   const [selectedDate, setSelectedDate] = useState('')
   const date = selectedDate
@@ -59,7 +60,9 @@ export default function Workspace({ page, summary: s, cards, assets, history, up
     try { return localStorage.getItem('denge.today.metric') ?? 'month' } catch { return 'month' }
   })
   const salary = upcoming.find(item=>item.kind==='salary')
-  const bank = sumTL(cards.filter(c=>c.card_type==='banka_karti').map(c=>c.current_balance))
+  const accounts = cards.filter(c=>c.card_type==='banka_karti')
+  const credit = cards.filter(c=>c.card_type==='kredi_karti')
+  const bank = sumTL(accounts.map(c=>c.current_balance))
   const { toggle } = useQuickActions()
   const total = (title: string, value: number | null, note: string, to: string) =>
     <Link className="v-hero" to={to}>
@@ -68,7 +71,10 @@ export default function Workspace({ page, summary: s, cards, assets, history, up
       <small>{note}</small>
     </Link>
   const due = (all: boolean) => <Tile title={all ? 'Önümüzdeki 30 gün' : 'Yaklaşan hareketler'} to={all ? undefined : '/?bolum=plan'}>
-    {!upcoming.length && <p>Önümüzdeki 30 gün için kayıtlı vade yok.</p>}
+    {!upcoming.length && <>
+      <p>Önümüzdeki 30 gün için kayıtlı vade yok.</p>
+      <Row icon={Plus} title="Ödeme planla" note="Fatura, kira veya abonelik" to="/odemeler?view=plans&new=1"/>
+    </>}
     {all && upcoming.length>0 && <Agenda items={upcoming} today={today} date={date} select={setSelectedDate} cash={available===null ? null : s.totalCashAssets}/>}
     {upcoming.filter(item => !all || !date || item.obligation.date === date).slice(0, all ? undefined : 3).map(item =>
       <div key={item.id}>
@@ -93,16 +99,18 @@ export default function Workspace({ page, summary: s, cards, assets, history, up
     <div className="v-column">
       {total('Toplam nakit', s.totalCashAssets, 'Banka hesapları ve nakit varlıklar', '/kartlar?section=hesaplar')}
       <Tile title="Hesaplar" to="/kartlar?section=hesaplar">
-        {cards.filter(c => c.card_type === 'banka_karti').map(c => <Row key={c.id} icon={Landmark} title={c.card_name} note={c.bank_name} value={c.current_balance} to={'/kartlar?section=hesaplar&card=' + c.id}/>)}
+        {!accounts.length && <p>Bakiyeni takip etmek için bir banka hesabı veya nakit cüzdan ekle.</p>}
+        {accounts.map(c => <Row key={c.id} icon={Landmark} title={c.card_name} note={c.bank_name} value={c.current_balance} to={'/kartlar?section=hesaplar&card=' + c.id}/>)}
         <Row icon={Plus} title="Hesap ekle" to="/kartlar?section=hesaplar&new=1"/>
-        <Row icon={ArrowRightLeft} title="Para aktar" to={transferPath}/>
+        {accounts.length>1 && <Row icon={ArrowRightLeft} title="Para aktar" to={transferPath}/>}
       </Tile>
     </div>
     <div className="v-column">
       <Tile title="Kredi kartları" to="/kartlar?section=kartlar">
-        {cards.filter(c => c.card_type === 'kredi_karti').map(c => <WalletCard key={c.id} card={c} cards={cards}/>)}
+        {!credit.length && <p>Kart eklediğinde borcunu, limitini ve ekstrelerini burada görebilirsin.</p>}
+        {credit.map(c => <WalletCard key={c.id} card={c} cards={cards}/>)}
         <Row icon={Plus} title="Kart ekle" to="/kartlar?section=kartlar&new=1"/>
-        <Row icon={ReceiptText} title="Provizyonlar" value={s.totalCardProvision} to={provisionPath}/>
+        {!!credit.length && <Row icon={ReceiptText} title="Provizyonlar" value={s.totalCardProvision} to={provisionPath}/>}
       </Tile>
       <Tile title="Borçlar ve alacaklar">
         <Row icon={Landmark} title="Kalan krediler" value={s.totalLoanDebt} to="/borclar/krediler"/>
@@ -139,7 +147,11 @@ export default function Workspace({ page, summary: s, cards, assets, history, up
       <div className="v-column">
         {total('Toplam varlık', s.totalAssets, ratesAge ? 'Son kayıtlı kurlar · ' + ratesAge : 'Banka ve nakit dahil · Dağılıma git', '/varliklar')}
         <Allocation groups={[...groups,{name:'Banka hesapları',value:bank}]}/>
-        <details className="v-fold"><summary>Varlık kayıtları</summary>
+        {!assets.length && <Tile title="İlk varlığını ekle">
+          <p>Altın, hisse veya diğer birikimlerini ekleyerek dağılımını takip edebilirsin.</p>
+          <Row icon={Plus} title="Varlık ekle" to="/varliklar?view=records&new=1"/>
+        </Tile>}
+        {!!assets.length && <details className="v-fold"><summary>Varlık kayıtları</summary>
         <Tile title="Varlık kayıtları" to="/varliklar?view=records">
           {groups.map(({name, value}) => <div key={name}>
             <Row icon={name === 'Altın' ? Coins : ChartPie} title={name} value={value} to={'/varliklar?view=records&category='+encodeURIComponent(name)}/>
@@ -147,7 +159,7 @@ export default function Workspace({ page, summary: s, cards, assets, history, up
           </div>)}
           <Row icon={Landmark} title="Banka hesapları" to="/kartlar?section=hesaplar" value={bank}/>
           <Row icon={Plus} title="Varlık ekle" to="/varliklar?view=records&new=1"/>
-        </Tile></details>
+        </Tile></details>}
       </div>
       <div className="v-column">
         <Tile title="Portföy ayrıntıları">
@@ -162,17 +174,29 @@ export default function Workspace({ page, summary: s, cards, assets, history, up
       </div>
     </div>
   }
+  if (!stale && onboarding && !cards.length && !assets.length && !history.length) return <div className="v-grid">
+    <Link to="/kartlar?section=hesaplar&new=1" className="v-hero">
+      <span>Denge’ye hoş geldin</span><strong>İlk hesabını ekle</strong>
+      <small>Bugünkü bakiyenle başla →</small>
+    </Link>
+    <Tile title="Planını oluştur">
+      <Row icon={Wallet} title="Maaş ekle" note="Düzenli gelirini kaydet" to="/varliklar/maas?new=1"/>
+      <Row icon={CalendarDays} title="Ödeme planla" note="Son ödeme günlerini takip et" to="/odemeler?view=plans&new=1"/>
+      <Row icon={ChartPie} title="Birikimlerini ekle" to="/?bolum=portfoy"/>
+    </Tile>
+  </div>
   const recent = buildActivityFeed([], [], history, cards, 'transaction_history').slice(0, 4)
   return <div className="v-grid v-today">
     <div className="v-column">
-      {onboarding ? <Link to="/kartlar?section=hesaplar&new=1" className="v-hero"><span>Denge’ye hoş geldin</span><strong>İlk hesabını ekle</strong><small>Günlük planın için bakiyeni kaydet →</small></Link>
+      {stale ? total('Son bilinen nakit', s.totalCashAssets, 'Güncel tahmin için bağlantını kontrol et', '/?bolum=hesaplar')
+        : onboarding ? <Link to="/kartlar?section=hesaplar&new=1" className="v-hero"><span>Denge’ye hoş geldin</span><strong>İlk hesabını ekle</strong><small>Günlük planın için bakiyeni kaydet →</small></Link>
         : metric==='day' && available!==null && available>=0
           ? total('Günlük harcama payı',daily,'Ay sonuna kalan '+formatAmount(available)+' · Hesabı incele','/?odak=nakit')
           : metric==='cash' ? total('Bugünkü nakit',s.totalCashAssets,'Hesaplar ve nakit varlıklar','/?bolum=hesaplar')
           : total(available !== null && available < 0 ? 'Ay sonu açığı' : 'Ay sonuna kalan', available === null ? null : Math.abs(available),
           available === null ? 'Kart kesim ve ödeme günlerini kontrol et' : available < 0 ? 'Nakit akışını incele' : 'Günlük pay ' + formatAmount(daily) + ' · ' + formatDate(today),
           available === null ? '/kartlar?section=kartlar' : '/?odak=nakit')}
-      {!onboarding && <div className="v-mode" role="group" aria-label="Ana gösterge">
+      {!onboarding && !stale && <div className="v-mode" role="group" aria-label="Ana gösterge">
         {[['month','Ay sonu'],['day','Günlük'],['cash','Nakit']].map(([id,label])=>
           <button key={id} aria-pressed={id===(metric==='day' && (available===null || available<0) ? 'month' : metric)}
             disabled={id==='day' && (available===null || available<0)}

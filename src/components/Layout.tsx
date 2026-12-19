@@ -1,4 +1,4 @@
-import { v2 } from '../v2/navigation'
+import { v2 } from '../v2/enabled'
 import { RelatedTasks } from './RelatedTasks'
 import { ChevronDown, Eye, EyeOff, LogOut, MonitorSmartphone, X } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
