@@ -1,5 +1,9 @@
 # AI Context Index
 
+Kart kapsamı ve geri dönüş için `src/pages/CardsPage.tsx`, `CardsPage.hooks.ts`, `CardsPage.list.tsx` ve `docs/CARDS_ARCHITECTURE.md` dosyalarına bak. Analiz konuları `src/pages/AnalysisPage.tsx` içinde tanımlıdır.
+
+Görevler arası geçiş için `src/components/RelatedTasks.tsx`, aylık görünüm için `src/components/dashboard/MonthFocus.tsx`, mobil kabul için `tests/e2e/simplification.spec.ts` dosyalarına bak.
+
 Sabit kart talimatlarında kopya kontrolü için `supabase/migrations/20261218213100_fixed_plan_evidence.sql` ve `supabase/tests/payment_sms_evidence.sql` dosyalarına bak.
 
 İptal edilen SMS kopyası için eşleşme kanıtı `supabase/migrations/20261218155900_payment_sms_evidence.sql` ve `supabase/tests/payment_sms_evidence.sql` dosyalarında.

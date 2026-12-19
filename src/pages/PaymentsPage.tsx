@@ -436,6 +436,9 @@ export function PaymentsPage() {
                 ) : null}
                 {!showPlans ? <Button type="button" onClick={() => changeView(true, true)}><Plus aria-hidden="true" />Planlı ödeme ekle</Button> : null}
               </div>
+              <p role="status" className="rounded-lg border-l-4 border-primary bg-accent px-4 py-3 text-sm text-ink">
+                {showPlans ? 'Fatura ve aboneliklerini yönet. Banka işlemiyle eşleşen kayıtları tekrar ödemen gerekmez.' : 'Takvimden bir gün seçerek o günün ödemelerini ve tahsilatlarını incele. Düzenli ödemelerin için Kayıtlı planlar bölümünü aç.'}
+              </p>
               <div hidden={showPlans}><ObligationsCalendar
                 loading={loading || planningLoading}
                 data={{ ...planningData, payments }}

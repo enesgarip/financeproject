@@ -29,7 +29,8 @@ export function FeatureExplorer({ open, onClose }: { open: boolean; onClose: () 
   const [favorites, setFavorites] = useState(() => readFavorites(user?.id))
   const [storageError, setStorageError] = useState(false)
   const resultsRef = useRef<HTMLDivElement>(null)
-  const results = searchFeatures(query)
+  const [category, setCategory] = useState('')
+  const results = searchFeatures(query).filter(feature => !category || category === feature.group)
   const noResults = open && Boolean(query.trim()) && results.length === 0
   const userId = user?.id
   useEffect(() => {
@@ -40,6 +41,7 @@ export function FeatureExplorer({ open, onClose }: { open: boolean; onClose: () 
   const groups = [...new Set(results.map(feature => feature.group))]
   const pinned = favorites.flatMap(id => appFeatures.find(feature => feature.id === id) ?? [])
   function updateQuery(value: string) {
+    setCategory('')
     setQuery(value)
     if (resultsRef.current) resultsRef.current.scrollTop = 0
   }
@@ -70,13 +72,20 @@ export function FeatureExplorer({ open, onClose }: { open: boolean; onClose: () 
   >
     <div className="space-y-5">
       <p className="text-[13px] text-ink-muted">Yapmak istediğini yaz veya özellikleri aşağıdan keşfet. Yıldızla işaretlediklerin favorilerine eklenir.</p>
+      {!query.trim() && <div role="group" aria-label="Konu seç" className="flex flex-wrap gap-2">
+        {['', ...new Set(appFeatures.map(feature => feature.group))].map(group =>
+          <button key={group} type="button" aria-pressed={category === group} onClick={() => setCategory(group)}
+            className="min-h-11 rounded-lg bg-muted px-3 text-sm font-semibold aria-pressed:bg-primary aria-pressed:text-primary-foreground">
+            {group || 'Tümü'}
+          </button>)}
+      </div>}
       {storageError ? <p role="status" className="text-sm text-warning">Favoriler bu oturumda kullanılabilir; bu tarayıcıya kaydedilemedi.</p> : null}
-      {!query.trim() ? <section aria-label="Favori kısayollar" className="rounded-xl border border-line-strong p-3">
+      {!query.trim() && !category ? <section aria-label="Favori kısayollar" className="rounded-xl border border-line-strong p-3">
         <h3 className="text-sm font-semibold">Favori kısayollar</h3>
         {pinned.length ? <div className="mt-2 flex flex-wrap gap-2">{pinned.map(feature => <Link key={feature.id} to={feature.to} state={{ usageSource: 'discovery' }} onClick={() => selectFeature(feature)} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary/8 px-3 py-2 text-sm font-semibold text-primary"><Star size={15} fill="currentColor" className="shrink-0" aria-hidden="true" /><span className="min-w-0 break-words">{feature.title}</span></Link>)}</div> : <p className="mt-2 text-[13px] text-ink-muted">Sık kullandığın özellikleri yıldızla; buradan hızlıca aç.</p>}
         <p className="mt-2 text-xs text-ink-muted">Bu cihazda, hesabına özel saklanır.</p>
       </section> : null}
-      <p role="status" aria-live="polite" className="text-xs text-ink-muted">{query.trim() ? `${results.length} özellik bulundu` : `${appFeatures.length} özelliği keşfet`}</p>
+      <p role="status" aria-live="polite" className="text-xs text-ink-muted">{query.trim() || category ? `${results.length} özellik bulundu` : `${appFeatures.length} özelliği keşfet`}</p>
       {results.length === 0 ? <div className="space-y-2"><p className="text-sm text-ink">Bu aramayla eşleşen özellik bulunamadı.</p><button type="button" className="min-h-11 text-sm font-semibold text-primary" onClick={() => updateQuery('')}>Tüm özellikleri göster</button></div> : groups.map(group => <section key={group} aria-label={group}>
         <h3 className="border-b border-line-strong pb-2 text-sm font-semibold text-primary">{group}</h3>
         <ul>{results.filter(feature => feature.group === group).map(feature => <FeatureRow key={feature.id} feature={feature} favorite={favorites.includes(feature.id)} onToggle={() => toggleFavorite(feature.id)} onSelect={() => selectFeature(feature)} />)}</ul>

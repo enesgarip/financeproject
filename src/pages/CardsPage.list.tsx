@@ -397,26 +397,22 @@ export function CreditAccountListCard({
           <span>Toplam kart yükü</span>
           <strong className="serit-num break-words text-base text-ink">{formatAmount(row.debt_amount)}</strong>
         </div>
-        <p className="mt-1 text-xs leading-relaxed text-ink-muted">Ekstre, dönem içi, provizyon ve gelecek taksitler dahil. Tamamı bugün ödenebilir tutar değildir.</p>
-        {debtConfidence.level !== 'exact' ? <p className="mt-2 text-xs text-ink-muted" title={debtConfidence.reason}>{lastReconciledAt ? `Son karşılaştırma: ${debtConfidence.label}` : 'Bankayla karşılaştırılmadı'}</p> : null}
-        <dl className="mt-3 grid grid-cols-2 gap-3 text-sm">
-          <div className="min-w-0"><dt className="text-xs text-ink-muted">{stats.isShared ? 'Ortak limit' : 'Kart limiti'}</dt><dd className="serit-num mt-1 break-words font-semibold">{formatAmount(stats.sharedLimit)}</dd></div>
-          <div className="min-w-0"><dt className="text-xs text-ink-muted">Kullanılabilir limit</dt><dd className="serit-num mt-1 break-words font-semibold">{formatAmount(stats.availableLimit)}</dd></div>
-        </dl>
-        <p className="mt-2 text-xs text-ink-muted">{stats.isShared ? 'Grubun kullanım oranı' : 'Kullanım oranı'}: {stats.sharedLimit > 0 ? balancesHidden ? '••••' : `%${usageRate}` : '—'}</p>
-        {stats.isShared ? <p className="mt-1 text-xs text-ink-muted">Limit ve kalan tutar bu kartla aynı gruptaki tüm kartlar için ortaktır.</p> : null}
+        <p className="text-xs text-ink-muted">Gelecek taksitler ve provizyonlar dahil.</p>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
+          <span>{stats.isShared ? 'Kullanılabilir ortak limit' : 'Kullanılabilir limit'}</span>
+          <strong className="serit-num break-words text-sm text-ink">{formatAmount(stats.availableLimit)}</strong>
+        </div>
         {stats.sharedLimit > 0 && greaterThanTL(stats.totalDebt, stats.sharedLimit) ? <p className="mt-2 text-xs text-warning">Limit aşımı: {formatAmount(diffTL(stats.totalDebt, stats.sharedLimit))}</p> : null}
-        {!balancesHidden && stats.sharedLimit > 0 ? <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-track" aria-hidden="true"><div className="h-full bg-primary" style={{ width: `${stats.usageRate}%` }} /></div> : null}
+        {debtConfidence.level !== 'exact' ? <p className="mt-2 text-xs text-ink-muted" title={debtConfidence.reason}>{lastReconciledAt ? `Son karşılaştırma: ${debtConfidence.label}` : 'Bankayla karşılaştırılmadı'}</p> : null}
       </section>
       </div>
-      {detailsOpen ? <Link to={`/analiz?spendingMonth=${todayValue.slice(0, 7)}&spendingCard=${encodeURIComponent(row.id)}#kategori-analizi`} className="mt-4 flex min-h-11 items-center justify-between gap-3 rounded-2xl border border-line-strong px-4 py-3 text-sm font-semibold text-primary hover:bg-primary/5">Bu ayın kategori harcamalarını gör<ChevronRight size={16} className="shrink-0" aria-hidden="true" /></Link> : null}
-      <details className="group mt-3 border-t border-line pt-1">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm font-semibold text-ink-muted marker:hidden hover:text-ink [&::-webkit-details-marker]:hidden">
-          Dönem, limit ve taksit ayrıntıları
-          <span aria-hidden="true" className="text-xs transition-transform group-open:rotate-180">⌄</span>
-        </summary>
+      <details className="mt-3 border-t border-line">
+        <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary">Limit ayrıntıları, geçmiş ve ayarlar</summary>
+        <p className="mt-2 text-xs text-ink-muted">{stats.isShared ? 'Grubun kullanım oranı' : 'Kullanım oranı'}: {stats.sharedLimit > 0 ? balancesHidden ? '••••' : `%${usageRate}` : '—'}</p>
+        {stats.isShared ? <p className="mt-1 text-xs text-ink-muted">Limit ve kalan tutar bu kartla aynı gruptaki tüm kartlar için ortaktır.</p> : null}
+        {!balancesHidden && stats.sharedLimit > 0 ? <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-track" aria-hidden="true"><div className="h-full bg-primary" style={{ width: `${stats.usageRate}%` }} /></div> : null}
       <LineGroup>
-        <CardDatum label="Kalan kart limiti" value={formatAmount(stats.availableLimit)} tone="good" />
+        <CardDatum label={stats.isShared ? 'Ortak limit' : 'Kart limiti'} value={formatAmount(stats.sharedLimit)} />
         <CardDatum label="Dönem içi" value={formatAmount(row.current_period_spending)} />
         <CardDatum label="Bekleyen provizyon" value={formatAmount(row.provision_amount ?? 0)} />
         {statementEstimate ? (
@@ -437,7 +433,6 @@ export function CreditAccountListCard({
             : ''}
         </p>
       ) : null}
-      </details>
 
       {detailsOpen ? <>
         <DeferredDetails className="mt-4 border-t border-line" summaryClassName="min-h-11 cursor-pointer py-3 text-sm font-semibold text-ink-muted" summary="Plan ve tahmin">
@@ -465,10 +460,11 @@ export function CreditAccountListCard({
           <CardAliasPanel card={row} />
         </DeferredDetails>
         <DeferredDetails className="border-t border-line" summaryClassName="min-h-11 cursor-pointer py-3 text-sm font-semibold text-ink-muted" summary="Kayıt geçmişi">
-          <p className="mb-3 text-xs text-ink-muted">Borcu değiştiren kayıtlar. Alışverişler için aşağıdaki son hareketler ve dönem özeti dökümünü açabilirsin.</p>
+          <p className="mb-3 text-xs text-ink-muted">Borcu değiştiren kayıtlar. Alışverişleri Son hareketler ve dönem özeti bölümünde görebilirsin.</p>
           <CardLedgerPanel card={row} onChanged={onChanged} formatAmount={formatAmount} maskText={(text) => maskAmountsInText(text, balancesHidden)} />
         </DeferredDetails>
       </> : null}
+      </details>
       </div>
     </article>
   )

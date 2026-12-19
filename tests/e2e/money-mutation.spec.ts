@@ -71,6 +71,7 @@ test.describe('money mutation (live backend)', () => {
     await expect(card).toContainText('500,00 ₺')
 
     // Kayıt geçmişinde aynı artışın ledger olayı da görünmeli.
+    await page.getByText('Limit ayrıntıları, geçmiş ve ayarlar', { exact: true }).click()
     await card.locator('summary').filter({ hasText: /^Kayıt geçmişi$/ }).click()
     await expect(card.getByText('Borç hareketleri')).toBeVisible({ timeout: 10_000 })
     await expect(card.getByText('Borç arttı').first()).toBeVisible({ timeout: 10_000 })

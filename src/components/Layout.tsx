@@ -1,3 +1,4 @@
+import { RelatedTasks } from './RelatedTasks'
 import { ChevronDown, Eye, EyeOff, LogOut, MonitorSmartphone, X } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router'
@@ -62,21 +63,25 @@ function LayoutInner() {
       <a href="#ana-icerik" className="fixed left-4 top-4 z-[60] -translate-y-[calc(100%+2rem)] rounded-lg bg-primary px-4 py-3 font-semibold text-primary-foreground focus:translate-y-0">
         Ana içeriğe geç
       </a>
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-40 flex-col border-r border-line bg-raised md:flex lg:w-56">
+      <aside className="denge-rail fixed inset-y-0 left-0 z-30 hidden w-40 flex-col border-r border-line bg-raised md:flex lg:w-56">
         <div className="flex h-full flex-col overflow-y-auto px-3 py-5 lg:px-4 lg:py-6">
           <Link to="/" aria-label="Denge ana sayfa" className="mb-8 flex min-h-11 items-center gap-2.5 rounded-xl px-1.5 lg:px-2">
             <AppMark className="size-8 rounded-[9px] lg:size-9" />
             <span className="font-display text-xl font-extrabold tracking-[-0.045em]">Denge</span>
           </Link>
 
-          <nav aria-label="Ana gezinme" className="flex flex-col gap-7">
+          <nav aria-label="Ana gezinme" className="flex flex-col gap-5">
             <div>
-              <p className="mb-2 px-2 text-xs font-semibold text-ink-faint">Günlük</p>
+              <p className="mb-2 px-2 text-xs font-semibold text-ink-faint">Günlük işler</p>
               {primaryNavItems.map((item) => <RailLink key={item.to} item={item} />)}
             </div>
             <div className="border-t border-line pt-4">
-              <p className="mb-2 px-2 text-xs font-semibold text-ink-faint">Yönetim</p>
-              {secondaryNavItems.map((item) => <RailLink key={item.to} item={item} />)}
+              <p className="mb-2 px-2 text-xs font-semibold text-ink-faint">Borç ve alacak</p>
+              {secondaryNavItems.filter(item => item.to.startsWith('/borclar/')).map((item) => <RailLink key={item.to} item={item} />)}
+            </div>
+            <div className="border-t border-line pt-4">
+              <p className="mb-2 px-2 text-xs font-semibold text-ink-faint">İnceleme</p>
+              {secondaryNavItems.filter(item => !item.to.startsWith('/borclar/')).map((item) => <RailLink key={item.to} item={item} />)}
             </div>
           </nav>
 
@@ -95,13 +100,13 @@ function LayoutInner() {
       </aside>
 
       <div className="flex min-h-dvh min-w-0 flex-col md:pl-40 lg:pl-56">
-        <header className="sticky top-0 z-20 border-b border-line bg-page pt-[env(safe-area-inset-top)]">
-          <div className={cn('mx-auto flex min-h-[66px] items-center justify-between gap-2 px-4 py-2.5 sm:px-6 lg:min-h-[88px] lg:gap-4 lg:px-9 lg:py-4', contentWidth)}>
+        <header className="sticky top-0 z-20 border-b border-line bg-raised/95 backdrop-blur-md pt-[env(safe-area-inset-top)]">
+          <div className={cn('mx-auto flex min-h-[66px] items-center justify-between gap-2 px-4 py-2.5 sm:px-6 lg:min-h-[84px] lg:gap-4 lg:px-9 lg:py-4', contentWidth)}>
             <div className="min-w-0">
               <h1 className="break-words font-display text-[17px] font-extrabold leading-tight tracking-[-0.035em] sm:text-xl lg:text-[28px]">
                 {title}
               </h1>
-              {subtitle ? <p className="mt-1 hidden text-sm leading-snug text-ink-muted lg:block">{subtitle}</p> : null}
+              {subtitle ? <p className="mt-1 hidden text-sm leading-snug text-ink-muted md:block">{subtitle}</p> : null}
             </div>
 
             <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
@@ -136,6 +141,7 @@ function LayoutInner() {
             <Suspense fallback={null}><PendingOperationsPanel /></Suspense>
             {new URLSearchParams(search).get('returnTo') === '/analiz#ay-kapanisi' ? <Link to="/analiz#ay-kapanisi" className="mb-4 inline-flex min-h-11 items-center text-sm font-semibold text-primary">← Ay kapanış kontrolüne dön</Link> : null}
             <Outlet />
+            {pathname !== '/kartlar' && <RelatedTasks pathname={pathname} />}
           </PullToRefresh>
         </main>
 
@@ -147,8 +153,8 @@ function LayoutInner() {
               <h2 className="font-display text-lg font-bold">Diğer sayfalar</h2>
               <button type="button" onClick={closeMenu} aria-label="Diğer sayfaları kapat" className="shell-tool"><X size={20} aria-hidden="true" /></button>
             </div>
-            <nav aria-label="Diğer sayfalara git" className="grid grid-cols-2 gap-2 py-3">
-              {overflowNavItems.map(item => <NavLink key={item.to} to={item.to} onClick={closeMenu} className={({ isActive }) => cn('flex min-h-14 items-center gap-2.5 rounded-xl border px-3 py-2.5 text-sm font-semibold', isActive ? 'border-primary/30 bg-accent text-primary' : 'border-line text-ink hover:bg-muted')}><item.icon size={19} className="shrink-0" aria-hidden="true" />{item.label}</NavLink>)}
+            <nav aria-label="Diğer sayfalara git" className="grid gap-2 py-3">
+              {overflowNavItems.map(item => <NavLink key={item.to} to={item.to} onClick={closeMenu} className={({ isActive }) => cn('flex min-h-14 items-center gap-2.5 rounded-xl border px-3 py-2.5 text-sm font-semibold', isActive ? 'border-primary/30 bg-accent text-primary' : 'border-line text-ink hover:bg-muted')}><item.icon size={19} className="shrink-0" aria-hidden="true" /><span>{item.label}<span aria-hidden="true" className="block text-xs font-normal text-ink-muted">{routeSubtitle(item.to)}</span></span></NavLink>)}
             </nav>
             <div className="border-t border-line pt-2">
               <ThemeControl preference={preference} onChange={chooseTheme} compact />

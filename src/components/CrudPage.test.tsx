@@ -99,6 +99,22 @@ describe('CrudPage — TanStack veri sözleşmesi', () => {
     await waitFor(() => expect(screen.getByText('Güncel kayıt')).toBeTruthy())
   })
 
+  it('yalnız görünür zorunlu alanları sayar ve ilk boş alana odaklanır', async () => {
+    renderCrud(makeClient(), { fields: [
+      { name: 'title', label: 'Başlık', type: 'text', required: true },
+      { name: 'note', label: 'Not', type: 'text' },
+    ] })
+    await screen.findByText('Maaş kaydı')
+    fireEvent.click(screen.getAllByRole('button', { name: 'Kayıt ekle' })[0])
+    expect(screen.getByText('1 zorunlu alan boş')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'İlk boş alana git' }))
+    const title = screen.getByLabelText(/Başlık/)
+    expect(document.activeElement).toBe(title)
+    fireEvent.change(title, { target: { value: 'Maaş' } })
+    expect(screen.getByText('Zorunlu alanlar dolu')).toBeTruthy()
+    expect(mocks.saveCrudRow).not.toHaveBeenCalled()
+  })
+
   it('kaydet: saveCrudRow → modal kapanır → liste tazelenir', async () => {
     const client = makeClient()
     renderCrud(client)

@@ -1,5 +1,9 @@
 # Priority Backlog
 
+- [x] Kart listesini toplu özetten ayır. Kart seçerken hareketleri otomatik açma. Analizde tek konu göster.
+
+- [x] 20 rotada bağlantılı görevler, özet odakları, konu filtresi ve kayıt formunda eksik alan yönlendirmesi. Bkz. [Arayüz mimarisi](UI_ARCHITECTURE.md).
+
 Sabit tutarlı bir talimatın iptal edilmiş kopyası yerine kesinleşen ikizi kart geçmişiyle doğrulanabilir.
 
 İptal edilmiş kopyaya bağlı kart talimatı, iki DenizBank mesajıyla kanıtlanan tek geçerli harcama üzerinden gösterilir.

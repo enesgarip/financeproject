@@ -13,6 +13,8 @@ banka ekstresi ve harici yapay zekâ çağrısı çekime girmez.
 | [Telefonda Özet](dashboard-mobile.png) | `/`, 390 × 844 |
 | [Koyu temada Özet](dashboard-dark.png) | `/`, masaüstü koyu tema |
 | [Hesaplar](accounts.png) | `/kartlar`, banka ve nakit hesapları |
+| [Toplu özet](credit-summary.png) | Tüm kartların dökümleri ve limitleri |
+| [Tek kart](credit-detail.png) | Mobilde ekstre, ödeme ve kullanılabilir limit |
 | [Kredi kartları](credit-cards.png) | `/kartlar?section=kartlar`, ekstre ve son ödeme tarihleri |
 | [Krediler](loans.png) | `/borclar/krediler` |
 | [Ödemeler](payments.png) | `/odemeler`, varsayılan vade görünümü |

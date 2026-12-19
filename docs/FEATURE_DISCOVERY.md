@@ -1,5 +1,7 @@
 # Özellik arama ve keşif
 
+Konu düğmeleri listeyi gruba göre daraltır. Metin girişi grubu temizler ve tüm araçlarda arar. Boş aramada Tümü seçiliyken favoriler gösterilir.
+
 Başlıkta **Ara ve keşfet** düğmesi vardır. Metinli görünümde **Ara**,
 erişilebilir adı **Ara ve keşfet** olarak kullanılır. Panel, özellik
 dizini ve favoriler açılışta yüklenir. Kişiler, Krediler, Analiz ve
