@@ -1,5 +1,7 @@
 # Priority Backlog
 
+- [x] Günlük öncelikler, hareket süzme, analiz soruları, altın ayrıntıları, provizyon incelemesi, bakım konuları ve harcama türü seçimi.
+
 - [x] Kişiler ve Krediler ekranlarında toplu özetten tek kişi veya krediye geçiş.
 
 - [x] Tekli ve toplu silmede bağlantısı kopan hisse işlemlerini güncel pozisyon ve getiriden ayır.

@@ -1,5 +1,7 @@
 # AI Context Index
 
+Günlük akışlar için `docs/UI_ARCHITECTURE.md` içindeki Günlük kullanım ve ayrıntılar bölümüne bak. Provizyon grupları `CardsPage.statements.tsx`, ödeme bağlantıları `paymentHistory.ts` içinde.
+
 Kişi ve kredi seçimi için `CrudPage.tsx` içindeki `overviewSelector` ile `DebtsPage.tsx` ve `LoansPage.tsx` dosyalarına bak.
 
 Hisse silme sonrası güncel portföy için `BorsaPage.tsx` içindeki `portfolioTrades` ve `BorsaPage.test.tsx` dosyasına bak.

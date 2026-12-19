@@ -3,7 +3,7 @@ import { FeatureDetails, FeatureSection } from '../components/FeatureSection'
 import { DatabaseZap, Download, Upload } from 'lucide-react'
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { useLocation } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { useAuth } from '../auth/useAuth'
 import { userMessage } from '../utils/userMessage'
 import { clearUserPaymentAttempts } from '../utils/paymentAttempt'
@@ -185,6 +185,7 @@ export function DataHealthOperationsPage() {
     }
   }
 
+  const topic = ['#yedek', '#bildirimler', '#otomasyon'].includes(location.hash) ? location.hash : ''
   const operationBusy = exporting || csvExporting || resetting || restoring
 
   return (
@@ -193,7 +194,20 @@ export function DataHealthOperationsPage() {
         {message ? <Alert variant="success" role="status">{message}</Alert> : null}
         {error && !resetOpen && !restoreParsed ? <Alert variant="destructive" role="alert">{error}</Alert> : null}
 
-        <FeatureSection id="yedek">
+        <nav aria-label="Ayar konuları" className="grid gap-2 sm:grid-cols-3">
+          {[
+            ['#yedek', 'Verilerim', 'Yedek al veya geri yükle'],
+            ['#bildirimler', 'Bildirimler', 'Ne zaman haber alacağını seç'],
+            ['#otomasyon', 'Otomasyon', 'SMS ve hata kayıtlarını incele'],
+          ].map(([hash, title, hint]) => (
+            <Link key={hash} to={hash} aria-current={location.hash === hash ? 'location' : undefined}
+              className="rounded-xl border border-line bg-raised p-3 text-sm hover:border-primary aria-[current=location]:border-primary">
+              <strong className="block text-primary">{title} →</strong>{hint}
+            </Link>
+          ))}
+        </nav>
+        {topic && <Link to={location.pathname} className="inline-flex min-h-11 items-center text-sm font-semibold text-primary">← Tüm ayarlar</Link>}
+        <FeatureSection id="yedek" className={topic && topic !== '#yedek' ? 'hidden' : undefined}>
           <SurfaceCard>
             <CardHeader>
               <CardTitle><h2>Yedek ve geri yükleme</h2></CardTitle>
@@ -234,9 +248,13 @@ export function DataHealthOperationsPage() {
           </SurfaceCard>
         </FeatureSection>
 
-        <FeatureDetails id="bildirimler" summary="Bildirim ayarları" className="rounded-xl border border-line bg-raised px-4" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold"><div className="pb-4"><NotificationSettings /></div></FeatureDetails>
-        <FeatureDetails id="otomasyon" summary="Otomasyon ve teşhis" className="rounded-xl border border-line bg-raised px-4" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold"><div className="space-y-4 pb-4"><AutomationCoveragePanel /><SmsLogPanel /><ClientErrorsPanel /></div></FeatureDetails>
-        <DeferredDetails summary="Verileri sıfırlama" className="mt-6 rounded-xl border border-destructive/20 bg-raised px-4" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold text-destructive">
+        <div hidden={!!topic && topic !== '#bildirimler'}>
+          <FeatureDetails id="bildirimler" summary="Bildirim ayarları" className="rounded-xl border border-line bg-raised px-4" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold"><div className="pb-4"><NotificationSettings /></div></FeatureDetails>
+        </div>
+        <div hidden={!!topic && topic !== '#otomasyon'}>
+          <FeatureDetails id="otomasyon" summary="Otomasyon ve teşhis" className="rounded-xl border border-line bg-raised px-4" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold"><div className="space-y-4 pb-4"><AutomationCoveragePanel /><SmsLogPanel /><ClientErrorsPanel /></div></FeatureDetails>
+        </div>
+        {!topic && <DeferredDetails summary="Verileri sıfırlama" className="mt-6 rounded-xl border border-destructive/20 bg-raised px-4" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold text-destructive">
           <div className="space-y-3 pb-4">
             <p className="text-sm text-ink-muted">Tüm finans kayıtları silinir. Silme işlemi başlamadan önce tam JSON yedeği indirilir.</p>
             <Button
@@ -253,7 +271,7 @@ export function DataHealthOperationsPage() {
               Tüm veriyi sil
             </Button>
           </div>
-        </DeferredDetails>
+        </DeferredDetails>}
       </section>
 
       <ResetDataModal

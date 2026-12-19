@@ -10,6 +10,7 @@ import {
 } from '../utils/activityFeed'
 import { fetchRecentAccountLedgerEvents, fetchRecentCardLedgerEvents } from '../data/repositories/financePanelsRepo'
 import type { AnalysisData } from '../utils/analysisView'
+import { CategorySpendingChart } from './AnalysisPage.categories'
 import { cn } from '../lib/utils'
 
 const ICON_MAP: Record<ActivityItem['icon'], typeof CreditCard> = {
@@ -32,6 +33,8 @@ const FILTER_OPTIONS: { value: ActivityFilter; label: string }[] = [
 const PAGE_SIZE = 30
 
 export function ActivityFeedPanel({ data }: { data: AnalysisData }) {
+  const [categories, setCategories] = useState(false)
+  const [account, setAccount] = useState('')
   const [filter, setFilter] = useState<ActivityFilter>('all')
   const [includeTechnical, setIncludeTechnical] = useState(false)
   const [cardLedger, setCardLedger] = useState<Awaited<ReturnType<typeof fetchRecentCardLedgerEvents>> | null>(null)
@@ -61,7 +64,12 @@ export function ActivityFeedPanel({ data }: { data: AnalysisData }) {
     return buildActivityFeed(cl, al, data.transactionHistory, data.cards, filter)
   }, [cardLedger, accountLedger, data.transactionHistory, data.cards, filter])
 
-  const displayItems = useMemo(() => includeTechnical ? allItems : allItems.filter((item) => !(item.source === 'card_ledger' && item.amountTL === 0)), [allItems, includeTechnical])
+  const accounts = data.cards.filter(card => allItems.some(item => item.cardId === card.id))
+  const activeAccount = accounts.some(card => card.id === account) ? account : ''
+  const displayItems = useMemo(() => allItems.filter(item =>
+    (!activeAccount || item.cardId === activeAccount) &&
+    (includeTechnical || item.source !== 'card_ledger' || item.amountTL !== 0)
+  ), [allItems, includeTechnical, activeAccount])
   const visibleItems = useMemo(() => displayItems.slice(0, visibleCount), [displayItems, visibleCount])
   const grouped = useMemo(() => groupByDate(visibleItems), [visibleItems])
   const partialError = cardLedger?.ok === false || accountLedger?.ok === false
@@ -90,11 +98,11 @@ export function ActivityFeedPanel({ data }: { data: AnalysisData }) {
           <button
             key={opt.value}
             type="button"
-            aria-pressed={filter === opt.value}
-            onClick={() => { setFilter(opt.value); setVisibleCount(PAGE_SIZE) }}
+            aria-pressed={!categories && filter === opt.value}
+            onClick={() => { setCategories(false); setAccount(''); setFilter(opt.value); setVisibleCount(PAGE_SIZE) }}
             className={cn(
               'min-h-11 rounded-lg px-3 text-xs font-semibold transition',
-              filter === opt.value
+              !categories && filter === opt.value
                 ? 'bg-primary text-primary-foreground'
                 : 'text-ink-muted hover:bg-black/[.03] dark:hover:bg-white/[.04] hover:text-ink',
             )}
@@ -102,8 +110,16 @@ export function ActivityFeedPanel({ data }: { data: AnalysisData }) {
             {opt.label}
           </button>
         ))}
+        <button type="button" aria-pressed={categories} onClick={() => setCategories(true)}
+          className="min-h-11 rounded-lg px-3 text-xs font-semibold text-ink-muted aria-pressed:bg-primary aria-pressed:text-primary-foreground">Kategori</button>
       </div>
-
+      {categories ? <CategorySpendingChart data={data} /> : <>
+      {accounts.length > 0 && <select aria-label="Hesap veya kart seç" value={activeAccount}
+        onChange={event => { setAccount(event.target.value); setVisibleCount(PAGE_SIZE) }}
+        className="mb-2 min-h-11 w-full rounded-xl border border-line bg-raised px-3 text-sm">
+        <option value="">Tüm hareketler</option>
+        {accounts.map(card => <option key={card.id} value={card.id}>{card.bank_name} · {card.card_name}</option>)}
+      </select>}
       <label className="mb-3 flex min-h-11 items-center gap-2 text-sm text-ink-muted"><input type="checkbox" checked={includeTechnical} onChange={(event) => setIncludeTechnical(event.target.checked)} />Tutar değiştirmeyen kart hareketlerini de göster</label>
       {!loading && partialError ? <p role="alert" className="mb-3 rounded-lg border border-warning/25 bg-warning/8 p-3 text-sm text-warning">Bazı hesap veya kart hareketleri yüklenemedi. Akışı yenileyerek tekrar dene.</p> : null}
       {loading ? (
@@ -140,6 +156,7 @@ export function ActivityFeedPanel({ data }: { data: AnalysisData }) {
           ) : null}
         </div>
       )}
+      </>}
     </div>
   )
 }

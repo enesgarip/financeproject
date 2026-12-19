@@ -43,7 +43,7 @@ import { useFinancePaymentDrawer } from '../hooks/useFinancePaymentDrawer'
 import { useBalancePrivacy } from '../hooks/useBalancePrivacy'
 import { lazyWithReload } from '../lib/lazyWithReload'
 import { updateCardFavorite } from '../data/repositories/cardsRepo'
-import { ProvisionPanel, StatementArchivePanel, StatementPanel } from './CardsPage.statements'
+import { ProvisionReview, StatementArchivePanel, StatementPanel } from './CardsPage.statements'
 import {
   CardSectionNav,
   DueStatementAutomation,
@@ -310,7 +310,7 @@ export function CardsPage() {
         </> : null}
         {panel === 'provizyon' ? <>
           {provisionError ? <p role="alert" className="text-sm text-warning">{provisionError}</p> : null}
-          <ProvisionPanel rows={scopedCards} provisions={scopedProvisions} installments={scopedInstallments} statements={scopedStatements} loading={provisionsLoading} actionId={provisionActionId}
+          <ProvisionReview rows={scopedCards} provisions={scopedProvisions} installments={scopedInstallments} statements={scopedStatements} loading={provisionsLoading} actionId={provisionActionId}
             onPost={(expense) => void handleProvisionAction(expense, 'post', reload, setError)} onPostAll={(expenses) => void handlePostAllProvisions(expenses, reload, setError)} onCancel={(expense) => void handleProvisionAction(expense, 'cancel', reload, setError)} onSetInstallments={(expense, count) => void handleSetProvisionInstallments(expense, count, reload, setError)} onImportStatement={(card) => { setReloadCards(() => reload); setImportCard(card) }} />
           <DeferredDetails className="border-t border-line pt-2" summaryClassName="min-h-11 cursor-pointer py-3 text-sm font-semibold" summary="Yeni alışveriş için taksit bilgisi"><CardInstallmentIntentPanel cards={scopedCards} installments={scopedInstallments} onChanged={refresh} /></DeferredDetails>
         </> : null}

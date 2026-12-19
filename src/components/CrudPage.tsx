@@ -130,6 +130,7 @@ type CrudPageProps<T extends CrudTableName> = {
   renderBeforeList?: (helpers: { loading: boolean; rows: RowFor<T>[]; visibleRows: RowFor<T>[]; reload: () => Promise<void>; setError: (message: string) => void }) => ReactNode
   renderAfterList?: (helpers: { loading: boolean; rows: RowFor<T>[]; reload: () => Promise<void>; setError: (message: string) => void }) => ReactNode
   /** false ise dahili kayıt listesi (kart ızgarası) gizlenir; sayfa içi sekmeler için kullanılır. */
+  listDisclosure?: string
   showList?: boolean
   /** Ayrıntı görünümü listenin arama/ekleme araçlarını göstermez. */
   showToolbar?: boolean
@@ -183,6 +184,7 @@ export function CrudPage<T extends CrudTableName>({
   renderCard,
   renderBeforeList,
   renderAfterList,
+  listDisclosure,
   showList = true,
   showToolbar = true,
   overviewSelector,
@@ -208,6 +210,7 @@ export function CrudPage<T extends CrudTableName>({
   const formId = useId()
   const formRef = useRef<HTMLFormElement>(null)
   const [menuOpenId, setMenuOpenId] = useState<string | null>(null)
+  const [listExpanded, setListExpanded] = useState(false)
   const [query, setQuery] = useState('')
   const [deleteId, setDeleteId] = useState<string | null>(null)
   const deletingRow = deleteId ? rows.find(row => row.id === deleteId) : null
@@ -419,6 +422,7 @@ export function CrudPage<T extends CrudTableName>({
           setSelection(selected ? overviewSelector.option(savedRow).value : '')
           setQuery('')
         }
+        if (listDisclosure) setListExpanded(true)
         setEditing(savedRow)
         try {
           await afterSave?.(savedRow, action, { reload, setError, previousRow: editing })
@@ -495,7 +499,13 @@ export function CrudPage<T extends CrudTableName>({
       </div>
       ) : null}
 
-      {!showList ? null : loading ? (
+      {showList && listDisclosure && listRows.length > 0 && !normalizedQuery && (
+        <button type="button" aria-expanded={listExpanded} onClick={() => setListExpanded(!listExpanded)}
+          className="flex min-h-12 w-full items-center justify-between rounded-xl border border-line bg-raised px-4 text-sm font-semibold text-primary">
+          {listDisclosure} ({listRows.length})<span aria-hidden="true">{listExpanded ? '−' : '+'}</span>
+        </button>
+      )}
+      {!showList || (listDisclosure && listRows.length && !listExpanded && !normalizedQuery) ? null : loading ? (
         <div className="grid gap-3 min-[760px]:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 6 }, (_, index) => (
             <div key={index} className="rounded-2xl border border-line-strong bg-raised p-4 min-[390px]:p-5">

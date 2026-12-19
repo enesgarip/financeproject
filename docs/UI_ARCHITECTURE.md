@@ -140,3 +140,9 @@ doğrulanamayan tutar bilgileri görünür kalır.
 ## Kişi ve kredi seçimi
 
 Birden fazla kişi veya kredi varsa seçim menüsü hem özeti hem listeyi daraltır. Kişiler mevcut bakiye raporundaki gibi tam ada, krediler kayıt kimliğine göre ayrılır. Seçili görünümde kapanmış kayıtlar açık gösterilir. Arama yalnızca listeyi etkiler ve seçim değişince temizlenir.
+
+## Günlük kullanım ve ayrıntılar
+
+Ana sayfa mevcut harcanabilir tutardan günlük payı veya açığı ve ilk iki önceliği gösterir. Analiz soruları ilgili rapora veya birikim hedeflerine gider. Ayrıntılı analizde kart ve hesap seçimi, son hareketlerden kimliği bilinen defter satırlarını süzer. Kategori görünümü aynı harcama raporunu kullanır. Altında maliyet ve işlem geçmişi ayrı açılır. Bakım konularının doğrudan bağlantıları diğer bölümleri gizler. Sıfırlama yalnız tüm ayarlarda görünür.
+
+Hızlı işlem menüsü ilgili forma yönlendirir. Kredi kartı harcamalarında tür ve durum tutardan önce seçilir. Provizyonlar yalnızca bekleyen kayıtlardan oluşur. Ödeme bağlantısı ve benzerlik bağımsızdır. Aynı kart, gün, açıklama ve tutardaki kayıtlar tek tek incelenir.

@@ -104,3 +104,18 @@ describe('ProvisionPanel kart filtresi', () => {
     expect(onImportStatement).toHaveBeenCalledWith(selectedCard)
   })
 })
+
+it('eşleşen provizyonu ayırır ve iki benzer kaydı da toplu aktarım dışında tutar', () => {
+  const entries = [provision('a', 'c', 'Market', 100), provision('b', 'c', ' MARKET ', 100), provision('d', 'c', 'Taksi', 80)]
+  const post = vi.fn()
+  render(<ProvisionPanel rows={[card('c', 'Banka', 'Kart')]} provisions={entries} matches={new Set(['a'])}
+    loading={false} actionId={null} onPost={vi.fn()} onPostAll={post} onCancel={vi.fn()}
+    onSetInstallments={vi.fn()} onImportStatement={vi.fn()} />)
+  fireEvent.click(screen.getByText('Uygunları aktar (1)'))
+  expect(post).toHaveBeenCalledWith([entries[2]])
+  fireEvent.click(screen.getByText('Eşleşen (1)'))
+  expect(screen.queryByText('Taksi')).toBeNull()
+  expect(screen.getByText('Ödemeyle eşleşti')).toBeTruthy()
+  fireEvent.click(screen.getByText('Olası tekrar (2)'))
+  expect(screen.getAllByText('Olası tekrar')).toHaveLength(2)
+})

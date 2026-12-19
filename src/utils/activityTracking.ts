@@ -5,7 +5,7 @@ import { calendarDays, expectedPaymentDates, paymentOccurrenceRecorded } from '.
 import { salaryEventDay } from '../../supabase/functions/_shared/automationRules'
 import { buildStatementPaidMap, statementRemainingAmount } from './cardStatementPayments'
 import { diffTL, equalsTL, greaterThanTL, sumKurus, toKurus, toTL } from './money'
-import { isPaymentUndoRow } from './paymentHistory'
+import { matchedExpenseIds } from './paymentHistory'
 import { buildReconciliationItems, latestReconciliationByCard } from './reconciliation'
 import { discoverSubscriptions } from './subscriptionDiscovery'
 import { buildHealthCounts } from './dataHealthSummary'
@@ -121,15 +121,7 @@ export function expenseStory(expense: CardExpense, data: FinanceSnapshot): strin
   const sourceLabels: Record<string, string> = { sms: 'SMS kaynağından kaydedildi', statement_import: 'Ekstre PDF’sinden aktarıldı', movement_import: 'Banka hareketlerinden aktarıldı', receipt_scan: 'Fişten aktarıldı', manual: 'Elle kaydedildi', payment_auto: 'Ödeme planından kaydedildi', carryover: 'Devir olarak kaydedildi' }
   const story = [sourceLabels[expense.source ?? ''] ?? 'Kayıt kaynağı belirtilmemiş']
   story.push(expense.status === 'cancelled' ? 'Harcama iptal edildi' : expense.status === 'provision' ? 'Provizyonda bekliyor' : 'Kart hareketi kesinleşti')
-  const paymentStacks = new Map<string, Array<string | null>>()
-  for (const row of data.transactionHistory.toSorted((a, b) => a.occurred_at.localeCompare(b.occurred_at) || a.created_at.localeCompare(b.created_at))) {
-    if (row.type !== 'payment' || row.source_table !== 'payments' || !row.source_id) continue
-    const stack = paymentStacks.get(row.source_id) ?? []
-    if (isPaymentUndoRow(row)) stack.pop()
-    else stack.push(row.matched_card_expense_id ?? null)
-    paymentStacks.set(row.source_id, stack)
-  }
-  if (expense.status !== 'cancelled' && [...paymentStacks.values()].some(stack => stack.includes(expense.id))) story.push('Kayıtlı ödeme planıyla bağlantı mevcut; kart ekstresinin ödendiği anlamına gelmez')
+  if (expense.status !== 'cancelled' && matchedExpenseIds(data.transactionHistory).has(expense.id)) story.push('Kayıtlı ödeme planıyla bağlantı mevcut; kart ekstresinin ödendiği anlamına gelmez')
   const statement = data.cardStatements.find(row => row.id === expense.statement_archive_id)
   if (statement) {
     story.push(`Ekstreye dahil · ${statement.statement_date}`)

@@ -116,3 +116,15 @@ export function matchedPaymentsInMonth(
   }
   return matches
 }
+
+export function matchedExpenseIds(history: TransactionHistory[]) {
+  const paymentStacks = new Map<string, Array<string | null>>()
+  for (const row of history.toSorted((a, b) => a.occurred_at.localeCompare(b.occurred_at) || a.created_at.localeCompare(b.created_at))) {
+    if (row.type !== 'payment' || row.source_table !== 'payments' || !row.source_id) continue
+    const stack = paymentStacks.get(row.source_id) ?? []
+    if (isPaymentUndoRow(row)) stack.pop()
+    else stack.push(row.matched_card_expense_id ?? null)
+    paymentStacks.set(row.source_id, stack)
+  }
+  return new Set([...paymentStacks.values()].flat().filter((id): id is string => id !== null))
+}

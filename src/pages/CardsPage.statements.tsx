@@ -1,3 +1,5 @@
+import { matchedExpenseIds } from '../utils/paymentHistory'
+import { useFinanceSnapshot } from '../app/useFinanceSnapshot'
 import { CheckCircle2, Clock3, ReceiptText, XCircle } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Badge } from '../components/ui/badge'
@@ -20,7 +22,24 @@ import { statementAwaitingProvision } from '../utils/cardProvisionPosting'
 import { cardHelp } from './CardsPage.help'
 import { statementPeriodLabel } from './CardsPage.helpers'
 
+export function ProvisionReview(props: React.ComponentProps<typeof ProvisionPanel>) {
+  const snapshot = useFinanceSnapshot()
+  const matches = useMemo(() => matchedExpenseIds(snapshot.data?.transactionHistory ?? []), [snapshot.data])
+  return <>
+    {snapshot.isError && <p role="alert">Ödeme eşleşmeleri doğrulanamadı.</p>}
+    {snapshot.isPending && <p role="status">Ödeme eşleşmeleri kontrol ediliyor…</p>}
+    <ProvisionPanel {...props} matches={matches} matchingReady={snapshot.isSuccess} />
+  </>
+}
+
+function similarityKey(expense: CardExpense) {
+  return JSON.stringify([expense.card_id, expense.spent_at.slice(0, 10), Number(expense.amount),
+    expense.description.trim().toLocaleLowerCase('tr-TR').replace(/\s+/g, ' ')])
+}
+
 export function ProvisionPanel({
+  matches = new Set<string>(),
+  matchingReady = true,
   rows,
   provisions,
   installments = [],
@@ -33,6 +52,8 @@ export function ProvisionPanel({
   onSetInstallments,
   onImportStatement,
 }: {
+  matches?: Set<string>
+  matchingReady?: boolean
   rows: Card[]
   provisions: CardExpense[]
   /** Planlı taksitler: taksit seçiminde "aylık yükün X → Y olur" bağlamı için. */
@@ -61,10 +82,25 @@ export function ProvisionPanel({
     [pendingCardIds, rows],
   )
   const activeCardId = selectedCardId === 'all' || pendingCardIds.has(selectedCardId) ? selectedCardId : 'all'
-  const visiblePending = activeCardId === 'all'
+  const [review, setReview] = useState('all')
+  const cardPending = activeCardId === 'all'
     ? pending
     : pending.filter((expense) => expense.card_id === activeCardId)
-  const postablePending = visiblePending.filter((expense) => !statementAwaitingProvision(expense, statements))
+  const counts = new Map<string, number>()
+  for (const expense of cardPending) {
+    const key = similarityKey(expense)
+    counts.set(key, (counts.get(key) ?? 0) + 1)
+  }
+  const repeated = (expense: CardExpense) => (counts.get(similarityKey(expense)) ?? 0) > 1
+  const matched = (expense: CardExpense) => matches.has(expense.id)
+  const groups = [
+    { id: 'all', title: 'Tümü', items: cardPending },
+    ...(matchingReady ? [{ id: 'pending', title: 'Bağlantı bulunamadı', items: cardPending.filter(item => !matched(item)) },
+    { id: 'matched', title: 'Eşleşen', items: cardPending.filter(matched) }] : []),
+    { id: 'similar', title: 'Olası tekrar', items: cardPending.filter(repeated) },
+  ]
+  const visiblePending = groups.find(group => group.id === review)?.items ?? []
+  const postablePending = visiblePending.filter(expense => !repeated(expense) && !statementAwaitingProvision(expense, statements))
   const totalProvision = sumTL(visiblePending.map((expense) => expense.amount))
   if (loading && pending.length === 0) {
     return (
@@ -74,7 +110,7 @@ export function ProvisionPanel({
     )
   }
 
-  if (pending.length === 0) return null
+  if (pending.length === 0) return <p className="text-sm text-ink-muted">Bekleyen provizyon yok.</p>
 
   return (
     <SurfaceCard className="border-warning/20">
@@ -112,7 +148,7 @@ export function ProvisionPanel({
             <select
               aria-label="Provizyonları karta göre filtrele"
               value={activeCardId}
-              onChange={(event) => setSelectedCardId(event.target.value)}
+              onChange={(event) => { setSelectedCardId(event.target.value); setReview('all') }}
               className="min-w-0 max-w-[70%] rounded-lg border border-line-strong bg-raised px-2.5 py-1.5 text-xs font-semibold text-ink"
             >
               <option value="all">Tüm kartlar ({pending.length})</option>
@@ -124,6 +160,15 @@ export function ProvisionPanel({
             </select>
           </label>
         ) : null}
+        <div role="group" aria-label="Bekleyen provizyonları incele" className="flex flex-wrap gap-1">
+          {groups.map(group => <button key={group.id} type="button" aria-pressed={review === group.id}
+            onClick={() => setReview(group.id)}
+            className="min-h-11 rounded-lg px-3 text-xs font-semibold aria-pressed:bg-primary aria-pressed:text-primary-foreground">
+            {group.title} ({group.items.length})
+          </button>)}
+        </div>
+        {visiblePending.some(repeated) && <p className="text-xs text-ink-muted">Aynı kart, gün, tutar ve iş yerine sahip işlemler toplu aktarıma dahil edilmez. Her birini ayrı kontrol et.</p>}
+        {!visiblePending.length && <p className="text-sm text-ink-muted">Bu grupta işlem yok.</p>}
         {visiblePending.map((expense) => {
           const card = cardsById.get(expense.card_id)
           const postActionId = `post-${expense.id}`
@@ -141,6 +186,8 @@ export function ProvisionPanel({
             <div key={expense.id} className="rounded-xl border border-warning/15 bg-warning/8 px-3 py-2.5">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
+                  {matched(expense) && <p className="text-xs font-semibold text-success">Ödemeyle eşleşti</p>}
+                  {repeated(expense) && <p className="text-xs font-semibold text-warning">Olası tekrar</p>}
                   <p className="break-words text-sm font-bold text-ink">{expense.description}</p>
                   <p className="mt-0.5 break-words text-xs text-ink-muted">
                     {card ? `${card.bank_name} · ${card.card_name}` : 'Kart'} · {formatDate(expense.spent_at)}

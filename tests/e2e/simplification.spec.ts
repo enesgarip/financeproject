@@ -1201,6 +1201,9 @@ for (const types of [['gram'], ['gram', 'ceyrek']]) {
     if (types.length === 1) await expect(page.getByText('Güncel eder', { exact: true })).toHaveCount(0)
     else await expect(page.getByText('Güncel eder', { exact: true })).toHaveCount(2)
     await expect(page.getByText('[gold-import-2026-10-01] Örnek aktarım', { exact: true })).not.toBeVisible()
+    await page.getByText('Maliyet ve kâr/zarar', { exact: true }).click()
+    await expect(page.getByText('Bilinen maliyet')).toBeVisible()
+    await page.getByRole('button', { name: /^İşlem geçmişi/ }).click()
     await page.locator('summary').filter({ hasText: 'Aktarım bilgisi' }).click()
     await expect(page.getByText('[gold-import-2026-10-01] Örnek aktarım', { exact: true })).toBeVisible()
     if (types.length > 1) await expect(page.getByText('Kullanıcı notu', { exact: true })).toBeVisible()
@@ -1340,4 +1343,26 @@ test('kişi ve kredi seçimi mobilde özeti ve listeyi birlikte değiştirir', a
   await credit.selectOption('')
   await expect(page.getByText(/2 aktif kredi/)).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+})
+
+test('hareketlerde hesap seçimi ve ayarlarda konuya dönüş', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  await mockApp(page, 'dark', {
+    account_ledger: ['bank-1', 'bank-2'].map((card_id, index) => ({
+      ...base, id: String(index), card_id, kind: 'deposit', amount_kurus: 100, occurred_at: now,
+      source_table: null, source_id: null, note: `Hareket örneği ${index}`,
+    })),
+  })
+  await page.goto('/analiz/detay')
+  await page.getByRole('combobox', { name: 'Hesap veya kart seç' }).selectOption('bank-2')
+  await expect(page.getByText(/Hareket örneği 1/).first()).toBeVisible()
+  await expect(page.getByText(/Hareket örneği 0/)).toHaveCount(0)
+  await page.getByRole('group', { name: 'İşlem türü' }).getByText('Kategori').click()
+  await expect(page.getByRole('combobox', { name: 'Hesap veya kart seç' })).toHaveCount(0)
+  await page.goto('/veri-sagligi/islemler')
+  await page.getByRole('navigation', { name: 'Ayar konuları' }).getByText('Bildirimler →').click()
+  await expect(page.locator('#bildirimler details').first()).toHaveAttribute('open', '')
+  await expect(page.locator('#yedek')).toBeHidden()
+  await page.getByText('← Tüm ayarlar').click()
+  await expect(page.locator('#yedek')).toBeVisible()
 })

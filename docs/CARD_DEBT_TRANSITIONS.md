@@ -856,3 +856,7 @@ atlanmaz. Ayrıntılı kaynak sözleşme `docs/FINANCE_RULES.md`, SQL kanıtı
 doğrulanan sabit abonelik fiyatına, eski ayların medyanıyla daha düşük/yüksek
 tutar önerilmez (`utils/paymentEstimate.ts` ve regresyonu). Kart/ödeme/ledger
 yazması değişmez; değişken fatura önerileri korunur.
+
+### Provizyon incelemesi
+
+Ödeme planıyla bağlantı provizyonu kesinleştirmez. Eşleşme kümesi, yüklenen işlem geçmişindeki geri almaları hesaba katar. Aynı kartta aynı gün aynı tutar ve normalize edilmiş açıklamayla bekleyen provizyonlar toplu aktarımdan çıkarılır. Kullanıcı ayrı ayrı inceleyebilir. Benzerlik kendi başına hiçbir borç hareketi üretmez.
