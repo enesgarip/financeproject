@@ -1,5 +1,5 @@
 import { AssetBulkDelete } from './AssetsPage.bulkDelete'
-import { Link, useSearchParams } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { ArrowDownRight, ArrowUpRight, Banknote, Coins, Landmark, LineChart, Minus, Plus, ShieldCheck, TrendingUp, Wallet } from 'lucide-react'
 import { useEffect, useMemo, useState, type ComponentType, type FormEvent } from 'react'
 import { CrudPage, type FormField } from '../components/CrudPage'
@@ -262,6 +262,7 @@ function validateAssetForm(formData: FormData): Record<string, string> {
 
 function AssetsOverview({ rows, snapshot, stockPrices, bankCash, bankBalanceKnown }: { rows: Asset[]; snapshot: MarketRatesSnapshot | null; stockPrices: StockPrices; bankCash: number; bankBalanceKnown: boolean }) {
   const { formatAmount, hidden } = useBalancePrivacy()
+  const navigate = useNavigate()
   const valueOf = (row: Asset) => effectiveAssetValue(row, snapshot, stockPrices)
   // Toplam, dashboard'daki "Toplam varlık" ile aynı tanımı kullanır (varlık
   // kayıtları + banka bakiyeleri); iki sayfa farklı toplam göstermesin.
@@ -310,7 +311,8 @@ function AssetsOverview({ rows, snapshot, stockPrices, bankCash, bankBalanceKnow
             <LineRow
               key={name}
               lead={<span aria-hidden="true" className="size-2 shrink-0 rounded-sm" style={{ background: color }} />}
-              title={name}
+              title={<>{name} <span aria-hidden="true" className="text-primary">›</span></>}
+              onClick={() => navigate(name === 'Banka' ? '/kartlar?section=hesaplar' : `/varliklar?view=records&category=${encodeURIComponent(name)}`)}
               subtitle={name === 'Banka' ? 'Hesap bakiyeleri' : `${rows.filter((row) => row.category === name).length} kayıt`}
               amount={value}
               trailing={value > 0 && !hidden ? <span className="serit-num text-xs text-ink-muted">{formatPercent(value / positiveTotal * 100)} pay</span> : undefined}
@@ -326,6 +328,7 @@ export function AssetsPage() {
   const { user } = useAuth()
   const [assetParams, setAssetParams] = useSearchParams()
   const showRecords = assetParams.get('view') === 'records'
+  const categoryFilter = showRecords ? categoryOptions.find(item => item === assetParams.get('category')) : undefined
   const { formatAmount, hidden } = useBalancePrivacy()
   const { snapshot } = useMarketRates()
   const [stockPrices, setStockPrices] = useState<StockPrices>({})
@@ -439,6 +442,7 @@ export function AssetsPage() {
     <CrudPage
         table="assets"
         showList={showRecords}
+        listFilter={categoryFilter ? row => row.category === categoryFilter : undefined}
         showToolbar={showRecords}
         pageTitle="Varlıklar"
         pageLabel="Servet merkezi"
@@ -447,9 +451,16 @@ export function AssetsPage() {
         fields={fields}
         fieldContext={fieldContext}
         validateForm={validateAssetForm}
-        afterSave={invalidateSnapshot}
+        afterSave={async row => {
+          await invalidateSnapshot()
+          if (categoryFilter && categoryFilter !== row.category) {
+            const next = new URLSearchParams(assetParams)
+            next.set('category', row.category)
+            setAssetParams(next, { replace: true })
+          }
+        }}
         afterDelete={invalidateSnapshot}
-        emptyTitle="Henüz varlık yok"
+        emptyTitle={categoryFilter ? `${categoryFilter} türünde kayıt yok` : 'Henüz varlık yok'}
         emptyDescription="Nakit, fon, hisse veya diğer varlıklarını buradan ekleyebilirsin. Altın işlemleri ayrı Altın sekmesinde tutulur."
         renderBeforeList={({ loading, rows, visibleRows, reload, setError }) => (
           <div className="space-y-3">
@@ -480,6 +491,7 @@ export function AssetsPage() {
                   className="px-3 aria-pressed:border-line aria-pressed:bg-raised aria-pressed:text-primary"
                   onClick={() => {
                     const next = new URLSearchParams(assetParams)
+                    next.delete('category')
                     if (records) next.set('view', 'records')
                     else next.delete('view')
                     setAssetParams(next)
@@ -488,7 +500,18 @@ export function AssetsPage() {
             </div>
             {!showRecords ? <Button asChild variant="outline"><Link to="/varliklar?view=records&new=1"><Plus aria-hidden="true" />Varlık ekle</Link></Button> : null}
             </div>
-            {showRecords ? <p className="pt-1 text-sm text-ink-muted">Varlık ekle, değerini güncelle veya hesabına bağlı alım ve satış kaydet.</p> : null}
+            {showRecords && <label className="flex flex-wrap items-center gap-3 text-sm font-semibold">
+              Varlık türü
+              <select className="min-h-11 rounded-lg border border-line-strong bg-raised px-3" value={categoryFilter ?? ''} onChange={event => {
+                const next = new URLSearchParams(assetParams)
+                if (event.target.value) next.set('category', event.target.value)
+                else next.delete('category')
+                setAssetParams(next)
+              }}>
+                <option value="">Tüm türler</option>
+                {categoryOptions.filter(item => item === categoryFilter || rows.some(row => row.category === item)).map(item => <option key={item}>{item}</option>)}
+              </select>
+            </label>}
             {!showRecords && accountsError ? (
               <QueryError title="Banka hesapları yüklenemedi" message={accountsError} onRetry={() => void accountsQuery.refetch()} />
             ) : null}
@@ -514,7 +537,7 @@ export function AssetsPage() {
         getInitialValues={(row?: Asset) => ({
           name: row?.name ?? '',
           usage_label: row?.usage_label ?? '',
-          category: row?.category ?? 'Nakit',
+          category: row?.category ?? (categoryFilter && categoryFilter !== 'Altın' ? categoryFilter : 'Nakit'),
           amount: row?.amount ?? 0,
           unit: row?.unit === 'TRY' ? 'gram' : (row?.unit ?? 'gram'),
           currency: row?.currency ?? 'TRY',

@@ -27,7 +27,7 @@ const shots = [
   { path: '/analiz/asistan', file: 'assistant.png', ready: 'Bu ay en çok neye harcadım? Önce hangi ödemelere bakmalıyım?' },
   { path: '/odemeler/alsam-mi', file: 'decision.png', ready: 'Bunu alsam ne olur?' },
   { path: '/varliklar', file: 'assets.png', ready: 'Toplam varlık' },
-  { path: '/odemeler/hedefler', file: 'planning.png', ready: 'Acil durum fonu' },
+  { path: '/odemeler/hedefler', file: 'planning.png', ready: 'Ay bütçesi' },
   { path: '/veri-sagligi', file: 'control.png', ready: 'Türetilmiş alan tutarlılığı' },
 ]
 

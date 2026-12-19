@@ -44,7 +44,7 @@ test.describe('birikim hedefi takip kaynağı (live backend)', () => {
     await page.locator('button[type="submit"]').click()
     await expect(page).toHaveURL(/\/$/)
 
-    await page.goto('/odemeler/hedefler')
+    await page.goto('/odemeler/hedefler#birikim-hedefleri')
 
     await page.getByRole('button', { name: 'Ekle', exact: true }).first().click()
 
@@ -77,7 +77,7 @@ test.describe('birikim hedefi takip kaynağı (live backend)', () => {
     await page.locator('button[type="submit"]').click()
     await expect(page).toHaveURL(/\/$/)
 
-    await page.goto('/odemeler/hedefler')
+    await page.goto('/odemeler/hedefler#birikim-hedefleri')
     await page.getByRole('button', { name: 'Ekle', exact: true }).first().click()
 
     const modal = page.locator('form').filter({ hasText: 'Hedef adı' })

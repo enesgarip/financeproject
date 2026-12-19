@@ -18,7 +18,7 @@ const groups = {
   ],
   planlama: [
     ['/odemeler', 'Kalan ödemeler'],
-    ['/odemeler/hedefler', 'Örnek hedef'],
+    ['/odemeler/hedefler', 'Ay bütçesi'],
     ['/odemeler/alsam-mi', 'Bunu alsam ne olur?'],
     ['/odemeler/liste', 'Bekleyen ürün'],
     ['/odemeler/baglamlar', 'Henüz gider yok.'],

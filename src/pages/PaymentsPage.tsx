@@ -260,8 +260,10 @@ export function PaymentsPage() {
   const location = useLocation()
   const [viewParams, setViewParams] = useSearchParams()
   const showPlans = viewParams.get('view') === 'plans' || viewParams.get('new') === '1'
+  const methodFilter = showPlans ? paymentMethodOptions.find(item => item.value === viewParams.get('method')) : undefined
   function changeView(plans: boolean, create = false) {
     const params = new URLSearchParams(viewParams)
+    params.delete('method')
     if (plans) params.set('view', 'plans')
     else params.delete('view')
     if (create) params.set('new', '1')
@@ -398,13 +400,14 @@ export function PaymentsPage() {
       <CrudPage
         table="payments"
         showList={showPlans}
+        listFilter={methodFilter ? row => (row.payment_method ?? 'manual') === methodFilter.value : undefined}
         showToolbar={showPlans}
         pageTitle="Planlı ödemeler"
         pageLabel="Nakit takvimi"
         pageDescription="Fatura, kira ve tek seferlik yükümlülükleri vadeye göre planla ve ödeme akışını yönet."
         addLabel="Planlı ödeme ekle"
         fields={formFields}
-        emptyTitle="Henüz planlı ödeme yok"
+        emptyTitle={methodFilter ? 'Bu ödeme yönteminde plan yok' : 'Henüz planlı ödeme yok'}
         emptyDescription="Yaklaşan kira, fatura veya tek seferlik ödemelerini buradan ekleyebilirsin."
         orderBy="due_date"
         validateForm={validatePaymentForm}
@@ -414,6 +417,11 @@ export function PaymentsPage() {
             if (!result.ok) helpers.setError(`Plan kaydedildi; ${result.error.message}`)
           }
           await invalidateSnapshot()
+          if (methodFilter && methodFilter.value !== row.payment_method) {
+            const next = new URLSearchParams(viewParams)
+            next.set('method', row.payment_method ?? 'manual')
+            setViewParams(next, { replace: true })
+          }
         }}
         afterDelete={async () => {
           await invalidateSnapshot()
@@ -436,16 +444,30 @@ export function PaymentsPage() {
                 ) : null}
                 {!showPlans ? <Button type="button" onClick={() => changeView(true, true)}><Plus aria-hidden="true" />Planlı ödeme ekle</Button> : null}
               </div>
-              <p role="status" className="rounded-lg border-l-4 border-primary bg-accent px-4 py-3 text-sm text-ink">
-                {showPlans ? 'Fatura ve aboneliklerini yönet. Banka işlemiyle eşleşen kayıtları tekrar ödemen gerekmez.' : 'Takvimden bir gün seçerek o günün ödemelerini ve tahsilatlarını incele. Düzenli ödemelerin için Kayıtlı planlar bölümünü aç.'}
-              </p>
+              {showPlans && <p className="text-sm text-ink-muted">Banka işlemiyle eşleşen kayıtları tekrar ödemen gerekmez.</p>}
               <div hidden={showPlans}><ObligationsCalendar
                 loading={loading || planningLoading}
                 data={{ ...planningData, payments }}
                 onPayObligation={(obligation) => void openObligationPayment(obligation, reload)}
                 onMonthChange={setMatchMonth}
               /></div>
-              {showPlans && !loading ? <PaymentsOverview rows={payments} transactionHistory={transactionHistory} /> : null}
+              {showPlans && !loading && payments.length > 0 && <>
+                <details className="rounded-xl border border-line bg-raised px-4">
+                  <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary">Bu ayın özeti · tüm planlar</summary>
+                  <div className="pb-4"><PaymentsOverview rows={payments} transactionHistory={transactionHistory} /></div>
+                </details>
+                <div role="group" aria-label="Ödeme yöntemine göre göster" className="flex flex-wrap gap-2">
+                  {[{ label: 'Tümü', value: '' }, ...paymentMethodOptions].map(({ label, value }) =>
+                    <button type="button" key={value} aria-pressed={(methodFilter?.value ?? '') === value}
+                      className="min-h-11 rounded-lg border border-line bg-raised px-3 text-sm font-semibold aria-pressed:border-primary aria-pressed:bg-accent aria-pressed:text-primary"
+                      onClick={() => {
+                        const next = new URLSearchParams(viewParams)
+                        if (value) next.set('method', value)
+                        else next.delete('method')
+                        setViewParams(next)
+                      }}>{label}</button>)}
+                </div>
+              </>}
             </div>
           )
         }}
@@ -459,7 +481,7 @@ export function PaymentsPage() {
         getInitialValues={(row?: Payment) => ({
           title: row?.title ?? '',
           category: row?.category ?? 'Diğer',
-          payment_method: row?.payment_method ?? 'manual',
+          payment_method: row?.payment_method ?? methodFilter?.value ?? 'manual',
           amount_status: row?.amount_status ?? (row?.category === 'Fatura' ? 'estimated' : 'exact'),
           amount: row?.amount ?? 0,
           due_date: row?.due_date ?? dateInputValue(new Date()),

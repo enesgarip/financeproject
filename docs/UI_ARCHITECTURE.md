@@ -58,6 +58,12 @@ doğrulanamayan tutar bilgileri görünür kalır.
 [Özet mimarisi](DASHBOARD_ARCHITECTURE.md) ·
 [Hesap ve kart mimarisi](CARDS_ARCHITECTURE.md)
 
+### Kayıtları inceleme
+
+- Varlık dağılımında tür satırı ilgili kayıtları, banka satırı hesapları açar. `category` filtresi ve arama birlikte çalışır. Toplu silme yalnız görünür kayıtları kullanır.
+- Kayıtlı ödeme planlarında `method` filtresi elle ödenen kayıtlarla talimatları ayırır. Kapalı başlayan aylık özet her zaman tüm planları kapsar.
+- Bütçe ve hedefler ekranı ay bütçesiyle açılır. Birikim hedefleri ve ayrılan para ayrı görünümlerdir. `#aylik-hedef` doğrudan hedeflere, `#kasa` ayrılan paraya gider. Tarayıcı geçmişi seçimi korur.
+
 ## Görsel sistem
 
 - Açık temada soğuk gri zemin, koyu temada mürekkep yüzeyler ve her ikisinde
