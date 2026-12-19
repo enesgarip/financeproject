@@ -2,7 +2,7 @@
 
 ## Deneme ve geri dönüş
 
-Ayrı sürüm dalı `codex/denge-v2`. Önizleme adresinde `/?v2=1` ile aç. Tercih aynı sekmenin oturumunda kalır. Menü ve tercihler içinden Klasik görünüme dön veya `/?v2=0` kullan. Varsayılan geçiş için derleme değişkeni `VITE_DENGE_V2=1` desteklenir. Varsayılan klasik kalır. Bu tercih veri ortamını değiştirmez. Önizlemede bir işlem kaydetmek bağlı veri tabanına yazar.
+V2 canlıda isteğe bağlıdır. Yeni geliştirmeler `codex/denge-focus` dalındadır. Uygulama adresinde `/?v2=1` ile aç. Tercih aynı sekmenin oturumunda kalır. Menü ve tercihler içinden Klasik görünüme dön veya `/?v2=0` kullan. Varsayılan geçiş için derleme değişkeni `VITE_DENGE_V2=1` desteklenir. Varsayılan klasik kalır. Bu tercih veri ortamını değiştirmez. Canlıda kayıtlar gerçek veri tabanına yazılır. Supabase ayarları olmayan Vercel önizlemesinde giriş yapılamaz.
 
 ## Kullanım incelemesi
 
@@ -41,3 +41,11 @@ Sentetik veriyle 320, 390 ve 1366 pikselde gezinme, tutar gizleme ve bildirim ge
 | ![Planım](screenshots/v2/plan.png) | ![Portföyüm](screenshots/v2/portfolio.png) | ![Onay](screenshots/v2/confirmation.png) |
 
 ![Dar ekranda koyu tema](screenshots/v2/dark.png)
+
+## Günlük görünüm
+
+Bugün ekranındaki ana gösterge tercihi cihazda `denge.today.metric` altında saklanır. Tutar kaydedilmez. Açık veya eksik hesap varsa günlük pay seçeneği ay sonu durumuna döner. Kartın açılan ayrıntıları mevcut limit grubu ve ekstre hesaplarını kullanır.
+
+Takvim bugün ile 30 gün sonrasını kapsar. Seçilen günün tahmini, bugünkü nakde o gün dahil takvimdeki yönlü nakit etkilerinin kuruş hassasiyetiyle eklenmesidir. Sadece takvimdeki hareketleri kapsar. Kayıt dışı harcamalar tahmine dahil edilmez. Kartla yapılan ödemenin nakit etkisi sıfır ise tutar ikinci kez düşülmez. Bu tahmin harcanabilir tutardan farklıdır.
+
+Dağılım banka hesapları ile kayıtlı varlıkları birlikte gösterir. Negatif bileşen veya gizlilik modunda pasta grafiği gösterilmez. Gerçek değerler Varlık kayıtları içinde incelenebilir. Hareketlerde yön, hesap ve ay seçimleri Filtreler altındadır.

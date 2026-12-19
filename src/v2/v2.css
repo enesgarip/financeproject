@@ -112,7 +112,8 @@
 .v-time details[open] {background:var(--page);padding:0 12px 12px;border-radius:14px;overflow-wrap:anywhere}
 @media(max-width:1140px){
   .v-today>.v-column {display:contents}
-  .v-today .v-hero {order:-3}
+  .v-today .v-hero {order:-4}
+  .v-today .v-mode {order:-3}
   .v-today .v-actions {order:-2}
   .v-today>.v-column:last-child>.v-tile:first-child {order:-1}
 }
@@ -124,10 +125,6 @@
 @media(max-width:400px){
   .v-filter select {flex-basis:100%}
 }
-.v-calendar {display:flex;gap:7px;overflow:auto;padding:5px 4px 14px;scrollbar-width:thin}
-.v-calendar button {min-width:62px;font-weight:700;font-size:13px;border-radius:14px;background:var(--track);min-height:60px}
-.v-calendar small {display:block;font-size:12px;font-weight:500}
-.v-calendar button[aria-pressed=true] {background:var(--primary);color:var(--primary-foreground)}
 @media(max-width:380px){
   .v-top .v-create {display:none}
 }
@@ -140,3 +137,54 @@
 .v-tools nav a {background:var(--raised);border:1px solid var(--line);border-radius:14px;min-height:66px;padding:12px}
 .v-tools[open] summary svg {transform:rotate(180deg)}
 .v2 main input:not([type="checkbox"],[type="radio"]),.v2 main select,.v2 main textarea {font-size:16px}
+
+/* Ana gösterge ve kademeli ayrıntılar */
+.v-mode {display:flex;gap:4px;border-radius:16px;background:var(--track);padding:4px;margin-top:-6px}
+.v-mode button {flex:1;min-height:40px;border-radius:12px;font-size:13px;font-weight:650;color:var(--ink-muted)}
+.v-mode button[aria-pressed=true] {background:var(--card);color:var(--primary);box-shadow:0 2px 4px #08262f12}
+.v-mode button:disabled {opacity:.55}
+.v-salary,.v-range,.v-day-total span,.v-plastic summary>span,.v-plastic nav a,.v-mix button {display:flex;align-items:center;justify-content:space-between;gap:8px;overflow-wrap:anywhere;flex-wrap:wrap}
+.v-salary,.v-day-total,.v-risk {background:var(--accent);color:var(--primary);padding:14px 16px;border-radius:15px;font-size:13px;font-weight:600}
+.v-salary b,.v-plastic svg:last-child,.v-mix b {margin-left:auto}
+.v-fold>summary,.v-refine>summary {cursor:pointer;font-weight:650;font-size:14px;padding:15px 0;color:var(--primary)}
+.v-fold>summary {border:1px solid var(--line);border-radius:18px;background:var(--card);padding:18px}
+.v-fold[open]>summary {margin-bottom:8px}
+.v-plastic {margin:4px 0 12px;border-radius:18px;background:var(--page)}
+.v-tile .v-plastic summary {list-style:none;color:white;display:grid;gap:16px;border-radius:18px;padding:20px;background:radial-gradient(ellipse at 110% -50%,#ffffff36 43%,transparent 43.5% 52%,#ffffff0c 52.5% 62%,transparent 62.5%),linear-gradient(112deg,hsl(var(--bank-hue) 51% 16%),hsl(var(--bank-hue) 55% 30%))}
+.v-plastic summary::-webkit-details-marker {display:none}
+.v-plastic summary>span:first-child {justify-content:start}
+.v-plastic summary>span:nth-child(2) {font-size:16px}
+.v-plastic summary strong {font-size:20px;letter-spacing:-.03em}
+.v-plastic summary>span:nth-child(4) {font-size:12px;color:#eefaff;margin-top:-7px}
+.v-track {background:#ffffff38;border-radius:10px;overflow:hidden}
+.v-track i {height:5px;background:#a3f5d3}
+.v-plastic[open] svg:last-child {transform:rotate(90deg)}
+.v-plastic nav {padding:6px 16px}
+.v-plastic nav a {min-height:46px;font-size:13px;border-bottom:1px solid var(--line)}
+.v-plastic nav a:last-child {border:none}
+.v-plastic[open] nav svg {transform:none}
+.v-agenda {padding-bottom:12px}
+.v-range {min-height:46px;font-size:14px}
+.v-range button {min-height:40px;padding:0 13px;background:var(--accent);color:var(--primary);font-weight:650;border-radius:20px}
+.v-days {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.v-days small,.v-key,.v-agenda>small {font-size:12px;color:var(--ink-muted);padding:9px 0;display:block}
+.v-days button {font-size:14px;position:relative;height:44px;font-weight:600;border-radius:13px;font-variant-numeric:tabular-nums;padding-bottom:4px}
+.v-days button[aria-current=date] {outline:1px solid var(--primary);outline-offset:-2px}
+.v-days button:has(i) {background:var(--track)}
+.v-days button[aria-pressed=true] {background:var(--primary);color:var(--primary-foreground)}
+.v-days button span,.v-key {display:flex;gap:4px;align-items:center;justify-content:center}
+.v-days button span {position:absolute;inset:auto 0 5px}
+.v-agenda i,.v-mix i {display:inline-block;flex-shrink:0;background:#169477;width:6px;height:6px;border-radius:50%}
+.v-agenda .cost {background:#e48541}
+.v-key .cost {margin-left:12px}
+.v-day-total {display:grid;gap:6px;margin:8px 0}
+.v-risk {background:var(--track);color:var(--ink);width:100%}
+.v-mix {display:grid;grid-template-columns:35% minmax(0,1fr);align-items:center;gap:14px}
+.v-ring {display:grid;place-items:center;aspect-ratio:1;border-radius:50%}
+.v-ring b {display:grid;place-items:center;width:75%;aspect-ratio:1;border-radius:50%;background:var(--card);margin:0;font-size:clamp(14px,2vw,19px)}
+.v-mix button {width:100%;padding:8px;min-height:44px;border-radius:12px;font-size:13px;text-align:left;justify-content:start}
+.v-mix button[aria-pressed=true] {background:var(--track)}
+.v2 :is(button,summary,a):focus-visible {outline:3px solid var(--primary);outline-offset:3px}
+@media(max-width:370px){.v-mix{grid-template-columns:1fr}.v-ring{width:120px;justify-self:center}.v-days{gap:1px}}
+@media(prefers-reduced-motion:no-preference){.v-plastic nav,.v-fold[open]>.v-tile,.v-day-total {animation:v-in .2s ease-out}}
+.v-days .v-first {font-size:11px;padding:0;color:inherit}

@@ -1,3 +1,4 @@
+import { Agenda, Allocation, WalletCard } from './Insights'
 import { ArrowDownLeft, ArrowUpRight, ArrowRightLeft, Bell, CalendarDays, ChartPie, ChevronRight, CircleCheck, Coins, CreditCard, Landmark, ListChecks, Plus, ReceiptText, ShieldCheck, Target, TrendingUp, UsersRound, Wallet, type LucideIcon } from 'lucide-react'
 import { Link } from 'react-router'
 import { useState, type ReactNode } from 'react'
@@ -53,8 +54,12 @@ const transferPath = '/kartlar?section=hesaplar&task=transfer'
 export default function Workspace({ page, summary: s, cards, assets, history, upcoming, actions, onPay, daily, available, onboarding, today, ratesAge }: Props) {
   const { formatAmount, hidden } = useBalancePrivacy()
   const [selectedDate, setSelectedDate] = useState('')
-  const dates = [...new Set(upcoming.map(item => item.obligation.date))]
-  const date = dates.includes(selectedDate) ? selectedDate : ''
+  const date = selectedDate
+  const [metric, setMetric] = useState(() => {
+    try { return localStorage.getItem('denge.today.metric') ?? 'month' } catch { return 'month' }
+  })
+  const salary = upcoming.find(item=>item.kind==='salary')
+  const bank = sumTL(cards.filter(c=>c.card_type==='banka_karti').map(c=>c.current_balance))
   const { toggle } = useQuickActions()
   const total = (title: string, value: number | null, note: string, to: string) =>
     <Link className="v-hero" to={to}>
@@ -64,16 +69,7 @@ export default function Workspace({ page, summary: s, cards, assets, history, up
     </Link>
   const due = (all: boolean) => <Tile title={all ? 'Önümüzdeki 30 gün' : 'Yaklaşan hareketler'} to={all ? undefined : '/?bolum=plan'}>
     {!upcoming.length && <p>Önümüzdeki 30 gün için kayıtlı vade yok.</p>}
-    {all && dates.length > 1 && <div className="v-calendar" role="group" aria-label="Vade günü">
-      <button aria-pressed={!date} onClick={() => setSelectedDate('')}>Tümü</button>
-      {dates.map(day => {
-        const stamp = new Date(day+'T12:00:00')
-        return <button key={day} aria-pressed={day === date} onClick={() => setSelectedDate(day)}>
-          {stamp.toLocaleDateString('tr-TR',{day:'numeric', month:'short'})}
-          <small>{stamp.toLocaleDateString('tr-TR',{weekday:'short'})}</small>
-        </button>
-      })}
-    </div>}
+    {all && upcoming.length>0 && <Agenda items={upcoming} today={today} date={date} select={setSelectedDate} cash={available===null ? null : s.totalCashAssets}/>}
     {upcoming.filter(item => !all || !date || item.obligation.date === date).slice(0, all ? undefined : 3).map(item =>
       <div key={item.id}>
         <Row icon={item.direction === 'inflow' ? ArrowDownLeft : CalendarDays} title={item.title}
@@ -104,7 +100,7 @@ export default function Workspace({ page, summary: s, cards, assets, history, up
     </div>
     <div className="v-column">
       <Tile title="Kredi kartları" to="/kartlar?section=kartlar">
-        {cards.filter(c => c.card_type === 'kredi_karti').map(c => <Row key={c.id} icon={CreditCard} title={c.card_name} note={c.bank_name + ' · Borç'} value={c.debt_amount} to={'/kartlar?section=kartlar&card=' + c.id}/>)}
+        {cards.filter(c => c.card_type === 'kredi_karti').map(c => <WalletCard key={c.id} card={c} cards={cards}/>)}
         <Row icon={Plus} title="Kart ekle" to="/kartlar?section=kartlar&new=1"/>
         <Row icon={ReceiptText} title="Provizyonlar" value={s.totalCardProvision} to={provisionPath}/>
       </Tile>
@@ -142,14 +138,16 @@ export default function Workspace({ page, summary: s, cards, assets, history, up
     return <div className="v-grid">
       <div className="v-column">
         {total('Toplam varlık', s.totalAssets, ratesAge ? 'Son kayıtlı kurlar · ' + ratesAge : 'Banka ve nakit dahil · Dağılıma git', '/varliklar')}
+        <Allocation groups={[...groups,{name:'Banka hesapları',value:bank}]}/>
+        <details className="v-fold"><summary>Varlık kayıtları</summary>
         <Tile title="Varlık kayıtları" to="/varliklar?view=records">
           {groups.map(({name, value}) => <div key={name}>
             <Row icon={name === 'Altın' ? Coins : ChartPie} title={name} value={value} to={'/varliklar?view=records&category='+encodeURIComponent(name)}/>
             {!hidden && value > 0 && s.totalAssets > 0 && <div className="v-meter" aria-hidden><i style={{width: Math.min(100, value / s.totalAssets * 100)+'%'}}/></div>}
           </div>)}
-          <Row icon={Landmark} title="Banka hesapları" to="/kartlar?section=hesaplar" value={sumTL(cards.filter(c => c.card_type === 'banka_karti').map(c => c.current_balance))}/>
+          <Row icon={Landmark} title="Banka hesapları" to="/kartlar?section=hesaplar" value={bank}/>
           <Row icon={Plus} title="Varlık ekle" to="/varliklar?view=records&new=1"/>
-        </Tile>
+        </Tile></details>
       </div>
       <div className="v-column">
         <Tile title="Portföy ayrıntıları">
@@ -168,14 +166,24 @@ export default function Workspace({ page, summary: s, cards, assets, history, up
   return <div className="v-grid v-today">
     <div className="v-column">
       {onboarding ? <Link to="/kartlar?section=hesaplar&new=1" className="v-hero"><span>Denge’ye hoş geldin</span><strong>İlk hesabını ekle</strong><small>Günlük planın için bakiyeni kaydet →</small></Link>
-        : total(available !== null && available < 0 ? 'Ay sonu açığı' : 'Ay sonuna kalan', available === null ? null : Math.abs(available),
+        : metric==='day' && available!==null && available>=0
+          ? total('Günlük harcama payı',daily,'Ay sonuna kalan '+formatAmount(available)+' · Hesabı incele','/?odak=nakit')
+          : metric==='cash' ? total('Bugünkü nakit',s.totalCashAssets,'Hesaplar ve nakit varlıklar','/?bolum=hesaplar')
+          : total(available !== null && available < 0 ? 'Ay sonu açığı' : 'Ay sonuna kalan', available === null ? null : Math.abs(available),
           available === null ? 'Kart kesim ve ödeme günlerini kontrol et' : available < 0 ? 'Nakit akışını incele' : 'Günlük pay ' + formatAmount(daily) + ' · ' + formatDate(today),
           available === null ? '/kartlar?section=kartlar' : '/?odak=nakit')}
+      {!onboarding && <div className="v-mode" role="group" aria-label="Ana gösterge">
+        {[['month','Ay sonu'],['day','Günlük'],['cash','Nakit']].map(([id,label])=>
+          <button key={id} aria-pressed={id===(metric==='day' && (available===null || available<0) ? 'month' : metric)}
+            disabled={id==='day' && (available===null || available<0)}
+            onClick={()=>{ setMetric(id); try { localStorage.setItem('denge.today.metric',id) } catch { /* Private browsing */ } }}>{label}</button>)}
+      </div>}
       <div className="v-actions">
         <button onClick={toggle}><Plus/>İşlem ekle</button>
         <Link to={transferPath}><ArrowRightLeft/>Aktar</Link>
         <Link to="/odemeler"><ReceiptText/>Öde</Link>
       </div>
+      {salary && <Link className="v-salary" to="/?bolum=plan"><CalendarDays size={17}/>Sonraki maaş <b>{salary.date}</b><ChevronRight size={15}/></Link>}
       {due(false)}
       <Tile title="Son işlemler" to="/analiz/detay">
         {recent.map(item => <Row key={item.id} icon={item.direction === 'inflow' ? ArrowDownLeft : ReceiptText} title={item.title} note={formatDate(item.timestamp.slice(0,10))} value={item.amountTL}/>)}
@@ -189,12 +197,12 @@ export default function Workspace({ page, summary: s, cards, assets, history, up
         <Row icon={CreditCard} title="Kart borcu" value={s.totalCreditCardDebt} to="/kartlar?section=kartlar"/>
         <Row icon={ChartPie} title="Net değer" value={s.netWorth} note={ratesAge ?? undefined} to="/?bolum=portfoy"/>
       </Tile>
-      <Tile title="Ayın özeti">
+      <details className="v-fold"><summary>Ayın raporları</summary><Tile title="Ayın özeti">
         <Row icon={ReceiptText} title="Aylık harcamalar ve faturalar" to="/?overview=1"/>
         <Row icon={ChartPie} title="Harcama dağılımı" to="/analiz#kategori-analizi"/>
         <Row icon={CalendarDays} title="Aylık rapor" to="/analiz#aylik-rapor"/>
         <Row icon={ListChecks} title="Geçmiş ve mutabakat" to="/?odak=gecmis"/>
-      </Tile>
+      </Tile></details>
     </div>
   </div>
 }

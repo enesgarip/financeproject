@@ -1,6 +1,7 @@
 # AI Context Index
 
 V2 arayüzü için [Denge V2](DENGE_V2.md) ve `src/v2` dizinine bak.
+Günlük gösterge, kart, takvim ve varlık dağılımı için `src/v2/Workspace.tsx`, `src/v2/Insights.tsx` ve `tests/e2e/v2.spec.ts` kullanılır.
 
 Günlük akışlar için `docs/UI_ARCHITECTURE.md` içindeki Günlük kullanım ve ayrıntılar bölümüne bak. Provizyon grupları `CardsPage.statements.tsx`, ödeme bağlantıları `paymentHistory.ts` içinde.
 
