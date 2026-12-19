@@ -15,6 +15,7 @@ import { equalsTL, toTL } from './money'
 import { normalizeSearchText } from './searchText'
 
 export type ActivityItem = {
+  cardId?: string
   id: string
   timestamp: string
   icon: 'card' | 'account' | 'payment' | 'transfer' | 'loan' | 'debt' | 'asset'
@@ -49,6 +50,7 @@ function cardLedgerToActivity(event: CardLedger, cards: CardLike[]): ActivityIte
   const isCredit = event.amount_kurus < 0
   return {
     id: `cl-${event.id}`,
+    cardId: event.card_id,
     timestamp: event.occurred_at,
     icon: 'card',
     title: CARD_LEDGER_KIND_LABEL[event.kind] ?? event.kind,
@@ -66,6 +68,7 @@ function accountLedgerToActivity(event: AccountLedger, cards: CardLike[]): Activ
   const isDeposit = event.amount_kurus > 0
   return {
     id: `al-${event.id}`,
+    cardId: event.card_id,
     timestamp: event.occurred_at,
     icon: 'account',
     title: ACCOUNT_LEDGER_KIND_LABEL[event.kind] ?? event.kind,

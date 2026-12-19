@@ -222,12 +222,12 @@ function GoldOverview({ rows, assets, snapshot }: { rows: GoldLot[]; assets: Ass
           unavailable={totalLiveValue === null}
           description={totalLiveValue === null ? 'Kur bekleniyor. Kayıtlı miktar ve maliyet aşağıda.' : `${overview.source === 'ledger' ? `${rows.length} kayıtlı işlem` : 'Varlık kayıtlarına göre'} · ${valueSource}`}
         />
-        {profit === null ? null : hidden ? <p className="mt-3 text-sm text-ink-muted">Kâr/zarar <strong>{formatAmount(profit)}</strong></p> : (
+      </div>
+      <details className="border-b border-line px-5 sm:px-6">
+        <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary">Maliyet ve kâr/zarar</summary>
+        {profit === null ? <p className="text-sm text-ink-muted">Kâr/zarar için maliyet ve güncel fiyat gerekli.</p> : hidden ? <p className="mt-3 text-sm text-ink-muted">Kâr/zarar <strong>{formatAmount(profit)}</strong></p> : (
           <Delta value={profit} percent={profitPct ?? undefined} suffix="kâr/zarar · yalnız maliyeti bilinen altın" />
         )}
-      </div>
-
-      <div className="px-5 sm:px-6">
         <LineGroup>
           {holdings.length > 1 ? <LineRow title="Toplam miktar" subtitle={holdings.map((holding) => displayQuantity(holding.quantity, holding.goldType)).join(' · ')} /> : null}
           <LineRow
@@ -237,9 +237,9 @@ function GoldOverview({ rows, assets, snapshot }: { rows: GoldLot[]; assets: Ass
             trailing={holdings.every((holding) => holding.knownQuantity === 0) ? <span className="text-sm text-ink-muted">Bilinmiyor</span> : undefined}
           />
         </LineGroup>
-      </div>
+      </details>
 
-      <div className="border-t border-line p-5 sm:p-6">
+      <div className="p-5 sm:p-6">
       <h2 className="font-display text-base font-bold text-ink">Eldeki altın</h2>
       <LineGroup className="mt-1">
         {holdings.map((holding) => (
@@ -343,6 +343,7 @@ export function GoldPage() {
   return (
     <CrudPage
       table="gold_lots"
+      listDisclosure="İşlem geçmişi"
       pageTitle="Altın"
       pageLabel="Değer saklama"
       pageDescription="Alım ve satım geçmişini maliyet, miktar ve güncel piyasa değeriyle birlikte izle."

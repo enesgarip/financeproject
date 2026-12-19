@@ -145,7 +145,7 @@ export function DashboardPage() {
   const snapshotQuery = useFinanceSnapshot()
   const online = useOnlineStatus()
   // Dikkat bandı tutarı metin içinde taşır; gizlilik modunda maskelenmeli (K1).
-  const { maskText } = useBalancePrivacy()
+  const { maskText, formatAmount } = useBalancePrivacy()
 
   // Snapshot yıllık raporlar için geniş bir süperset taşır; dashboard daraltır.
   // (geçmiş 3 ay, harcamalar 4 ay, bütçe yalnızca içinde bulunulan ay).
@@ -281,6 +281,7 @@ export function DashboardPage() {
   const { hash } = useLocation()
   const requested = params.get('odak')
   const view = !hash && requested && ['gecmis', 'nakit', 'faturalar'].includes(requested) ? requested : ''
+  const dailyAllowance = Math.max(0, safeToSpend.amount) / monthMeta.daysLeft
   const historyOnly = view === 'gecmis'
   const [showDetails, setShowDetails] = useState(false)
   const [detailsEverOpened, setDetailsEverOpened] = useState(false)
@@ -360,6 +361,13 @@ export function DashboardPage() {
         </div>
       ) : null}
 
+      {!view && !error && !isOnboarding && safeToSpend.calculationKnown && (
+        <Link to="/?odak=nakit" className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-raised p-4 hover:border-primary">
+          <span className="text-sm font-semibold">{safeToSpend.amount < 0 ? 'Ay sonu açığı' : 'Günlük harcama payı'}</span>
+          <strong className="serit-num break-words text-lg text-primary">{formatAmount(safeToSpend.amount < 0 ? Math.abs(safeToSpend.amount) : dailyAllowance)} →</strong>
+        </Link>
+      )}
+      {!view && !error && <FocusActionPanel compact actions={focusActions} safeToSpendAmount={safeToSpend.amount} onboarding={isOnboarding} />}
       <MonthFocus month={summary.cashFlow.monthLabel} view={view} params={params} />
       <div hidden={!!view && view !== 'faturalar'} className={view ? 'min-w-0' : 'grid min-w-0 items-start gap-4 sm:gap-5 @min-[50rem]/ozet:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]'}>
         {!view && <MonthlySpendingPanel cards={data.cards} today={monthMeta.today} unavailable={Boolean(error)} />}
@@ -382,10 +390,10 @@ export function DashboardPage() {
           isOnboarding={isOnboarding}
           buffer={safeToSpend.buffer}
           onBufferChange={safeToSpend.setBuffer}
-          perDayAllowance={Math.max(0, safeToSpend.amount) / monthMeta.daysLeft}
+          perDayAllowance={dailyAllowance}
           strip={monthStrip}
           upcoming={sortedUpcoming}
-          priorityContent={<FocusActionPanel compact actions={focusActions} safeToSpendAmount={safeToSpend.amount} onboarding={isOnboarding} />}
+          priorityContent={view === 'nakit' && <FocusActionPanel compact actions={focusActions} safeToSpendAmount={safeToSpend.amount} onboarding={isOnboarding} />}
           statementDebt={summary.totalCardStatementDebt}
           netWorth={summary.netWorth}
           totalAssets={summary.totalAssets}

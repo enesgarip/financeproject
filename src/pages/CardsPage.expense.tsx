@@ -523,6 +523,41 @@ export function QuickExpensePanel({
             </select>
             {selectedCard ? <p id={selectedCardLabelId} className="mt-1 wrap-anywhere text-xs text-ink-muted">{cardOptionLabel(selectedCard)}</p> : null}
           </div>
+          {(canUseInstallments || canUseProvision) && <div className="grid grid-cols-2 gap-2.5">
+            {canUseInstallments && <label className="block min-w-0 text-sm font-semibold text-ink">
+              İşlem türü
+              <select
+                value={canUseInstallments ? paymentMode : 'cash'}
+                onChange={(event) => {
+                  const nextMode = event.target.value as 'cash' | 'installment'
+                  setPaymentMode(nextMode)
+                  if (nextMode === 'installment' && Number(installmentCount) < 2) setInstallmentCount('2')
+                  if (nextMode === 'cash') setPaidInstallments('0')
+                  setLocalError('')
+                }}
+                disabled={!canUseInstallments}
+                className="mt-1 w-full min-w-0 rounded-lg border border-line-strong bg-raised px-3 py-2.5 outline-none transition-all focus:border-ring focus:ring-2 focus:ring-ring/20 disabled:bg-page disabled:text-ink-muted dark:bg-raised dark:text-ink dark:disabled:bg-page"
+              >
+                <option value="cash">Peşin</option>
+                <option value="installment">Taksitli</option>
+              </select>
+            </label>}
+            {canUseProvision && <label className="block min-w-0 text-sm font-semibold text-ink">
+              Durum
+              <select
+                value={effectiveStatus}
+                onChange={(event) => {
+                  setExpenseStatus(event.target.value as CardExpenseStatus)
+                  setLocalError('')
+                }}
+                disabled={isCarryover || !canUseProvision}
+                className="mt-1 w-full min-w-0 rounded-lg border border-line-strong bg-white px-3 py-2.5 outline-none transition-all focus:border-ring focus:ring-2 focus:ring-ring/20 dark:bg-raised dark:text-ink"
+              >
+                <option value="posted">Kesinleşmiş</option>
+                {canUseProvision ? <option value="provision">Provizyonda</option> : null}
+              </select>
+            </label>}
+          </div>}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <MoneyInput
               label={canUseInstallments && paymentMode === 'installment' ? 'Toplam tutar' : 'Tutar (TL)'}
@@ -609,7 +644,7 @@ export function QuickExpensePanel({
             </div>
           ) : null}
 
-          <div className="grid grid-cols-2 gap-2.5 min-[760px]:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2.5">
             <label className="block min-w-0 text-sm font-semibold text-ink">
               Tarih
               <input
@@ -625,39 +660,6 @@ export function QuickExpensePanel({
               />
             </label>
             <CategoryPicker description={description} value={category} onChange={setCategory} memory={categoryMemory} autoApply />
-            <label className="block min-w-0 text-sm font-semibold text-ink">
-              İşlem türü
-              <select
-                value={canUseInstallments ? paymentMode : 'cash'}
-                onChange={(event) => {
-                  const nextMode = event.target.value as 'cash' | 'installment'
-                  setPaymentMode(nextMode)
-                  if (nextMode === 'installment' && Number(installmentCount) < 2) setInstallmentCount('2')
-                  if (nextMode === 'cash') setPaidInstallments('0')
-                  setLocalError('')
-                }}
-                disabled={!canUseInstallments}
-                className="mt-1 w-full min-w-0 rounded-lg border border-line-strong bg-raised px-3 py-2.5 outline-none transition-all focus:border-ring focus:ring-2 focus:ring-ring/20 disabled:bg-page disabled:text-ink-muted dark:bg-raised dark:text-ink dark:disabled:bg-page"
-              >
-                <option value="cash">Peşin</option>
-                <option value="installment">Taksitli</option>
-              </select>
-            </label>
-            <label className="block min-w-0 text-sm font-semibold text-ink">
-              Durum
-              <select
-                value={effectiveStatus}
-                onChange={(event) => {
-                  setExpenseStatus(event.target.value as CardExpenseStatus)
-                  setLocalError('')
-                }}
-                disabled={isCarryover || !canUseProvision}
-                className="mt-1 w-full min-w-0 rounded-lg border border-line-strong bg-white px-3 py-2.5 outline-none transition-all focus:border-ring focus:ring-2 focus:ring-ring/20 dark:bg-raised dark:text-ink"
-              >
-                <option value="posted">Kesinleşmiş</option>
-                {canUseProvision ? <option value="provision">Provizyonda</option> : null}
-              </select>
-            </label>
           </div>
           {canUseInstallments && paymentMode === 'installment' ? (
             <label className="block text-sm font-semibold text-ink">

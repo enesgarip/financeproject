@@ -70,8 +70,8 @@ export function QuickActionsProvider({ children }: { children: ReactNode }) {
         <button type="button" aria-hidden tabIndex={-1} onClick={close} className="fixed inset-0 z-40 cursor-default bg-[var(--overlay)]" />
         <div ref={panelRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Hızlı işlem menüsü" className="motion-panel fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto rounded-t-2xl border border-line bg-raised px-3 shadow-[var(--shadow-floating)] pb-[calc(env(safe-area-inset-bottom)+1rem)] pt-3 focus:outline-none md:inset-x-0 md:bottom-auto md:top-[12vh] md:mx-auto md:w-[42rem] md:rounded-2xl md:p-6">
           <span aria-hidden className="mx-auto mb-2 block h-1 w-9 rounded-full bg-line-strong md:hidden" />
-          <div className="flex items-center justify-between gap-3 px-3"><h2 className="font-display text-lg font-bold">Ne yapmak istiyorsun?</h2><button type="button" onClick={close} aria-label="İşlem menüsünü kapat" className="interaction-press grid size-11 place-items-center rounded-xl text-ink-muted border border-line hover:border-primary/40 hover:bg-accent"><X size={20} strokeWidth={1.8} aria-hidden="true" /></button></div>
-          <p className="px-3 text-sm text-ink-muted">İşlemi seç, bilgileri gir ve kontrol ettikten sonra kaydet.</p>
+          <div className="flex items-center justify-between gap-3 px-3"><h2 className="font-display text-lg font-bold">İşlem türünü seç</h2><button type="button" onClick={close} aria-label="İşlem menüsünü kapat" className="interaction-press grid size-11 place-items-center rounded-xl text-ink-muted border border-line hover:border-primary/40 hover:bg-accent"><X size={20} strokeWidth={1.8} aria-hidden="true" /></button></div>
+          <p className="px-3 text-sm text-ink-muted">Sonraki adımda seçtiğin işlemin bilgilerini gireceksin.</p>
           {[
             { title: 'Günlük hareketler', items: actions.slice(0, 2) },
             { title: 'Ödeme ve alışveriş planı', items: actions.slice(2, 4) },

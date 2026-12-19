@@ -47,10 +47,10 @@ function AnalysisSkeleton() {
 }
 
 const views = [
-  ['', 'Genel bakış'],
-  ['#kategori-analizi', 'Harcamalar'],
-  ['#abonelikler', 'Abonelikler'],
-  ['#ay-kapanisi', 'Ay kapanışı'],
+  ['', 'Genel bakış', 'Bu ay durumum nasıl?'],
+  ['#kategori-analizi', 'Harcamalar', 'Param nereye gidiyor?'],
+  ['#abonelikler', 'Abonelikler', 'Düzenli ne ödüyorum?'],
+  ['#ay-kapanisi', 'Ay kapanışı', 'Ayı nasıl kapatırım?'],
 ] as const
 
 export function AnalysisPage() {
@@ -77,10 +77,11 @@ export function AnalysisPage() {
     <section className="space-y-6">
       {goalsIncomplete ? <p role="alert" className="text-sm text-ink-muted">Bazı hedef kaynakları veya güncel fiyatları doğrulanamadı; hedef tutarlarını eksik veriyle değerlendirmeyin.</p> : null}
       {auxiliaryError ? <QueryError title="Geçmiş veriler yüklenemedi" message="Trend ve fiyat karşılaştırmaları şu an doğrulanamıyor." onRetry={() => void retryAuxiliary()} /> : null}
-      <nav aria-label="Analiz konusu" className="flex flex-wrap gap-2">
-        {views.map(([target, label]) => <Link key={label} to={`/analiz${target}`}
+      <nav aria-label="Analiz konusu" className="grid gap-2 sm:grid-cols-2 xl:grid-cols-5">
+        {views.map(([target, label, question]) => <Link key={label} to={`/analiz${target}`}
           aria-current={active === target ? 'page' : undefined}
-          className="inline-flex min-h-11 items-center rounded-lg border border-line bg-raised px-3 text-sm font-semibold text-ink-muted hover:border-primary aria-[current=page]:border-primary aria-[current=page]:bg-accent aria-[current=page]:text-primary">{label}</Link>)}
+          className="flex min-h-14 flex-col justify-center rounded-xl py-2 border border-line bg-raised px-3 text-sm font-semibold text-ink-muted hover:border-primary aria-[current=page]:border-primary aria-[current=page]:bg-accent aria-[current=page]:text-primary"><span className="text-xs font-medium">{label}</span><span>{question}</span></Link>)}
+        <Link to="/odemeler/hedefler#birikim-hedefleri" className="flex min-h-14 flex-col justify-center rounded-xl border border-line bg-raised px-3 py-2 text-sm font-semibold hover:border-primary"><span className="text-xs font-medium text-ink-muted">Birikim hedefleri</span>Ne kadar biriktirdim? →</Link>
       </nav>
       <SchemaMigrationNotice missingTables={missingTables} />
       {!active && <div className="grid items-start gap-5 lg:grid-cols-12 [&>*]:min-w-0">
