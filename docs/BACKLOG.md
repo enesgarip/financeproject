@@ -1,5 +1,7 @@
 # Priority Backlog
 
+- [x] Tekli ve toplu silmede bağlantısı kopan hisse işlemlerini güncel pozisyon ve getiriden ayır.
+
 - [x] Varlık dağılımından kayıtları açma, talimat filtresi ve ayrı bütçe, hedef, kasa görünümleri.
 
 - [x] Kart listesini toplu özetten ayır. Kart seçerken hareketleri otomatik açma. Analizde tek konu göster.

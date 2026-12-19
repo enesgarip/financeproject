@@ -1157,15 +1157,20 @@ test('özetlerden tek yönetim yüzeyine ve transfer formuna erişilir', async (
 
 test('hisse toplamları ayrıntıda korunur; eksik fiyat uyarısı açık kalır', async ({ page }) => {
   await mockApp(page, 'light', {
-    stock_trades: [{ ...base, id: 'trade-1', symbol: 'THYAO', kind: 'buy', quantity: 10, unit_price: 100, fee: 0, trade_date: '2026-10-01' }],
+    stock_trades: [
+      { ...base, id: 'old', asset_id: null, symbol: 'THYAO', kind: 'opening', quantity: 300, unit_price: 50, fee: 0, trade_date: '2026-09-01' },
+      { ...base, id: 'trade-1', asset_id: tables.assets[0].id, symbol: 'THYAO', kind: 'buy', quantity: 10, unit_price: 100, fee: 0, trade_date: '2026-10-01' },
+    ],
     assets: [{ ...tables.assets[0], category: 'Hisse', symbol: 'THYAO', amount: 10 }],
   })
   await page.goto('/varliklar/borsa')
   await expect(page.getByText(/Fiyatı bulunamayan sembol: THYAO/)).toBeVisible()
+  await expect(page.getByText(/Defter ile Varlıklar/)).toHaveCount(0)
   await expect(page.getByText('Alımlar', { exact: true })).not.toBeVisible()
   await page.locator('summary').filter({ hasText: 'İşlem toplamları ve hesap ayrıntısı' }).click()
   await expect(page.getByText('Alımlar', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'İşlem geçmişi', exact: true }).click()
+  await expect(page.getByText('Yalnızca geçmişte', { exact: true })).toBeVisible()
   await expect(page.getByText('Geçmiş işlem ekle', { exact: true })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Al / Sat kaydet →' })).toHaveAttribute('href', '/varliklar?view=records')
 })

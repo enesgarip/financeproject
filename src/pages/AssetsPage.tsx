@@ -1,4 +1,4 @@
-import { AssetBulkDelete } from './AssetsPage.bulkDelete'
+import { AssetBulkDelete, stockDeleteNotice } from './AssetsPage.bulkDelete'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { ArrowDownRight, ArrowUpRight, Banknote, Coins, Landmark, LineChart, Minus, Plus, ShieldCheck, TrendingUp, Wallet } from 'lucide-react'
 import { useEffect, useMemo, useState, type ComponentType, type FormEvent } from 'react'
@@ -459,6 +459,7 @@ export function AssetsPage() {
             setAssetParams(next, { replace: true })
           }
         }}
+        deleteDescription={row => row.category === 'Hisse' ? stockDeleteNotice : undefined}
         afterDelete={invalidateSnapshot}
         emptyTitle={categoryFilter ? `${categoryFilter} türünde kayıt yok` : 'Henüz varlık yok'}
         emptyDescription="Nakit, fon, hisse veya diğer varlıklarını buradan ekleyebilirsin. Altın işlemleri ayrı Altın sekmesinde tutulur."

@@ -91,6 +91,12 @@ function optionalNumber(formData: FormData, name: string): number | null {
   return raw ? parseNativeNumber(raw) : null
 }
 
+// ON DELETE SET NULL geçmişi korur. Aynı sembol yeniden alınsa bile eski lotları taşıma.
+function portfolioTrades(rows: StockTrade[], assets: Asset[]) {
+  const symbols = new Map(assets.map(asset => [asset.id, asset.symbol]))
+  return rows.filter(row => row.asset_id != null && symbols.get(row.asset_id) === row.symbol)
+}
+
 function validateTrade(formData: FormData, rows: StockTrade[], editing: StockTrade | null): Record<string, string> {
   const errors: Record<string, string> = {}
   if (String(formData.get('trade_date')) > dateInputValue(new Date())) errors.trade_date = 'Geçmiş işlem tarihi gelecekte olamaz.'
@@ -314,6 +320,7 @@ function TradeCard({ trade, realized, menu }: { trade: StockTrade; realized: num
             <h2 className="truncate text-base font-black text-ink">{trade.symbol}</h2>
             <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-ink-muted">
               <span>{formatDate(trade.trade_date)}</span>
+              {trade.asset_id === null && <span>Yalnızca geçmişte</span>}
               <Badge variant={trade.kind === 'sell' ? 'destructive' : trade.kind === 'opening' ? 'warning' : 'secondary'}>{KIND_LABELS[trade.kind]}</Badge>
               {trade.source === 'trade_rpc' ? <Badge variant="secondary">Al/Sat</Badge> : null}
             </div>
@@ -352,6 +359,11 @@ export function BorsaPage() {
   const assets: Asset[] = useMemo(() => (assetsQuery.data ?? []) as Asset[], [assetsQuery.data])
   const stockAssets = useMemo(() => assets.filter((asset) => asset.category === 'Hisse'), [assets])
 
+  function tradeAssetId(symbol: string, editing: StockTrade | null) {
+    if (editing && editing.symbol === symbol) return editing.asset_id
+    return stockAssets.find(asset => asset.symbol === symbol)?.id ?? null
+  }
+
   if (assetsQuery.isError) return <QueryError title="Varlıklar yüklenemedi" message="Hisse karşılaştırması için varlık kayıtları gerekli." onRetry={() => void assetsQuery.refetch()} />
   if (assetsQuery.isPending) return <p role="status">Varlıklar yükleniyor…</p>
   return (
@@ -368,7 +380,13 @@ export function BorsaPage() {
       orderAscending={false}
       emptyTitle="Henüz hisse işlemi yok"
       emptyDescription={`Geçmiş işlem ekleyerek alış ve satışlarını kayda geçir. Bugünkü alım ve satımları Varlık kayıtları üzerinden yapabilirsin.${stockAssets.length > 0 ? ` Varlıklar'da ${stockAssets.map((a) => `${hidden ? '••••' : formatNumber(a.amount)} ${a.symbol ?? a.name}`).join(', ')} kayıtlı.` : ''}`}
-      validateForm={(formData, _values, editing, rows) => validateTrade(formData, rows as StockTrade[], editing as StockTrade | null)}
+      validateForm={(formData, _values, editing, rows) => {
+        const symbol = normalizeTicker(String(formData.get('symbol') ?? '')) ?? ''
+        const ledger = tradeAssetId(symbol, editing) === null
+          ? rows.filter(row => row.asset_id === null)
+          : portfolioTrades(rows, stockAssets)
+        return validateTrade(formData, ledger, editing)
+      }}
       getInitialValues={(row?: StockTrade) => ({
         symbol: row?.symbol ?? (stockAssets[0]?.symbol ?? ''),
         kind: row?.kind ?? 'buy',
@@ -380,10 +398,9 @@ export function BorsaPage() {
       })}
       mapForm={(formData, userId, editing) => {
         const symbol = normalizeTicker(String(formData.get('symbol') ?? '')) ?? ''
-        const asset = stockAssets.find((row) => row.symbol === symbol) ?? null
         return {
           user_id: userId,
-          asset_id: asset?.id ?? (editing as StockTrade | null)?.asset_id ?? null,
+          asset_id: tradeAssetId(symbol, editing),
           symbol,
           kind: (formData.get('kind') as StockTradeKind) || 'buy',
           trade_date: String(formData.get('trade_date') ?? ''),
@@ -406,7 +423,7 @@ export function BorsaPage() {
               </div>
               <Button asChild variant="outline"><Link to="/varliklar?view=records">Al / Sat kaydet →</Link></Button>
             </div>
-            {showHistory ? <p className="text-sm text-ink-muted">Geçmiş işlem yalnızca hisse defterine yazılır. Hesabı ve varlık bakiyesini birlikte işlemek için Al / Sat kaydet’i kullan.</p> : (
+            {showHistory ? <p className="text-sm text-ink-muted">Varlık kaydına bağlı olmayan işlemler yalnızca geçmişte görünür. Hesabı ve varlık bakiyesini birlikte işlemek için Al / Sat kaydet’i kullan.</p> : (
               <p className="text-xs text-ink-muted">BIST fiyatları yaklaşık 15 dakika gecikmelidir.</p>
             )}
             {!loading && !showHistory && trades.length === 0 ? (
@@ -424,7 +441,7 @@ export function BorsaPage() {
       renderDetails={(row) => [`Adet: ${formatNumber(row.quantity)}`]}
       renderCard={(row, { menu, rows }) => {
         const trade = row as StockTrade
-        const realized = annotateRealized(rows as StockTrade[]).find((r) => r.trade === trade)?.realized ?? null
+        const realized = annotateRealized(trade.asset_id === null ? rows.filter(row => row.asset_id === null) : portfolioTrades(rows, stockAssets)).find((r) => r.trade === trade)?.realized ?? null
         return <TradeCard trade={trade} realized={realized} menu={menu} />
       }}
     />
@@ -432,11 +449,18 @@ export function BorsaPage() {
 }
 
 /** Canlı fiyatları defterdeki sembollerden toplar; overview'a geçirir. */
-function BorsaSection({ trades, assets, comparisonPending }: { trades: StockTrade[]; assets: Asset[]; comparisonPending: boolean }) {
+function BorsaSection({ trades: history, assets, comparisonPending }: { trades: StockTrade[]; assets: Asset[]; comparisonPending: boolean }) {
   // CrudPage'in sorgusuyla aynı cache: yeni varlıklar eski defterle kıyaslanmaz.
+  const trades = useMemo(() => portfolioTrades(history, assets), [history, assets])
   const tradesQuery = useCrudRows('stock_trades', 'trade_date', false)
   const symbols = useMemo(() => Array.from(new Set([...trades.map((row) => row.symbol), ...assets.map((a) => a.symbol).filter((s): s is string => Boolean(s))])), [trades, assets])
   const prices = useStockPrices(symbols)
   if (comparisonPending || tradesQuery.isFetching) return <p role="status">Portföy kayıtları güncelleniyor…</p>
+  if (history.length && !trades.length) return (
+    <section className="rounded-2xl border border-line-strong bg-raised p-5">
+      <h2 className="font-display text-base font-bold text-ink">Portföye bağlı işlem yok</h2>
+      <p className="mt-1 text-sm text-ink-muted">Varlık kaydına bağlı olmayan işlemleri İşlem geçmişi sekmesinde görebilirsin.</p>
+    </section>
+  )
   return <BorsaOverview trades={trades} assets={assets} prices={prices} />
 }
