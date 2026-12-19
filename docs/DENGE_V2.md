@@ -74,3 +74,13 @@ Bugün içindeki bir son işlem, Hareketler sayfasında kendi satırını açar.
 Son 12 liste görünümü oturumdaki kullanıcıya bağlı arayüz belleğinde tutulur. Arama, yön, hesap, ay, açık satır, filtre paneli, görünür satır sayısı ve kaydırma konumu tarayıcı geçmişindeki sayfa anahtarıyla eşleşir. Yenileme ve çıkış belleği temizler. Arama metni URL veya kalıcı depolamaya yazılmaz.
 
 Tümü görünümü geçmişle çakışan otomatik satırları tekilleştirir. Bir defter veya hesap seçildiğinde ilgili defter kayıtları doğrudan gösterilir. Bu bir görüntüleme kuralıdır, kayıtları değiştirmez.
+
+## Kaydetmeden önce
+
+Boş ve isteğe bağlı not alanları Not ekle altında açılır. Ortak kayıt formu doğrulamadan sonra yeni kaydın doldurulan alanlarını, düzenlemede ise değişen görünür alanların eski ve yeni değerlerini gösterir. Düzenle ile forma dönülebilir. Silme onayı satırın başlığını, alt başlığını ve ilk iki ayrıntısını gösterir. Hisse silme gibi özel uyarılar korunur.
+
+Ortak ödeme ekranında kaynak, tutar, desteklenen işlemlerde ödeme tarihi ve bakiye etkisi kontrol edilir. Kart ödemesinde SMS eşleşmesi henüz aranıyorsa işlem bekler. SMS kontrolü başarısızsa kullanıcıya hesap geçmişini kontrol etmesi hatırlatılır. Belirsiz sonuç için mevcut makbuzu doğrulama akışı devam eder.
+
+| Değişiklikler | Ödeme kontrolü |
+| --- | --- |
+| ![Maaş düzenleme](screenshots/v2/edit.png) | ![Fatura ödemesi](screenshots/v2/payment.png) |

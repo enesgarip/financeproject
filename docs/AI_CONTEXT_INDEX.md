@@ -1,5 +1,7 @@
 # AI Context Index
 
+V2 kayıt ve ödeme kontrolü için `CrudPage.tsx`, `src/v2/RecordReview.tsx`, `AccountPaymentModal.tsx`, `FinancePaymentDrawer.tsx` ve `tests/e2e/v2-forms.spec.ts` kullanılır.
+
 Hareketlere geri dönüş ve defter filtreleri için `src/v2/Timeline.tsx`, `src/v2/timelineMemory.ts`, `src/pages/AnalysisPage.activity.tsx` ve `tests/e2e/v2.spec.ts` kullanılır.
 
 Ekran yerleşimi ve gezinme için `src/v2/navigation.ts`, `src/v2/Shell.tsx`, `src/components/FeatureExplorer.tsx` ve `tests/e2e/v2-navigation.spec.ts` kullanılır.

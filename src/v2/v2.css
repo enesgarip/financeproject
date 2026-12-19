@@ -208,3 +208,14 @@
 .v-chips button {display:inline-flex;align-items:center;gap:8px;padding:6px 12px;min-height:44px;background:var(--track);color:var(--ink);border-radius:16px;font-size:13px;font-weight:600;overflow-wrap:anywhere}
 .v-chips svg {flex-shrink:0}
 .v-time summary.v-row {scroll-margin-block:100px}
+
+/* Body portals are outside the shell. Keep long summaries readable on phones. */
+:root:has(.v2) [role=alertdialog] {display:flex;flex-direction:column;max-height:88dvh;border-radius:22px;overflow-wrap:anywhere}
+:root:has(.v2) [role=alertdialog]>div:first-child {min-height:0;overflow-y:auto;overscroll-behavior:contain}
+:root:has(.v2) [role=alertdialog]>div:last-child {flex-shrink:0}
+:root:has(.v2) [role=alertdialog] button {height:auto;min-height:44px;white-space:normal}
+.v-review {font-size:14px;line-height:1.45;color:var(--ink)}
+.v-review>div {border-top:1px solid var(--line);padding:10px 0}
+.v-review dt,.v-review dd span {display:block;font-size:12px;color:var(--ink-muted);font-weight:500}
+.v-review dd {margin-top:3px;font-weight:700;white-space:pre-wrap}
+.v-review strong {display:block;margin-bottom:4px}

@@ -1,5 +1,7 @@
 # Card Debt Transitions
 
+V2 kart borcu ve ekstre ödeme formu, seçilen hesap ve tutar için başlatılan SMS sorgusunu bekler. Sorgu başarısızsa uyarır. Eşleşmede mevcut tekrar düşmeme seçimi onayda bakiye etkisi olarak görünür. Sonucu belirsiz önceki istek aynı makbuzla doğrulanır. RPC ve defter kuralları değişmez.
+
 Kart geçmişi üzerinden doğrulanan sabit ödeme bağlantısı yalnız finans özetinde okunur. Borç, vade, provizyon ve işlem geçmişine yazılmaz.
 
 İptal edilen SMS kopyasının yerine etkin kopyayı gösterme işlemi yalnız okuma sırasında çalışır. Kart borcu, provizyon, plan vadesi ve geçmiş satırı değişmez. Açıkça geri alınan ödemeler geçmişteki ters kayıt üzerinden geri alınmış kalır.
