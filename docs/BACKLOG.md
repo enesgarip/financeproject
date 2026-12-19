@@ -1,5 +1,6 @@
 # Priority Backlog
 
+- [x] V2 hareket listesinden hesaba gidip dönüş, son işlem odağı ve tek tek kaldırılan filtreler.
 - [x] V2 ekran dizini, arama konumları, ayrıntı başlıkları ve üst bölüme dönüş.
 - [x] Ayrı V2 önizlemesinde beş bölümlü gezinme, bildirim merkezi, hareket listesi, vade seçimi ve harcama onayı.
 - [x] V2 isteğe bağlı üretim geçişi, ana gösterge seçimi, kart özeti, takvim ve dağılım.

@@ -204,3 +204,7 @@
   .v-title h1 {font-size:clamp(17px,4.6vw,21px);overflow-wrap:normal;line-height:1.15}
   .v-top {gap:0}
 }
+.v-chips {display:flex;flex-wrap:wrap;gap:6px}
+.v-chips button {display:inline-flex;align-items:center;gap:8px;padding:6px 12px;min-height:44px;background:var(--track);color:var(--ink);border-radius:16px;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.v-chips svg {flex-shrink:0}
+.v-time summary.v-row {scroll-margin-block:100px}

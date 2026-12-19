@@ -1,6 +1,7 @@
-import { ArrowDownLeft, ArrowUpRight, ChevronDown, ReceiptText, RefreshCw, Search } from 'lucide-react'
-import { useState } from 'react'
-import { Link } from 'react-router'
+import { ArrowDownLeft, ArrowUpRight, ChevronDown, ReceiptText, RefreshCw, Search, X } from 'lucide-react'
+import { useContext, useLayoutEffect, useRef, useState } from 'react'
+import { TimelineMemory } from './timelineMemory'
+import { Link, useLocation } from 'react-router'
 import { groupByDate, type ActivityItem } from '../utils/activityFeed'
 import { formatDate } from '../utils/date'
 import { normalizeSearchText } from '../utils/searchText'
@@ -9,72 +10,124 @@ import { useBalancePrivacy } from '../hooks/useBalancePrivacy'
 import { CategorySpendingChart } from '../pages/AnalysisPage.categories'
 
 const sources = { card_ledger: 'Kart', account_ledger: 'Hesap', transaction_history: 'İşlem' }
-type Props = { data: AnalysisData; items: ActivityItem[]; loading: boolean; failed: boolean; refresh: () => void }
+type Props = { data: AnalysisData; items: ActivityItem[]; ledgerItems: ActivityItem[]; loading: boolean; failed: boolean; refresh: () => void }
 
-export function Timeline({ data, items, loading, failed, refresh }: Props) {
+export function Timeline(props: Props) {
+  const { key } = useLocation()
+  return <TimelineList key={key} {...props}/>
+}
+
+function TimelineList({ data, items: combined, ledgerItems, loading, failed, refresh }: Props) {
   const { formatAmount, maskText } = useBalancePrivacy()
-  const [search, setSearch] = useState('')
-  const [account, setAccount] = useState('')
-  const [month, setMonth] = useState('')
-  const [scope, setScope] = useState('')
-  const [direction,setDirection] = useState('')
-  const [limit, setLimit] = useState(25)
-  const months = [...new Set(items.map(item => item.timestamp.slice(0,7)))].sort().reverse()
+  const { key, state } = useLocation()
+  const memory = useContext(TimelineMemory)
+  const [saved] = useState(() => memory?.read(key))
+  const [search, setSearch] = useState(saved?.search ?? '')
+  const [account, setAccount] = useState(saved?.account ?? '')
+  const [month, setMonth] = useState(saved?.month ?? '')
+  const [scope, setScope] = useState(saved?.scope ?? (state?.recentId ? 'transaction_history' : ''))
+  const [direction,setDirection] = useState(saved?.direction ?? '')
+  const [limit, setLimit] = useState(saved?.limit ?? 25)
+  const [expanded,setExpanded] = useState<string>(saved?.expanded ?? state?.recentId ?? '')
+  const [filtersOpen,setFiltersOpen] = useState(saved?.filtersOpen ?? false)
+  const restored = useRef(false)
+  const list = useRef<HTMLElement>(null)
+  useLayoutEffect(() => {
+    if (loading || restored.current) return
+    restored.current = true
+    if (saved) {
+      window.scrollTo(0, saved.scroll)
+      const row = list.current?.querySelector<HTMLElement>('details[open] summary.v-row')
+      if (row && row.getBoundingClientRect().bottom>0 && row.getBoundingClientRect().top<window.innerHeight) row.focus({preventScroll:true})
+    }
+    else if (state?.recentId) list.current?.querySelector('details[open] summary.v-row')?.scrollIntoView({block:'center'})
+  }, [loading, saved, state])
+  useLayoutEffect(() => {
+    if (loading) return
+    function remember() {
+      memory?.save(key, {search, account, month, scope, direction, limit, expanded, filtersOpen, scroll:window.scrollY})
+    }
+    remember()
+    window.addEventListener('scroll', remember, {passive:true})
+    return () => window.removeEventListener('scroll', remember)
+  }, [memory,key,loading,search,account,month,scope,direction,limit,expanded,filtersOpen])
+
+  const items = account || scope==='card_ledger' || scope==='account_ledger' ? ledgerItems : combined
+  const cards = new Map(data.cards.map(card=>[card.id,card]))
+  const months = [...new Set([...combined, ...ledgerItems].map(item => item.timestamp.slice(0,7)))].sort().reverse()
+  const monthName = (value: string) => new Date(value+'-01T12:00:00').toLocaleDateString('tr-TR',{month:'long',year:'numeric'})
+  const chips = [
+    { id:'direction', text:direction && (direction==='inflow' ? 'Giriş' : 'Çıkış'), clear:setDirection },
+    { id:'account', text:account && maskText(cards.get(account)?.card_name ?? 'Hesap'), clear:setAccount },
+    { id:'month', text:month && monthName(month), clear:setMonth },
+  ].filter(chip=>chip.text)
   const query = normalizeSearchText(search)
   const filtered = items.filter(item =>
     (!direction || item.direction===direction) && (!account || item.cardId === account) && item.timestamp.startsWith(month)
     && (!scope || item.source === scope)
-    && (!query || normalizeSearchText([item.title,item.detail, data.cards.find(c=>c.id===item.cardId)?.card_name].join(' ')).includes(query)))
+    && (!query || normalizeSearchText([item.title,item.detail, cards.get(item.cardId ?? '')?.card_name].join(' ')).includes(query)))
   function reset() {
     setDirection('')
     setSearch('')
     setMonth('')
     setAccount('')
-    setScope('')
+    setExpanded('')
+    setFiltersOpen(false)
     setLimit(25)
   }
-  return <section className="v-tile v-time">
+  return <section ref={list} className="v-tile v-time">
     <div className="v-heading"><h2>Son hareketler</h2><button aria-label="Listeyi yenile" className="shell-tool" disabled={loading} onClick={refresh}><RefreshCw size={18}/></button></div>
     <div className="v-options" role="group" aria-label="Hareket görünümü">
       {[['','Tümü'],['account_ledger','Hesap'],['card_ledger','Kart'],['transaction_history','İşlemler'],['categories','Kategori']].map(([id,label]) =>
-        <button key={id} aria-pressed={scope === id} onClick={() => { reset(); setScope(id) }}>{label}</button>)}
+        <button key={id} aria-pressed={scope === id} onClick={() => { if (scope===id) return
+          setScope(id)
+          if (id==='transaction_history' || (id && !ledgerItems.some(item=>item.cardId===account && item.source===id))) setAccount('')
+          setExpanded('')
+          setLimit(25) }}>{label}</button>)}
     </div>
     {scope === 'categories' ? <CategorySpendingChart data={data}/> : <>
       <label className="v-search"><Search size={17}/><input type="search" aria-label="Hareket ara" placeholder="Açıklama veya işlem ara" value={search} onChange={event => {setSearch(event.target.value); setLimit(25)}}/></label>
-      <details className="v-refine">
-        <summary>Filtreler{[month,account,direction].filter(Boolean).length>0 && ' · '+[month,account,direction].filter(Boolean).length+' etkin'}</summary>
+      <details className="v-refine" open={filtersOpen} onToggle={event => setFiltersOpen(event.currentTarget.open)}>
+        <summary>Filtreler{chips.length>0 && ' · '+chips.length+' etkin'}</summary>
       <div className="v-filter">
         <select aria-label="Hareket yönü" value={direction} onChange={event=>{setDirection(event.target.value);setLimit(25)}}>
           <option value="">Tüm yönler</option><option value="inflow">Giriş</option><option value="outflow">Çıkış</option>
         </select>
         {scope !== 'transaction_history' && <select aria-label="Hesap veya kart" value={account} onChange={event => {setAccount(event.target.value); setLimit(25)}}>
           <option value="">Tüm hesap ve kartlar</option>
-          {data.cards.filter(card => items.some(item => item.cardId === card.id && (!scope || item.source === scope))).map(card =>
+          {data.cards.filter(card => ledgerItems.some(item => item.cardId === card.id && (!scope || item.source === scope))).map(card =>
             <option key={card.id} value={card.id}>{card.bank_name} · {card.card_name}</option>)}
         </select>}
         <select aria-label="Hareket ayı" value={month} onChange={event => {setMonth(event.target.value); setLimit(25)}}>
           <option value="">Tüm aylar</option>
-          {months.map(m => <option key={m} value={m}>{new Date(m+'-01T12:00:00').toLocaleDateString('tr-TR',{month:'long',year:'numeric'})}</option>)}
+          {months.map(m => <option key={m} value={m}>{monthName(m)}</option>)}
         </select>
       </div>
       </details>
-      {(search||month||account||direction) && <div className="v-range"><span role="status">{filtered.length} sonuç</span><button onClick={reset}>Temizle</button></div>}
+      {!filtersOpen && chips.length>0 && <div className="v-chips" role="group" aria-label="Etkin filtreler">
+        {chips.map(chip=><button key={chip.id} aria-label={chip.text+' filtresini kaldır'}
+          onClick={()=>{chip.clear(''); setLimit(25)}}>{chip.text}<X size={14} aria-hidden/></button>)}
+      </div>}
+      {!loading && (search||chips.length>0) && <div className="v-range"><span role="status">{filtered.length} sonuç</span><button onClick={reset}>Temizle</button></div>}
       {failed && <p role="alert">Bazı hareketler alınamadı. Listeyi yenile.</p>}
       {loading ? <p role="status">Hareketler yükleniyor…</p> : <>
-        {!filtered.length && <p>Bu seçimde hareket yok. <button className="text-primary font-semibold" onClick={reset}>Filtreleri temizle</button></p>}
+        {!filtered.length && <p>Bu seçimde hareket yok.</p>}
         {[...groupByDate(filtered.slice(0,limit))].map(([day, rows]) => <div key={day}>
           <h3>{formatDate(day)}</h3>
           {rows.map(item => {
             const Icon = item.direction === 'inflow' ? ArrowDownLeft : item.direction === 'outflow' ? ArrowUpRight : ReceiptText
-            const card = data.cards.find(c => c.id === item.cardId)
-            return <details key={item.id}>
-              <summary className="v-row"><span className="v-icon"><Icon size={17}/></span>
+            const card = cards.get(item.cardId ?? '')
+            return <details key={item.id} open={expanded===item.id}>
+              <summary className="v-row" onClick={event=>{
+                event.preventDefault()
+                setExpanded(expanded===item.id ? '' : item.id)
+              }}><span className="v-icon"><Icon size={17}/></span>
                 <span className="v-label">{maskText(item.title)}<small>{maskText(card?.card_name ?? sources[item.source])}</small></span>
                 {item.amountTL != null && <strong>{item.direction === 'inflow' ? '+' : item.direction === 'outflow' ? '−' : ''}{formatAmount(Math.abs(item.amountTL))}</strong>}
                 <ChevronDown size={16} className="v-chevron"/>
               </summary>
               <p>{maskText(item.detail || sources[item.source])} · {formatDate(day)}</p>
-              {card && <Link className="text-sm font-semibold text-primary" to={'/kartlar?section='+(card.card_type === 'banka_karti' ? 'hesaplar' : 'kartlar')+'&card='+card.id}>Kaynağa git →</Link>}
+              {card && <Link state={{fromTimeline:key}} className="inline-flex min-h-11 items-center text-sm font-semibold text-primary" to={'/kartlar?section='+(card.card_type === 'banka_karti' ? 'hesaplar' : 'kartlar')+'&card='+card.id}>Kaynağa git →</Link>}
             </details>
           })}
         </div>)}

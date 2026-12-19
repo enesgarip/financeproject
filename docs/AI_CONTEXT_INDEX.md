@@ -1,5 +1,7 @@
 # AI Context Index
 
+Hareketlere geri dönüş ve defter filtreleri için `src/v2/Timeline.tsx`, `src/v2/timelineMemory.ts`, `src/pages/AnalysisPage.activity.tsx` ve `tests/e2e/v2.spec.ts` kullanılır.
+
 Ekran yerleşimi ve gezinme için `src/v2/navigation.ts`, `src/v2/Shell.tsx`, `src/components/FeatureExplorer.tsx` ve `tests/e2e/v2-navigation.spec.ts` kullanılır.
 
 V2 arayüzü için [Denge V2](DENGE_V2.md) ve `src/v2` dizinine bak.

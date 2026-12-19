@@ -76,7 +76,12 @@ export function ActivityFeedPanel({ data }: { data: AnalysisData }) {
   const grouped = useMemo(() => groupByDate(visibleItems), [visibleItems])
   const partialError = cardLedger?.ok === false || accountLedger?.ok === false
 
-  if (v2) return <Timeline items={allItems} data={data} loading={loading} failed={partialError} refresh={() => void loadLedgers()}/>
+  const ledgerItems = useMemo(() => v2 ? [
+    ...buildActivityFeed(cardLedger?.ok ? cardLedger.data : [], [], [], data.cards, 'card_ledger'),
+    ...buildActivityFeed([], accountLedger?.ok ? accountLedger.data : [], [], data.cards, 'account_ledger'),
+  ].sort((a,b) => b.timestamp.localeCompare(a.timestamp)) : [], [cardLedger, accountLedger, data.cards])
+
+  if (v2) return <Timeline ledgerItems={ledgerItems} items={allItems} data={data} loading={loading} failed={partialError} refresh={() => void loadLedgers()}/>
 
   return (
     <div className="col-span-full rounded-2xl border border-line-strong bg-raised p-4 ">

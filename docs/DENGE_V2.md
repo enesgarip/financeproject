@@ -66,3 +66,11 @@ Alt çubuk ve sol menü beş ana bölümü açar. Menü ve tercihler içindeki e
 Klasik bağlantılar korunur. Menü, seçili bölüm ve arama dizini V2'de `src/v2/navigation.ts` eşlemesini kullanır. Araçlarda ana sekme seçilmez, üst ok Bugün'e gider.
 
 ![Mobil ekran dizini](screenshots/v2/menu.png)
+
+## Hareket listesine dönüş
+
+Bugün içindeki bir son işlem, Hareketler sayfasında kendi satırını açar. Defter satırındaki “Kaynağa git” ile açılan hesabın üst oku listeye geri döner. Doğrudan açılan hesap için normal bölüm oku korunur. Listeye yeni bir bağlantıdan gitmek temiz bir görünüm açar.
+
+Son 12 liste görünümü oturumdaki kullanıcıya bağlı arayüz belleğinde tutulur. Arama, yön, hesap, ay, açık satır, filtre paneli, görünür satır sayısı ve kaydırma konumu tarayıcı geçmişindeki sayfa anahtarıyla eşleşir. Yenileme ve çıkış belleği temizler. Arama metni URL veya kalıcı depolamaya yazılmaz.
+
+Tümü görünümü geçmişle çakışan otomatik satırları tekilleştirir. Bir defter veya hesap seçildiğinde ilgili defter kayıtları doğrudan gösterilir. Bu bir görüntüleme kuralıdır, kayıtları değiştirmez.

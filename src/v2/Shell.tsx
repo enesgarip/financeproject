@@ -1,6 +1,6 @@
 import { ArrowLeft, Bell, ChartPie, ChevronRight, Eye, EyeOff, LogOut, Menu, Plus, Settings2, ShieldCheck, Sparkles, X } from 'lucide-react'
-import { type ReactNode, useEffect, useRef } from 'react'
-import { Link, Outlet, useLocation, useNavigationType } from 'react-router'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { Link, Outlet, useLocation, useNavigate, useNavigationType } from 'react-router'
 import { FeatureExplorerLauncher } from '../components/FeatureExplorerLauncher'
 import { useBalancePrivacy } from '../hooks/useBalancePrivacy'
 import { useQuickActions } from '../components/QuickActions'
@@ -8,6 +8,7 @@ import { PullToRefresh } from '../components/PullToRefresh'
 import { useAuth } from '../auth/useAuth'
 import type { ThemePreference } from '../hooks/useTheme'
 import { destination, directory, sections } from './navigation'
+import { createTimelineMemory, TimelineMemory } from './timelineMemory'
 import './v2.css'
 
 const tools = [
@@ -19,11 +20,14 @@ const tools = [
 ]
 
 export default function Shell({ status, title, preference, chooseTheme }: { status: ReactNode; title: string; preference: ThemePreference; chooseTheme: (theme: ThemePreference) => void }) {
-  const { pathname, search, hash, key } = useLocation()
+  const { pathname, search, hash, key, state } = useLocation()
   const { group, landing, label, active } = destination(pathname, search, hash)
   const section = group?.key
   const heading = landing ? group?.name ?? title : label ?? title
   const parent = group ?? sections[0]
+  const [memory] = useState(createTimelineMemory)
+  const navigate = useNavigate()
+  const returnToList = pathname==='/kartlar' && state?.fromTimeline && memory.read(state.fromTimeline)
   const menu = useRef<HTMLDialogElement>(null)
   const { toggle, tucked } = useQuickActions()
   const { signOut } = useAuth()
@@ -51,7 +55,8 @@ export default function Shell({ status, title, preference, chooseTheme }: { stat
     </aside>
     <div className="v-body">
       <header className="v-top">
-        {!landing && <Link aria-label={parent.name + ' bölümüne dön'} to={parent.to}><ArrowLeft size={19}/></Link>}
+        {returnToList ? <button aria-label="Hareket listesine dön" onClick={()=>navigate(-1)}><ArrowLeft size={19}/></button>
+          : !landing && <Link aria-label={parent.name + ' bölümüne dön'} to={parent.to}><ArrowLeft size={19}/></Link>}
         <div className="v-title">
           {!landing && <small>{group?.name ?? 'Araçlar'}</small>}
           <h1>{heading}</h1>
@@ -66,7 +71,7 @@ export default function Shell({ status, title, preference, chooseTheme }: { stat
         }}><Menu size={20}/></button>
       </header>
       <main id="ana-icerik" tabIndex={-1}>
-        <PullToRefresh>{status}<Outlet/></PullToRefresh>
+        <PullToRefresh>{status}<TimelineMemory.Provider value={memory}><Outlet/></TimelineMemory.Provider></PullToRefresh>
       </main>
     </div>
     {!tucked && <nav aria-label="Mobil gezinme" className="v-dock">{links}</nav>}

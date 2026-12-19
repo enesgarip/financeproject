@@ -61,7 +61,7 @@ function LayoutInner() {
   }, [pathname, hash, navigationType])
 
   if (v2) return <Suspense fallback={<p role="status">Denge açılıyor…</p>}>
-    <V2Shell preference={preference} chooseTheme={chooseTheme} title={title} status={<>
+    <V2Shell key={user?.id} preference={preference} chooseTheme={chooseTheme} title={title} status={<>
       <FinanceDataStatus />
       <Suspense fallback={null}><PendingOperationsPanel /></Suspense>
       {new URLSearchParams(search).get('returnTo') === '/analiz#ay-kapanisi' && <Link to="/analiz#ay-kapanisi">← Ay kapanış kontrolüne dön</Link>}

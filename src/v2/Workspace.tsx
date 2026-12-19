@@ -33,8 +33,8 @@ function Tile({ title, to, children }: { title: string; to?: string; children: R
     {to && <Link to={to} aria-label={title + ' · tümü'}>Tümü <ChevronRight size={15}/></Link>}</div>{children}</section>
 }
 
-function Row({ icon: Icon, title, note, value, to, onClick }: {
-  icon: LucideIcon; title: string; note?: string; value?: number | null; to?: string; onClick?: () => void
+function Row({ icon: Icon, title, note, value, to, recentId, onClick }: {
+  icon: LucideIcon; title: string; note?: string; value?: number | null; to?: string; recentId?: string; onClick?: () => void
 }) {
   const { formatAmount, maskText } = useBalancePrivacy()
   const body = <>
@@ -43,7 +43,7 @@ function Row({ icon: Icon, title, note, value, to, onClick }: {
     {value != null && <strong>{formatAmount(value)}</strong>}
     {(to || onClick) && <ChevronRight className="v-chevron" aria-hidden size={15}/>}
   </>
-  if (to) return <Link className="v-row" to={to}>{body}</Link>
+  if (to) return <Link className="v-row" to={to} state={recentId ? {recentId} : undefined}>{body}</Link>
   if (onClick) return <button type="button" className="v-row" onClick={onClick}>{body}</button>
   return <div className="v-row">{body}</div>
 }
@@ -186,7 +186,7 @@ export default function Workspace({ page, summary: s, cards, assets, history, up
       {salary && <Link className="v-salary" to="/?bolum=plan"><CalendarDays size={17}/>Sonraki maaş <b>{salary.date}</b><ChevronRight size={15}/></Link>}
       {due(false)}
       <Tile title="Son işlemler" to="/analiz/detay">
-        {recent.map(item => <Row key={item.id} icon={item.direction === 'inflow' ? ArrowDownLeft : ReceiptText} title={item.title} note={formatDate(item.timestamp.slice(0,10))} value={item.amountTL}/>)}
+        {recent.map(item => <Row key={item.id} icon={item.direction === 'inflow' ? ArrowDownLeft : ReceiptText} title={item.title} note={formatDate(item.timestamp.slice(0,10))} value={item.amountTL} to="/analiz/detay" recentId={item.id}/>)}
         {!recent.length && <p>Kayıtlı işlem yok. Hesap ve kart hareketleri için Tümü’ne dokun.</p>}
       </Tile>
     </div>
