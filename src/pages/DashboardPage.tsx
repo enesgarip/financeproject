@@ -38,7 +38,8 @@ import type {
   TransactionHistory,
 } from '../types/database'
 import { HistorySection } from '../components/dashboard/DashboardCards'
-import { Link } from 'react-router'
+import { Link, useLocation, useSearchParams } from 'react-router'
+import { MonthFocus } from '../components/dashboard/MonthFocus'
 import { FocusActionPanel } from '../components/dashboard/DashboardInsights'
 import { useBalancePrivacy } from '../hooks/useBalancePrivacy'
 import { FinancePaymentDrawer } from '../components/finance/FinancePaymentDrawer'
@@ -276,6 +277,11 @@ export function DashboardPage() {
     [data.cards, data.cardStatements],
   )
 
+  const [params] = useSearchParams()
+  const { hash } = useLocation()
+  const requested = params.get('odak')
+  const view = !hash && requested && ['gecmis', 'nakit', 'faturalar'].includes(requested) ? requested : ''
+  const historyOnly = view === 'gecmis'
   const [showDetails, setShowDetails] = useState(false)
   const [detailsEverOpened, setDetailsEverOpened] = useState(false)
 
@@ -354,12 +360,13 @@ export function DashboardPage() {
         </div>
       ) : null}
 
-      <div className="grid min-w-0 items-start gap-4 sm:gap-5 @min-[50rem]/ozet:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-        <MonthlySpendingPanel cards={data.cards} today={monthMeta.today} unavailable={Boolean(error)} />
+      <MonthFocus month={summary.cashFlow.monthLabel} view={view} params={params} />
+      <div hidden={!!view && view !== 'faturalar'} className={view ? 'min-w-0' : 'grid min-w-0 items-start gap-4 sm:gap-5 @min-[50rem]/ozet:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]'}>
+        {!view && <MonthlySpendingPanel cards={data.cards} today={monthMeta.today} unavailable={Boolean(error)} />}
         <FeatureSection id="aylik-faturalar"><MonthlyBillsPanel cards={data.cards} payments={data.payments} history={data.transactionHistory} expenses={data.cardExpenses} today={monthMeta.today} unavailable={Boolean(error)} onPay={handleUpcomingPay} /></FeatureSection>
       </div>
 
-      <section aria-labelledby="dashboard-cash-title" className="min-w-0 rounded-2xl border border-line-strong bg-raised p-4 sm:p-6">
+      <section hidden={!!view && view !== 'nakit'} aria-labelledby="dashboard-cash-title" className="min-w-0 rounded-2xl border border-line-strong bg-raised p-4 sm:p-6">
         <h2 id="dashboard-cash-title" className="mb-4 flex items-center gap-2.5 font-display text-base font-extrabold tracking-tight sm:mb-5 sm:text-lg">
           <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><CalendarDays size={17} aria-hidden="true" /></span>
           Nakit ve yaklaşan vadeler
@@ -391,10 +398,10 @@ export function DashboardPage() {
         />
       </section>
 
-      <ActivityTrackingPanel compact />
+      {!view && <ActivityTrackingPanel compact />}
 
-      <section className="min-w-0 rounded-2xl border border-line-strong bg-raised">
-        <button
+      <section hidden={!!view && !historyOnly} className="min-w-0 rounded-2xl border border-line-strong bg-raised">
+        {historyOnly ? <h2 className="p-5 font-display text-lg font-bold">İşlem geçmişi</h2> : <button
           type="button"
           onClick={toggleDetails}
           aria-expanded={showDetails}
@@ -404,19 +411,20 @@ export function DashboardPage() {
           <History size={18} className="shrink-0 text-primary" aria-hidden="true" />
           <span className="flex-1">{showDetails ? 'Ayrıntıları gizle' : 'Hatırlatıcılar ve işlem geçmişi'}</span>
           <ChevronDown size={16} aria-hidden="true" className={showDetails ? 'rotate-180 text-ink-muted' : 'text-ink-muted'} />
-        </button>
+        </button>}
 
-        <div id={detailsPanelId} hidden={!showDetails}>
-          {detailsEverOpened ? (
+        <div id={detailsPanelId} hidden={!historyOnly && !showDetails}>
+          {historyOnly || detailsEverOpened ? (
             <div className="grid min-w-0 gap-5 border-t border-line p-4 sm:p-6">
+              {historyOnly && <HistorySection rows={data.transactionHistory} />}
               <CreditScoreReminder today={todayStamp} />
               <Divider label="Kart ödeme döngüsü" space="none" />
               <Link to="/kartlar?section=kartlar&cycle=1" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary">Kart ödeme hazırlığı ve senaryosunu aç →</Link>
               {hasStatementReminders ? <StatementReminderPanel cards={data.cards} statements={data.cardStatements} /> : null}
               <Divider label="Banka karşılaştırması" space="none" />
               <ReconciliationPanel cards={data.cards} statements={data.cardStatements.filter(statement => statement.status === 'open')} />
-              <Divider label="Geçmiş işlemler" space="none" />
-              <HistorySection rows={data.transactionHistory} />
+              {!historyOnly && <Divider label="Geçmiş işlemler" space="none" />}
+              {!historyOnly && <HistorySection rows={data.transactionHistory} />}
             </div>
           ) : null}
         </div>

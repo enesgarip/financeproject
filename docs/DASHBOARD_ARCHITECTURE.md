@@ -1,5 +1,7 @@
 # Dashboard Architecture Note
 
+`MonthFocus` aynı veriyi Tümü, Faturalar, Nakit akışı ve Geçmiş görünümlerinde sunar. `odak` arama parametresi tarayıcı geçmişinde kalır. Bölüm bağlantıları önceliklidir. Kapsam ve hata uyarıları her görünümde kalır.
+
 ## Güncel görünüm · Aralık 2026
 
 Kapsam ve inceleme bildirimleri aylık harcama ve faturaların önünde

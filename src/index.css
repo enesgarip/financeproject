@@ -78,8 +78,8 @@
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 8px);
-  --radius-2xl: calc(var(--radius) + 16px);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -150,30 +150,30 @@
 
 /* ─── LIGHT MODE ─── */
 :root {
-  --radius: 0.75rem;
+  --radius: 0.625rem;
 
   /* Typography */
   --font-family-display: 'Denge Display', 'Denge Sans', ui-sans-serif, sans-serif;
   --font-family-body: 'Denge Sans', ui-sans-serif, -apple-system, sans-serif;
   --font-family-mono: 'Denge Mono', ui-monospace, monospace;
 
-  /* Semantic tokens — Mürekkep ve Safir (iki tema birinci sınıf).
-     Ana eylem mavi; başarı/pozitif hareket yeşil; tehlike kırmızı. */
-  --background:           #f7f7f3;
+  /* Semantic tokens — Mürekkep ve Menekşe (iki tema birinci sınıf).
+     Ana eylem mor; başarı/pozitif hareket yeşil; tehlike kırmızı. */
+  --background:           #f3f5fa;
   --foreground:           #172239;
   --card:                 #ffffff;
   --card-foreground:      #172239;
   --popover:              #ffffff;
   --popover-foreground:   #172239;
-  --primary:              #2458d3;
+  --primary:              #5143bb;
   --primary-foreground:   #ffffff;
-  --secondary:            #e9eef8;
+  --secondary:            #eceefa;
   --secondary-foreground: #283c62;
-  --muted:                #efefeb;
+  --muted:                #edf0f7;
   /* Jade eğilimli slate. Beyazda ~5.4:1, muted yüzeyde ~4.9:1 (AA ≥ 4.5). */
   --muted-foreground:     #59667a;
-  --accent:               #e7edfc;
-  --accent-foreground:    #2458d3;
+  --accent:               #eeebff;
+  --accent-foreground:    #5143bb;
   --destructive:          #b4433d;
   --destructive-foreground: #ffffff;
   --success:              #097352;
@@ -183,10 +183,10 @@
   --info:                 #2b6bb8;
   --info-foreground:      #eff6ff;
   --surface:              #ffffff;
-  --surface-muted:        #f0f0ec;
-  --border:               #d8dcd6;
+  --surface-muted:        #f4f5fb;
+  --border:               #d9dfea;
   --input:                #cbd4e3;
-  --ring:                 #2458d3;
+  --ring:                 #5143bb;
   /* Diyalog/popover karartması TEK token: üç ayrı yerde üç farklı değer vardı
      (`bg-slate-950/45`, `/56`, `bg-black/30`) ve aynı katman her açılışta farklı
      koyulukta görünüyordu (denetim 2026-08-12 §6). Tüketiciler: confirm-dialog,
@@ -240,8 +240,8 @@
   --ink-faint:   #606d80;
   /* Eksen etiketi 10px; #8b968e beyazda 3.07:1 idi → 4.78:1. */
   --ink-ghost:   #606d80;
-  --line:        #e4e5df;  /* liste içi satır ayıracı */
-  --line-strong: #d8dcd6;  /* blok/bölüm ayıracı, kenarlık */
+  --line:        #e5e8f1;  /* liste içi satır ayıracı */
+  --line-strong: #d9dfea;  /* blok/bölüm ayıracı, kenarlık */
   --track:       #e2e8f2;  /* ilerleme çubuğu boş kısmı */
   --chart-idle:  #d4ddec;  /* trend grafiğinde geçmiş çubuklar */
   --accent-soft: #d98466;  /* grafikte ikincil gider */
@@ -295,8 +295,8 @@
   --foreground:           #edf1f8;
   --muted-foreground:     #abb8cc;
 
-  /* Brand — Safir */
-  --primary:              #8cb1ff;
+  /* Brand — Menekşe */
+  --primary:              #c0b5ff;
   --primary-foreground:   #0b1b3b;
 
   /* Semantic — anlam renkleri yalnız paraya. Artı = jade (marka ile bir),
@@ -304,8 +304,8 @@
   --secondary:            #253149;
   --secondary-foreground: #e0e9fa;
   --muted:                #202b3e;
-  --accent:               #263957;
-  --accent-foreground:    #b5cdff;
+  --accent:               #373156;
+  --accent-foreground:    #ded7ff;
   --destructive:          #ff6f6f;
   --destructive-foreground: #2a0808;
   /* Koyu temada `--success` marka jade'iyle BİREBİR aynıydı (#3ddca0): "Kaydet"
@@ -321,7 +321,7 @@
   --info-foreground:      #06111f;
   --border:               #344155;
   --input:                #40506a;
-  --ring:                 #8cb1ff;
+  --ring:                 #c0b5ff;
   --overlay:              rgb(0 0 0 / 0.62);
 
   /* Aynı sekiz renk, koyu zemin için yeniden basamaklandı — otomatik çevirme değil.
@@ -728,5 +728,39 @@ details[open] > :not(summary) { animation: route-slide-in var(--motion-normal) b
   main {
     max-width: none !important;
     padding: 0 !important;
+  }
+}
+
+/* Gezinme ve çalışma alanı */
+.denge-rail {
+  background: linear-gradient(170deg, #252442, #161729 78%);
+  --ink: #fff;
+  --ink-muted: #d1d4e7;
+  --ink-faint: #acb1ce;
+  --muted: #323451;
+  --line: #393b56;
+  --primary: #fff;
+  --accent: #574ac5;
+  color: var(--ink);
+  color-scheme: dark;
+}
+.denge-rail nav p {
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: .68rem;
+}
+.denge-rail nav a { margin-block: .2rem; }
+.denge-rail nav a[aria-current] { box-shadow: inset 3px 0 #c5bcff; }
+.denge-rail :focus-visible { outline: 2px solid #dedaff; }
+.month-focus {
+  background: #2c2859 url('/horizon.svg') right center / auto 100% no-repeat;
+  color: white;
+}
+@media (max-width: 600px) {
+  .month-focus { background-position: right -54px top; background-size: auto 58%; }
+}
+@layer base {
+  :where(main, [role="dialog"]) :where(input, textarea, select, summary, button, a) {
+    scroll-margin-block: 7rem;
   }
 }

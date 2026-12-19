@@ -33,9 +33,11 @@ afterEach(() => { cleanup(); vi.restoreAllMocks() })
 beforeEach(() => { vi.spyOn(window, 'scrollTo').mockImplementation(() => {}) })
 
 describe('hesap ve kart ayrıntısı navigasyonu', () => {
-  it('kart açılınca son hareketleri doğrudan gösterir; döküm kapanabilir ve hesapta açılmaz', () => {
+  it('kart özetiyle başlar ve hareketler istek üzerine açılıp kapanır', () => {
     render(<MemoryRouter initialEntries={['/kartlar']}><Harness /></MemoryRouter>)
     fireEvent.click(screen.getByText('Kart aç'))
+    expect(screen.getByLabelText('Seçim').textContent).toBe('kartlar:credit-1:')
+    fireEvent.click(screen.getByText('Dönem göster'))
     expect(screen.getByLabelText('Seçim').textContent).toBe('kartlar:credit-1:donem')
     fireEvent.click(screen.getByText('Dönem göster'))
     expect(screen.getByLabelText('Seçim').textContent).toBe('kartlar:credit-1:')

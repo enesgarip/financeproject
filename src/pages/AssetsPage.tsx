@@ -619,9 +619,7 @@ export function AssetsPage() {
                 {menu}
               </div>
 
-              <AssetUsageLabel key={asset.id} asset={asset} />
 
-              {rowActions}
 
               <div className="mt-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
                 <div className="min-w-0">
@@ -658,6 +656,8 @@ export function AssetsPage() {
               {!asset.auto_valued && !isGoldLedgerAsset(asset) ? (
                 <AssetValueHistoryPanel asset={asset} formatAmount={formatAmount} onChanged={invalidateSnapshot} />
               ) : null}
+              <AssetUsageLabel key={asset.id} asset={asset} />
+              {rowActions}
             </article>
           )
         }}

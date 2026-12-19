@@ -53,7 +53,9 @@ export function useCardSectionNavigation() {
     if (!panel || pendingPanelScroll.current !== panel) return
     pendingPanelScroll.current = null
     // Yalnız kullanıcı döküm açınca kaydır; doğrudan URL ve veri yenilemesi konumu korur.
-    document.getElementById('kart-bilgi-dokumu')?.scrollIntoView({
+    const target = document.getElementById('kart-bilgi-dokumu')
+    target?.focus({ preventScroll: true })
+    target?.scrollIntoView({
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
       block: 'start',
     })
@@ -64,6 +66,8 @@ export function useCardSectionNavigation() {
     nextParams.set('section', next === 'hesaplar' ? 'hesaplar' : 'kartlar')
     nextParams.delete('card')
     nextParams.delete('panel')
+    nextParams.delete('view')
+    nextParams.delete('cycle')
     listScroll.current = 0
     setSearchParams(nextParams, { replace: true })
     scrollToPageTop()
@@ -74,8 +78,7 @@ export function useCardSectionNavigation() {
     const nextParams = new URLSearchParams(searchParams)
     nextParams.set('section', card.card_type === 'banka_karti' ? 'hesaplar' : 'kartlar')
     nextParams.set('card', card.id)
-    if (card.card_type === 'kredi_karti') nextParams.set('panel', 'donem')
-    else nextParams.delete('panel')
+    nextParams.delete('panel')
     setSearchParams(nextParams, { state: { cardsList: location.pathname + location.search } })
     scrollToPageTop()
   }, [searchParams, setSearchParams, selectedCardId, location.pathname, location.search])
@@ -95,11 +98,12 @@ export function useCardSectionNavigation() {
     pendingPanelScroll.current = next !== panel && next !== 'manuel' ? next : null
     const nextParams = new URLSearchParams(searchParams)
     nextParams.set('section', section)
+    if (!selectedCardId && section === 'kartlar' && panel && panel !== 'manuel') nextParams.set('view', 'summary')
     if (next && next !== panel) nextParams.set('panel', next)
     else nextParams.delete('panel')
     const state = next === 'manuel' && next !== panel ? { ...location.state, usageSource: 'accounts' } : location.state
     setSearchParams(nextParams, { replace: true, state })
-  }, [searchParams, section, panel, setSearchParams, location.state])
+  }, [searchParams, section, panel, setSearchParams, location.state, selectedCardId])
 
   return {
     handleSectionChange,

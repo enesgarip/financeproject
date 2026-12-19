@@ -1,5 +1,5 @@
 .login-product-panel {
-  background: radial-gradient(ellipse at 68% 20%, #2453a5, transparent 60%), #102751;
+  background: linear-gradient(transparent 40%, #211c4ae6), url('/horizon.svg') right bottom / 100% auto no-repeat, radial-gradient(ellipse at 68% 20%, #5143bb, transparent 60%), #2c2859;
 }
 
 .login-product-graphic {

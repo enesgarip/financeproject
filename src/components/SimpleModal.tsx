@@ -43,12 +43,12 @@ export function SimpleModal({ title, open, children, pinnedContent, footer, scro
           splitScroll ? 'flex flex-col overflow-hidden' : 'overflow-x-hidden overflow-y-auto',
         )}
       >
-        <header className="sticky top-0 z-10 shrink-0 border-b border-line-strong bg-raised/94 px-4 py-3 backdrop-blur">
+        <header className="sticky top-0 z-10 shrink-0 border-b border-line bg-page px-5 py-3 backdrop-blur">
           {/* Mobilde biçim bottom-sheet: tutamak biçimin kendisini anlatır,
               kapatma butonu tek çıkış yolu gibi durmasın. */}
           <span aria-hidden="true" className="mx-auto mb-2.5 block h-1 w-9 rounded-full bg-line-strong sm:hidden" />
           <div className="flex items-center justify-between gap-3">
-          <h2 id={titleId} className="min-w-0 break-words text-base font-semibold text-ink">{title}</h2>
+          <h2 id={titleId} className="min-w-0 break-words font-display text-lg font-bold tracking-tight text-ink">{title}</h2>
           <button
             type="button"
             onClick={requestClose}

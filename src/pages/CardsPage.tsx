@@ -19,7 +19,7 @@ import { Suspense, useState, useCallback } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
 import { useUsageView } from '../app/usageStatistics'
 import { usageSourceFrom } from '../utils/usageStatistics'
-import { ArrowLeft, CalendarClock, FileText, ScanSearch, ShieldCheck, List, Clock, ChevronRight, X } from 'lucide-react'
+import { ArrowLeft, CalendarClock, FileText, ScanSearch, ShieldCheck, List, Clock, ChevronRight } from 'lucide-react'
 import { CrudPage } from '../components/CrudPage'
 import { CardsPaymentCycle } from '../components/dashboard/CardPaymentCyclePanel'
 import { DeferredDetails } from '../components/ui/deferred-details'
@@ -107,6 +107,17 @@ export function CardsPage() {
   const selectingTransfer = taskParams.get('task') === 'transfer'
   const transferEntry = selectingTransfer ? usageSourceFrom(navigationState, 'direct') : null
   const { handleSectionChange, section, selectedCardId, openCardDetails, backToList, panel, openPanel } = useCardSectionNavigation()
+  const creditHome = section === 'kartlar' && !selectedCardId && !selectingTransfer
+  const overview = creditHome && (taskParams.get('view') === 'summary' || taskParams.get('cycle') === '1' || taskParams.get('section') === 'ozet' || !!panel)
+  function chooseCreditView(summary: boolean) {
+    const next = new URLSearchParams(taskParams)
+    next.set('section', 'kartlar')
+    next.delete('panel')
+    next.delete('cycle')
+    if (summary) next.set('view', 'summary')
+    else next.delete('view')
+    setTaskParams(next)
+  }
   useUsageView({ kind: 'tab', subject: section === 'kartlar' ? 'cards' : 'accounts' })
   useUsageView(section === 'kartlar' && panel && panel !== 'manuel'
     ? { kind: 'tab', subject: cardUsageTabs[panel] }
@@ -270,7 +281,7 @@ export function CardsPage() {
       setExpensesVersion((version) => version + 1)
     }
     return (
-      <section id="kart-bilgi-dokumu" className={`flex scroll-mt-[calc(env(safe-area-inset-top)+6rem)] flex-col gap-4 ${panel === 'manuel' ? '' : 'rounded-2xl border border-line-strong bg-raised p-4 sm:p-5'}`} aria-label={panel === 'manuel' ? 'Harcama girişi' : 'Seçilen bilgi dökümü'}>
+      <section id="kart-bilgi-dokumu" tabIndex={-1} className={`flex scroll-mt-[calc(env(safe-area-inset-top)+6rem)] flex-col gap-4 ${panel === 'manuel' ? '' : 'rounded-2xl border border-line-strong bg-raised p-4 sm:p-5'}`} aria-label={panel === 'manuel' ? 'Harcama girişi' : 'Seçilen bilgi dökümü'}>
         {panel === 'manuel' ? (
           <Button type="button" variant="ghost" className="self-start px-0 text-primary" onClick={() => openPanel(null)} aria-label="Kapat">
             <ArrowLeft aria-hidden="true" />
@@ -278,10 +289,11 @@ export function CardsPage() {
           </Button>
         ) : (
           <div className="flex items-center justify-between gap-3 border-b border-line pb-2">
-            <h2 className="font-display text-base font-bold text-ink">{cardPanelTitles[panel]}</h2>
-            <Button type="button" variant="ghost" size="icon" onClick={() => openPanel(null)} aria-label="Dökümü kapat"><X aria-hidden="true" /></Button>
+            <div>{!selectedCardId && <p className="text-xs font-semibold text-ink-muted">Tüm kartlar</p>}<h2 className="font-display text-base font-bold text-ink">{cardPanelTitles[panel]}</h2></div>
+            <Button type="button" variant="ghost" onClick={() => openPanel(null)}><ArrowLeft aria-hidden="true" />{selectedCardId ? 'Karta dön' : 'Özete dön'}</Button>
           </div>
         )}
+        {panel === 'donem' && selectedCardId && <Link className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary" to={`/analiz?spendingMonth=${dateInputValue(new Date()).slice(0, 7)}&spendingCard=${encodeURIComponent(selectedCardId)}#kategori-analizi`}>Bu ayın kategori harcamalarını gör<ChevronRight size={16} aria-hidden="true" /></Link>}
         {panel === 'donem' ? <><PeriodSpendingBreakdown cards={scopedCards} /><CategoryCleanupPanel key={selectedCardId ?? 'all'} collapsible cardId={selectedCardId ?? undefined} refreshKey={expensesVersion} onChanged={() => { void invalidateSnapshot(); setExpensesVersion((version) => version + 1) }} /><RecentCardExpensesPanel key={selectedCardId ?? 'all'} cardId={selectedCardId ?? undefined} cards={cardRows} reload={refresh} setError={setError} refreshKey={expensesVersion} /></> : null}
         {panel === 'kategoriler' ? <CategoryCleanupPanel key={selectedCardId ?? 'all'} cardId={selectedCardId ?? undefined} onChanged={() => { void invalidateSnapshot(); setExpensesVersion((version) => version + 1) }} /> : null}
         {panel === 'manuel' ? <QuickExpensePanel key={`${taskParams.get('car') ?? ''}:${taskParams.get('context') ?? ''}`} usageSource={usageSourceFrom(navigationState, selectedCardId ? 'accounts' : 'direct')} initialTags={{ carId: taskParams.get('car') ?? undefined, contextId: taskParams.get('context') ?? undefined }} rows={cardRows} reload={refresh} setError={setError} focus={selectedCardId ? { cardId: selectedCardId, mode: 'cash', nonce: 0 } : null} formatAmount={formatAmount} onSaved={() => setExpensesVersion((version) => version + 1)} /> : null}
@@ -324,7 +336,7 @@ export function CardsPage() {
         emptyDescription="Banka hesaplarını, nakit cüzdanlarını ve kredi kartlarını buradan takip edebilirsin."
         orderBy="card_type"
         showToolbar={!selectedCardId && !selectingTransfer}
-        showList={panel !== 'manuel' || Boolean(selectedCardId)}
+        showList={!overview && (panel !== 'manuel' || Boolean(selectedCardId))}
         listFilter={(row) => selectedCardId ? row.id === selectedCardId : row.card_type === (selectingTransfer || section === 'hesaplar' ? 'banka_karti' : 'kredi_karti')}
         sortRows={favoritesFirst}
         afterSave={async () => {
@@ -348,9 +360,9 @@ export function CardsPage() {
           return (
             <div className="flex flex-col gap-4">
               {postImportBanner ? <div className="flex flex-wrap items-center gap-3 border-b border-line py-3 text-xs text-info"><ShieldCheck size={18} /><p className="flex-1">İçe aktarma tamamlandı.</p><Link to="/veri-sagligi" className="min-h-11 py-3 font-semibold" onClick={() => setPostImportBanner(false)}>Veri tutarlılığını kontrol et</Link><button type="button" className="min-h-11 px-2" onClick={() => setPostImportBanner(false)}>Kapat</button></div> : null}
-              {!selectedCardId && !selectingTransfer ? <CardSectionNav section={section} onSelect={handleSectionChange} counts={counts} /> : null}
+              {!selectedCardId && !selectingTransfer && !panel ? <CardSectionNav section={section} onSelect={handleSectionChange} counts={counts} /> : null}
               {!loading && !selectingTransfer && panel !== 'manuel' ? <ForeignCardSmsPanel cards={cardRows} onCompleted={async () => { await refreshCardsAndProvisions(reload); setExpensesVersion(version => version + 1) }} /> : null}
-              {selectedCardId ? <Button type="button" variant="ghost" onClick={backToList} className="self-start px-0 text-primary"><ArrowLeft aria-hidden="true" /> Listeye dön</Button> : null}
+              {selectedCardId && (!panel || !selected) ? <Button type="button" variant="ghost" onClick={backToList} className="self-start px-0 text-primary"><ArrowLeft aria-hidden="true" /> {taskParams.get('view') === 'summary' || taskParams.get('cycle') === '1' ? 'Toplu özete dön' : 'Listeye dön'}</Button> : null}
               {!loading && selectedCardId && !selected ? <p role="alert" className="py-5 text-sm text-ink-muted">Bu kayıt bulunamadı. Silinmiş olabilir; listeye dönerek başka bir kayıt seçebilirsin.</p> : null}
               {selectingTransfer ? (
                 <div className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-line-strong bg-raised p-4 sm:p-5">
@@ -362,14 +374,21 @@ export function CardsPage() {
                 </div>
               ) : null}
               {!loading && !selectedCardId && !selectingTransfer ? <>
-                <CardsSummary rows={cardRows} installments={installments} statements={statements} statementPayments={statementPayments} installmentsLoading={installmentsLoading} installmentsError={installmentsError} statementsLoading={statementsLoading} statementError={statementError} section={section === 'hesaplar' ? 'hesaplar' : 'kartlar'} panel={panel} onOpenPanel={openPanel} />
+                {creditHome && !panel && <div role="group" aria-label="Kart görünümü" className="flex flex-wrap gap-1 self-start rounded-xl border border-line bg-raised p-1">
+                  {['Kartlarım', 'Toplu özet'].map((label, index) => (
+                    <button type="button" key={label} aria-pressed={overview === (index === 1)} onClick={() => chooseCreditView(index === 1)}
+                      className="min-h-11 rounded-lg px-4 text-sm font-bold text-ink-muted hover:bg-muted aria-pressed:bg-accent aria-pressed:text-primary">{label}</button>
+                  ))}
+                </div>}
+                {creditHome && !panel && <p className="text-sm text-ink-muted">{overview ? 'Tüm kartların toplamları. Ayrıntıları görmek için bir tutar seç.' : 'Ekstre, ödeme ve hareketler için bir kart seç.'}</p>}
+                {(!creditHome || (overview && !panel)) && <CardsSummary rows={cardRows} installments={installments} statements={statements} statementPayments={statementPayments} installmentsLoading={installmentsLoading} installmentsError={installmentsError} statementsLoading={statementsLoading} statementError={statementError} section={section === 'hesaplar' ? 'hesaplar' : 'kartlar'} panel={panel} onOpenPanel={openPanel} />}
                 {section === 'kartlar' ? renderPanels(cardRows, reload, setError) : null}
               </> : null}
               {!loading ? <DueStatementAutomation rows={cardRows} statements={statements} statementsLoading={statementsLoading || Boolean(statementError)} reload={async () => { await Promise.all([reload(), invalidateSnapshot()]) }} loadStatements={loadStatements} setError={setError} /> : null}
             </div>
           )
         }}
-        renderAfterList={({ loading, rows }) => !loading && !selectedCardId && section === 'kartlar' && panel !== 'manuel' ? <>
+        renderAfterList={({ loading, rows }) => !loading && overview && !panel ? <>
           <CreditLimitSummary rows={rows as Card[]} onOpenCard={openCardDetails} />
           <DeferredDetails className="mt-3 border-t border-line" summaryClassName="min-h-11 cursor-pointer py-3 text-sm font-semibold text-ink-muted" summary="Plan ve tahmin · tüm kartlar">
             <h3 className="mb-3 text-sm font-semibold text-ink">Önümüzdeki 3 ay · tüm kartlar</h3>
@@ -384,17 +403,17 @@ export function CardsPage() {
         renderDetails={renderCardDetails}
         renderCard={(row, helpers) => selectedCardId ? (
           <div className="flex flex-col gap-5">
-            <CreditAccountListCard row={row as Card} rows={helpers.rows as Card[]} statements={statements} statementPayments={statementPayments} installments={installments} reconciliations={reconciliations} menu={helpers.menu} rowActions={helpers.rowActions} ledgerOpen detailsOpen installmentsKnown={!installmentsLoading && !installmentsError} statementsKnown={!statementsLoading && !statementError} balancesHidden={balancesHidden} formatAmount={formatAmount}
-              onPayDebt={(card) => void openDebtPayment(card, helpers.rows as Card[], helpers.reload)} onPayStatement={(statement, card) => void openStatementPayment(statement, card, helpers.rows as Card[], helpers.reload)} onOpenPanel={openPanel} onToggleFavorite={(card) => void toggleFavorite(card, helpers.reload, helpers.setError)} onChanged={() => refreshCardsAndProvisions(helpers.reload)} />
+            {row.card_type === 'kredi_karti' && panel ? <h2 className="break-words font-display text-lg font-bold">{row.card_name}</h2> : <CreditAccountListCard row={row as Card} rows={helpers.rows as Card[]} statements={statements} statementPayments={statementPayments} installments={installments} reconciliations={reconciliations} menu={helpers.menu} rowActions={helpers.rowActions} ledgerOpen detailsOpen installmentsKnown={!installmentsLoading && !installmentsError} statementsKnown={!statementsLoading && !statementError} balancesHidden={balancesHidden} formatAmount={formatAmount}
+              onPayDebt={(card) => void openDebtPayment(card, helpers.rows as Card[], helpers.reload)} onPayStatement={(statement, card) => void openStatementPayment(statement, card, helpers.rows as Card[], helpers.reload)} onOpenPanel={openPanel} onToggleFavorite={(card) => void toggleFavorite(card, helpers.reload, helpers.setError)} onChanged={() => refreshCardsAndProvisions(helpers.reload)} />}
             {row.card_type === 'kredi_karti' ? <>
-              <nav className="grid grid-cols-2 gap-2" aria-label="Kart dökümleri">
+              {!panel && <nav className="grid grid-cols-2 gap-2" aria-label="Kart dökümleri">
                 {([
                   ['donem', 'Son hareketler ve dönem özeti', List],
                   ['taksitler', 'Gelecek taksitler', CalendarClock],
                   ['ekstreler', 'Ekstre dökümü', FileText],
                   ['provizyon', 'Provizyonlar', Clock],
-                ] as const).map(([id, label, Icon]) => <button key={id} type="button" onClick={() => openPanel(id)} aria-expanded={panel === id} aria-controls="kart-bilgi-dokumu" className={`flex min-h-16 min-w-0 items-center gap-2 rounded-xl border p-3 text-left text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${panel === id ? 'border-primary bg-primary/10 text-primary' : 'border-line-strong bg-raised text-ink hover:border-primary/50'}`}><Icon size={18} className="shrink-0 text-primary" aria-hidden="true" /><span className="flex-1 break-words">{label}</span><ChevronRight size={14} className="shrink-0 text-ink-muted" aria-hidden="true" /></button>)}
-              </nav>
+                ] as const).map(([id, label, Icon]) => <button key={id} type="button" onClick={() => openPanel(id)} className="flex min-h-16 min-w-0 items-center gap-2 rounded-xl border p-3 text-left text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary border-line-strong bg-raised text-ink hover:border-primary/50"><Icon size={18} className="shrink-0 text-primary" aria-hidden="true" /><span className="flex-1 break-words">{label}</span><ChevronRight size={14} className="shrink-0 text-ink-muted" aria-hidden="true" /></button>)}
+              </nav>}
               {renderPanels(helpers.rows as Card[], helpers.reload, helpers.setError)}
             </> : null}
           </div>
@@ -406,7 +425,7 @@ export function CardsPage() {
           setTaskParams(next, { replace: true })
         }} />
           {!selectingTransfer && row.card_type === 'banka_karti' ? <div className="rounded-2xl border border-line bg-raised p-2">{renderCardRowActions(row as Card, helpers, openTransaction)}</div> : null}
-          {!selectingTransfer && row.card_type === 'kredi_karti' ? <button type="button" onClick={() => openCardDetails(row as Card)} className="min-h-11 rounded-xl bg-primary/10 px-4 py-3 text-sm font-semibold text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">Ekstre ve ödeme ayrıntıları</button> : null}
+
         </div>}
         getCardClassName={getCardClassName}
         getDetailClassName={getDetailClassName}
@@ -452,7 +471,7 @@ export function CardsPage() {
         }}
       />
 
-      {taskParams.get('tracking') !== '1' ? trackingPanel : null}
+      {!selectedCardId && !panel && taskParams.get('tracking') !== '1' ? trackingPanel : null}
 
       <MovementModal
         card={transactionCard}

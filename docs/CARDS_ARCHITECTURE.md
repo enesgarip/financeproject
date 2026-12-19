@@ -1,5 +1,12 @@
 # Cards Architecture Note
 
+## Kart kapsamı · 18 Aralık 2026
+
+Kredi kartlarında **Kartlarım** başlangıç ekranıdır. **Toplu özet** (`view=summary`) tüm kartların dökümlerini, limitlerini, tahminlerini ve ödeme döngüsünü içerir. Kart listesi ile toplu özet aynı anda gösterilmez. Kart satırı tek giriş noktasıdır.
+
+Tek kart ilk olarak ekstre, ödeme, toplam yük ve kullanılabilir limit ile açılır. Oranlar, tahminler, ayarlar ve kayıt geçmişi isteğe bağlıdır. Hareket, ekstre, taksit veya provizyon seçilince yalnız seçilen döküm gösterilir. Kategori analizine o kartın son hareketlerinden geçilir. Doğrudan panel bağlantıları korunur. Dökümü kapatmak kendi kapsamına, listeye dönmek önceki kart görünümüne götürür.
+
+
 ## Güncel görünüm · Aralık 2026
 
 **Hesaplar** banka ve nakit toplamını ayrı etiketler. En az iki hesap
@@ -26,9 +33,9 @@ Hesap detayında kimlik/bakiye ve üç işlem düğmesi aynı sakin başlık yü
 hareketler ve isteğe bağlı hesap bilgileri aşağıdadır. Kart detayında açık
 ekstre/vade/ödeme ve toplam yük/limit ayrı alanlardır; geniş ekranda yan yana
 gelir. Yükleme/hata, tek/çoklu ekstre seçimi, kısmi ödeme, ortak limit,
-gizlilik ve varsayılan son hareket panelinin davranışı değişmez.
+gizlilik korunur. Son hareketler istek üzerine açılır.
 
-Her iki detaydan "Bu ayın kategori harcamalarını gör" bağlantısı cari
+Hesap ayrıntısından ve kart hareketlerinden "Bu ayın kategori harcamalarını gör" bağlantısı cari
 takvim ayı ve bilinen kaynak kimliğiyle Analiz'i açar:
 `?spendingMonth=YYYY-MM&spendingCard=<id>#kategori-analizi`.
 Kategori toplamı mevcut `buildCategorySpending` hesabıdır; dönem içi borç
@@ -37,14 +44,12 @@ tüm kartlara düşer. Yeni sorgu, finans hesabı, servis veya şema değişikli
 Kabul: `tests/e2e/accounts-design.spec.ts`, `tests/e2e/accounts-flow.spec.ts`,
 `src/pages/AnalysisPage.categories.test.tsx` ve yakın mevcut kart testleri.
 
-3 Aralık: Kullanıcı kredi kartı seçtiğinde `openCardDetails` adresi
-`panel=donem` ile açar; son hareketleri ayrıca açmak gerekmez. Seçili düğme
-yeniden dokununca kapanır; doğrudan verilmiş panel adresleri korunur.
+Eski `panel=donem` bağlantısı son hareketleri açmaya devam eder.
 Banka hesabı seçimi dönem paneli açmaz. Ayrıntıdaki hesap hareketleri doğrudan
 görünür; IBAN/notlar ayrı Hesap bilgileri bölümündedir. Aynı ledger okuması,
 arama, sayfalama, bakiye önizlemesi ve işlem callback'leri kullanılır.
 
-2 Aralık: Kompakt hesap/kart seçimi ve günlük dört borç dökümü önce gelir.
+Önceki düzen (2 Aralık): Kompakt hesap/kart seçimi ve günlük dört borç dökümü önce gelir.
 Limit özeti, ortak limitler, plan/tahmin ve ödeme döngüsü kart listesinin
 ardındadır. Normal işlem takibi liste sonunda, `tracking=1` doğrudan girişinde
 başta ve açıktır. Provizyonda mevcut taksit görünür; değiştirme kontrolleri

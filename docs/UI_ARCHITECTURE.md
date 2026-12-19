@@ -10,8 +10,8 @@ tanımlar. Uygulama kaynakları `src/index.css`, `src/components/Layout.tsx`,
 
 ## Konum ve gezinme
 
-- Masaüstü sol menüsünde **Günlük** grubu Özet, Hesaplar, Ödemeler ve
-  Varlıklar'ı, **Yönetim** grubu Kişiler, Krediler, Analiz ve Kontrol'ü
+- Masaüstü sol menüsünde **Günlük işler** grubu Özet, Hesaplar, Ödemeler ve
+  Varlıklar'ı, **Borç ve alacak** Kişiler ve Krediler’i, **İnceleme** Analiz ve Kontrol’ü
   gösterir. Dar masaüstünde etiketli kompakt menü, 768 px altında mobil alt
   menü kullanılır. Sol menü kısa pencerelerde kayabilir.
 - Mobil alt menü dört günlük hedef ve **Diğer** düğmesinden oluşur. Diğer,
@@ -20,9 +20,8 @@ tanımlar. Uygulama kaynakları `src/index.css`, `src/components/Layout.tsx`,
   bağlantısı hedefe gider ve tarayıcı geri gezinmesi konumu korur.
   Alt boşluk cihazın güvenli alanını hesaba katar. Formda odağa göre alt menü
   geri çekilir.
-- Başlıktaki **İşlem** her genişlikte kayıt menüsünü açar. Harcama, transfer
-  ve plan ekleme doğrudan görünür. Seyrek kayıtlar **Diğer işlemler**
-  grubundadır. **Ara ve keşfet** özellikleri göreve göre listeler. Tutar
+- Başlıktaki **İşlem** her genişlikte kayıt menüsünü açar. Günlük hareketler,
+  ödeme ve alışveriş planı, borçlar ve birikimler ayrı başlıklarda görünür. **Ara ve keşfet** özellikleri göreve göre listeler. Tutar
   gizleme başlıktadır. Sistem, açık ve koyu tema seçimi masaüstü yan
   menüsünün altında ve mobilde Diğer panelindedir.
   [Özellik arama ve keşif](FEATURE_DISCOVERY.md)
@@ -33,7 +32,13 @@ tanımlar. Uygulama kaynakları `src/index.css`, `src/components/Layout.tsx`,
   Ödemeler'deki bütçe ve alışveriş araçları ile Analiz'deki Asistan, ilgili
   bölümün araç menüsünde yer alır. Etkin araç araç menüsünün adında görünür.
 
+- `RelatedTasks` sayfanın sonunda iki ilgili hedef sunar. Hesaplar ve kartlarda işlemler kendi kapsamlarında açılır ve ek hedefler gizlenir. Bağlantılar kayıt oluşturmaz.
+- Ortak kayıt formunda görünür zorunlu alanların boş olanları sayılır. İlk boş alana git düğmesi odağı taşır. Kaydın geçerliliği gönderimde ayrıca denetlenir.
+
 ## Ekran düzeni
+
+Kredi kartlarında Kartlarım ve Toplu özet ayrıdır. Analizde Genel bakış, Harcamalar, Abonelikler ve Ay kapanışı konularından yalnız biri gösterilir. Aylık rapor Genel bakış içinde kalır. Kategori bağlantıları kart ve ay seçimini korur.
+
 
 | Alan | Birincil içerik | Ayrıntıya geçiş |
 | --- | --- | --- |
@@ -55,8 +60,8 @@ doğrulanamayan tutar bilgileri görünür kalır.
 
 ## Görsel sistem
 
-- Açık temada sıcak nötr zemin, koyu temada mürekkep yüzeyler ve her ikisinde
-  safir ana eylem kullanılır. Tema seçimi sistem tercihini izleyebilir.
+- Açık temada soğuk gri zemin, koyu temada mürekkep yüzeyler ve her ikisinde
+  mor ana eylem kullanılır. Tema seçimi sistem tercihini izleyebilir.
   `--page` ve `--raised` yüzeyi, `--ink` ailesi metni, `--line` ailesi
   ayrımı tanımlar. Bileşenler ortak CSS token'larına dayanır.
 - Başlık metni, birincil tutar, bölüm başlığı ve yardımcı bilgi farklı

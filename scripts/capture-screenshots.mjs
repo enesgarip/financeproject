@@ -19,6 +19,8 @@ const shots = [
   { path: '/', file: 'dashboard-dark.png', dark: true },
   { path: '/kartlar', file: 'accounts.png', ready: 'Günlük hesap' },
   { path: '/kartlar?section=kartlar', file: 'credit-cards.png', ready: 'Bonus Gold' },
+  { path: '/kartlar?section=kartlar&view=summary', file: 'credit-summary.png', ready: 'Ödenecek ekstre' },
+  { path: '/kartlar?section=kartlar&card=credit-1', file: 'credit-detail.png', ready: 'Bonus Gold', mobile: true, dark: true },
   { path: '/borclar/krediler', file: 'loans.png', ready: 'Taşıt kredisi' },
   { path: '/odemeler', file: 'payments.png', ready: 'Su faturası' },
   { path: '/analiz', file: 'analysis.png', ready: 'Beklenen gelir' },

@@ -204,6 +204,8 @@ export function CrudPage<T extends CrudTableName>({
   const [deleteId, setDeleteId] = useState<string | null>(null)
   const [deleting, setDeleting] = useState(false)
   const visibleFields = fields.filter((field) => isFieldVisible(field, formValues))
+  const requiredFields = visibleFields.filter(field => field.required && field.type !== 'computed')
+  const missing = requiredFields.filter(field => !formValues[field.name]?.trim())
   useEffect(() => {
     if (!modalOpen || !formError) return
     const form = formRef.current
@@ -657,15 +659,24 @@ export function CrudPage<T extends CrudTableName>({
         open={modalOpen}
         busy={saving}
         onClose={() => setModalOpen(false)}
-        footer={<Button type="submit" form={formId} disabled={saving} className="h-12 w-full">
-          {saving ? 'Kaydediliyor...' : 'Kaydet'}
-        </Button>}
+        footer={<div className="grid gap-2">
+          {requiredFields.length > 0 && <div className="flex flex-wrap items-center justify-between gap-x-2 text-xs font-medium text-ink-muted">
+            <span role="status">{missing.length ? `${missing.length} zorunlu alan boş` : 'Zorunlu alanlar dolu'}</span>
+            {missing.length > 0 && <button type="button" disabled={saving} className="min-h-11 font-semibold text-primary" onClick={() => {
+              const input = formRef.current?.elements.namedItem(missing[0].name)
+              if (input instanceof HTMLElement) input.focus()
+            }}>İlk boş alana git</button>}
+          </div>}
+          <Button type="submit" form={formId} disabled={saving} className="h-12 w-full">
+            {saving ? 'Kaydediliyor...' : 'Kaydet'}
+          </Button>
+        </div>}
       >
         <form id={formId} ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate aria-busy={saving}>
           {formError ? <Alert variant="destructive">{formError}</Alert> : null}
           <FormSection
             title={editing ? 'Kayıt bilgileri' : 'Yeni kayıt bilgileri'}
-            description={formDescription ?? 'Zorunlu alanları doldur; para ve tarih alanları finans hesaplamalarına doğrudan yansır.'}
+            description={formDescription ?? 'Yıldızlı alanları doldur. Kaydetmeden önce tutarları ve tarihleri kontrol et.'}
           >
           {visibleFields.map((field) => {
             const fieldError = formErrors[field.name]
