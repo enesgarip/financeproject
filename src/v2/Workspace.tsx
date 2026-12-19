@@ -52,6 +52,21 @@ function Row({ icon: Icon, title, note, value, to, recentId, onClick }: {
 const provisionPath = '/kartlar?section=kartlar&view=summary&panel=provizyon'
 const transferPath = '/kartlar?section=hesaplar&task=transfer'
 
+function WalletRows({ children, unit }: { children: ReactNode[]; unit: string }) {
+  const [expanded, setExpanded] = useState(false)
+  const extra = children.length - 3
+  return <>
+    {children.slice(0, 3)}
+    {extra > 0 && <>
+      <button className="v-more-wallet" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>
+        {expanded ? 'Listeyi daralt' : extra + ' ' + unit + ' daha göster'}
+        <ChevronRight size={16} aria-hidden/>
+      </button>
+      {expanded && children.slice(3)}
+    </>}
+  </>
+}
+
 export default function Workspace({ page, summary: s, cards, assets, history, upcoming, actions, onPay, daily, available, stale, onboarding, today, ratesAge }: Props) {
   const { formatAmount, hidden } = useBalancePrivacy()
   const [selectedDate, setSelectedDate] = useState('')
@@ -100,7 +115,7 @@ export default function Workspace({ page, summary: s, cards, assets, history, up
       {total('Toplam nakit', s.totalCashAssets, 'Banka hesapları ve nakit varlıklar', '/kartlar?section=hesaplar')}
       <Tile title="Hesaplar" to="/kartlar?section=hesaplar">
         {!accounts.length && <p>Bakiyeni takip etmek için bir banka hesabı veya nakit cüzdan ekle.</p>}
-        {accounts.map(c => <Row key={c.id} icon={Landmark} title={c.card_name} note={c.bank_name} value={c.current_balance} to={'/kartlar?section=hesaplar&card=' + c.id}/>)}
+        <WalletRows unit="hesap">{accounts.map(c => <Row key={c.id} icon={Landmark} title={c.card_name} note={c.bank_name} value={c.current_balance} to={'/kartlar?section=hesaplar&card=' + c.id}/>)}</WalletRows>
         <Row icon={Plus} title="Hesap ekle" to="/kartlar?section=hesaplar&new=1"/>
         {accounts.length>1 && <Row icon={ArrowRightLeft} title="Para aktar" to={transferPath}/>}
       </Tile>
@@ -108,7 +123,7 @@ export default function Workspace({ page, summary: s, cards, assets, history, up
     <div className="v-column">
       <Tile title="Kredi kartları" to="/kartlar?section=kartlar">
         {!credit.length && <p>Kart eklediğinde borcunu, limitini ve ekstrelerini burada görebilirsin.</p>}
-        {credit.map(c => <WalletCard key={c.id} card={c} cards={cards}/>)}
+        <WalletRows unit="kart">{credit.map(c => <WalletCard key={c.id} card={c} cards={cards}/>)}</WalletRows>
         <Row icon={Plus} title="Kart ekle" to="/kartlar?section=kartlar&new=1"/>
         {!!credit.length && <Row icon={ReceiptText} title="Provizyonlar" value={s.totalCardProvision} to={provisionPath}/>}
       </Tile>

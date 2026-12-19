@@ -94,3 +94,17 @@ Ortak formda kayıt tamamlandığında ilgili bölüme dönüş, ödeme veya tah
 | İlk açılış | Kart hareketleri alınamadığında |
 | --- | --- |
 | ![Yeni profil](screenshots/v2/welcome.png) | ![Hareketleri yeniden deneme](screenshots/v2/retry.png) |
+
+## Uzun listeler, arama ve geri alma
+
+Hesaplarım ekranında ilk üç hesap ve ilk üç kart görünür. Kalanlar kendi listesinden açılır. Menüde bölüm veya ekran adı aranabilir. Örneğin `maas` araması Planım altındaki Maaş ve gelir ekranını bulur. Tek sonuçta Enter ekranı açar. Escape önce dolu aramayı temizler, ardından menüyü kapatır.
+
+Hareketler içinde Temizle seçili kaynağı korur. Geri al önceki aramayı, yönü, hesabı, ayı ve açık ayrıntıyı geri getirir. Başka bir filtre veya kaynak seçilince bu seçenek kalkar. Finansal kayıtlar değişmez.
+
+![Koyu temada ekran arama](screenshots/v2/screen-search.png)
+
+## Denge simgesi ve paylaşım
+
+Klasik görünüm ve V2 aynı uygulama simgesini kullanır. Ana kaynak `public/icon.svg` dosyasıdır. Güncellemede 180 piksel Apple, 192 ve 512 piksel PWA simgelerini, 1200 × 630 paylaşım görselini ve simge sürümünü birlikte kontrol et. Sürüm AppMark, HTML, manifest ve servis çalışanında aynı olmalıdır. Paylaşım kartında kişisel kayıt bulunmaz.
+
+![Denge paylaşım kartı](../public/denge-share.png)

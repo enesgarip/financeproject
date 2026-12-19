@@ -1,4 +1,6 @@
-import { ArrowLeft, Bell, ChartPie, ChevronRight, Eye, EyeOff, LogOut, Menu, Plus, Settings2, ShieldCheck, Sparkles, X } from 'lucide-react'
+import { AppMark } from '../components/AppMark'
+import { normalizeSearchText } from '../utils/searchText'
+import { ArrowLeft, Bell, ChartPie, ChevronRight, Eye, EyeOff, LogOut, Menu, Plus, Search, Settings2, ShieldCheck, Sparkles, X } from 'lucide-react'
 import { ActionFeedback } from '../hooks/useActionFeedback'
 import { useToast } from '../components/ui/toast'
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
@@ -38,6 +40,21 @@ export default function Shell({ status, title, preference, chooseTheme }: { stat
   const navigate = useNavigate()
   const returnToList = pathname==='/kartlar' && state?.fromTimeline && memory.read(state.fromTimeline)
   const menu = useRef<HTMLDialogElement>(null)
+  const [term, setTerm] = useState('')
+  const menuSearch = useRef<HTMLInputElement>(null)
+  const fold = (text: string) => normalizeSearchText(text).normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı','i')
+  const query = fold(term)
+  const results = query ? [
+    ...sections.flatMap(({ key, name, to }) => [
+      { name, to, section: 'Ana bölüm' },
+      ...directory[key].map(([label, path]) => ({ name: label, to: path, section: name })),
+    ]),
+    ...tools.map(tool => ({ ...tool, section: 'Araçlar' })),
+  ].filter(item => query.split(' ').every(word => fold(item.section + ' ' + item.name).includes(word))) : []
+  function clearMenuSearch() {
+    setTerm('')
+    menuSearch.current?.focus()
+  }
   const { toggle, tucked } = useQuickActions()
   const { signOut } = useAuth()
   const { hidden, toggleHidden } = useBalancePrivacy()
@@ -57,7 +74,7 @@ export default function Shell({ status, title, preference, chooseTheme }: { stat
       document.getElementById('ana-icerik')?.focus()
     }}>İçeriğe geç</a>
     <aside className="v-rail">
-      <Link className="v-logo" to="/"><span>◒</span>Denge</Link>
+      <Link className="v-logo" to="/"><AppMark className="size-9"/>Denge</Link>
       <nav aria-label="Ana gezinme">{links}</nav>
       <nav aria-label="Araçlar">{utilities}</nav>
       <button className="v-add" onClick={toggle}><Plus size={19}/>İşlem ekle</button>
@@ -85,8 +102,27 @@ export default function Shell({ status, title, preference, chooseTheme }: { stat
     </div>
     {!tucked && <nav aria-label="Mobil gezinme" className="v-dock">{links}</nav>}
 
-    <dialog ref={menu} className="v-menu" aria-label="Menü ve tercihler">
+    <dialog ref={menu} onClose={()=>setTerm('')} onCancel={event=>{
+      if (term) { event.preventDefault(); clearMenuSearch() }
+    }} className="v-menu" aria-label="Menü ve tercihler">
+      <div className="v-menu-head">
       <div className="v-heading"><h2>Menü ve tercihler</h2><button aria-label="Menüyü kapat" onClick={() => menu.current?.close()}><X/></button></div>
+      <div className="v-search">
+        <Search size={18} aria-hidden/>
+        <input ref={menuSearch} aria-label="Menüde ara" placeholder="Ekran ara" value={term}
+          enterKeyHint="go" onChange={e=>{setTerm(e.target.value); menu.current?.scrollTo(0,0)}}
+          onKeyDown={e=>{
+            if (e.key==='Enter' && !e.nativeEvent.isComposing && results.length===1) navigate(results[0].to)
+          }}/>
+        {term && <button aria-label="Aramayı temizle" onClick={clearMenuSearch}><X size={16}/></button>}
+      </div>
+      </div>
+      {query ? <nav aria-label="Menü sonuçları">
+        <p role="status">{results.length ? results.length+' ekran' : 'Ekran bulunamadı. Başka bir ad dene.'}</p>
+        {results.map(item=><Link key={item.to} to={item.to} aria-current={active===item.to?'page':undefined}>
+          <span><small>{item.section}</small>{item.name}</span><ChevronRight size={16} aria-hidden/>
+        </Link>)}
+      </nav> : <>
       <button onClick={() => { menu.current?.close(); toggle() }}><Plus size={19}/>İşlem ekle</button>
       <nav key={key} aria-label="Ekran dizini" className="v-directory">
         {sections.map(({ key:id, name, icon:Icon, to }) =>
@@ -104,6 +140,7 @@ export default function Shell({ status, title, preference, chooseTheme }: { stat
       </select></label>
       <a href="/?v2=0">Klasik görünüme dön <ChevronRight size={16}/></a>
       <button onClick={() => void signOut()}><LogOut size={17}/>Çıkış yap</button>
+      </>}
     </dialog>
   </div>
 }

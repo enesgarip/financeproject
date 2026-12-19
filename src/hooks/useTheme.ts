@@ -1,3 +1,4 @@
+import { v2 } from '../v2/enabled'
 import { useCallback, useEffect, useState } from 'react'
 
 export type ThemePreference = 'system' | 'light' | 'dark'
@@ -16,7 +17,7 @@ export function applyTheme(isDark: boolean) {
   document.documentElement.classList.toggle('dark', isDark)
   document.documentElement.style.colorScheme = isDark ? 'dark' : 'light'
   document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
-    meta.content = isDark ? '#101623' : '#f7f7f3'
+    meta.content = v2 ? (isDark ? '#0c191e' : '#f3f6f6') : isDark ? '#101623' : '#f7f7f3'
   })
 }
 

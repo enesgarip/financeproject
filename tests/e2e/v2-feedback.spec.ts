@@ -63,3 +63,18 @@ test('V2 · ilk yanıt gelmeden boş profil veya tutar gösterilmez', async ({pa
   } finally {release()}
   await expect(page.locator('.v-hero').first()).toBeVisible()
 })
+
+test('V2 · uzun hesap listeleri toplamı değiştirmeden açılır', async ({page})=>{
+  await page.setViewportSize({width:320,height:720})
+  await mockApp(page,'light',{cards:Array.from({length:6},(_,i)=>({...tables.cards[0],id:'bank-'+i,card_name:'Hesap '+i}))})
+  await page.goto('/?v2=1&bolum=hesaplar')
+  const total = page.locator('.v-hero').first()
+  const before = await total.textContent()
+  const last = page.getByRole('link',{name:/^Hesap 5 /})
+  await expect(last).toBeHidden()
+  await page.getByRole('button',{name:'3 hesap daha göster'}).click()
+  await expect(last).toBeVisible()
+  expect(await total.textContent()).toBe(before)
+  await page.getByRole('button',{name:'Listeyi daralt'}).click()
+  await expect(last).toBeHidden()
+})

@@ -69,7 +69,18 @@ function TimelineList({ data, items: combined, ledgerItems, loading, refreshing,
     (!direction || item.direction===direction) && (!account || item.cardId === account) && item.timestamp.startsWith(month)
     && (!scope || item.source === scope)
     && (!query || normalizeSearchText([item.title,item.detail, cards.get(item.cardId ?? '')?.card_name].join(' ')).includes(query)))
+  const [undo, setUndo] = useState<(() => void) | null>(null)
   function reset() {
+    setUndo(() => () => {
+      setSearch(search)
+      setDirection(direction)
+      setMonth(month)
+      setAccount(account)
+      setExpanded(expanded)
+      setFiltersOpen(filtersOpen)
+      setLimit(limit)
+      setUndo(null)
+    })
     setDirection('')
     setSearch('')
     setMonth('')
@@ -83,25 +94,26 @@ function TimelineList({ data, items: combined, ledgerItems, loading, refreshing,
     <div className="v-options" role="group" aria-label="Hareket görünümü">
       {[['','Tümü'],['account_ledger','Hesap'],['card_ledger','Kart'],['transaction_history','İşlemler'],['categories','Kategori']].map(([id,label]) =>
         <button key={id} aria-pressed={scope === id} onClick={() => { if (scope===id) return
+          setUndo(null)
           setScope(id)
           if (id==='transaction_history' || (id && !ledgerItems.some(item=>item.cardId===account && item.source===id))) setAccount('')
           setExpanded('')
           setLimit(25) }}>{label}</button>)}
     </div>
     {scope === 'categories' ? <CategorySpendingChart data={data}/> : <>
-      <label className="v-search"><Search size={17}/><input type="search" aria-label="Hareket ara" placeholder="Açıklama veya işlem ara" value={search} onChange={event => {setSearch(event.target.value); setLimit(25)}}/></label>
+      <label className="v-search"><Search size={17}/><input type="search" aria-label="Hareket ara" placeholder="Açıklama veya işlem ara" value={search} onChange={event => {setUndo(null);setSearch(event.target.value); setLimit(25)}}/></label>
       <details className="v-refine" open={filtersOpen} onToggle={event => setFiltersOpen(event.currentTarget.open)}>
         <summary>Filtreler{chips.length>0 && ' · '+chips.length+' etkin'}</summary>
       <div className="v-filter">
-        <select aria-label="Hareket yönü" value={direction} onChange={event=>{setDirection(event.target.value);setLimit(25)}}>
+        <select aria-label="Hareket yönü" value={direction} onChange={event=>{setUndo(null);setDirection(event.target.value);setLimit(25)}}>
           <option value="">Tüm yönler</option><option value="inflow">Giriş</option><option value="outflow">Çıkış</option>
         </select>
-        {scope !== 'transaction_history' && <select aria-label="Hesap veya kart" value={account} onChange={event => {setAccount(event.target.value); setLimit(25)}}>
+        {scope !== 'transaction_history' && <select aria-label="Hesap veya kart" value={account} onChange={event => {setUndo(null);setAccount(event.target.value); setLimit(25)}}>
           <option value="">Tüm hesap ve kartlar</option>
           {data.cards.filter(card => ledgerItems.some(item => item.cardId === card.id && (!scope || item.source === scope))).map(card =>
             <option key={card.id} value={card.id}>{card.bank_name} · {card.card_name}</option>)}
         </select>}
-        <select aria-label="Hareket ayı" value={month} onChange={event => {setMonth(event.target.value); setLimit(25)}}>
+        <select aria-label="Hareket ayı" value={month} onChange={event => {setUndo(null);setMonth(event.target.value); setLimit(25)}}>
           <option value="">Tüm aylar</option>
           {months.map(m => <option key={m} value={m}>{monthName(m)}</option>)}
         </select>
@@ -112,6 +124,7 @@ function TimelineList({ data, items: combined, ledgerItems, loading, refreshing,
           onClick={()=>{chip.clear(''); setLimit(25)}}>{chip.text}<X size={14} aria-hidden/></button>)}
       </div>}
       {!loading && (search||chips.length>0) && <div className="v-range"><span role="status">{filtered.length} sonuç</span><button onClick={reset}>Temizle</button></div>}
+      {undo && <div className="v-range"><span role="status">Filtreler temizlendi.</span><button onClick={undo}>Geri al</button></div>}
       {refreshing && <p role="status">Hareketler yenileniyor…</p>}
       {!refreshing && failed && <div className="v-retry" role="alert">
         <div><strong>{unavailable.length===2 ? 'Kart ve hesap' : unavailable[0]} hareketleri güncellenemedi.</strong>

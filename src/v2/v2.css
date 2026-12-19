@@ -22,7 +22,6 @@
 .v-top>button,.v-top>a,.v-top .shell-tool,.v-menu button {display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:14px;background:var(--raised);color:var(--ink);border:1px solid var(--line)}
 .v-rail {width:238px;position:fixed;inset:0 auto 0 0;background:#0e292d;color:#dce8e7;display:flex;flex-direction:column;overflow:auto;padding:32px 18px;gap:28px;z-index:25}
 .v-logo {display:flex;align-items:center;gap:10px;font:800 25px 'Denge Display',sans-serif;letter-spacing:-.045em;color:white;padding-left:12px}
-.v-logo span {display:grid;place-items:center;width:36px;height:36px;background:#94f3ce;color:#0d3736;border-radius:13px;transform:rotate(-25deg)}
 .v-rail nav+nav {border-top:1px solid #ffffff20;padding-top:20px}
 .v-rail nav a,.v-add,.v-menu a,.v-menu label,.v-menu>button {display:flex;gap:13px;align-items:center;min-height:48px;padding:0 14px;border-radius:14px;font-size:14px;font-weight:600;margin:4px 0}
 .v-rail nav a:hover {background:#ffffff13}
@@ -187,7 +186,7 @@
 .v-title {margin-right:auto;min-width:0}
 .v-title small,.v-menu h3 {display:block;color:var(--ink-muted);font-size:12px;font-weight:650}
 .v-menu {padding:0 16px 16px;overscroll-behavior:contain;max-height:85dvh}
-.v-menu .v-heading {position:sticky;top:0;background:var(--raised);padding:10px 0;z-index:1}
+.v-menu .v-heading {background:var(--raised);padding:10px 0;z-index:1}
 .v-menu h3 {padding:18px 14px 6px;border-top:1px solid var(--line);margin-top:10px}
 .v-directory details {border-top:1px solid var(--line)}
 .v-directory summary {cursor:pointer;display:flex;align-items:center;gap:12px;min-height:48px;font-weight:650;font-size:15px;padding:0 14px;list-style:none}
@@ -224,3 +223,24 @@
 .v-retry span {display:block;color:var(--ink-muted);font-size:13px;margin-top:4px}
 .v-retry button {min-height:44px;padding:0 14px;border-radius:12px;background:var(--raised);color:var(--primary);font-weight:650}
 @media(prefers-reduced-motion:reduce){.v2 .skeleton-shimmer,.v2 .animate-pulse,.v2 .animate-spin{animation:none}}
+
+.v-menu-head {position:sticky;top:0;z-index:2;background:var(--raised);padding-bottom:10px}
+.v-menu-head .v-search {margin:0;background:var(--track);padding-right:4px}
+.v-menu-head .v-search button {border:0;background:transparent}
+.v-menu {scroll-padding-top:132px}
+.v-menu nav[aria-label="Menü sonuçları"] a {justify-content:space-between;min-height:58px}
+.v-menu nav small,.v-menu nav p {display:block;color:var(--ink-muted);font-size:13px}
+.v-menu nav p {padding:8px 14px}
+.v-menu nav a[aria-current] small {color:inherit}
+.v-menu :is(a,summary,button,select):focus-visible,.v-search:focus-within {outline:2px solid var(--primary);outline-offset:2px}
+.v-range button,.v-search input {min-height:44px}
+.v-menu select,.v-filter select {font-size:16px}
+@media(max-height:500px) {
+  .v-menu-head {position:static}
+  .v-menu {scroll-padding-top:0;max-height:96dvh}
+}
+.v-more-wallet {display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;padding:0 12px;background:var(--accent);color:var(--primary);border-radius:12px;font-size:14px;font-weight:650}
+.v-more-wallet svg {transform:rotate(90deg)}
+.v-more-wallet[aria-expanded=true] svg {transform:rotate(-90deg)}
+.v-search:focus-within input:focus-visible {outline:none}
+.v-menu-head .v-search:has(button:focus-visible) {outline:none}

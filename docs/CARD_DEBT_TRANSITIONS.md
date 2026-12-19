@@ -1,5 +1,7 @@
 # Card Debt Transitions
 
+V2 hesap özetinde ilk üç kredi kartı görünür. Diğer kartlar aynı bölümde açılır. Özet toplamları tüm kartları kapsar. Hareketlerde geri alma yalnızca filtreleri değiştirir.
+
 V2 kart borcu ve ekstre ödeme formu, seçilen hesap ve tutar için başlatılan SMS sorgusunu bekler. Sorgu başarısızsa uyarır. Eşleşmede mevcut tekrar düşmeme seçimi onayda bakiye etkisi olarak görünür. Sonucu belirsiz önceki istek aynı makbuzla doğrulanır. RPC ve defter kuralları değişmez.
 
 V2 ortak ödeme ekranı, yalnızca doğrulanmış başarı sonucunda Hareketler bağlantısı gösterir. Kart hareketleri yenilenemezse önceki sonuçlar uyarıyla korunur.
