@@ -325,6 +325,11 @@ export function DebtsPage() {
       {trackingSelected ? <PersonalTrackingPanel /> : (
       <CrudPage
         table="debts"
+        overviewSelector={{
+          label: 'Kişi seç',
+          all: 'Tüm kişiler',
+          option: row => ({ value: row.person_name, label: row.person_name }),
+        }}
         pageTitle="Kişiler"
         pageLabel="Kişisel bakiye"
         pageDescription="Kimden alacaklı veya kime borçlu olduğunu vade ve ödeme durumuyla birlikte takip et."

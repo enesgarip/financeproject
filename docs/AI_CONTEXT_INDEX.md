@@ -1,5 +1,7 @@
 # AI Context Index
 
+Kişi ve kredi seçimi için `CrudPage.tsx` içindeki `overviewSelector` ile `DebtsPage.tsx` ve `LoansPage.tsx` dosyalarına bak.
+
 Hisse silme sonrası güncel portföy için `BorsaPage.tsx` içindeki `portfolioTrades` ve `BorsaPage.test.tsx` dosyasına bak.
 
 Varlık türü ve ödeme yöntemiyle daraltma için `AssetsPage.tsx`, `PaymentsPage.tsx` ve `tests/e2e/simplification.spec.ts` dosyalarına bak. Planlama konularını `PlanningPage.tsx` yönetir.

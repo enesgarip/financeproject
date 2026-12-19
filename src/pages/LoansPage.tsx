@@ -386,6 +386,11 @@ export function LoansPage() {
     <>
       <CrudPage
         table="loans"
+        overviewSelector={{
+          label: 'Kredi seç',
+          all: 'Tüm krediler',
+          option: row => ({ value: row.id, label: `${row.loan_name} · ${row.bank_name}${row.status === 'active' ? '' : ' (Kapandı)'}` }),
+        }}
         pageTitle="Krediler"
         pageLabel="Borç yönetimi"
         pageDescription="Aktif kredi yükünü, kalan taksitleri ve kapanan planları aynı yaşam döngüsünde yönet."

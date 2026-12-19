@@ -1,5 +1,7 @@
 # Priority Backlog
 
+- [x] Kişiler ve Krediler ekranlarında toplu özetten tek kişi veya krediye geçiş.
+
 - [x] Tekli ve toplu silmede bağlantısı kopan hisse işlemlerini güncel pozisyon ve getiriden ayır.
 
 - [x] Varlık dağılımından kayıtları açma, talimat filtresi ve ayrı bütçe, hedef, kasa görünümleri.

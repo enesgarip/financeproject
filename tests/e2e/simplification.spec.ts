@@ -1316,3 +1316,28 @@ test('dağılımdan türe geçiş ve ödeme yöntemi filtreleri', async ({ page 
   await expect(page.getByRole('heading', { name: 'Örnek aidat' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'İnternet' })).toHaveCount(0)
 })
+
+test('kişi ve kredi seçimi mobilde özeti ve listeyi birlikte değiştirir', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  const loan = { ...base, id: 'l1', bank_name: 'İş Bankası', loan_name: 'Taşıt', total_amount: 2000, remaining_amount: 2000, monthly_payment: 1000, remaining_installments: 2, status: 'active', installment_day: 10 }
+  await mockApp(page, 'light', {
+    debts: [sampleDebt, { ...sampleDebt, id: 'd2', person_name: 'Ayşe', direction: 'borç_verdim' }],
+    loans: [loan, { ...loan, id: 'l2', loan_name: 'Konut' }],
+  })
+  await page.goto('/borclar/kisiler')
+  const person = page.getByRole('combobox', { name: 'Kişi seç' })
+  await person.selectOption('Ayşe')
+  await expect(page.getByText('Net alacak', { exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Örnek borçlu' })).toHaveCount(0)
+  await person.selectOption('')
+  await expect(page.getByText('Net bakiye', { exact: true })).toBeVisible()
+  await page.goto('/borclar/krediler')
+  const credit = page.getByRole('combobox', { name: 'Kredi seç' })
+  await credit.selectOption('l2')
+  await expect(page.getByText(/1 aktif kredi/)).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Taşıt' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Konut' })).toBeVisible()
+  await credit.selectOption('')
+  await expect(page.getByText(/2 aktif kredi/)).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+})
