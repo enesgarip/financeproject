@@ -1,6 +1,6 @@
 import { FeatureDetails, FeatureSection } from '../components/FeatureSection'
 import { useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { Link, useLocation, useSearchParams } from 'react-router'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '../auth/useAuth'
 import { useFinanceSnapshot, useInvalidateFinanceSnapshot } from '../app/useFinanceSnapshot'
@@ -50,6 +50,7 @@ function monthStartValue(value: FormDataEntryValue | null) {
 }
 
 export function PlanningPage() {
+  const { hash, search } = useLocation()
   const [, setSearchParams] = useSearchParams()
   const { formatAmount } = useBalancePrivacy()
   const snapshotQuery = useFinanceSnapshot()
@@ -286,6 +287,13 @@ export function PlanningPage() {
 
   const canManageBudgets = !missingTables.includes('budgets')
   const canManageGoals = !missingTables.includes('savings_goals')
+  const topics = [
+    ...(canManageBudgets ? [['#ay-butcesi', 'Bu ayın bütçesi']] : []),
+    ...(canManageGoals ? [['#birikim-hedefleri', 'Birikim hedefleri']] : []),
+    ['#kasa', 'Ayrılan para'],
+  ]
+  const selected = hash === '#aylik-hedef' ? '#birikim-hedefleri' : hash
+  const topic = topics.find(([target]) => target === selected)?.[0] ?? topics[0][0]
 
   // Yükleniyorken paneller boş veriyle çizilmez; hata durumunda sıfırlarla
   // "normal" görünmek yerine `role="alert"` + "Tekrar dene" (denetim §6).
@@ -319,13 +327,12 @@ export function PlanningPage() {
 
   return (
     <section className="space-y-6">
-      <nav className="flex flex-wrap gap-x-4 border-b border-line" aria-label="Planlama başlıkları">
-        {canManageBudgets ? <Link to="#ay-butcesi" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline">Bu ayın bütçesi</Link> : null}
-        {canManageGoals ? <Link to="#birikim-hedefleri" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline">Birikim hedefleri</Link> : null}
-        <Link to="#kasa" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline">Ayrılan para</Link>
+      <nav className="flex flex-wrap gap-2" aria-label="Planlama başlıkları">
+        {topics.map(([target, label]) => <Link key={target} to={{ search, hash: target }} aria-current={topic === target ? 'page' : undefined}
+          className="inline-flex min-h-11 items-center rounded-lg border border-line bg-raised px-3 text-sm font-semibold text-ink-muted hover:border-primary aria-[current=page]:border-primary aria-[current=page]:bg-accent aria-[current=page]:text-primary">{label}</Link>)}
       </nav>
 
-      {canManageBudgets ? (
+      {topic === '#ay-butcesi' ? (
         <FeatureSection id="ay-butcesi" className="space-y-4">
           {budgetTotals ? (
             <div className="rounded-2xl border border-line bg-raised p-4 sm:p-5">
@@ -353,7 +360,7 @@ export function PlanningPage() {
         </FeatureSection>
       ) : null}
 
-      {canManageBudgets ? (
+      {topic === '#ay-butcesi' ? (
         <CrudPage
           table="budgets"
           afterSave={invalidateSnapshot}
@@ -483,7 +490,7 @@ export function PlanningPage() {
 
       {/* Maaş değişikliği önerisi: yeni tutar tek tıkla salary_history'e girer;
           maaş yüzdesi bütçe çıpaları ve nakit projeksiyonu da düzelir. */}
-      {salaryChange ? (
+      {topic === '#ay-butcesi' && salaryChange ? (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-info/25 bg-info/8 px-3 py-2.5">
           <p className="text-sm font-medium text-info">
             {formatDate(salaryChange.matchedAt)} tarihinde {formatAmount(salaryChange.amount)} yattı — kayıtlı maaşın{' '}
@@ -505,7 +512,7 @@ export function PlanningPage() {
 
       {/* Maaş günü dürtüsü: bilgi şeridi; aksiyon hedef kartlarındaki mevcut
           tek-tık "Ayır" akışıdır, burada ikinci bir yazma yolu açılmaz. */}
-      {salaryStrip ? (
+      {topic === '#birikim-hedefleri' && salaryStrip ? (
         <div className="flex flex-wrap items-center gap-2 rounded-xl border border-info/25 bg-info/8 px-3 py-2.5">
           <p className="text-sm font-medium text-info">
             Maaş yattı görünüyor ({formatDate(salaryStrip.matchedAt)}) — {salaryStrip.pendingCount} hedefin bu ay
@@ -516,7 +523,7 @@ export function PlanningPage() {
 
       {/* Varlık ve hesaplar hedefin "takip kaynağı" seçimi için gerekiyor;
           panel Supabase görmez, veriyi hazır snapshot'tan alır. */}
-      {canManageGoals ? (
+      {topic === '#birikim-hedefleri' ? (
         <FeatureSection id="birikim-hedefleri" aliases={['aylik-hedef']}><SavingsGoalsPanel
           monthlySurplus={monthlySurplus}
           assets={snapshotQuery.data?.assets ?? []}
@@ -525,9 +532,9 @@ export function PlanningPage() {
         /></FeatureSection>
       ) : null}
 
-      <FeatureDetails id="kasa" summary="Bağımsız ayrılan parayı yönet" className="rounded-2xl border border-line bg-raised px-4 sm:px-5" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold text-primary">
+      {topic === '#kasa' && <FeatureDetails id="kasa" summary="Bağımsız ayrılan parayı yönet" className="rounded-2xl border border-line bg-raised px-4 sm:px-5" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold text-primary">
         <div className="pb-4"><KasaModuPanel liquidCash={liquidCash} /></div>
-      </FeatureDetails>
+      </FeatureDetails>}
     </section>
   )
 }

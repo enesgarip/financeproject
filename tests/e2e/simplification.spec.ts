@@ -122,7 +122,7 @@ test('tüm uygulama sayfaları mobilde yüklenir ve yatay taşma yapmaz', async 
     ['/', 'Finans özeti', 'Ay sonuna kalan'], ['/kartlar', 'Hesaplar ve kartlar', 'Örnek hesap'], ['/varliklar', 'Varlıklar', 'Toplam varlık'],
     ['/varliklar/maas', 'Maaş', 'Örnek maaş'], ['/varliklar/altin', 'Altın', 'Henüz altın işlemi yok'], ['/varliklar/borsa', 'Hisseler', 'İşlem geçmişi'], ['/varliklar/araclar', 'Araçlar', 'TEST'],
     ['/borclar/krediler', 'Krediler', 'Henüz kredi yok'], ['/borclar/kisiler', 'Kişiler', 'Henüz kişi kaydı yok'], ['/odemeler', 'Ödemeler', 'Kalan ödemeler'],
-    ['/odemeler/hedefler', 'Bütçe ve hedefler', 'Örnek hedef'], ['/odemeler/alsam-mi', 'Alsam mı?', 'Bunu alsam ne olur?'], ['/odemeler/liste', 'Alınacaklar', 'Bekleyen ürün'], ['/odemeler/baglamlar', 'Gider grupları', 'Henüz gider yok.'],
+    ['/odemeler/hedefler', 'Bütçe ve hedefler', 'Ay bütçesi'], ['/odemeler/alsam-mi', 'Alsam mı?', 'Bunu alsam ne olur?'], ['/odemeler/liste', 'Alınacaklar', 'Bekleyen ürün'], ['/odemeler/baglamlar', 'Gider grupları', 'Henüz gider yok.'],
     ['/analiz', 'Analiz', 'Beklenen gelir'], ['/analiz/detay', 'Ayrıntılı analiz', 'Aktivite akışı'], ['/analiz/asistan', 'Asistan', 'Bu ayı değerlendir'],
     ['/veri-sagligi', 'Veri kontrolü', 'Türetilmiş alan tutarlılığı'], ['/veri-sagligi/islemler', 'Bakım', 'JSON yedek'], ['/veri-sagligi/kullanim', 'Kullanım istatistikleri', 'Dönem karşılaştırması'],
   ]
@@ -481,6 +481,9 @@ test('birleşik hedef: aylık plan, gerçekleşen ve ayrılan para aynı kartta 
     if (path.startsWith('/rest/v1/') && isDataWrite && !isAutomaticRequest) writes.push(path)
   })
   await page.goto('/odemeler/hedefler')
+  await expect(page.getByText('Örnek hedef', { exact: true })).toHaveCount(0)
+  await page.getByRole('link', { name: 'Birikim hedefleri', exact: true }).click()
+  await expect(page.locator('#ay-butcesi')).toHaveCount(0)
   const summary = page.getByLabel('Örnek hedef bu ayki takip özeti')
   await expect(summary).toContainText('Plan: 5.000,00')
   await expect(summary).toContainText('Gerçekleşen: 1.250,00')
@@ -935,7 +938,7 @@ test('aylık hedef: otomatik alım, geçmişe sıfır girişi, plan değişikli�
       return route.fulfill({ json: table.endsWith('plans') ? plans : entries })
     })
   }
-  await page.goto('/odemeler/hedefler')
+  await page.goto('/odemeler/hedefler#birikim-hedefleri')
   await page.getByText('Aylık takip', { exact: true }).click()
   await page.getByRole('button', { name: 'Aylık plan oluştur' }).click()
   await page.getByLabel('Aylık miktar (gram)', { exact: true }).fill('5')
@@ -1008,7 +1011,7 @@ test('karma hedef: gram, çeyrek ve TL bileşenleri ayrı aylık plan ve gerçek
       return route.fulfill({ json: table.endsWith('plans') ? plans : entries })
     })
   }
-  await page.goto('/odemeler/hedefler')
+  await page.goto('/odemeler/hedefler#birikim-hedefleri')
   await page.getByText('Aylık takip', { exact: true }).click()
   for (const [label, unit, amount] of [['Gram birikimi', 'gram', '5'], ['Çeyrek birikimi', 'çeyrek', '1'], ['Nakit birikimi', 'TL', '10000']]) {
     await page.locator('summary').filter({ hasText: `${label} · ${unit}` }).click()
@@ -1171,7 +1174,7 @@ test('mobil ayrıntılar, hedef payları, gizlilik ve kredi notu kısayolu korun
   await page.setViewportSize({ width: 320, height: 900 })
   await mockApp(page, 'dark')
   await page.goto('/odemeler/hedefler')
-  await page.locator('summary').filter({ hasText: 'Bağımsız ayrılan parayı yönet' }).focus()
+  await page.getByRole('link', { name: 'Ayrılan para', exact: true }).focus()
   await page.keyboard.press('Enter')
   await expect(page.getByText('Bağımsız pay', { exact: true })).toBeVisible()
   const reserves = page.locator('section').filter({ has: page.getByText('Toplam ayrılan (hedefler dahil)', { exact: true }) }).last()
@@ -1280,4 +1283,31 @@ test('odak görünümü, geri dönüş, konu seçimi ve bağlantılı işler', a
   await page.keyboard.press('Escape')
   await page.getByRole('navigation', { name: 'İlgili işlemler' }).getByText('Bütçemi planla').click()
   await expect(page).toHaveURL(/odemeler\/hedefler$/)
+})
+
+test('dağılımdan türe geçiş ve ödeme yöntemi filtreleri', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await mockApp(page, 'dark', {
+    assets: [...tables.assets, { ...tables.assets[0], id: 'fund', name: 'Örnek fon', category: 'Fon' }],
+    payments: [...tables.payments, { ...tables.payments[0], id: 'automatic', title: 'İnternet', payment_method: 'bank_auto' }],
+  })
+  await page.goto('/varliklar')
+  await page.getByRole('button', { name: /^Fon / }).click()
+  await expect(page.getByRole('heading', { name: 'Örnek fon' })).toBeVisible()
+  await expect(page.getByText('Örnek yatırım')).toHaveCount(0)
+  await page.getByRole('combobox', { name: 'Varlık türü' }).selectOption('')
+  await expect(page.getByText('Örnek yatırım')).toBeVisible()
+  await page.goBack()
+  await expect(page.getByText('Örnek yatırım')).toHaveCount(0)
+  await page.goBack()
+  await page.getByRole('button', { name: /^Banka / }).click()
+  await expect(page).toHaveURL(/kartlar\?section=hesaplar/)
+  await page.goto('/odemeler?view=plans')
+  const filter = page.getByRole('group', { name: 'Ödeme yöntemine göre göster' })
+  await filter.getByText('Banka talimatı').click()
+  await expect(page.getByRole('heading', { name: 'İnternet' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Örnek aidat' })).toHaveCount(0)
+  await filter.getByText('Kendim ödüyorum').click()
+  await expect(page.getByRole('heading', { name: 'Örnek aidat' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'İnternet' })).toHaveCount(0)
 })
