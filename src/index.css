@@ -764,3 +764,12 @@ details[open] > :not(summary) { animation: route-slide-in var(--motion-normal) b
     scroll-margin-block: 7rem;
   }
 }
+
+main[data-interface="v2"] .login-product-panel {
+  background: linear-gradient(145deg,#0b242f,#126356);
+}
+main[data-interface="v2"] button[type="submit"] {
+  background:#006955;
+  color:white;
+  border-radius:14px;
+}

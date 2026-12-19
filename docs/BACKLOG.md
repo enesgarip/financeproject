@@ -1,5 +1,8 @@
 # Priority Backlog
 
+- [x] Ayrı V2 önizlemesinde beş bölümlü gezinme, bildirim merkezi, hareket listesi, vade seçimi ve harcama onayı.
+- [ ] V2 önizleme geri bildirimi ve üretime geçiş.
+
 - [x] Günlük öncelikler, hareket süzme, analiz soruları, altın ayrıntıları, provizyon incelemesi, bakım konuları ve harcama türü seçimi.
 
 - [x] Kişiler ve Krediler ekranlarında toplu özetten tek kişi veya krediye geçiş.

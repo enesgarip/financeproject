@@ -1,3 +1,5 @@
+import { v2 } from '../v2/navigation'
+import { Timeline } from '../v2/Timeline'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ArrowDownCircle, ArrowUpCircle, CreditCard, Landmark, Minus, PiggyBank, Receipt, RefreshCw, Repeat } from 'lucide-react'
 import { formatDate } from '../utils/date'
@@ -73,6 +75,8 @@ export function ActivityFeedPanel({ data }: { data: AnalysisData }) {
   const visibleItems = useMemo(() => displayItems.slice(0, visibleCount), [displayItems, visibleCount])
   const grouped = useMemo(() => groupByDate(visibleItems), [visibleItems])
   const partialError = cardLedger?.ok === false || accountLedger?.ok === false
+
+  if (v2) return <Timeline items={allItems} data={data} loading={loading} failed={partialError} refresh={() => void loadLedgers()}/>
 
   return (
     <div className="col-span-full rounded-2xl border border-line-strong bg-raised p-4 ">

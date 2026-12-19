@@ -1,3 +1,4 @@
+import { v2 } from '../v2/navigation'
 import { useState } from 'react'
 import { ArrowRight, Eye, EyeOff } from 'lucide-react'
 import { Navigate, useLocation, type Location } from 'react-router'
@@ -68,11 +69,11 @@ export function LoginPage() {
   }
 
   return (
-    <main className="grid min-h-dvh bg-raised text-ink lg:grid-cols-[1fr_1fr]">
+    <main data-interface={v2 ? 'v2' : undefined} className="grid min-h-dvh bg-raised text-ink lg:grid-cols-[1fr_1fr]">
       <div className="flex min-w-0 flex-col justify-center px-6 py-10 sm:px-12 sm:py-14 xl:px-20">
         <div className="mx-auto w-full max-w-sm">
           <div className="flex items-center gap-3">
-            <AppMark className="size-10" />
+            {v2 ? <span className="grid size-10 -rotate-12 place-items-center rounded-xl bg-[#a1f2cd] text-2xl text-[#10312f]" aria-hidden>◒</span> : <AppMark className="size-10" />}
             <span className="font-display text-xl font-extrabold tracking-tight">Denge</span>
           </div>
 

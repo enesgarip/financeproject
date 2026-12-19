@@ -1,4 +1,6 @@
 import { Camera, CheckCircle2, ClipboardPaste, Heart, Image as ImageIcon, LoaderCircle, RotateCcw, Save, ScanLine } from 'lucide-react'
+import { v2 } from '../v2/navigation'
+import { useConfirmDialog } from '../components/ui/use-confirm-dialog'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useAuth } from '../auth/useAuth'
@@ -81,6 +83,7 @@ export function QuickExpensePanel({
   const [smsEventId, setSmsEventId] = useState<string | null>(null)
   const cameraInputRef = useRef<HTMLInputElement>(null)
   const galleryInputRef = useRef<HTMLInputElement>(null)
+  const { confirm: reviewExpense, confirmDialog: reviewDialog } = useConfirmDialog()
   const submittingRef = useRef(false)
   const submissionIdentityRef = useRef<{ signature: string; eventId: string } | null>(null)
   const categoryMemory = useCategoryMemory()
@@ -349,6 +352,22 @@ export function QuickExpensePanel({
       setLocalError('Seçilen araç veya gider grubu kullanılamıyor. Seçimini güncelle.')
       return
     }
+    if (v2) {
+      submittingRef.current = true
+      const confirmed = await reviewExpense({
+        title: 'Harcamayı kontrol et',
+        description: [
+          cardOptionLabel(selectedCard), trimmedDescription, displayAmount(parsedAmount), formatDate(spentAt), category,
+          parsedInstallmentCount > 1 ? parsedInstallmentCount + ' taksit' : 'Peşin',
+          isCarryover ? 'Devir · ' + parsedPaidInstallments + ' taksit ödendi · sıradaki vade ' + formatDate(nextDueDate)
+            : isProvision ? 'Provizyonda' : 'Kesinleşmiş',
+        ].filter(Boolean).join(' · '),
+        confirmLabel: 'Harcamayı kaydet',
+        cancelLabel: 'Düzenle',
+      })
+      submittingRef.current = false
+      if (!confirmed) return
+    }
     const source = prefilledBySms ? 'sms' : prefilledByScan ? 'receipt_scan' : 'manual'
     const signature = JSON.stringify({
       cardId: selectedCard.id,
@@ -449,13 +468,14 @@ export function QuickExpensePanel({
       className="interaction-press flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-60 hover:bg-primary/90"
     >
       {saving ? <LoaderCircle size={18} strokeWidth={1.8} className="animate-spin" aria-hidden="true" /> : <Save size={18} strokeWidth={1.8} aria-hidden="true" />}
-      {saving ? 'Ekleniyor...' : 'Harcamayı kaydet'}
+      {saving ? 'Ekleniyor...' : v2 ? 'Kontrol et' : 'Harcamayı kaydet'}
     </button>
     {saved && !amount && !description ? <p role="status" className="flex items-center gap-2 text-sm text-success"><CheckCircle2 size={18} strokeWidth={1.8} aria-hidden="true" />Harcama kaydedildi.</p> : null}
   </>
 
   return (
     <SurfaceCard id="hizli-harcama" className="border-line-strong">
+      {v2 && reviewDialog}
       <CardHeader className="pb-0">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">

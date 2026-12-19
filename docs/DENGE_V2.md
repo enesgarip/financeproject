@@ -1,0 +1,43 @@
+# Denge V2
+
+## Deneme ve geri dönüş
+
+Ayrı sürüm dalı `codex/denge-v2`. Önizleme adresinde `/?v2=1` ile aç. Tercih aynı sekmenin oturumunda kalır. Menü ve tercihler içinden Klasik görünüme dön veya `/?v2=0` kullan. Varsayılan geçiş için derleme değişkeni `VITE_DENGE_V2=1` desteklenir. Varsayılan klasik kalır. Bu tercih veri ortamını değiştirmez. Önizlemede bir işlem kaydetmek bağlı veri tabanına yazar.
+
+## Kullanım incelemesi
+
+Önceki düzende hareketlere erişim analiz araçlarının içindeydi. Günlük karar, aylık rapor ve banka karşılaştırması tek uzun sayfayı paylaşıyordu. Kartların yanında kişisel borçlara ve kredilere ulaşmak ayrı menü gerektiriyordu. Yeni yapıda her bölümün ilk sorusu ve devam yolu ayrıdır.
+
+| Bölüm | İlk karar | Ayrıntılar |
+| --- | --- | --- |
+| Bugün | Ay sonunda ne kalacak, önce neye bakmalıyım? | Nakit hesabı, günlük pay, yaklaşan ödeme, son kayıtlar, mutabakat |
+| Hesaplarım | Hangi hesap veya kart? | Hesap hareketleri, transfer, kart dökümü, provizyon, taksit, kredi, kişi borcu |
+| Hareketler | Hangi işlem? | Ay, kaynak, açıklama, kategori, iadeler, gider grupları, arama ve dışa aktarma |
+| Planım | Ne zaman ödeyeceğim? | 30 günlük vade seçimi, ödeme ve tahsilat, maaş, abonelik, bütçe, kasa, hedef, alışveriş |
+| Portföyüm | Varlıklarım nasıl dağılmış? | Banka, varlık türü, altın, hisse, araç, net değer ve enflasyon |
+| Bildirimler | Neyi kontrol etmeliyim? | Dövizli SMS, veri kontrolü, provizyon, işlem takibi, tercihler |
+| Menü | Hangi araca ihtiyacım var? | Analiz, asistan, bakım, kullanım, tema, çıkış, klasik arayüz |
+
+## Tasarım ve uygulama
+
+930 piksele kadar sabit alt gezinme, daha geniş ekranlarda sol menü kullanılır. İçerik 1140 pikselden sonra iki sütuna ayrılır. V2 renkleri ve yüzeyleri `src/v2/v2.css` içinde tanımlıdır. Sayfa seçimi gerçek URL ve tarayıcı geçmişini kullanır. Üst menü, arama ve bildirimler tüm ana bölümlerde erişilebilirdir. Klasik bölüm bağlantıları ve ödeme çekmecesi korunur.
+
+`DashboardPage` finansal hesapları ve veri durumlarını yönetir. `Workspace` özetleri gösterir. `Timeline` son hesap ve kart olaylarını işlem geçmişiyle birlikte sunar. Kaynak başına 200 defter kaydı sınırı gösterilir. Harcama akışı hesap seçimi, bilgi girişi ve kayıt öncesi onaydan oluşur. Onaydan dönmek veri yazmaz. Banka hareketleri, finansal hesaplar, SMS eşleştirme ve veritabanı sözleşmeleri değişmez.
+
+## Kabul ve yayın
+
+Sentetik veriyle 320, 390 ve 1366 pikselde gezinme, tutar gizleme ve bildirim geçişleri denenir. Ayrı senaryolar vade, arama, harcama onayından dönme, kaydedilmemiş form koruması ve klasik görünüme dönüşü kapsar. Mevcut sayfalar için mobil taşma kontrolü sürer. Kontrollü yayından önce önizlemede günlük işlemler gözden geçirilir.
+
+## Örnek verilerle önizleme
+
+![Masaüstünde Bugün](screenshots/v2/desktop.png)
+
+| Bugün | Hesaplarım | Hareketler |
+| --- | --- | --- |
+| ![Bugün](screenshots/v2/today.png) | ![Hesaplarım](screenshots/v2/accounts.png) | ![Hareketler](screenshots/v2/activity.png) |
+
+| Planım | Portföyüm | İşlem onayı |
+| --- | --- | --- |
+| ![Planım](screenshots/v2/plan.png) | ![Portföyüm](screenshots/v2/portfolio.png) | ![Onay](screenshots/v2/confirmation.png) |
+
+![Dar ekranda koyu tema](screenshots/v2/dark.png)

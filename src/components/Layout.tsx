@@ -1,3 +1,4 @@
+import { v2 } from '../v2/navigation'
 import { RelatedTasks } from './RelatedTasks'
 import { ChevronDown, Eye, EyeOff, LogOut, MonitorSmartphone, X } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
@@ -17,6 +18,7 @@ import { useDialogA11y } from './ui/use-dialog-a11y'
 import { useBodyScrollLock } from './ui/use-body-scroll-lock'
 import { FinanceDataStatus } from './FinanceDataStatus'
 import { FeatureExplorerLauncher } from './FeatureExplorerLauncher'
+const V2Shell = lazy(() => import('../v2/Shell'))
 const PendingOperationsPanel = lazy(() => import('./finance/PendingOperationsPanel').then(module => ({ default: module.PendingOperationsPanel })))
 
 export function Layout() {
@@ -35,7 +37,7 @@ function LayoutInner() {
   const enteringExpense = pathname === '/kartlar' && new URLSearchParams(search).get('panel') === 'manuel'
   const title = enteringExpense ? 'Harcama ekle' : routeTitle(pathname)
   const subtitle = enteringExpense ? 'Hesap veya kart harcamasını kaydet' : routeSubtitle(pathname)
-  useEffect(() => { document.title = `${title} · Denge` }, [title])
+  useEffect(() => { if (!v2) document.title = `${title} · Denge` }, [title])
   const { signOut, user } = useAuth()
   // Günlük net değer fotoğrafı: hangi sayfayla açılırsa açılsın alınır.
   useDailyNetWorthSnapshot()
@@ -57,6 +59,14 @@ function LayoutInner() {
     if (navigationType === 'POP' || hash) return
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [pathname, hash, navigationType])
+
+  if (v2) return <Suspense fallback={<p role="status">Denge açılıyor…</p>}>
+    <V2Shell preference={preference} chooseTheme={chooseTheme} title={title} status={<>
+      <FinanceDataStatus />
+      <Suspense fallback={null}><PendingOperationsPanel /></Suspense>
+      {new URLSearchParams(search).get('returnTo') === '/analiz#ay-kapanisi' && <Link to="/analiz#ay-kapanisi">← Ay kapanış kontrolüne dön</Link>}
+    </>} />
+  </Suspense>
 
   return (
     <div className="min-h-dvh bg-page text-ink">
