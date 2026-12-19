@@ -7,23 +7,23 @@ import { useQuickActions } from '../components/QuickActions'
 import { PullToRefresh } from '../components/PullToRefresh'
 import { useAuth } from '../auth/useAuth'
 import type { ThemePreference } from '../hooks/useTheme'
-import { sectionFor, sections } from './navigation'
+import { destination, directory, sections } from './navigation'
 import './v2.css'
 
 const tools = [
-  { name: 'Analiz', to: '/analiz', icon: ChartPie },
+
   { name: 'Asistan', to: '/analiz/asistan', icon: Sparkles },
   { name: 'Veri kontrolü', to: '/veri-sagligi', icon: ShieldCheck },
-  { name: 'Ayarlar', to: '/veri-sagligi/islemler', icon: Settings2 },
+  { name: 'Bakım', to: '/veri-sagligi/islemler', icon: Settings2 },
+  { name: 'Kullanım istatistikleri', to: '/veri-sagligi/kullanim', icon: ChartPie },
 ]
 
 export default function Shell({ status, title, preference, chooseTheme }: { status: ReactNode; title: string; preference: ThemePreference; chooseTheme: (theme: ThemePreference) => void }) {
   const { pathname, search, hash, key } = useLocation()
-  const params = new URLSearchParams(search)
-  const section = sectionFor(pathname, params)
-  const current = sections.find(item => item.key === section)
-  const landing = !hash && ((pathname === '/' && !params.has('odak') && !params.has('overview')) || pathname === '/analiz/detay')
-  const heading = section === 'bildirim' ? 'Bildirimler' : landing ? current?.name ?? 'Bugün' : title
+  const { group, landing, label, active } = destination(pathname, search, hash)
+  const section = group?.key
+  const heading = landing ? group?.name ?? title : label ?? title
+  const parent = group ?? sections[0]
   const menu = useRef<HTMLDialogElement>(null)
   const { toggle, tucked } = useQuickActions()
   const { signOut } = useAuth()
@@ -35,11 +35,14 @@ export default function Shell({ status, title, preference, chooseTheme }: { stat
     if (!hash && navigation !== 'POP') window.scrollTo(0, 0)
   }, [key, hash, navigation, heading])
   const links = sections.map(({ key, name, to, icon: Icon }) =>
-    <Link key={key} to={to} aria-current={section === key ? 'page' : undefined}><Icon aria-hidden size={21}/>{name}</Link>)
+    <Link key={key} to={to} aria-current={section === key ? (landing ? 'page' : 'location') : undefined}><Icon aria-hidden size={21}/>{name}</Link>)
   const utilities = tools.map(({ name, to, icon: Icon }) =>
-    <Link key={to} to={to}><Icon aria-hidden size={19}/>{name}</Link>)
+    <Link key={to} to={to} aria-current={active === to ? 'page' : undefined}><Icon aria-hidden size={19}/>{name}</Link>)
   return <div className="v2">
-    <a className="sr-only focus:not-sr-only" href="#ana-icerik">İçeriğe geç</a>
+    <a className="sr-only focus:not-sr-only" href="#ana-icerik" onClick={event => {
+      event.preventDefault()
+      document.getElementById('ana-icerik')?.focus()
+    }}>İçeriğe geç</a>
     <aside className="v-rail">
       <Link className="v-logo" to="/"><span>◒</span>Denge</Link>
       <nav aria-label="Ana gezinme">{links}</nav>
@@ -48,13 +51,19 @@ export default function Shell({ status, title, preference, chooseTheme }: { stat
     </aside>
     <div className="v-body">
       <header className="v-top">
-        {!landing && current && <Link aria-label={current.name + ' bölümüne dön'} to={current.to}><ArrowLeft size={19}/></Link>}
-        <h1>{heading}</h1>
+        {!landing && <Link aria-label={parent.name + ' bölümüne dön'} to={parent.to}><ArrowLeft size={19}/></Link>}
+        <div className="v-title">
+          {!landing && <small>{group?.name ?? 'Araçlar'}</small>}
+          <h1>{heading}</h1>
+        </div>
         {section !== 'bugun' && section !== 'bildirim' && landing && <button className="v-create" aria-label="İşlem ekle" onClick={toggle}><Plus size={19}/></button>}
         <FeatureExplorerLauncher/>
         <button onClick={toggleHidden} aria-label={hidden ? 'Tutarları göster' : 'Tutarları gizle'}>{hidden ? <EyeOff size={19}/> : <Eye size={19}/>}</button>
-        <Link to="/?bolum=bildirim" aria-label="Bildirim merkezi"><Bell size={19}/></Link>
-        <button aria-label="Menü ve tercihler" onClick={() => menu.current?.showModal()}><Menu size={20}/></button>
+        {landing && <Link to="/?bolum=bildirim" aria-label="Bildirim merkezi"><Bell size={19}/></Link>}
+        <button aria-label="Menü ve tercihler" aria-haspopup="dialog" onClick={() => {
+          menu.current?.showModal()
+          menu.current?.scrollTo(0,0)
+        }}><Menu size={20}/></button>
       </header>
       <main id="ana-icerik" tabIndex={-1}>
         <PullToRefresh>{status}<Outlet/></PullToRefresh>
@@ -65,7 +74,17 @@ export default function Shell({ status, title, preference, chooseTheme }: { stat
     <dialog ref={menu} className="v-menu" aria-label="Menü ve tercihler">
       <div className="v-heading"><h2>Menü ve tercihler</h2><button aria-label="Menüyü kapat" onClick={() => menu.current?.close()}><X/></button></div>
       <button onClick={() => { menu.current?.close(); toggle() }}><Plus size={19}/>İşlem ekle</button>
-      <nav onClick={() => menu.current?.close()}>{utilities}</nav>
+      <nav key={key} aria-label="Ekran dizini" className="v-directory">
+        {sections.map(({ key:id, name, icon:Icon, to }) =>
+          <details key={id} name="denge-pages" open={section===id}>
+            <summary><Icon size={18}/>{name}<ChevronRight size={16}/></summary>
+            {[[id==='hareketler' ? 'Tüm hareketler' : name+' özeti',to],...directory[id]].map(([text,path])=>
+              <Link key={path} to={path} aria-current={path===active ? 'page' : undefined}>{text}</Link>)}
+          </details>)}
+      </nav>
+      <h3>Araçlar</h3>
+      <nav aria-label="Yardımcı araçlar">{utilities}</nav>
+      <h3>Tercihler</h3>
       <label>Tema<select value={preference} onChange={e => chooseTheme(e.target.value as ThemePreference)}>
         <option value="system">Sistem</option><option value="light">Açık</option><option value="dark">Koyu</option>
       </select></label>

@@ -3,9 +3,23 @@ import { Link } from 'react-router'
 import { ArrowUpRight, Star } from 'lucide-react'
 import { useAuth } from '../auth/useAuth'
 import { recordUsage } from '../lib/usageTelemetry'
-import { appFeatures, featureFavoritesKey, parseFeatureFavorites, searchFeatures, type AppFeature } from '../utils/featureDiscovery'
+import { destination, v2 } from '../v2/navigation'
+import { appFeatures as classicFeatures, createFeatureSearch, featureFavoritesKey, parseFeatureFavorites, searchFeatures as searchClassic, type AppFeature } from '../utils/featureDiscovery'
 import { SimpleModal } from './SimpleModal'
 import { Input } from './ui/input'
+
+const appFeatures = v2 ? classicFeatures.map(feature => {
+  const url = new URL(feature.to, 'https://denge.invalid')
+  const { group, landing } = destination(url.pathname, url.search, url.hash)
+  const section = group?.name ?? 'Araçlar'
+  const title = landing ? section : feature.title
+  return {
+    ...feature, title, group: section,
+    location: landing ? section : section + ' › ' + title,
+    keywords: feature.keywords + ' ' + feature.title,
+  }
+}) : classicFeatures
+const searchFeatures = v2 ? createFeatureSearch(appFeatures) : searchClassic
 
 function readFavorites(userId: string | undefined) {
   try { return userId ? parseFeatureFavorites(localStorage.getItem(featureFavoritesKey(userId))) : [] }

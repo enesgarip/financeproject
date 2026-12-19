@@ -1,6 +1,7 @@
 # Denge arayüz mimarisi
 
 [Denge V2](DENGE_V2.md) aynı hesapları ayrı bir gezinme yapısı ve beş ana bölümde sunar.
+V2 içinde bölüm dizini, arama grupları ve üst bölüm oku `src/v2/navigation.ts` içindeki eşlemeyi izler. Klasik sürümde `HubNav` korunur.
 
 Aralık 2026. Bu belge ortak arayüz kurallarını ve ekranların görevini
 tanımlar. Uygulama kaynakları `src/index.css`, `src/components/Layout.tsx`,

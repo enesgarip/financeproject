@@ -49,3 +49,20 @@ Bugün ekranındaki ana gösterge tercihi cihazda `denge.today.metric` altında 
 Takvim bugün ile 30 gün sonrasını kapsar. Seçilen günün tahmini, bugünkü nakde o gün dahil takvimdeki yönlü nakit etkilerinin kuruş hassasiyetiyle eklenmesidir. Sadece takvimdeki hareketleri kapsar. Kayıt dışı harcamalar tahmine dahil edilmez. Kartla yapılan ödemenin nakit etkisi sıfır ise tutar ikinci kez düşülmez. Bu tahmin harcanabilir tutardan farklıdır.
 
 Dağılım banka hesapları ile kayıtlı varlıkları birlikte gösterir. Negatif bileşen veya gizlilik modunda pasta grafiği gösterilmez. Gerçek değerler Varlık kayıtları içinde incelenebilir. Hareketlerde yön, hesap ve ay seçimleri Filtreler altındadır.
+
+## Ekranların yeri
+
+Alt çubuk ve sol menü beş ana bölümü açar. Menü ve tercihler içindeki ekran dizininde bir defada tek bölüm açılır. Ekranın üstündeki ok bağlı olduğu bölüme gider. Tarayıcının geri komutu önceki adresi izler.
+
+| Bölüm | İçerik |
+| --- | --- |
+| Bugün | Günlük göstergeler, aylık özet ve bildirimler |
+| Hesaplarım | Bankalar, kartlar, ekstre, taksit, provizyon, kredi ve kişisel borçlar |
+| Hareketler | İşlem listesi, iadeler, gider grupları, geçmiş, mutabakat, analiz ve raporlar |
+| Planım | Nakit akışı, takvim, ödemeler, maaş, bütçe, hedef ve alışveriş |
+| Portföyüm | Varlık kayıtları, altın, hisse, araç ve enflasyon karşılaştırması |
+| Araçlar | Asistan, veri kontrolü, bakım ve kullanım istatistikleri |
+
+Klasik bağlantılar korunur. Menü, seçili bölüm ve arama dizini V2'de `src/v2/navigation.ts` eşlemesini kullanır. Araçlarda ana sekme seçilmez, üst ok Bugün'e gider.
+
+![Mobil ekran dizini](screenshots/v2/menu.png)

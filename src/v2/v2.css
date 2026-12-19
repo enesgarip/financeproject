@@ -131,11 +131,6 @@
 @media(max-width:930px){
   .v-body>main {padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 }
-.v-tools {margin:0 0 18px;border-bottom:1px solid var(--line-strong)}
-.v-tools summary {display:flex;align-items:center;gap:10px;cursor:pointer;color:var(--primary);font-size:14px;font-weight:650;min-height:44px;list-style:none}
-.v-tools nav {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:8px;padding:8px 0 18px}
-.v-tools nav a {background:var(--raised);border:1px solid var(--line);border-radius:14px;min-height:66px;padding:12px}
-.v-tools[open] summary svg {transform:rotate(180deg)}
 .v2 main input:not([type="checkbox"],[type="radio"]),.v2 main select,.v2 main textarea {font-size:16px}
 
 /* Ana gösterge ve kademeli ayrıntılar */
@@ -188,3 +183,24 @@
 @media(max-width:370px){.v-mix{grid-template-columns:1fr}.v-ring{width:120px;justify-self:center}.v-days{gap:1px}}
 @media(prefers-reduced-motion:no-preference){.v-plastic nav,.v-fold[open]>.v-tile,.v-day-total {animation:v-in .2s ease-out}}
 .v-days .v-first {font-size:11px;padding:0;color:inherit}
+
+.v-title {margin-right:auto;min-width:0}
+.v-title small,.v-menu h3 {display:block;color:var(--ink-muted);font-size:12px;font-weight:650}
+.v-menu {padding:0 16px 16px;overscroll-behavior:contain;max-height:85dvh}
+.v-menu .v-heading {position:sticky;top:0;background:var(--raised);padding:10px 0;z-index:1}
+.v-menu h3 {padding:18px 14px 6px;border-top:1px solid var(--line);margin-top:10px}
+.v-directory details {border-top:1px solid var(--line)}
+.v-directory summary {cursor:pointer;display:flex;align-items:center;gap:12px;min-height:48px;font-weight:650;font-size:15px;padding:0 14px;list-style:none}
+.v-directory summary::-webkit-details-marker {display:none}
+.v-directory summary svg:last-child {margin-left:auto}
+.v-directory details[open] summary svg:last-child {transform:rotate(90deg)}
+.v-directory a {padding-left:44px;min-height:44px;font-weight:500;color:var(--ink-muted);margin:0}
+.v-menu nav a[aria-current] {background:var(--accent);color:var(--primary);font-weight:700}
+.v-menu nav a:hover,.v-directory summary:hover {text-decoration:underline;text-underline-offset:4px}
+.v-menu>button {width:100%}
+.v-menu>button:first-of-type {background:var(--accent);color:var(--primary);margin:0 0 12px}
+@media(max-width:500px){
+  .v-menu {width:100%;max-width:none;max-height:88dvh;margin:auto 0 0;border-radius:24px 24px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  .v-title h1 {font-size:clamp(17px,4.6vw,21px);overflow-wrap:normal;line-height:1.15}
+  .v-top {gap:0}
+}

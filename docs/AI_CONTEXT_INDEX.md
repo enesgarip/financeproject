@@ -1,5 +1,7 @@
 # AI Context Index
 
+Ekran yerleşimi ve gezinme için `src/v2/navigation.ts`, `src/v2/Shell.tsx`, `src/components/FeatureExplorer.tsx` ve `tests/e2e/v2-navigation.spec.ts` kullanılır.
+
 V2 arayüzü için [Denge V2](DENGE_V2.md) ve `src/v2` dizinine bak.
 Günlük gösterge, kart, takvim ve varlık dağılımı için `src/v2/Workspace.tsx`, `src/v2/Insights.tsx` ve `tests/e2e/v2.spec.ts` kullanılır.
 
