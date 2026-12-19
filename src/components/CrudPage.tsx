@@ -134,6 +134,11 @@ type CrudPageProps<T extends CrudTableName> = {
   /** Ayrıntı görünümü listenin arama/ekleme araçlarını göstermez. */
   showToolbar?: boolean
   /** Yalnız sunumu filtreler; helpers.rows tam veri kümesini korur. */
+  overviewSelector?: {
+    label: string
+    all: string
+    option: (row: RowFor<T>) => { value: string; label: string }
+  }
   listFilter?: (row: RowFor<T>) => boolean
 }
 
@@ -180,6 +185,7 @@ export function CrudPage<T extends CrudTableName>({
   renderAfterList,
   showList = true,
   showToolbar = true,
+  overviewSelector,
   listFilter,
 }: CrudPageProps<T>) {
   const { user } = useAuth()
@@ -240,7 +246,20 @@ export function CrudPage<T extends CrudTableName>({
 
     return map
   }, [renderDetails, renderSubtitle, renderTitle, rows])
-  const listRows = useMemo(() => listFilter ? rows.filter(listFilter) : rows, [listFilter, rows])
+  // Özet ve liste aynı seçimi izler. Metin araması yalnızca listeyi daraltır.
+  const [selection, setSelection] = useState('')
+  const options = new Map<string, string>()
+  if (overviewSelector) {
+    for (const row of rows) {
+      const option = overviewSelector.option(row)
+      options.set(option.value, option.label)
+    }
+  }
+  const selected = options.size > 1 && options.has(selection) ? selection : ''
+  const overviewRows = useMemo(() => selected && overviewSelector
+    ? rows.filter(row => overviewSelector.option(row).value === selected)
+    : rows, [rows, selected, overviewSelector])
+  const listRows = useMemo(() => listFilter ? overviewRows.filter(listFilter) : overviewRows, [listFilter, overviewRows])
   const visibleRows = useMemo(() => {
     const filtered = normalizedQuery && showToolbar ? listRows.filter((row) => rowMeta.get(row.id)?.searchText.includes(normalizedQuery)) : listRows
     return sortRows ? sortRows(filtered) : filtered
@@ -396,6 +415,10 @@ export function CrudPage<T extends CrudTableName>({
       const savedRow = saveResult.data
       if (savedRow) {
         // Ana INSERT başarıyla bitti: sonraki iş hata verirse aynı kimlikle devam et.
+        if (overviewSelector) {
+          setSelection(selected ? overviewSelector.option(savedRow).value : '')
+          setQuery('')
+        }
         setEditing(savedRow)
         try {
           await afterSave?.(savedRow, action, { reload, setError, previousRow: editing })
@@ -428,7 +451,22 @@ export function CrudPage<T extends CrudTableName>({
           Sayfa başlığı/açıklaması artık kabukta (Layout) — burada tekrarlanmıyor,
           `pageTitle`/`pageLabel`/`pageDescription` yalnız erişilebilirlik başlığı
           ve arama etiketi için taşınıyor. */}
-      {renderBeforeList ? renderBeforeList({ loading, rows, visibleRows, reload, setError }) : null}
+      {overviewSelector && options.size > 1 && (
+        <label className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+          {overviewSelector.label}
+          <select className="min-h-11 min-w-0 max-w-full flex-1 truncate rounded-xl border border-line-strong bg-raised px-3 text-ink sm:max-w-sm"
+            value={selected} onChange={event => {
+              setSelection(event.target.value)
+              setQuery('')
+            }}>
+            <option value="">{overviewSelector.all}</option>
+            {Array.from(options).sort((a, b) => a[1].localeCompare(b[1], 'tr')).map(([value, label]) => (
+              <option key={value} value={value}>{label}</option>
+            ))}
+          </select>
+        </label>
+      )}
+      {renderBeforeList ? renderBeforeList({ loading, rows: overviewRows, visibleRows, reload, setError }) : null}
 
       {/* Arama + ekleme çubuğu listeyle birlikte yaşar: liste gizliyken (Hesaplar
           sayfasının özet/işlem/ekstre sekmeleri) bu çubuk da görünmez — yoksa her
@@ -486,7 +524,7 @@ export function CrudPage<T extends CrudTableName>({
       ) : (
         <div className="flex flex-col gap-5">
           {groupedVisibleRows.map(({ group, items }) => {
-            const isCollapsible = Boolean(groupBy && collapsibleGroups?.includes(group))
+            const isCollapsible = Boolean(!selected && groupBy && collapsibleGroups?.includes(group))
             const isGroupOpen = openCollapsibleGroups.has(group)
             const grid = (
               <div className={cn('grid gap-3 min-[760px]:grid-cols-2 xl:grid-cols-3', listGridClassName)}>
@@ -655,7 +693,7 @@ export function CrudPage<T extends CrudTableName>({
         </div>
       )}
 
-      {renderAfterList ? renderAfterList({ loading, rows, reload, setError }) : null}
+      {renderAfterList ? renderAfterList({ loading, rows: overviewRows, reload, setError }) : null}
 
       <SimpleModal
         title={editing ? 'Kaydı düzenle' : addLabel}

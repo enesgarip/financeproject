@@ -136,3 +136,7 @@ doğrulanamayan tutar bilgileri görünür kalır.
 [2–3 Aralık kullanım incelemesi](UX_USAGE_REVIEW_2026-12-02.md) ·
 [Kasım görsel denetimi](VISUAL_UI_AUDIT_2026-11-08.md) ·
 [Ekim renk ve mobil tasarımı](UI_SAPPHIRE_2026-10-16.md)
+
+## Kişi ve kredi seçimi
+
+Birden fazla kişi veya kredi varsa seçim menüsü hem özeti hem listeyi daraltır. Kişiler mevcut bakiye raporundaki gibi tam ada, krediler kayıt kimliğine göre ayrılır. Seçili görünümde kapanmış kayıtlar açık gösterilir. Arama yalnızca listeyi etkiler ve seçim değişince temizlenir.

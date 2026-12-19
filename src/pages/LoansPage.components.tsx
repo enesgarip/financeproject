@@ -17,7 +17,7 @@ export function LoanOverview({ loans, installments }: { loans: Loan[]; installme
     if (loans.length === 0) return null
     return (
       <p className="text-[13px] text-ink-muted">
-        Tüm kredilerin kapandı — aylık taksit yükün{' '}
+        {loans.length === 1 ? 'Bu kredi kapandı' : 'Tüm kredilerin kapandı'} · kalan aylık ödeme{' '}
         <span className="serit-num font-semibold" style={{ color: SERIT_TEXT.brand }}>
           0 ₺
         </span>
