@@ -1,6 +1,6 @@
 # Denge
 
-<img src="public/icon.svg" width="64" height="64" alt="Denge safir uygulama simgesi" />
+<img src="public/icon.svg" width="64" height="64" alt="Denge uygulama simgesi" />
 
 [English](README.md) · **Türkçe**
 
@@ -13,24 +13,19 @@ ne kadar nakdin kalabileceğini görebilirsin.
 
 `React · TypeScript · Supabase · PWA` · Türk lirası · Türkçe arayüz
 
-![Denge Özet ekranı, aylık harcama ve fatura durumu](docs/screenshots/dashboard.png)
+![Denge](docs/screenshots/v2/desktop.png)
 
 ## Hangi iş nerede?
 
-| Ekran | Yapabileceklerin |
+| Bölüm | Yapabileceklerin |
 | --- | --- |
-| **Özet** | Kayıtlı aylık harcamayı kategoriye göre, cari ayın fatura ve aboneliklerini, nakdi ve yaklaşan vadeleri gör. |
-| **Hesaplar** | Banka ve nakit bakiyelerini gör veya kredi kartlarına geç. Hareket kaydet, ekstreleri incele, PDF aktar, provizyon ve taksitleri takip et. |
-| **Ödemeler** | Yaklaşan ödemeleri ve tahsilatları listede veya takvimde gör. Kayıtlı planları ve gider gruplarını yönet. Bütçe, birikim hedefleri ve alışveriş araçlarına buradan ulaş. |
-| **Varlıklar** | Varlıklarını, maaş geçmişini, altın ve hisse işlemlerini, araç giderlerini takip et. |
-| **Kişiler · Krediler** | Kişisel borç, alacak ve Sadece takip kayıtlarına ulaş. Kredilerin kalan taksitlerini incele. |
-| **Analiz** | Gelir, gider, net değer ve işlem geçmişini incele. Ay kapanışını kontrol et, rapor çıkar veya Asistan'ı aç. |
-| **Kontrol** | Veri bulgularını incele, desteklenen düzeltmeleri uygula, yedek ve bildirim ayarlarını yönet veya kullanım istatistiklerine bak. |
+| **Bugün** | Ay sonu tahminini, yakın vadeleri ve nakit açığı riskini incele. Bugünü düzenle ile iki favori seç. |
+| **Hesaplarım** | Hesapları, kartları, ekstreleri, provizyonları, kişisel borçları ve kredileri yönet. |
+| **Hareketler** | İşlemleri ara, filtrele, iadeleri izle ve harcamaları dönemlere göre karşılaştır. |
+| **Planım** | Ödemeleri, tahsilatları, maaşı, bütçeyi ve hedefleri takip et. |
+| **Portföyüm** | Varlık dağılımını, altın ve hisse kayıtlarını, araç giderlerini incele. |
 
-Telefonda **Diğer**, Kişiler, Krediler, Analiz ve Kontrol'ü açar. Üstteki
-**İşlem** sık kullanılan kayıt işlerini toplar. **Ara ve keşfet** özellikleri
-adına veya yapılacak işe göre bulur. Uygulama sistem temasını izler ve elle açık
-ya da koyu tema seçilebilir. Tutar gizleme tercihi ekranlar arasında geçerlidir.
+Menüde ekran adıyla arama yapabilir, tema seçebilir ve veri kontrolü ile yedekleme araçlarına ulaşabilirsin. [Kullanım rehberi](docs/DENGE_V2.md)
 
 Denge ana ekrana eklenebilir, çevrimdışı arayüz kabuğunu açabilir ve Web Push
 bildirimi gönderebilir. Desteklenen kayıtlar için SMS işleme ve ekstre içe
@@ -42,22 +37,11 @@ gösterir. Elle ödenen planlarda kayıt eylemi bulunur.
 
 ## Ekran görüntüleri
 
-Görseller 5 Aralık 2026'da çalışan uygulamada sentetik demo verileriyle çekildi.
-[Tüm görseller ve yeniden çekim adımları](docs/screenshots/README.md)
+Örnek verilerle hazırlanan [V2 galerisi](docs/DENGE_V2.md).
 
-| Telefonda Özet | Koyu temada Özet |
-| --- | --- |
-| ![Telefonda Özet](docs/screenshots/dashboard-mobile.png) | ![Koyu temada Özet](docs/screenshots/dashboard-dark.png) |
-
-| Hesaplar ve kartlar | Varlıklar |
-| --- | --- |
-| ![Hesaplar ve kartlar](docs/screenshots/accounts.png) | ![Varlıklar](docs/screenshots/assets.png) |
-| **Yaklaşan ödemeler** | **Analiz** |
-| ![Yaklaşan ödemeler](docs/screenshots/payments.png) | ![Analiz](docs/screenshots/analysis.png) |
-| **Bütçe ve hedefler** | **Veri kontrolü** |
-| ![Bütçe ve hedefler](docs/screenshots/planning.png) | ![Veri kontrolü](docs/screenshots/control.png) |
-
-[Giriş](docs/screenshots/login.png) · [Kredi kartları](docs/screenshots/credit-cards.png) · [Krediler](docs/screenshots/loans.png) · [Asistan](docs/screenshots/assistant.png) · [Alsam mı?](docs/screenshots/decision.png)
+| Bugün | Planım | Portföyüm |
+| --- | --- | --- |
+| ![Bugün](docs/screenshots/v2/today.png) | ![Planım](docs/screenshots/v2/plan.png) | ![Portföyüm](docs/screenshots/v2/portfolio.png) |
 
 ## Gizlilik & güvenlik
 

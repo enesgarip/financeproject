@@ -1,5 +1,6 @@
 # AI Context Index
 
+Üretim görünümü ve eski bağlantılar için `src/v2/enabled.ts`, canlı kontrol ve önizleme temizliği için `scripts/promote-vercel-deployment.mjs`, `tests/e2e/auth-smoke.spec.ts` ve `docs/DENGE_V2.md` kullanılır.
 Geliştirme araçlarında güvenlik güncellemeleri ve kilit dosyası denetimi için `docs/LOCAL_TESTING.md` içindeki Bağımlılık denetimi bölümüne bak.
 
 V2 favorileri için `src/v2/useTodayPreferences.ts`, karşılaştırmalar için `src/v2/comparisonModel.ts` ve `src/v2/Comparison.tsx`, gezinme ve gizlilik için `tests/e2e/v2-today.spec.ts` kullanılır.

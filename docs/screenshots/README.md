@@ -1,6 +1,6 @@
 # Denge ekran görüntüleri
 
-Canlı yayın için hazırlanan güncel galeri. Chromium,
+[Güncel V2 galerisi](../DENGE_V2.md). Aşağıdaki galeri klasik görünüme aittir. Chromium,
 26 Ekim 2026'ya sabitlenmiş tarayıcı saati ve tamamen sentetik örnek veriler
 kullanır. Çekim aracı kendi geçici, yerel Vite sunucusunu açar ve Supabase
 yanıtlarını tarayıcıda taklit eder. Üretim hesabı, kişisel veri, gerçek

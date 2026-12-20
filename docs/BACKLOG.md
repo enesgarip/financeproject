@@ -1,5 +1,6 @@
 # Priority Backlog
 
+- [x] V2 üretim varsayılanı, eski bağlantı uyumluluğu, canlı giriş denetimi ve dört önizleme adresinin yayın sonrası temizliği.
 - [x] Geliştirme bağımlılıkları için tam npm denetimi, Vite ve test araçlarının güvenlik güncellemeleri.
 - [x] V2 Bugün favorileri, yaklaşan nakit açığı, dönem karşılaştırması, hareket tercihi ve özet sadeleştirmesi.
 - [x] V2 mobil ödeme onayı, belirsiz işlemde ilk gün ve makbuz kontrolü, dokunmatik arama ve PWA dosya kontrolleri.

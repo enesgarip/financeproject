@@ -152,6 +152,8 @@ tablosundadır; burada tekrarlamak drift yaratır.
 
 ## Route Model
 
+Üretimde beş ana bölümün bağlantıları için [V2 rehberine](DENGE_V2.md) ve `src/v2/navigation.ts` dosyasına bak. Aşağıdaki yollar klasik görünümden de erişilir.
+
 Ekran adreslerinin kaynağı `src/App.tsx`, etiketlerin kaynağı
 `src/components/navigation.ts` dosyasıdır.
 

@@ -1,8 +1,14 @@
 # Denge V2
 
-## Deneme ve geri dönüş
+## Canlı kullanım ve geri dönüş
 
-V2 canlıda isteğe bağlıdır. Yeni geliştirmeler `codex/denge-focus` dalındadır. Uygulama adresinde `/?v2=1` ile aç. Tercih aynı sekmenin oturumunda kalır. Menü ve tercihler içinden Klasik görünüme dön veya `/?v2=0` kullan. Varsayılan geçiş için derleme değişkeni `VITE_DENGE_V2=1` desteklenir. Varsayılan klasik kalır. Bu tercih veri ortamını değiştirmez. Canlıda kayıtlar gerçek veri tabanına yazılır. Supabase ayarları olmayan Vercel önizlemesinde giriş yapılamaz.
+[Uygulamayı aç](https://financeproject-kappa.vercel.app/). Üretim derlemesi varsayılan olarak V2 ile açılır. Ana ekran ve PWA için ayrı bir önizleme adresi gerekmez. Aynı Supabase hesabı ve kayıtları kullanılır. Eski adreslerdeki `v2=1` seçimi sekmeye uygulanır ve parametre temizlenir. Diğer parametreler ile bölüm bağlantıları korunur.
+
+Menü ve tercihler → Klasik görünüme dön geçerli sekmeyi klasik sürüme geçirir. Aynı sekmede yeniden V2 için `/?v2=1` kullan. Geliştirme sunucusunda varsayılan klasik görünümdür. `VITE_DENGE_V2=1` ile geliştirmede de V2 seçilebilir.
+
+## Yayın denetimi
+
+Ana dalın yayın akışı hazırlanan sürümü canlıya taşır ve giriş ekranını yeni bir Chrome oturumunda denetler. V2 açılmazsa önceki üretim sürümüne geri döner. Geçişte başarılı kontrolden sonra yalnızca Denge geliştirme dallarına bağlı dört Vercel önizleme takma adı kaldırılır. Dağıtım kayıtları, canlı alan adı ve geri dönüş sürümü korunur. Takma adları kaldırma hataları yayın günlüğünde ayrı uyarı olarak görünür.
 
 ## Kullanım incelemesi
 
