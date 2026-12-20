@@ -167,13 +167,26 @@ export async function fetchTaggableCardExpenses(limit: number): Promise<Result<C
   return resultFromSupabase((data ?? []) as CardExpense[], error, 'Son harcamalar yüklenemedi.')
 }
 
-export async function fetchCardExpenseMatchRows(cardId: string): Promise<Result<ExpenseMatchRow[]>> {
-  const { data, error } = await supabase
-    .from('card_expenses')
-    .select('id, spent_at, amount, status, description, category, installment_count, note')
-    .eq('card_id', cardId)
+export type StatementExpenseRow = ExpenseMatchRow & Pick<CardExpense, 'source' | 'source_event_id'>
 
-  return resultFromSupabase((data ?? []) as ExpenseMatchRow[], error, 'Kart harcamaları yüklenemedi.')
+export async function fetchCardExpenseMatchRows(cardId: string): Promise<Result<StatementExpenseRow[]>> {
+  const rows: StatementExpenseRow[] = []
+  const size = 500
+  let before: string | undefined
+  for (;;) {
+    let query = supabase.from('card_expenses')
+      .select('id, spent_at, amount, status, description, category, installment_count, note, source, source_event_id')
+      .eq('card_id', cardId).order('id', { ascending: false }).limit(size)
+    if (before) query = query.lt('id', before)
+    const { data, error } = await query
+    if (error) return fail(appErrorFromSupabase(error, 'Kart harcamaları yüklenemedi.'))
+    const page = (data ?? []) as StatementExpenseRow[]
+    rows.push(...page)
+    if (page.length < size) return ok(rows)
+    const next = page.at(-1)?.id
+    if (!next || (before && next >= before)) return fail({ type: 'unknown', message: 'Kart geçmişinin devamı doğrulanamadı.' })
+    before = next
+  }
 }
 
 /** Complete six-month discovery input; PostgREST's default row cap must not hide repeats. */

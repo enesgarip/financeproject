@@ -1,5 +1,7 @@
 # Data Health Architecture Note
 
+Ekstre ön kontrolü dosya yüklenince çalışır. Aynı karttaki benzer satırlar inceleme için işaretlenir. Kesim bakiyesi ve iadeler düşüldükten sonraki dönem hareketleri ayrı gösterilir. PDF özeti eksikse kontrol sonucu bilinmiyor olarak kalır. Taksit panelinde eksik veya tekrarlı sıra numaraları için yerinde uyarı gösterilir.
+
 ## Güncel görünüm · Aralık 2026
 
 Açık bulgu sayısı yükleme ve okuma hatasından ayrı gösterilir. İnceleme

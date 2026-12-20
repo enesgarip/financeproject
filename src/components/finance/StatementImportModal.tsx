@@ -3,7 +3,7 @@ import { useCallback, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useBodyScrollLock } from '../ui/use-body-scroll-lock'
 import { useDialogA11y } from '../ui/use-dialog-a11y'
-import { useCategoryMemory } from '../../hooks/useCategoryMemory'
+import { invalidateCategoryMemory, useCategoryMemory } from '../../hooks/useCategoryMemory'
 import {
   fetchCardExpenseMatchRows,
   fetchCardPaymentMatchRows,
@@ -13,14 +13,13 @@ import {
   type ExpenseMatchRow,
   type PaymentMatchRow,
 } from '../../data/repositories/cardsRepo'
+import { fetchAllCardAliases } from '../../data/repositories/cardAliasesRepo'
 import { useBalancePrivacy } from '../../hooks/useBalancePrivacy'
 import type { Card } from '../../types/database'
 import { getCardStatementPeriod } from '../../utils/cardStatement'
 import { dateRangeFromIsoDates, rowsInReviewPeriod } from '../../utils/importReviewPeriod'
 import {
   parseDenizBankStatement,
-  checkStatementParseTotals,
-  type ParsedStatement,
   type ParsedTransaction,
   type ParsedStatementAdjustment,
 } from '../../utils/denizBankStatementParser'
@@ -31,7 +30,8 @@ import {
 } from '../../utils/denizBankMovementParser'
 import { parseYapiKrediStatement } from '../../utils/yapiKrediStatementParser'
 import { resolveStatementImportAction, type StatementImportAction } from '../../utils/statementImportPlan'
-import { roundTL } from '../../utils/money'
+import { reviewStatementRows, statementBalances, statementCardCheck } from '../../utils/statementReview'
+import { expenseCategories } from '../../utils/categories'
 import { checkInstallmentNotation } from '../../utils/importedInstallmentPlan'
 import { parseStatementText } from '../../lib/statementParseClient'
 import { extractPdfText } from '../../lib/pdfText'
@@ -49,7 +49,7 @@ import { importedRowEventIds, sha256Hex } from '../../utils/sourceEventId'
  */
 function isImportable(tx: ParsedTransaction): boolean {
   if (!tx.isInstallment) return true
-  if (tx.installmentCount <= 1) return false
+  if (!Number.isInteger(tx.installmentCount) || tx.installmentCount <= 1 || tx.installmentNo > tx.installmentCount) return false
   // Notasyon kendi içinde tutarsızsa (kalan ≠ aylık × kalan-adet) adet yanlış
   // okunmuş olabilir → otomatik yazma, manuel doğrulamaya düşür.
   if (tx.remainingDebt != null) {
@@ -61,25 +61,6 @@ function isImportable(tx: ParsedTransaction): boolean {
     }).consistent
   }
   return true
-}
-
-/**
- * PDF'in kendi özet toplamları okunan satırlarla tutmuyorsa engellemeyen bir
- * uyarı metni üretir (yoksa null). İki bağımsız kimlik: başlık öz-tutarlılığı ve
- * satır toplamı (bkz. checkStatementParseTotals). Satır uyuşmazlığı en kritik:
- * parser bir satırı düşürmüş olabilir → kategori/taksit sessizce eksik kalır.
- */
-function buildParseTotalsWarning(parsed: ParsedStatement): string | null {
-  const totals = checkStatementParseTotals(parsed)
-  if (totals.lines.checked && !totals.lines.consistent) {
-    const diff = roundTL(Math.abs(totals.lines.residualTL))
-    return `Ekstredeki işlem satırları özet tutarı ${diff} TL tutmuyor — PDF'ten bir satır eksik/yanlış okunmuş olabilir. İçe aktarabilirsin ama listeyi dikkatle kontrol et.`
-  }
-  if (totals.header.checked && !totals.header.consistent) {
-    const diff = roundTL(Math.abs(totals.header.residualTL))
-    return `Ekstre başlık toplamları ${diff} TL tutarsız — PDF eksik/bozuk okunmuş olabilir. Dikkatle incele.`
-  }
-  return null
 }
 
 // ── Component ─────────────────────────────────────────────────────────────
@@ -209,9 +190,17 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
   const [adjustments, setAdjustments] = useState<StatementAdjustmentRow[]>([])
   const [manualReview, setManualReview] = useState<ManualReviewRow[]>([])
 
-  // Parse doğrulama uyarısı (PDF'in kendi özet toplamları okunan satırlarla
-  // tutmuyorsa; engellemez, dikkat çeker). Bkz. checkStatementParseTotals.
-  const [parseTotalsWarning, setParseTotalsWarning] = useState<string | null>(null)
+  const [balances, setBalances] = useState<ReturnType<typeof statementBalances>>()
+  const [checks, setChecks] = useState<ReturnType<typeof reviewStatementRows>>([])
+  const [unknownCard, setUnknownCard] = useState(false)
+  const [confirmed, setConfirmed] = useState(false)
+  const [onlyIssues, setOnlyIssues] = useState(false)
+  const [edits, setEdits] = useState<{ id: string, title: string, before: string, after: string }[]>([])
+  const categories = new Map(edits.map(edit => [edit.id, edit.after]))
+  const issueCount = checks.filter(row => row.needsCheck).length
+  const totalMismatch = balances && (!balances.header.consistent || !balances.lines.consistent)
+  const needsConfirmation = unknownCard || totalMismatch || issueCount > 0 || manualReview.length > 0
+  const close = step === 'success' ? onSuccess : onClose
   const [importedCount, setImportedCount] = useState(0)
 
   // Manuel taksitlere inline "elle ekle" (toplam adet girilince importable).
@@ -280,7 +269,14 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
       setStatementTotal(parsed.totalDebt)
       setStatementDate(parsed.statementDate)
       setDueDate(parsed.dueDate)
-      setParseTotalsWarning(buildParseTotalsWarning(parsed))
+      const aliases = await fetchAllCardAliases()
+      const cardCheck = statementCardCheck(card.id, parsed.cardLastFour, aliases.ok ? aliases.data : [])
+      if (cardCheck === 'mismatch') {
+        setParseError('Ekstredeki kartın son dört hanesi seçilen kartla uyuşmuyor. Kartı, kayıtlı kart numaralarını veya PDF dosyasını kontrol et.')
+        return
+      }
+      setUnknownCard(cardCheck === 'unknown')
+      setBalances(statementBalances(parsed))
 
       // Load existing app expenses once: the period history panel shares the
       // same snapshot as the import review.
@@ -318,7 +314,9 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
           sourceEventId: sourceEventIds.get(transaction)!,
         }))
 
-      setImportRows(attachPlannedPayments(importable, paymentsResult.data, card.id, sourceEventIds))
+      const rows = attachPlannedPayments(importable, paymentsResult.data, card.id, sourceEventIds)
+      setChecks(reviewStatementRows(rows, expenses))
+      setImportRows(rows)
       setAdjustments(attachStatementAdjustments(parsed.adjustments ?? []))
       setManualReview(manual)
       setStep('review')
@@ -332,6 +330,7 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
   async function handleImport() {
     if (!importRows.length && manualAddedKeys.size === 0 && adjustments.length === 0) return
 
+    if (importing || (needsConfirmation && !confirmed)) return
     if (!statementDate) {
       setImportError('Ekstre kesim tarihi okunamadı; yeniden kurulum başlatılmadı.')
       return
@@ -355,6 +354,7 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
         setImporting(false)
         return
       }
+      if ('category' in replacement) replacement.category = categories.get(item.sourceEventId) ?? tx.category
       actions.push(replacement)
     }
 
@@ -399,11 +399,10 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
       return
     }
 
+    invalidateCategoryMemory()
     const reconciliation = await reconcileCardPaymentExpenses()
     if (!reconciliation.ok) {
       setImportError(`Ekstre kaydedildi; ${reconciliation.error.message}`)
-      setImporting(false)
-      return
     }
     setImportedCount(actions.length)
     setImporting(false)
@@ -418,6 +417,7 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
     }
 
     setManualError('')
+    setConfirmed(false)
     setManualAddedKeys((prev) => new Set(prev).add(row.key))
   }
 
@@ -432,7 +432,7 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
   // Escape yalnız işlem sürmüyorken kapatır: içe aktarma yarısında kaçmak
   // kısmi kayıt bırakabilir.
   const dialogRef = useDialogA11y<HTMLDivElement>(true, () => {
-    if (!importing && !parsing) onClose()
+    if (!importing && !parsing) close()
   })
 
   return createPortal(
@@ -465,7 +465,7 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
           </div>
           <button
             type="button"
-            onClick={() => { if (!(importing || parsing)) onClose() }}
+            onClick={() => { if (!(importing || parsing)) close() }}
             disabled={importing || parsing}
             aria-label="Kapat"
             className="interaction-press grid size-11 shrink-0 place-items-center rounded-lg border border-line-strong bg-page text-ink-muted hover:bg-primary/8 hover:text-ink"
@@ -510,6 +510,7 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
               className="hidden"
               onChange={(e) => {
                 const file = e.target.files?.[0]
+                e.target.value = ''
                 if (file) void handleFile(file)
               }}
             />
@@ -528,59 +529,74 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
           <div className="flex max-h-[75vh] flex-col">
             <p className="flex items-start gap-2 border-b border-line-strong bg-warning/10 px-4 py-3 text-xs font-bold text-warning">
               <AlertCircle size={15} className="mt-0.5 shrink-0" />
-              Ekstre tarihine kadarki açık harcama ve taksitler PDF satırlarıyla yeniden kurulacak. Ödenmiş geçmiş ve daha sonraki hareketler korunur; işlem yarıda kalırsa hiçbir değişiklik uygulanmaz.
+              PDF, kesim tarihine kadarki açık harcama ve taksitlerin yerini alır. Ödenmiş geçmiş ve sonraki hareketler korunur.
             </p>
-            {parseTotalsWarning && (
-              <p className="flex items-start gap-2 border-b border-line-strong bg-destructive/10 px-4 py-3 text-xs font-bold text-destructive">
-                <AlertCircle size={15} className="mt-0.5 shrink-0" />
-                {parseTotalsWarning}
-              </p>
-            )}
-
-            {/* ── Kompakt özet ── */}
-            <div className="border-b border-line-strong p-4 space-y-2">
-              <div className="grid grid-cols-2 gap-2 text-xs">
-                <div className="rounded-lg bg-page p-2.5">
-                  <p className="font-bold text-ink-muted">Ekstre kesim</p>
-                  <p className="mt-0.5 font-black text-ink">{formatShortDate(statementDate)}</p>
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              {/* ── Kompakt özet ── */}
+              <div className="border-b border-line-strong p-4 space-y-2">
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <div className="rounded-lg bg-page p-2.5">
+                    <p className="font-bold text-ink-muted">Ekstre kesim</p>
+                    <p className="mt-0.5 font-black text-ink">{formatShortDate(statementDate)}</p>
+                  </div>
+                  <div className="rounded-lg bg-page p-2.5">
+                    <p className="font-bold text-ink-muted">Son ödeme</p>
+                    <p className="mt-0.5 font-black text-ink">{formatShortDate(dueDate)}</p>
+                  </div>
                 </div>
-                <div className="rounded-lg bg-page p-2.5">
-                  <p className="font-bold text-ink-muted">Son ödeme</p>
-                  <p className="mt-0.5 font-black text-ink">{formatShortDate(dueDate)}</p>
+                <div className="rounded-xl bg-page p-3 text-xs">
+                  <div className="flex flex-wrap justify-between gap-1">
+                    <span className="text-ink-muted">Ekstre borcu</span>
+                    <span className="font-black text-ink">{formatAmount(statementTotal)}</span>
+                  </div>
+                  {balances && <>
+                    <div className="mt-2 flex flex-wrap justify-between gap-1">
+                      <span>Okunan hareketler (iadeler düşüldü)</span>
+                      <b>{formatAmount(balances.net)}</b>
+                    </div>
+                    {([['Dönem hareketleri', balances.lines], ['Ekstre özeti', balances.header]] as const).map(([label, result]) => (
+                      <p key={label} className={result.consistent ? 'mt-1 text-ink-muted' : 'mt-1 text-destructive'}>
+                        {label} · {!result.checked ? 'Kontrol için veri eksik' : result.residualTL === 0 ? 'Tutarlar eşit' :
+                          <>{result.consistent ? 'Yuvarlama farkı' : 'Fark'} {formatAmount(Math.abs(result.residualTL))}</>}
+                      </p>
+                    ))}
+                  </>}
                 </div>
+                {unknownCard && <p className="text-warning">Kartın son dört hanesi doğrulanamadı. Seçili kartı kontrol et.</p>}
+                {edits.length > 0 && <details className="text-xs">
+                  <summary className="cursor-pointer py-2 font-bold">Taslak değişiklikleri ({edits.length})</summary>
+                  <ol className="space-y-1">{edits.map((edit, index) =>
+                    <li key={index} className="wrap-anywhere">{edit.title} · {edit.before} → {edit.after}</li>)}</ol>
+                  <button type="button" disabled={importing} className="min-h-11 text-primary" onClick={() => {
+                    setEdits(prev => prev.slice(0,-1))
+                    setConfirmed(false)
+                  }}>Son değişikliği geri al</button>
+                </details>}
+                {issueCount > 0 && <button type="button" className="min-h-11 font-bold text-primary" aria-pressed={onlyIssues}
+                  onClick={() => setOnlyIssues(!onlyIssues)}>
+                  {onlyIssues ? 'Tüm satırları göster' : `Kontrol gereken ${issueCount} satırı göster`}
+                </button>}
               </div>
-              <div className="rounded-xl bg-page p-3 text-xs">
-                <div className="flex justify-between">
-                  <span className="text-ink-muted">Bankadan gelen</span>
-                  <span className="font-black text-ink">{formatAmount(statementTotal)}</span>
-                </div>
-              </div>
-            </div>
-
-            {/* ═══ AKSİYONLAR ═══ */}
-
-            <div className="flex-1 overflow-y-auto">
 
               {/* ── A1: İçe aktarılacak ekstre satırları (ANA AKSİYON) ── */}
               {importableCount > 0 && (
                 <div className="border-b border-line-strong">
                   <div className="px-4 py-2">
                     <span className="text-xs font-bold text-ink">
-                      İçe aktarılacak ekstre satırları ({importableCount})
+                      {onlyIssues ? 'Kontrol edilecek satırlar' : `İçe aktarılacak ekstre satırları (${importableCount})`}
                     </span>
                   </div>
 
                   <div className="max-h-64 overflow-y-auto">
-                    {importRows.map((item) => {
+                    {importRows.map((item, index) => {
+                      const check = checks[index]!
+                      if (onlyIssues && !check.needsCheck) return null
                       const { transaction: tx, plannedPayment } = item
                       const knownPlan = tx.isInstallment && tx.installmentCount > 1
                       const isLastInstallment = knownPlan && tx.installmentNo === tx.installmentCount
                       const planCount = knownPlan
                         ? Math.max(1, tx.installmentCount - tx.installmentNo + 1)
                         : tx.installmentCount
-                      const rowTotal = knownPlan && !isLastInstallment
-                        ? roundTL(tx.amount * planCount)
-                        : tx.amount
                       return (
                         <div
                           key={item.selectionKey}
@@ -600,27 +616,40 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
                               </p>
                             ) : (
                               <p className="text-[11px] text-ink-muted">
-                                {formatShortDate(tx.date)} · {tx.category}
+                                {formatShortDate(tx.date)} · {categories.get(item.sourceEventId) ?? tx.category}
                                 {tx.isInstallment ? ` · ${
                                   isLastInstallment ? `${tx.installmentNo}/${tx.installmentCount} son taksit`
-                                  : knownPlan ? `${tx.installmentNo}/${tx.installmentCount}. taksit, ${planCount} kalan`
+                                  : knownPlan ? `${tx.installmentNo}/${tx.installmentCount}. taksit, bu aydan sonra ${planCount - 1} taksit`
                                   : `${tx.installmentCount} taksit`
                                 }` : ''}
                               </p>
                             )}
+                            {check.reason && <p className={check.needsCheck ? 'text-xs text-warning' : 'text-xs text-ink-muted'}>{check.reason}</p>}
+                            {knownPlan && !isLastInstallment && <p className="text-xs">
+                              {tx.remainingDebt == null ? 'Tahmini gelecek borç' : 'Bankada gelecek borç'} {formatAmount(tx.remainingDebt ?? check.future)}
+                            </p>}
+                            {!plannedPayment && <details>
+                              <summary className="cursor-pointer py-1 text-xs text-primary">Kategori düzenle</summary>
+                              <select className="max-w-full rounded bg-page p-1 text-xs" aria-label={tx.description + ' kategorisi'}
+                                disabled={importing} value={categories.get(item.sourceEventId) ?? tx.category}
+                                onChange={event => {
+                                  const value = event.target.value
+                                  const before = categories.get(item.sourceEventId) ?? tx.category
+                                  setEdits(prev => [...prev, { id: item.sourceEventId, title: tx.description, before, after: value }])
+                                  setConfirmed(false)
+                                }}>
+                                {[...new Set([tx.category, ...expenseCategories])].map(category => <option key={category}>{category}</option>)}
+                              </select>
+                            </details>}
                           </div>
-                          <span className="shrink-0 text-right text-xs font-black text-ink">
-                            {formatAmount(rowTotal)}
-                            {tx.isInstallment && (
-                              <span className="block text-[10px] font-bold text-ink-muted">
-                                {formatAmount(tx.amount)}/ay
-                              </span>
-                            )}
+                          <span className="max-w-[45%] wrap-anywhere text-right text-xs font-black text-ink">
+                            {knownPlan && <span className="block text-[10px] text-ink-muted">Bu ekstre</span>}
+                            {formatAmount(tx.amount)}
                           </span>
                         </div>
                       )
                     })}
-                    {adjustments.map((item) => {
+                    {!onlyIssues && adjustments.map((item) => {
                       const { adjustment } = item
                       return (
                         <div
@@ -645,12 +674,6 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
                     })}
                   </div>
 
-                  {importError && (
-                    <p className="mx-4 mt-2 flex items-center gap-2 rounded-lg bg-destructive/10 p-3 text-xs text-destructive">
-                      <AlertCircle size={13} className="shrink-0" />
-                      {importError}
-                    </p>
-                  )}
                 </div>
               )}
 
@@ -660,7 +683,7 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
                   <div className="px-4 py-2">
                     <span className="text-xs font-bold text-ink-muted">Manuel kontrol ({manualReview.length})</span>
                     <p className="mt-0.5 text-[11px] text-ink-muted">
-                      Toplam taksiti belirsiz. Sayısını gir, buradan ekle.
+                      Taksit bilgileri eksik veya tutarsız. Ekstredeki toplam adedi doğrula.
                     </p>
                   </div>
                   <div className="max-h-56 overflow-y-auto">
@@ -686,7 +709,15 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
                           </div>
                           {added ? (
                             <p className="mt-2 flex items-center gap-1 text-[11px] font-bold text-success">
-                              <CheckCircle2 size={12} /> Doğrulandı
+                              <CheckCircle2 size={12} /> {manualDrafts[row.key]} taksit doğrulandı
+                              <button type="button" disabled={importing} className="ml-auto min-h-10 text-primary" onClick={() => {
+                                setManualAddedKeys(prev => {
+                                  const next = new Set(prev)
+                                  next.delete(row.key)
+                                  return next
+                                })
+                                setConfirmed(false)
+                              }}>Düzelt</button>
                             </p>
                           ) : (
                             <div className="mt-2 flex items-center gap-2">
@@ -724,7 +755,7 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
                 </div>
               )}
 
-              {/* ── B2: App dönem harcamaları (katlanır referans) ── */}
+              {/* ── B2: Dönemdeki kayıtlar (katlanır referans) ── */}
               {periodExpenses.length > 0 && (
                 <div className="border-b border-line-strong">
                   <button
@@ -734,7 +765,7 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
                     aria-expanded={showAppExpenses}
                   >
                     <span className="text-xs font-bold text-ink-muted">
-                      App dönem harcamaları ({periodExpenses.length})
+                      Dönemdeki kayıtlar ({periodExpenses.length})
                     </span>
                     <ChevronDown size={16} className={`shrink-0 text-ink-muted transition-transform ${showAppExpenses ? 'rotate-180' : ''}`} />
                   </button>
@@ -746,8 +777,8 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
               {importableCount === 0 && manualReview.length === 0 && (
                 <div className="p-6 text-center">
                   <CheckCircle2 size={32} className="mx-auto text-success" />
-                  <p className="mt-2 text-sm font-bold text-ink">Tüm işlemler app'te zaten kayıtlı</p>
-                  <p className="mt-1 text-xs text-ink-muted">Tutarlar uyuşuyor.</p>
+                  <p className="mt-2 text-sm font-bold text-ink">Aktarılabilecek satır bulunamadı</p>
+                  <p className="mt-1 text-xs text-ink-muted">PDF içeriğini ve ekstre dönemini kontrol et.</p>
                 </div>
               )}
             </div>
@@ -755,9 +786,14 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
             {/* ── Sticky CTA bar ── */}
             {(importableCount > 0 || manualReview.length > 0) && (
               <div className="sticky bottom-0 z-10 border-t border-line-strong bg-raised p-4">
+                {importError && <p role="alert" className="mb-2 text-xs text-destructive">{importError}</p>}
+                {needsConfirmation && <label className="mb-2 flex min-h-10 items-center gap-2 text-xs">
+                  <input type="checkbox" checked={confirmed} disabled={importing || unresolvedManualCount > 0} onChange={event => setConfirmed(event.target.checked)} />
+                  Kartı ve satırları kontrol ettim. Tüm listeyi onaylıyorum.
+                </label>}
                 <button
                   type="button"
-                  disabled={(importableCount === 0 && manualAddedKeys.size === 0) || unresolvedManualCount > 0 || importing}
+                  disabled={(needsConfirmation && !confirmed) || (importableCount === 0 && manualAddedKeys.size === 0) || unresolvedManualCount > 0 || importing}
                   onClick={() => void handleImport()}
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-black text-primary-foreground disabled:opacity-55"
                 >
@@ -797,10 +833,11 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
             {statementTotal > 0 && (
               <p className="flex items-center justify-center gap-1.5 rounded-xl bg-success/10 p-3 text-sm font-bold text-success">
                 <CheckCircle2 size={15} />
-                Kart borcu banka toplamına ({formatAmount(statementTotal)}) ayarlandı
+                Ekstre borcu banka toplamına ({formatAmount(statementTotal)}) ayarlandı
               </p>
             )}
 
+            {importError && <p role="alert" className="text-sm text-warning">{importError} PDF’yi tekrar yükleme. Planlı ödemeleri kontrol et.</p>}
             <StatementSubscriptionDiscovery card={card} />
             <button
               type="button"

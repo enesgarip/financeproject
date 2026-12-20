@@ -1,5 +1,11 @@
 # Card Debt Transitions
 
+## PDF yüklemeden önce kontrol
+
+Kartın bilinen son dört hanesi ekstreyle çelişirse işlem durur. Doğrulanamayan kart, tutarsız toplam, tekrar adayı ve elle girilen taksit için ayrıca onay gerekir. Kart geçmişi seçili kartla sınırlı olarak kimlik üzerinden sayfalanır. PDF satırının kimliği, gün, iş yeri, kuruş tutarı ve taksit sayısı incelemeye yardımcı olur. Bu karşılaştırmalar kayıt silmez ve plan bağlamaz. Kesin kayıt daha önce olduğu gibi `replace_card_statement_import` ile yapılır.
+
+Taksit satırının ana tutarı yalnız bu ekstreye aittir. Gelecek tutar PDF verisinden veya eşit taksit tahmininden gelir. Devir notu tek başına ödeme kanıtı sayılmaz. Taksit numarası eksik veya tekrarlıysa plan kapanmış gösterilmez. Kategori düzenlemelerini geri alma yalnız açık taslakta geçerlidir. Kayıt sonrası ödeme eşleştirme hatası içe aktarmayı yeniden başlatmaz.
+
 Kart borcu kontrolleri tam birim test paketinde kalır. CI tarayıcı testlerini dört gruba dağıtır. Yayın kapıları için [PIPELINE.md](PIPELINE.md) belgesine bakın.
 
 Hesaplarım kartlarında borç etiketi ve tutar sağ sütunda gösterilir. Kart genişliği 310 piksel veya altındaysa borç satırı adın altına geçer. Bu yerleşim borç ve ortak limit hesaplarını değiştirmez.

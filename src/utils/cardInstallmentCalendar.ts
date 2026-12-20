@@ -154,3 +154,26 @@ export function isInstallmentSettled(item: InstallmentSettlementSource) {
   if (item.current_settlement_id) return true
   return item.statement_archive?.status === 'paid'
 }
+
+// Carryover notes describe a position in the plan, not a payment receipt.
+export function installmentProgress(total: number, note: string | null,
+  rows: (InstallmentSettlementSource & { installment_no: number })[]) {
+  const match = note?.match(/^([0-9]+)\/([0-9]+) taksit(?:i uygulama| ekstre) [öo]ncesinde/i)
+  const prior = match && Number(match[2]) === total && Number(match[1]) < total ? Number(match[1]) : 0
+  const seen = new Set<number>()
+  let historical = prior
+  let paid = 0
+  let invalid = false
+  for (const row of rows) {
+    const no = row.installment_no
+    if (!Number.isInteger(no) || no < 1 || no > total || seen.has(no)) {
+      invalid = true
+      continue
+    }
+    seen.add(no)
+    if (no <= prior) historical--
+    if (isInstallmentSettled(row)) paid++
+  }
+  const missing = total - seen.size - historical
+  return { historical, paid, missing, invalid, completed: !invalid && missing === 0 && paid + historical === total }
+}

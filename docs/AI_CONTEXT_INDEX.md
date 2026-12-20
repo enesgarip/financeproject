@@ -1,5 +1,7 @@
 # AI Context Index
 
+Ekstre ön kontrolü için `src/utils/statementReview.ts`, `src/components/finance/StatementImportModal.tsx` ve `tests/e2e/statement-review.spec.ts` dosyalarına bakın. Ödeme kanıtı ile devir ayrımı `src/utils/cardInstallmentCalendar.ts` içindedir.
+
 Yayın süresi ve paralel derleme için `docs/PIPELINE.md`, `scripts/build.mjs` ve `.github/workflows/ci.yml` dosyalarına bakın.
 
 Hesaplarım kart yerleşimi için `src/v2/Insights.tsx` ve `src/v2/v2.css`, mobil hizalama testi için `tests/e2e/v2-wallet.spec.ts` dosyalarına bakın.

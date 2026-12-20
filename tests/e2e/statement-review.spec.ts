@@ -1,0 +1,46 @@
+import { expect, test } from '@playwright/test'
+import { mockApp } from './audit-fixtures'
+
+test('Ekstrede kart, taksit ve tekrar kontrolü kayıttan önce çalışır', async ({page}) => {
+  await page.setViewportSize({width:320,height:740})
+  await mockApp(page, 'light', {card_aliases:[{card_id:'credit-1', last_four_digits:'1234'}]})
+  await page.route('**/src/lib/pdfText.ts', route => route.fulfill({
+    contentType:'application/javascript', body:'export async function extractPdfText(file){return file.text()}',
+  }))
+  await page.goto('/kartlar?section=kartlar&card=credit-1')
+  await page.clock.resume()
+  await page.getByRole('button',{name:'Örnek kart işlemleri', exact:true}).click()
+  await page.getByRole('menu').getByRole('button',{name:'Ekstre içe aktar', exact:true}).click()
+  const dialog = page.getByRole('dialog',{name:'Ekstre İçe Aktar'})
+  const upload = (digits:string) => dialog.locator('input[type=file]').setInputFiles({
+    name:'test.pdf',mimeType:'application/pdf', buffer:Buffer.from(`
+Kart Numarası 5555 74** **** ${digits}
+Hesap Kesim Tarihi 04/06/2026
+Son Ödeme Tarihi 15/06/2026
+Dönem Borcu 4,000.00 TL
+Önceki Hesap Bakiyeniz 0.00 TL
+Toplam Faiz ve Ücretler 0.00 TL
+Dönem İçi Harcamanız 4,000.00 TL
+Ödemeler 0.00 TL
+İşlem Tarihi Dönemiçi İşlemler Kalan Borç / Taksit Bonus(TL) İşlem Tutarı
+19/03/2026 TEST MARKET Peş. Taksit 3.Tk Anapara 6,000.00/6-3 2,000.00 TL
+19/03/2026 TEST MARKET Peş. Taksit 3.Tk Anapara 6,000.00/6-3 2,000.00 TL`),
+  })
+  await upload('5432')
+  await expect(dialog.getByText(/seçilen kartla uyuşmuyor/)).toBeVisible()
+  await upload('1234')
+  const save = dialog.getByRole('button',{name:/satırla yeniden kur/})
+  await expect(save).toBeDisabled()
+  await dialog.getByRole('button',{name:/Kontrol gereken 2/}).click()
+  await expect(dialog.getByTestId('statement-import-row')).toHaveCount(2)
+  await expect(dialog.getByText(/Bankada gelecek borç/).first()).toContainText('6.000')
+  await dialog.getByRole('checkbox').check()
+  await expect(save).toBeEnabled()
+  await dialog.getByText("Kategori düzenle").first().click()
+  await dialog.getByRole("combobox").first().selectOption("Ulaşım")
+  await expect(save).toBeDisabled()
+  await dialog.getByText(/Taslak değişiklikleri/).click()
+  await dialog.getByRole("button", {name:"Son değişikliği geri al"}).click()
+  await expect(dialog.getByText(/Taslak değişiklikleri/)).toHaveCount(0)
+  expect(await dialog.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true)
+})

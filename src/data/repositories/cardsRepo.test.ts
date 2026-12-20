@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   addCardExpense,
   fetchCardInstallmentMatchRows,
+  fetchCardExpenseMatchRows,
   fetchExpenseSourceRows,
   fetchCardInstallments,
   fetchRecentCardExpenses,
@@ -412,4 +413,16 @@ describe('cardsRepo Data Health metadata contract', () => {
       },
     )
   })
+})
+
+it('kart karşılaştırması son kimlikten devam eder ve eksik sayfayla başarı dönmez', async () => {
+  const page = Array.from({length:500}, (_,i) => ({id:String(1500-i)}))
+  const lt = vi.fn().mockResolvedValueOnce({data:[{id:'1000'}],error:null}).mockResolvedValueOnce({data:null,error:{message:'offline'}})
+  const chain = {select:vi.fn().mockReturnThis(), eq:vi.fn().mockReturnThis(), order:vi.fn().mockReturnThis(),
+    limit:vi.fn(() => ({data:page,error:null,lt}))}
+  supabaseMocks.from.mockReturnValue(chain)
+  const rows = await fetchCardExpenseMatchRows('card')
+  expect(rows.ok && rows.data.length).toBe(501)
+  expect(lt).toHaveBeenCalledWith('id','1001')
+  expect((await fetchCardExpenseMatchRows('card')).ok).toBe(false)
 })
