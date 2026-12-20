@@ -570,3 +570,9 @@ export async function restoreStatementVersion(cardId: string, versionId: string)
   const { error } = await supabase.rpc('restore_statement_version', { p_card_id: cardId, p_version_id: versionId })
   return voidResultFromSupabase(error, 'Önceki ekstreye dönülemedi.')
 }
+
+export async function sendQueuedExpense(owner: string, row: AddCardExpenseInput) {
+  const { data, error } = await supabase.auth.getSession()
+  if (error || data.session?.user.id !== owner || row.source !== 'manual' || !row.sourceEventId) return false
+  return (await addCardExpense(row)).ok
+}

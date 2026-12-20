@@ -1,3 +1,4 @@
+import { planReviews, recurringReviews } from './reliability'
 import { merchantRules } from './categories'
 import { purchaseKey, purchaseMerchant } from './transactionFingerprint'
 import type { FinanceSnapshot } from '../data/repositories/financeSnapshotRepo'
@@ -30,7 +31,8 @@ export function driftCandidates(context: ActivityTrackingContext, cardId: string
 }
 
 export function buildActivityReviewItems(data: FinanceSnapshot, context: ActivityTrackingContext, foreign: ForeignCardSms[], today = trackingToday()): ReviewItem[] {
-  const items: ReviewItem[] = []
+  const items: ReviewItem[] = [...planReviews(data, today, context.refunds), ...recurringReviews(data.cardExpenses, today)]
+  const byId = new Map([...data.cards, ...data.loans, ...data.cardExpenses].map(row => [row.id, row]))
   const paid = buildStatementPaidMap(data.cardStatementPayments)
   for (const statement of data.cardStatements) {
     const amount = statementRemainingAmount(statement, paid)
@@ -97,7 +99,7 @@ export function buildActivityReviewItems(data: FinanceSnapshot, context: Activit
       title: entry.card.card_name, reason: entry.status === 'drift' ? hint || 'Son banka karşılaştırmasında açık fark var.' : 'Hesap bakiyesini veya kart borcunu bankayla karşılaştır.',
       href: '/veri-sagligi', priority: entry.status === 'drift' ? 1 : 3, group: 'accounts' })
   }
-  for (const id of buildHealthCounts(data).issueIds) items.push({ key: `reconciliation:health:${id}`, fingerprint: `${id}:${[...data.cards, ...data.loans, ...data.cardExpenses].find(row => id.endsWith(row.id))?.updated_at ?? ''}`,
+  for (const id of buildHealthCounts(data).issueIds) items.push({ key: `reconciliation:health:${id}`, fingerprint: `${id}:${byId.get(id.slice(id.indexOf(':') + 1))?.updated_at ?? ''}`,
     title: 'Veri kontrolü bulgusu', reason: 'Finansal kayıtların tutarlılığı için ayrıntılı kontrolü aç.', href: '/veri-sagligi', priority: 2, group: 'accounts' })
   for (const candidate of discoverSubscriptions(data.cardExpenses, data.payments, new Date(`${today}T12:00:00+03:00`))) {
     if (!candidate.isActive || candidate.status === 'planned') continue
@@ -153,12 +155,12 @@ export function movementHints(context: ActivityTrackingContext) {
     else group.arrivals.push({ id: row.id, card: row.kind === 'credit' })
     groups.set(key, group)
   }
+  const cardIds = new Map(context.account_events.map(row => [row.id, row.card_id]))
   const hints = new Map<string, string>()
   for (const { exits, arrivals } of groups.values()) {
     if (exits.length !== 1 || arrivals.length !== 1) continue
     const target = arrivals[0]
-    const from = context.account_events.find(row => row.id === exits[0])
-    if (!target.card && context.account_events.find(row => row.id === target.id)?.card_id === from?.card_id) continue
+    if (!target.card && cardIds.get(target.id) === cardIds.get(exits[0])) continue
     const hint = target.card ? 'Olası kart ödemesi' : 'Olası hesaplar arası aktarım'
     hints.set(exits[0], hint)
     hints.set(target.id, hint)

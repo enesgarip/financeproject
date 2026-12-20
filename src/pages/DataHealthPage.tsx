@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { useInvalidateFinanceSnapshot } from '../app/useFinanceSnapshot'
 import { useInvalidateCrudRows } from '../app/useCrudRows'
 import { QueryError } from '../components/ui/query-error'
@@ -72,7 +73,7 @@ function readLegacyDismissedIssueIds(): string[] {
 export function DataHealthPage() {
   const invalidateSnapshot = useInvalidateFinanceSnapshot()
   const invalidateCards = useInvalidateCrudRows('cards')
-  const { formatAmount } = useBalancePrivacy()
+  const { formatAmount, maskText } = useBalancePrivacy()
   const [data, setData] = useState<HealthData>(emptyData)
   const [loadFailed, setLoadFailed] = useState(false)
   const [loading, setLoading] = useState(true)
@@ -485,6 +486,13 @@ export function DataHealthPage() {
               </div>
             ) : null}
 
+            <details className="rounded-xl border border-line p-3 text-sm">
+              <summary className="cursor-pointer font-semibold">Geri alma ve kurtarma</summary>
+              <p className="my-2">Son beş desteklenen düzeltme bu sayfa açıkken tutulur. En son yapılandan başlayarak geri alabilirsin.</p>
+              <ol className="list-inside list-decimal">{undoStack.map(batch => <li key={batch.id}>{maskText(batch.label)} · {new Date(batch.createdAt).toLocaleTimeString("tr-TR")}</li>)}</ol>
+              <Link className="block py-2 underline" to="/veri-sagligi/islemler#yedek">Silme öncesi yedeği geri yükle</Link>
+              <Link className="block py-2 underline" to="/kartlar?section=kartlar&panel=ekstreler">Ekstre sürümleri için kartını seç ve ekstre yükleme ekranını aç</Link>
+            </details>
             {safeRepairPlan.length > 0 || undoStack[0] ? (
               <div className="flex flex-wrap gap-2">
                 {safeRepairPlan.length > 0 ? (

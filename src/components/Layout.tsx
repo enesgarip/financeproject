@@ -19,6 +19,7 @@ import { useBodyScrollLock } from './ui/use-body-scroll-lock'
 import { FinanceDataStatus } from './FinanceDataStatus'
 import { FeatureExplorerLauncher } from './FeatureExplorerLauncher'
 const V2Shell = lazy(() => import('../v2/Shell'))
+const ExpenseOutbox = lazy(() => import('./ExpenseOutbox').then(module => ({ default: module.ExpenseOutbox })))
 const PendingOperationsPanel = lazy(() => import('./finance/PendingOperationsPanel').then(module => ({ default: module.PendingOperationsPanel })))
 
 export function Layout() {
@@ -63,6 +64,7 @@ function LayoutInner() {
   if (v2) return <Suspense fallback={<p role="status">Denge açılıyor…</p>}>
     <V2Shell key={user?.id} preference={preference} chooseTheme={chooseTheme} title={title} status={<>
       <FinanceDataStatus />
+      <Suspense fallback={null}><ExpenseOutbox /></Suspense>
       <Suspense fallback={null}><PendingOperationsPanel /></Suspense>
       {new URLSearchParams(search).get('returnTo') === '/analiz#ay-kapanisi' && <Link to="/analiz#ay-kapanisi">← Ay kapanış kontrolüne dön</Link>}
     </>} />
@@ -148,6 +150,7 @@ function LayoutInner() {
         >
           <PullToRefresh>
             <FinanceDataStatus />
+            <Suspense fallback={null}><ExpenseOutbox /></Suspense>
             <Suspense fallback={null}><PendingOperationsPanel /></Suspense>
             {new URLSearchParams(search).get('returnTo') === '/analiz#ay-kapanisi' ? <Link to="/analiz#ay-kapanisi" className="mb-4 inline-flex min-h-11 items-center text-sm font-semibold text-primary">← Ay kapanış kontrolüne dön</Link> : null}
             <Outlet />

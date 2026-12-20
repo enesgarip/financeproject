@@ -1,5 +1,11 @@
 # Priority Backlog
 
+- [x] Gece yedeğini kontrol et ve defter farklarını salt okunur sorgula.
+- [x] Tekli ve toplu varlık silmeden önce isteğe bağlı kurtarma dosyası sun.
+- [x] Bağlı ekstre satırları, taksit istisnaları, kart otomasyonları ve düzenli harcama sapmalarını göster.
+- [x] Açık sekmede manuel kredi kartı harcamalarını bağlantı gelince sırayla gönder.
+- [ ] Tek kayda özel kalıcı silme geri alma, tüm zamanlanmış işler için çalıştırma geçmişi, sekmeler arası kalıcı çevrimdışı sıra ve kullanıcıya özel tarih seçerek kurtarma.
+
 - [x] Belge kimliğini önceliklendir, farklı kaynaklardaki olası kopyaları göster.
 - [x] Bakiye farkları ve iade adaylarında defter hareketlerini açıkla.
 - [x] Tutarlı kategori tercihlerini öner ve geçen ayın kart kontrolünü hazırla.

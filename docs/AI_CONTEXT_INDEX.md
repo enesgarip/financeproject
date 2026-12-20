@@ -1,5 +1,7 @@
 # AI Context Index
 
+Finansal güvenilirlik için `scripts/financial-integrity.sql`, `src/utils/reliability.ts`, `src/components/finance/ReliabilityDetails.tsx` ve `src/utils/expenseOutbox.ts` dosyalarına bak. Geri yükleme girişleri `DataHealthPage` ve `AssetRecovery` bileşenlerinde. Kapsam ve kısıtlar DATA_HEALTH_ARCHITECTURE.md içinde.
+
 Belge satırı önceliği ve iş yeri normalizasyonu için `denizBankMovementParser.ts`, `transactionFingerprint.ts`, kategori önerileri için `categories.ts`, mutabakat, iade ve aylık kontrol için `activityTracking.ts` ile `ActivityTrackingPanel.tsx` dosyalarına bak.
 
 SMS kart sorgusu için geçici hata yönetimi `supabase/functions/parse-sms/index.ts` ve `tests/edge/parseSms.test.ts` içindedir.

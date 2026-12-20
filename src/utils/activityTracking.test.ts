@@ -1,7 +1,8 @@
+import { planReviews, recurringReviews, statementBreakdowns } from './reliability'
 import { describe, expect, it } from 'vitest'
 import type { FinanceSnapshot } from '../data/repositories/financeSnapshotRepo'
 import type { ActivityReview, ActivityTrackingContext, RefundTracking, ReviewItem } from '../types/activityTracking'
-import type { AccountLedger, Card, CardExpense, CardLedger, CardStatementArchive, Debt, Payment, TransactionHistory } from '../types/database'
+import type { AccountLedger, Card, CardExpense, CardInstallment, CardLedger, CardStatementArchive, Debt, Payment, TransactionHistory } from '../types/database'
 import { monthlyReview, driftCandidates, balanceExplanations, buildActivityReviewItems, expenseStory, recentActivity, refundCandidates, reviewIsHidden, weeklyFingerprint, weeklyTrackingKey } from './activityTracking'
 import { dueReminderStage, expectedPaymentDates, paymentOccurrenceRecorded } from '../../supabase/functions/_shared/trackingRules'
 
@@ -140,4 +141,31 @@ it('yıl geçişinde kapanışı işlem ayına göre hesaplar ve yeni kanıtla a
   expect(result).toMatchObject({month:'2026-12',count:1, total:100, installments:1, pending:1})
   expect(monthlyReview([pending,last],today)).toEqual(result)
   expect(monthlyReview([pending,{...last,amount:100.01}],today).fingerprint).not.toBe(result.fingerprint)
+})
+
+describe('Güvenilirlik', () => {
+  const prior = ['08','09','10'].map(month => ({...expense, id:month, spent_at:'2026-'+month+'-10'}))
+  it('sabit geçmişte gecikme ve zam sınırı, çoklu alışverişte sessiz', () => {
+    expect(recurringReviews(prior,'2026-11-13')).toHaveLength(0)
+    expect(recurringReviews(prior,'2026-11-14')).toHaveLength(1)
+    expect(recurringReviews([...prior,expense],'2026-11-28')).toHaveLength(0)
+    expect(recurringReviews([...prior,{...expense,amount:125}],'2026-11-28')).toHaveLength(1)
+    expect(recurringReviews([...prior,prior[0]],'2026-11-28')).toHaveLength(0)
+  })
+  it('ana alışverişi taksit ile çift saymaz, iptalde bekleyen taksiti işaretler', () => {
+    const part = {...base,card_id:'cc',card_expense_id:'e',statement_archive_id:'s',amount:50.01,
+      installment_no:1, installment_count:2, status:'paid',due_month:'2026-10-01'} as CardInstallment
+    const data = snapshot({cardStatements:[{...base,id:'s',card_id:'cc',statement_date:'2026-10-12',
+      statement_debt_amount:50.01,reconciled_bank_amount:50.02} as CardStatementArchive],
+      cardExpenses:[{...expense,installment_count:2,statement_archive_id:'s'}], cardInstallments:[part]})
+    expect(statementBreakdowns(data)[0]).toMatchObject({total:50.01,gap:0.01,bankGap:0.01})
+    expect(planReviews(data,'2026-11-28')).toEqual([])
+    data.cardExpenses[0].status='cancelled'
+    data.cardInstallments[0].status='scheduled'
+    expect(planReviews(data,'2026-11-28')[0].reason).toContain('İptal')
+    data.cardExpenses[0].status='posted'
+    expect(planReviews(data,'2026-11-28',[{...refund,status:'matched'}])[0].reason).toContain('İade')
+    data.cardInstallments[0].current_settlement_id = 'settled'
+    expect(planReviews(data,'2026-11-28')[0].reason).toContain('Ödeme')
+  })
 })

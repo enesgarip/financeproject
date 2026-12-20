@@ -1,3 +1,4 @@
+import { AssetRecovery } from '../components/AssetRecovery'
 import { useState } from 'react'
 import { SimpleModal } from '../components/SimpleModal'
 import { Button } from '../components/ui/button'
@@ -81,6 +82,7 @@ export function AssetBulkDelete({ assets, onDeleted, setPageError }: Props) {
           <div className="space-y-3 text-sm">
             <p>{category === 'Hisse' ? stockDeleteNotice : 'Satış kaydı oluşmaz, banka bakiyen değişmez.'}</p>
             <p>Seçilen varlıklar, değer geçmişleri ve birikim hedefleriyle bağlantıları kalıcı olarak silinir. Bu işlem geri alınamaz.</p>
+            <AssetRecovery ids={selected.map(row => row.id)} busy={busy} setBusy={setBusy} />
             {error && <p role="alert" className="text-destructive">{error}</p>}
             <Button variant="outline" disabled={busy} onClick={() => { setError(''); setStep('select') }}>Seçimi değiştir</Button>
           </div>

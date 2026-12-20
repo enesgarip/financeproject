@@ -1,3 +1,4 @@
+import { enqueueExpense } from '../utils/expenseOutbox'
 import { Camera, CheckCircle2, ClipboardPaste, Heart, Image as ImageIcon, LoaderCircle, RotateCcw, Save, ScanLine } from 'lucide-react'
 import { v2 } from '../v2/enabled'
 import { useConfirmDialog } from '../components/ui/use-confirm-dialog'
@@ -352,17 +353,23 @@ export function QuickExpensePanel({
       setLocalError('Seçilen araç veya gider grubu kullanılamıyor. Seçimini güncelle.')
       return
     }
-    if (v2) {
+    const offline = !navigator.onLine
+    if (offline && (!user || isCarryover || prefilledBySms || prefilledByScan || carId || contextId || selectedCard.card_type !== 'kredi_karti')) {
+      setLocalError('Çevrimdışıyken yalnız etiketsiz manuel kredi kartı harcaması sıraya alınabilir.')
+      return
+    }
+    if (v2 || offline) {
       submittingRef.current = true
       const confirmed = await reviewExpense({
         title: 'Harcamayı kontrol et',
         description: [
+          offline ? 'Bu sekmede saklanır ve bağlantı gelince gönderilir. Gönderilene kadar sekmeyi kapatma.' : '',
           cardOptionLabel(selectedCard), trimmedDescription, displayAmount(parsedAmount), formatDate(spentAt), category,
           parsedInstallmentCount > 1 ? parsedInstallmentCount + ' taksit' : 'Peşin',
           isCarryover ? 'Devir · ' + parsedPaidInstallments + ' taksit ödendi · sıradaki vade ' + formatDate(nextDueDate)
             : isProvision ? 'Provizyonda' : 'Kesinleşmiş',
         ].filter(Boolean).join(' · '),
-        confirmLabel: 'Harcamayı kaydet',
+        confirmLabel: offline ? 'Bağlanınca gönder' : 'Harcamayı kaydet',
         cancelLabel: 'Düzenle',
       })
       submittingRef.current = false
@@ -393,6 +400,26 @@ export function QuickExpensePanel({
     setLocalError('')
     setLocalWarning('')
     setError('')
+    if (offline && user) {
+      try {
+        enqueueExpense(user.id, {cardId:selectedCard.id, amount:parsedAmount, description:trimmedDescription,
+          spentAt, category, installmentCount:parsedInstallmentCount, status:effectiveStatus, source:'manual', sourceEventId})
+        setAmount('')
+        setDescription('')
+        submissionIdentityRef.current = null
+        setPaymentMode('cash')
+        setInstallmentCount('1')
+        setExpenseStatus('posted')
+        setCategory('Diğer')
+        setSpentAt(dateInputValue(new Date()))
+      } catch {
+        setLocalError('Harcama sıraya alınamadı. Bağlantı gelince tekrar dene.')
+      } finally {
+        submittingRef.current = false
+        setSaving(false)
+      }
+      return
+    }
     const reportExpense = expenseUsage.attempt()
     const submitResult = isCarryover
       ? await recordCardInstallmentCarryover({
