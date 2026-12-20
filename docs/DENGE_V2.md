@@ -1,5 +1,9 @@
 # Denge V2
 
+## Hesaplarım kartları
+
+Uzun kart adları kendi sütununda satıra bölünür. Dar kartlarda borç ayrı satırda gösterilir. Borç ve kalan limit tutarları sağa hizalanır.
+
 ## Canlı kullanım ve geri dönüş
 
 [Uygulamayı aç](https://financeproject-kappa.vercel.app/). Üretim derlemesi varsayılan olarak V2 ile açılır. Ana ekran ve PWA için ayrı bir önizleme adresi gerekmez. Aynı Supabase hesabı ve kayıtları kullanılır. Eski adreslerdeki `v2=1` seçimi sekmeye uygulanır ve parametre temizlenir. Diğer parametreler ile bölüm bağlantıları korunur.
