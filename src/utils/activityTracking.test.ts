@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { FinanceSnapshot } from '../data/repositories/financeSnapshotRepo'
 import type { ActivityReview, ActivityTrackingContext, RefundTracking, ReviewItem } from '../types/activityTracking'
 import type { AccountLedger, Card, CardExpense, CardLedger, CardStatementArchive, Debt, Payment, TransactionHistory } from '../types/database'
-import { balanceExplanations, buildActivityReviewItems, expenseStory, recentActivity, refundCandidates, reviewIsHidden, weeklyFingerprint, weeklyTrackingKey } from './activityTracking'
+import { monthlyReview, driftCandidates, balanceExplanations, buildActivityReviewItems, expenseStory, recentActivity, refundCandidates, reviewIsHidden, weeklyFingerprint, weeklyTrackingKey } from './activityTracking'
 import { dueReminderStage, expectedPaymentDates, paymentOccurrenceRecorded } from '../../supabase/functions/_shared/trackingRules'
 
 const stamp = '2026-11-28T09:00:00Z'
@@ -106,4 +106,38 @@ describe('Gerçek vade ve beklenen hareket', () => {
     expect(dueReminderStage('2026-11-27', '2026-11-28')).toBe('overdue')
     expect(dueReminderStage(null, '2026-11-28')).toBeNull()
   })
+})
+
+it('aynı kart ve gün için kaynaklar arası kopyayı işaretler', () => {
+  const check = (card_id: string) => buildActivityReviewItems(snapshot({cardExpenses:[expense,
+    {...expense,id:'other',card_id,source:'movement_import',description:'IYZICO/Test'}]}),context(),[],'2026-11-28')
+    .some(row=>row.key.startsWith('reconciliation:copies:'))
+  expect(check('cc')).toBe(true)
+  expect(check('other')).toBe(false)
+})
+
+it('fark için yalnız karşılaştırmadan önceki aynı yön ve hesaptaki hareketi önerir', () => {
+  const ctx = context({ account_events: [account, {...account, amount_kurus:-10000},
+    {...account, card_id:'other'}, {...account, created_at:'2026-11-29T00:00:00Z'},
+    {...account, occurred_at:'2026-11-10T10:00:00Z'}] })
+  expect(driftCandidates(ctx, 'bank', 100, stamp)).toEqual([account])
+})
+
+it('kart ödemesi ve transferleri iade onayında ayırır, belirsiz çifti etiketlemez', () => {
+  const out = {...account, id:'out', card_id:'second', kind:'withdrawal' as const, amount_kurus:-10000}
+  const check = (events: AccountLedger[], credits: CardLedger[]) =>
+    refundCandidates(refund, expense, context({account_events:[out,...events],card_credits:credits}))[0].warning
+  expect(check([account],[])).toContain('aktarım')
+  expect(check([],[credit])).toContain('kart ödemesi')
+  expect(check([account],[credit])).toBeUndefined()
+})
+
+it('yıl geçişinde kapanışı işlem ayına göre hesaplar ve yeni kanıtla açar', () => {
+  const last = {...expense, spent_at:'2026-12-01', installment_count:3}
+  const pending = {...last, id:'p', status:'provision' as const}
+  const today = '2027-01-03'
+  const result = monthlyReview([expense,last,pending,{...last,status:'cancelled'}], today)
+  expect(result).toMatchObject({month:'2026-12',count:1, total:100, installments:1, pending:1})
+  expect(monthlyReview([pending,last],today)).toEqual(result)
+  expect(monthlyReview([pending,{...last,amount:100.01}],today).fingerprint).not.toBe(result.fingerprint)
 })

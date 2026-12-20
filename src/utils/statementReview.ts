@@ -2,7 +2,7 @@ import type { CardAlias, CardExpense } from '../types/database'
 import { checkStatementParseTotals, type ParsedStatement, type ParsedTransaction } from './denizBankStatementParser'
 import { expenseCategories } from './categories'
 import { diffTL, sumTL, toKurus, toTL } from './money'
-import { normalizedTransactionDescription } from './transactionFingerprint'
+import { purchaseMerchant, purchaseKey } from './transactionFingerprint'
 
 type Evidence = Pick<CardExpense, 'status' | 'spent_at' | 'description' | 'amount' | 'installment_count' | 'source_event_id' | 'source' | 'category'>
 type Input = { transaction: ParsedTransaction, sourceEventId: string }
@@ -12,12 +12,6 @@ export function statementCardCheck(cardId: string, pdfDigits: string, aliases: P
   const cards = new Set(aliases.filter(a => a.last_four_digits === pdfDigits).map(a => a.card_id))
   if (cards.has(cardId)) return cards.size === 1 ? 'match' : 'unknown'
   return cards.size || aliases.some(a => a.card_id === cardId) ? 'mismatch' : 'unknown'
-}
-
-function merchant(value: string) {
-  return normalizedTransactionDescription(value)
-    .replace(/^(iyzico|iyzi) +/, '')
-    .replace(/ (?:peş|pes) taksit \d+ tk(?: anapara)?$/, '')
 }
 
 export function statementBalances(parsed: ParsedStatement) {
@@ -30,20 +24,18 @@ export function statementBalances(parsed: ParsedStatement) {
 export function reviewStatementRows(rows: Input[], expenses: Evidence[]) {
   const byEvent = new Set<string>()
   const byPurchase = new Map<string, Evidence[]>()
-  const key = (date: string, description: string, amount: number) =>
-    JSON.stringify([date, merchant(description), amount])
   for (const expense of expenses) {
     if (expense.status === 'cancelled') continue
     if (expense.source_event_id) byEvent.add(expense.source_event_id)
-    if (!merchant(expense.description)) continue
-    const id = key(expense.spent_at, expense.description, toKurus(expense.amount))
+    if (!purchaseMerchant(expense.description)) continue
+    const id = purchaseKey(expense.spent_at, expense.description, toKurus(expense.amount))
     const group = byPurchase.get(id) ?? []
     group.push(expense)
     byPurchase.set(id, group)
   }
   const frequency = new Map<string, number>()
   const ids = rows.map(({ transaction: tx }) => {
-    const id = key(tx.date, tx.description, toKurus(tx.amount) * (tx.isInstallment ? tx.installmentCount : 1))
+    const id = purchaseKey(tx.date, tx.description, toKurus(tx.amount) * (tx.isInstallment ? tx.installmentCount : 1))
     frequency.set(id, (frequency.get(id) ?? 0) + 1)
     return id
   })

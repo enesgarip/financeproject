@@ -6,7 +6,7 @@ import { useForeignCardSms } from '../../app/useForeignCardSms'
 import { acknowledgeActivity, setActivityReview } from '../../data/repositories/activityTrackingRepo'
 import type { Result } from '../../data/result'
 import type { ReviewItem } from '../../types/activityTracking'
-import { balanceExplanations, buildActivityReviewItems, recentActivity, reviewIsHidden, trackingToday, weeklyFingerprint, weeklyTrackingKey } from '../../utils/activityTracking'
+import { monthlyReview, movementHints, balanceExplanations, buildActivityReviewItems, recentActivity, reviewIsHidden, trackingToday, weeklyFingerprint, weeklyTrackingKey } from '../../utils/activityTracking'
 import { formatDate } from '../../utils/date'
 import { equalsTL, toTL } from '../../utils/money'
 import { useBalancePrivacy } from '../../hooks/useBalancePrivacy'
@@ -53,6 +53,10 @@ export function ActivityTrackingPanel({ compact = false }: { compact?: boolean }
   const visible = items.filter(item => !reviewIsHidden(item, context.reviews, new Date(context.read_at)))
   const fresh = recentActivity(context)
   const balances = balanceExplanations(context)
+  const hints = movementHints(context)
+  const month = monthlyReview(data.cardExpenses, today)
+  const closed = reviewIsHidden(month, context.reviews, new Date(context.read_at))
+  const changed = context.reviews.some(row => row.item_key === month.key && row.fingerprint !== month.fingerprint)
   const week = weeklyTrackingKey(today)
   const completedStep = (group: ReviewItem['group']) => reviewIsHidden({ key: `weekly:${week}:${group}`, fingerprint: weeklyFingerprint(items, group) }, context.reviews, new Date(context.read_at))
   const step = selectedStep ?? steps.find(entry => !completedStep(entry.id))?.id ?? 'movements'
@@ -90,7 +94,7 @@ export function ActivityTrackingPanel({ compact = false }: { compact?: boolean }
           <p>Önce {formatAmount(row.before)} → şimdi {formatAmount(row.balance)} · Değişim {formatAmount(row.change)}</p>
           <p>Kayıtlı hareketlerin neti: {formatAmount(row.recorded)}</p>
           {!equalsTL(row.unexplained, 0) ? <p className="text-warning">Bu aralıktaki defterle açıklanamayan fark: {formatAmount(row.unexplained)}. <Link to="/veri-sagligi" className="underline">Hesabı karşılaştır</Link></p> : null}
-          <ul>{row.events.map(event => <li key={event.id} className="flex flex-wrap justify-between gap-2 py-1 text-xs"><span>{formatDate(event.occurred_at.slice(0, 10))} · {maskText(event.note ?? (event.amount_kurus > 0 ? 'Para girişi' : 'Para çıkışı'))}</span><span>{formatAmount(toTL(event.amount_kurus))}</span></li>)}</ul>
+          <ul>{row.events.map(event => <li key={event.id} className="flex flex-wrap justify-between gap-2 py-1 text-xs"><span>{formatDate(event.occurred_at.slice(0, 10))} · {maskText(hints.get(event.id) ?? event.note ?? (event.amount_kurus > 0 ? 'Para girişi' : 'Para çıkışı'))}</span><span>{formatAmount(toTL(event.amount_kurus))}</span></li>)}</ul>
         </div>) : <p className="py-3 text-sm text-ink-muted">Karşılaştırma için ilk okumayı kaydet. Önceki kontrol 90 günden eskiyse yeni bir başlangıç gerekir.</p>}
       </DeferredDetails>
       <div className="space-y-3 border-t border-line pt-4">
@@ -108,6 +112,18 @@ export function ActivityTrackingPanel({ compact = false }: { compact?: boolean }
         </li>)}</ul>}
       </div>
       {!params.get('story') ? refundPanel : null}
+      <DeferredDetails summary={`Aylık kart kontrolü · ${month.month} · ${closed ? 'Tamamlandı' : changed ? 'Kayıtlar değişti' : 'İncele'}`} summaryClassName="cursor-pointer py-3 font-semibold">
+        <div className="space-y-2 text-sm">
+          <p>{month.count} kesinleşmiş alışveriş · {formatAmount(month.total)}</p>
+          <p>{month.installments} taksitli alışveriş · {month.pending} provizyon · {month.missing} kategorisiz kayıt</p>
+          <p className="text-xs text-ink-muted">Taksitli alışverişin tamamı işlem ayında sayılır. Provizyon ve devir tutarları hariçtir. Bu kontrol kart borcunu değiştirmez. Kayıtlar değişirse yeniden açılır.</p>
+          <Button size="sm" disabled={busy || incomplete || snapshot.isFetching || tracking.isFetching}
+            onClick={() => void write(() => setActivityReview(month.key, month.fingerprint, closed ? 'open' : 'reviewed'),
+              closed ? 'Aylık kontrol yeniden açıldı.' : 'Aylık kontrol kaydedildi.')}>
+            {closed ? 'Aylık kontrolü yeniden aç' : 'Aylık kontrolü tamamla'}
+          </Button>
+        </div>
+      </DeferredDetails>
       <div className="space-y-3 border-t border-line pt-4" aria-label="Haftalık kontrol">
         <h3 className="font-bold">Haftalık kontrol · {formatDate(week)}</h3>
         <p className="text-sm">{complete ? 'Bu haftanın üç kontrolü kaydedildi. Yeni bir inceleme konusu çıkarsa ilgili adım yeniden açılır.' : 'Kaldığın adımdan devam et. İlerleme hesabında saklanır.'}</p>

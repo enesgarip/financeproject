@@ -185,7 +185,7 @@ export function DataHealthOperationsPage() {
     }
   }
 
-  const topic = ['#yedek', '#bildirimler', '#otomasyon'].includes(location.hash) ? location.hash : ''
+  const topic = location.hash === '#sms' ? '#otomasyon' : ['#yedek', '#bildirimler', '#otomasyon'].includes(location.hash) ? location.hash : ''
   const operationBusy = exporting || csvExporting || resetting || restoring
 
   return (
@@ -252,7 +252,7 @@ export function DataHealthOperationsPage() {
           <FeatureDetails id="bildirimler" summary="Bildirim ayarları" className="rounded-xl border border-line bg-raised px-4" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold"><div className="pb-4"><NotificationSettings /></div></FeatureDetails>
         </div>
         <div hidden={!!topic && topic !== '#otomasyon'}>
-          <FeatureDetails id="otomasyon" summary="Otomasyon ve teşhis" className="rounded-xl border border-line bg-raised px-4" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold"><div className="space-y-4 pb-4"><AutomationCoveragePanel /><SmsLogPanel /><ClientErrorsPanel /></div></FeatureDetails>
+          <FeatureDetails id="otomasyon" summary="Otomasyon ve teşhis" className="rounded-xl border border-line bg-raised px-4" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold"><div className="space-y-4 pb-4"><SmsLogPanel key={location.key} expanded={topic === '#otomasyon'} selected={new URLSearchParams(location.search).get('sms')} /><AutomationCoveragePanel /><ClientErrorsPanel /></div></FeatureDetails>
         </div>
         {!topic && <DeferredDetails summary="Verileri sıfırlama" className="mt-6 rounded-xl border border-destructive/20 bg-raised px-4" summaryClassName="min-h-11 cursor-pointer py-3 font-semibold text-destructive">
           <div className="space-y-3 pb-4">

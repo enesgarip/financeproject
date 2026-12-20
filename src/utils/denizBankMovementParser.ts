@@ -80,6 +80,7 @@ export type DenizBankMovementMatch = {
 }
 
 export type MovementExpenseMatchRow = {
+  source_event_id?: string | null
   id?: string
   spent_at: string
   amount: number
@@ -384,6 +385,7 @@ export function matchDenizBankMovements(
   bankMovements: ParsedDenizBankMovement[],
   existingExpenses: MovementExpenseMatchRow[],
   periodExpenses?: MovementExpenseMatchRow[],
+  sourceEvents?: ReadonlyMap<ParsedDenizBankMovement, string>,
 ): MovementMatchResult {
   const active = existingExpenses.filter((expense) => expense.status !== 'cancelled')
   const usedIndices = new Set<number>()
@@ -391,7 +393,23 @@ export function matchDenizBankMovements(
   const unmatched: ParsedDenizBankMovement[] = []
   const matches: DenizBankMovementMatch[] = []
 
+  // Reserve exact document occurrences before any fuzzy match can consume them.
+  const reserved = new Map<ParsedDenizBankMovement, number>()
   for (const movement of bankMovements) {
+    const event = sourceEvents?.get(movement)
+    if (!event) continue
+    const index = active.findIndex(row => row.source_event_id === event)
+    if (index < 0 || usedIndices.has(index)) continue
+    reserved.set(movement,index)
+    usedIndices.add(index)
+  }
+  for (const movement of bankMovements) {
+    const exact = reserved.get(movement)
+    if (exact !== undefined) {
+      matched.push(movement)
+      matches.push({movement, expense:active[exact]})
+      continue
+    }
     const candidates: ImportMatchCandidate[] = []
     for (let index = 0; index < active.length; index++) {
       if (usedIndices.has(index)) continue

@@ -1,5 +1,13 @@
 # Priority Backlog
 
+- [x] Belge kimliğini önceliklendir, farklı kaynaklardaki olası kopyaları göster.
+- [x] Bakiye farkları ve iade adaylarında defter hareketlerini açıkla.
+- [x] Tutarlı kategori tercihlerini öner ve geçen ayın kart kontrolünü hazırla.
+
+- [x] Kontrol listesine SMS durumunu ekle, hatalı işleme doğrudan ulaş ve kayıtları yeniden sorgula.
+- [ ] Kaynak kimliğini koruyan başarısız işlem tekrarları ve kaynaklar arası tekilleştirme.
+- [ ] Mutabakat farklarını açıklama, transfer ve iadeler, kişisel kurallar, ay kapanışı.
+
 - [x] Ekstrede kart kimliği, taksit ve tekrar kontrolleri, uzun kart geçmişi, taslak kategori düzeltmeleri ve eksik ödeme kanıtı gösterimi.
 - [x] Aynı açık kesimde sürüm geçmişi ve korumalı geri alma, tekil kategori eşleştirme ve taksit sıra uyarısı.
 

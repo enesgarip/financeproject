@@ -464,11 +464,20 @@ async function handleCardSms(
   headers: Record<string, string>,
 ): Promise<Response> {
   const aliasUrl = `${supabaseUrl}/rest/v1/rpc/resolve_sms_card_alias`
-  const aliasRes = await fetch(aliasUrl, { method: 'POST', headers, body: JSON.stringify({
+  // Retry only this read. A lost response to a financial write is ambiguous.
+  const body = JSON.stringify({
     p_last_four: parsed.lastFour,
     p_owner_id: env('SMS_OWNER_USER_ID')?.trim() || null,
-  }) })
-  if (!aliasRes.ok) {
+  })
+  const lookup = () => fetch(aliasUrl, { method: 'POST', headers, body, signal: AbortSignal.timeout(4000) })
+    .catch(() => null)
+  let aliasRes = await lookup()
+  if (!aliasRes || [502, 503, 504].includes(aliasRes.status)) {
+    await aliasRes?.body?.cancel().catch(() => {})
+    await new Promise(resolve => setTimeout(resolve, 250))
+    aliasRes = await lookup()
+  }
+  if (!aliasRes?.ok) {
     await logSms(supabaseUrl, headers, {
       userId: env('SMS_OWNER_USER_ID')?.trim() || null,
       smsType: 'card_expense',

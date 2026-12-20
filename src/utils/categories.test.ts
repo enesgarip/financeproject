@@ -114,3 +114,10 @@ describe('explainExpenseCategory', () => {
     }
   })
 })
+
+it('üç farklı günde tutarlı kategoriye ödeme aracısı değişse de öncelik verir', () => {
+  const rows = ['01','02','03'].map(day => ({ description:'IYZICO/Örnek', category:'Market', spent_at:'2026-10-'+day }))
+  expect(buildCategoryMemory([rows[0], rows[0], rows[1]]).has('rule:örnek')).toBe(false)
+  expect(suggestExpenseCategory('Örnek', buildCategoryMemory(rows))).toBe('Market')
+  expect(buildCategoryMemory([...rows,{...rows[0], category:'Sağlık'}]).has('rule:örnek')).toBe(false)
+})

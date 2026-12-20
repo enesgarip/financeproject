@@ -221,6 +221,7 @@ export function CurrentMovementImportModal({ card, onClose, onSuccess }: Props) 
         parsed.movements.filter((movement) => !movement.isInstallment),
         expensesResult.data.filter((expense) => expense.installment_count <= 1),
         periodExpenses,
+        new Map(parsed.movements.map((row,i) => [row,nextSourceEventIds[i]])),
       )
       const installmentMatches: DenizBankMovementMatch[] = installmentResult.matches.map(({ movement, installment }) => ({
         movement,

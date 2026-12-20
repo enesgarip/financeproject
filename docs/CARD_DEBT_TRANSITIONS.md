@@ -1,5 +1,9 @@
 # Card Debt Transitions
 
+Hareket PDF’sinde taksitsiz satırlar önce aynı kaynak olay kimliğine ayrılır. Farklı kaynaklarda aynı kart, gün, iş yeri ve tutar yalnız inceleme nedenidir. Transfer ve kart ödemesi ipuçları, kategori önerileri ve aylık kontrol onayı borç veya bakiye yazmaz.
+
+SMS durum ekranındaki yenileme yalnız kayıtları okur. Hata satırlarını yeniden harcamaya dönüştürmez ve kart borcuna etki etmez.
+
 ## Açık ekstre sürümleri
 
 Yeni istemci `save_statement_version` üzerinden mevcut atomik ekstre işlemini çağırır. Dosya yerine tutar, tarihler ve yapılandırılmış satırlar `private.statement_versions` tablosuna yazılır. Kart silindiğinde ilgili sürümler de silinir. Liste yalnız sahibine son 20 kaydın özetini verir. Önceki istemciyle yapılan yüklemeler geriye dönük oluşturulmaz. Aynı içerik ve aynı kart durumu tekrar gönderilirse yeni sürüm oluşturulmaz.
