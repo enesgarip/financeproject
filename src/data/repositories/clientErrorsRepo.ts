@@ -22,3 +22,17 @@ export async function clearClientErrors(): Promise<Result<null>> {
   const { error } = await supabase.from('client_errors').delete().gte('created_at', '1970-01-01')
   return resultFromSupabase(null, error, 'İstemci hata kayıtları temizlenemedi.')
 }
+
+/** Only aggregate recurrence is used by the development center. */
+export async function repeatedErrorCount() {
+  const { data, error } = await supabase.from('client_errors')
+    .select('fingerprint')
+    .gte('created_at', new Date(Date.now() - 7 * 86400000).toISOString())
+    .order('created_at', { ascending: false }).limit(100)
+  if (error) throw new Error('Hata özeti alınamadı.')
+  const counts = new Map<string, number>()
+  for (const { fingerprint } of data ?? []) {
+    if (fingerprint) counts.set(fingerprint, (counts.get(fingerprint) ?? 0) + 1)
+  }
+  return Math.max(0, ...counts.values())
+}

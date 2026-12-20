@@ -1,5 +1,7 @@
 # AI Context Index
 
+Bildirim merkezi içinde finansal inceleme ve geliştirme taslakları için `src/v2/ControlCenter.tsx`, `src/v2/Development.tsx`, `src/utils/improvementCenter.ts` ve `tests/e2e/centers.spec.ts` dosyalarına bak. Veri sınırları DATA_HEALTH_ARCHITECTURE.md içinde.
+
 Finansal güvenilirlik için `scripts/financial-integrity.sql`, `src/utils/reliability.ts`, `src/components/finance/ReliabilityDetails.tsx` ve `src/utils/expenseOutbox.ts` dosyalarına bak. Geri yükleme girişleri `DataHealthPage` ve `AssetRecovery` bileşenlerinde. Kapsam ve kısıtlar DATA_HEALTH_ARCHITECTURE.md içinde.
 
 Belge satırı önceliği ve iş yeri normalizasyonu için `denizBankMovementParser.ts`, `transactionFingerprint.ts`, kategori önerileri için `categories.ts`, mutabakat, iade ve aylık kontrol için `activityTracking.ts` ile `ActivityTrackingPanel.tsx` dosyalarına bak.

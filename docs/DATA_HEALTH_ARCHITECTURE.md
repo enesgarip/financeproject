@@ -1,5 +1,13 @@
 # Data Health Architecture Note
 
+## Finansal kontrol ve geliştirme merkezleri
+
+Yeni arayüzde Bugün ekranındaki zil `/?bolum=bildirim` sayfasını açar. Finansal kontrol mevcut işlem takibindeki açık kayıtları öncelik sırasıyla dörderli ilk görünümde sunar. Durum kayıtları işlem takibiyle ortaktır. Erteleme takip okumasından itibaren bir gündür. Yeni kanıt incelemeyi açabilir. Eksik veri için uyarı gösterilir.
+
+Geliştirme ilk açıldığında yedi günlük kullanım özeti ve en son 100 istemci hatasının yalnız fingerprint alanı sorgulanır. Tekrarlanan hata sayısı tarayıcıda hesaplanır. İki veya daha çok aynı tür açık inceleme (kategori, taksit veya kopya), aynı hata izi, SMS hatası veya başarısız işlem denemesi öneri üretir. Bir akışın en az üç kez ve açılışların en az yarısında gönderilmeden kapanması da öneri üretir. Bunlar kural tabanlı işaretlerdir. Kullanım sayıları haftalık, açık incelemeler mevcut duruma aittir.
+
+Taslaklar açık kaydetme eylemiyle tarayıcıda kullanıcıya ayrılmış denge.ideas.v1 anahtarında şifresiz tutulur. Tarayıcı verisi silinirse kaybolur. Sekmeler arası eski listeyle yazma engellenir. Özel bilgi girilmemelidir. Kullanıcı isterse düzenlenmiş metni panoya kopyalar. GitHub herkese açık olduğu için bağlantı yalnız konu listesindeki sabit başlık ve metinden üretilir. Ham hata, SMS, ölçüm değerleri ve kullanıcı notları URL’ye girmez. Bağlantı kayıt formunu açar. Otomatik GitHub kaydı, ajan çağrısı veya yayın yapılmaz.
+
 ## Finansal güvenilirlik
 
 İşlem takibinde ekstre satırları ve otomasyon geçmişi ilk açılışa kadar hesaplanmaz. Finans özeti, yabancı para SMS’leri ve takip okuması değişmedikçe inceleme listesi yeniden oluşturulmaz. Ekstre satırları kart ve arşiv kimliğiyle gruplanır. Tek çekim kesinleşmiş satırlar ve o arşive bağlı taksitler toplanır. Banka tutarı yoksa ekstre borcu referans alınır. Devir, iade, masraf ve okuma penceresi fark yaratabilir. Bu ekran yeni PDF okumaz. Geçmiş son 30 içe aktarılan veya otomatik kart hareketini ve SMS hatalarını birlikte gösterir.
