@@ -1,5 +1,17 @@
 # Card Debt Transitions
 
+## Açık ekstre sürümleri
+
+Yeni istemci `save_statement_version` üzerinden mevcut atomik ekstre işlemini çağırır. Dosya yerine tutar, tarihler ve yapılandırılmış satırlar `private.statement_versions` tablosuna yazılır. Kart silindiğinde ilgili sürümler de silinir. Liste yalnız sahibine son 20 kaydın özetini verir. Önceki istemciyle yapılan yüklemeler geriye dönük oluşturulmaz. Aynı içerik ve aynı kart durumu tekrar gönderilirse yeni sürüm oluşturulmaz.
+
+Geri alma, aynı kesim gününün değişmemiş açık dönemindeki son yüklemeyi önceki kayıtlı satırlarla yeniden kurar. İlk yüklemede, planlı ödeme veya düzeltme içeren çiftlerde ve geri alınmış sürümde seçenek yoktur. Sunucu kartı kilitler, kullanıcıyı ve son sürümü kontrol eder. Kart, taksit, ekstre, ödeme ve ilişkili kayıtlarda değişiklik ya da borç projeksiyonunda fark varsa geri alma durur. Defter geçmişi değiştirilmez. Başarılı geri alma da geçmişe eklenir. Sunucu geçişini istemciden önce uygulayın.
+
+## PDF yüklemeden önce kontrol
+
+Kartın bilinen son dört hanesi ekstreyle çelişirse işlem durur. Doğrulanamayan kart, tutarsız toplam, tekrar adayı ve elle girilen taksit için ayrıca onay gerekir. Kart geçmişi seçili kartla sınırlı olarak kimlik üzerinden sayfalanır. PDF satırının kimliği, gün, iş yeri, kuruş tutarı ve taksit sayısı incelemeye yardımcı olur. Bu karşılaştırmalar kayıt silmez ve plan bağlamaz. Kesin kayıt daha önce olduğu gibi `replace_card_statement_import` ile yapılır.
+
+Taksit satırının ana tutarı yalnız bu ekstreye aittir. Gelecek tutar PDF verisinden veya eşit taksit tahmininden gelir. Devir notu tek başına ödeme kanıtı sayılmaz. Taksit numarası eksik veya tekrarlıysa plan kapanmış gösterilmez. Kategori düzenlemelerini geri alma yalnız açık taslakta geçerlidir. Kayıt sonrası ödeme eşleştirme hatası içe aktarmayı yeniden başlatmaz.
+
 Kart borcu kontrolleri tam birim test paketinde kalır. CI tarayıcı testlerini dört gruba dağıtır. Yayın kapıları için [PIPELINE.md](PIPELINE.md) belgesine bakın.
 
 Hesaplarım kartlarında borç etiketi ve tutar sağ sütunda gösterilir. Kart genişliği 310 piksel veya altındaysa borç satırı adın altına geçer. Bu yerleşim borç ve ortak limit hesaplarını değiştirmez.

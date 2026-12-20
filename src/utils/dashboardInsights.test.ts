@@ -107,3 +107,12 @@ describe('buildFocusActions', () => {
     expect(actions.find((action) => action.id === 'data-health')?.description).toContain('1 kayıt')
   })
 })
+
+it('devreden planın geçmişini eksik saymadan iç boşluk ve tekrarı bildirir', () => {
+  const find = (numbers:number[]) => buildFocusActions({...emptyInput,cardInstallments:numbers.map((installment_no,i) =>
+    cardInstallment({id:String(i),card_expense_id:'p',installment_no,installment_count:6}))},cashFlow(),0,[])
+    .find(action=>action.id==='installment-sequence')
+  expect(find([3,4,5])).toBeUndefined()
+  expect(find([3,5])?.to).toContain('panel=taksitler')
+  expect(find([3,3])).toBeDefined()
+})

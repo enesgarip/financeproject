@@ -1,5 +1,8 @@
 # Priority Backlog
 
+- [x] Ekstrede kart kimliği, taksit ve tekrar kontrolleri, uzun kart geçmişi, taslak kategori düzeltmeleri ve eksik ödeme kanıtı gösterimi.
+- [x] Aynı açık kesimde sürüm geçmişi ve korumalı geri alma, tekil kategori eşleştirme ve taksit sıra uyarısı.
+
 - [x] Playwright testlerini dört gruba dağıt, gereksiz kurulumları azalt ve CI ile üretim derlemesinde TypeScript ve Vite adımlarını paralel çalıştır.
 
 - [x] Hesaplarım kredi kartlarında uzun adlarla borç tutarının sağ hizasını koru.

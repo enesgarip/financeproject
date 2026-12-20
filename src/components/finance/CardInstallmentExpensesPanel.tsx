@@ -14,30 +14,17 @@ import {
 } from '../../data/repositories/cardsRepo'
 import { useBalancePrivacy } from '../../hooks/useBalancePrivacy'
 import type { Card, CardExpense } from '../../types/database'
-import { isInstallmentSettled } from '../../utils/cardInstallmentCalendar'
+import { installmentProgress, isInstallmentSettled } from '../../utils/cardInstallmentCalendar'
 import { expenseCategoryOptions } from '../../utils/categories'
 import { formatDate } from '../../utils/date'
 import { parseNumber } from '../../utils/formatCurrency'
 import { sumTL } from '../../utils/money'
 import { isMissingSupabaseCapabilityError, missingSupabaseCapabilityMessage } from '../../utils/supabaseErrors'
 
-// İki carryover not formatı da geçmiş taksit sayısını taşır: eski RPC "N/M taksiti
-// uygulama öncesinde ödendi.", yeni RPC (20260809190000) "N/M taksit ekstre
-// öncesinde tamamlandı; ...". Ödenmişlik satır durumundan değil bu nottan okunur.
-function historicalPaidInstallmentCount(expense: CardExpense) {
-  const match = expense.note?.match(/^([0-9]+)\/([0-9]+) taksit(?:i uygulama| ekstre) [öo]ncesinde/i)
-  if (!match) return 0
-
-  const paid = Number(match[1] ?? 0)
-  const total = Number(match[2] ?? 0)
-  if (!Number.isFinite(paid) || !Number.isFinite(total) || total !== expense.installment_count) return 0
-
-  return Math.max(0, Math.min(expense.installment_count - 1, paid))
-}
-
 // Ödenmişlik kanıttan türetilir (isInstallmentSettled): ekstre ödemesi taksit
 // satırını değiştirmez ama arşivi 'paid' olan taksit fiilen ödenmiştir.
 function installmentStatusLabel(item: CardInstallmentWithArchive) {
+  if (item.current_settlement_id) return 'Dönem içi ödendi'
   if (isInstallmentSettled(item)) return item.status === 'paid' ? 'Ödendi' : 'Ödendi (ekstre)'
   if (item.status === 'posted') return item.statement_archive_id ? 'Açık ekstrede' : 'Bu dönem'
   return 'Planlı'
@@ -91,7 +78,7 @@ export function CardInstallmentExpensesPanel({ cards, reload, setError, cardId }
     const completed: CardExpense[] = []
     for (const expense of expenses) {
       const items = installmentsByExpense.get(expense.id) ?? []
-      if (items.length > 0 && items.every(isInstallmentSettled)) completed.push(expense)
+      if (installmentProgress(expense.installment_count, expense.note, items).completed) completed.push(expense)
       else active.push(expense)
     }
     return { activeExpenses: active, completedExpenses: completed }
@@ -141,7 +128,7 @@ export function CardInstallmentExpensesPanel({ cards, reload, setError, cardId }
 
   function openEdit(expense: CardExpense) {
     const expenseInstallments = installmentsByExpense.get(expense.id) ?? []
-    const locked = expenseInstallments.some((item) => item.status === 'paid' || item.statement_archive_id)
+    const locked = expenseInstallments.some((item) => isInstallmentSettled(item) || item.statement_archive_id)
     if (locked) {
       setError('Ekstreye bağlanmış veya ödenmiş taksitli harcama düzenlenemez.')
       return
@@ -220,13 +207,10 @@ export function CardInstallmentExpensesPanel({ cards, reload, setError, cardId }
   const renderExpenseCard = (expense: CardExpense) => {
     const card = cardsById.get(expense.card_id)
     const expenseInstallments = installmentsByExpense.get(expense.id) ?? []
-    const paidCount = Math.min(
-      expense.installment_count,
-      historicalPaidInstallmentCount(expense) + expenseInstallments.filter(isInstallmentSettled).length,
-    )
+    const progress = installmentProgress(expense.installment_count, expense.note, expenseInstallments)
     const remainingInstallments = expenseInstallments.filter((item) => !isInstallmentSettled(item))
     const remainingAmount = sumTL(remainingInstallments.map((item) => item.amount))
-    const isLocked = expenseInstallments.some((item) => item.status === 'paid' || item.statement_archive_id)
+    const isLocked = expenseInstallments.some((item) => isInstallmentSettled(item) || item.statement_archive_id)
 
     return (
       <section key={expense.id} className="rounded-xl bg-page px-3 py-3">
@@ -238,15 +222,21 @@ export function CardInstallmentExpensesPanel({ cards, reload, setError, cardId }
             </p>
             <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] font-semibold">
               <span className="rounded-full bg-page px-2 py-1 text-ink-muted">
-                {paidCount}/{expense.installment_count} ödendi
+                {progress.paid}/{expense.installment_count} ödeme doğrulandı
               </span>
               <span className="rounded-full bg-page px-2 py-1 text-ink-muted">
-                {remainingInstallments.length} taksit izleniyor
+                {remainingInstallments.length} açık taksit
               </span>
               <span className="rounded-full bg-page px-2 py-1 text-ink-muted">
-                {formatAmount(remainingAmount)} bilgi amaçlı
+                Açık satırlar {formatAmount(remainingAmount)}
               </span>
             </div>
+            {progress.historical > 0 && <p className="mt-2 text-xs text-ink-muted">
+              {progress.historical} taksit önceki dönemden. Ödeme kaydı doğrulanamadı.
+            </p>}
+            {(progress.invalid || progress.missing > 0) && <p className="mt-2 text-xs text-warning">
+              {progress.invalid ? 'Taksit numarası tekrarlı veya geçersiz.' : `${progress.missing} taksit satırı eksik.`} Ekstreyle karşılaştır.
+            </p>}
             {isLocked ? (
               <p className="mt-2 text-xs text-warning">Ekstreye bağlandığı veya ödendiği için bu harcama düzenlemeye kapalı.</p>
             ) : null}
@@ -347,7 +337,7 @@ export function CardInstallmentExpensesPanel({ cards, reload, setError, cardId }
               >
                 <span className="inline-flex items-center gap-2">
                   <Check size={15} className="text-success" />
-                  Tamamlananlar ({completedExpenses.length})
+                  Açık taksiti kalmayanlar ({completedExpenses.length})
                 </span>
                 <ChevronDown size={16} className={`shrink-0 text-ink-muted transition-transform ${completedOpen ? 'rotate-180' : ''}`} />
               </button>

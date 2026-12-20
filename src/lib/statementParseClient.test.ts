@@ -53,3 +53,11 @@ describe('mapStatementResult', () => {
     expect(result.transactions[0].description).toBe('geçerli')
   })
 })
+
+it('sırası belli ancak toplam adedi bilinmeyen taksiti tek çekime dönüştürmez', () => {
+  const parsed = mapStatementResult({
+    statementDate:'2026-06-01', dueDate:'2026-06-10', totalDebt:100,
+    transactions:[{date:'2026-04-01',description:'Test',amount:100,installmentNo:3,installmentCount:0}],
+  })
+  expect(parsed.transactions[0]).toMatchObject({isInstallment:true,installmentNo:3,installmentCount:0})
+})

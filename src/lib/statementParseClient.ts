@@ -43,7 +43,7 @@ export function mapStatementResult(raw: RawStatement, memory?: CategoryMemory): 
         description,
         amount: tx.amount,
         category: suggestExpenseCategory(description, memory) ?? 'Diğer',
-        isInstallment: count > 1,
+        isInstallment: count > 1 || no > 1,
         installmentNo: no,
         installmentCount: count,
         // Edge (LLM) yolu kalan borç döndürmez → null; notasyon tutarlılık

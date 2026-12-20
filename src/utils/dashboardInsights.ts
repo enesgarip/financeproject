@@ -43,6 +43,26 @@ export type FocusActionsInput = {
   accountReconciliations: AccountReconciliation[]
 }
 
+// Snapshot may omit earlier settled rows. Only flag gaps BETWEEN visible numbers.
+function suspectPlanCards(rows: CardInstallment[]) {
+  const plans = new Map<string, Set<number>>()
+  const affected = new Set<string>()
+  for (const row of rows) {
+    if (!row.card_expense_id) continue
+    const key = row.card_id + '/' + row.card_expense_id
+    const numbers = plans.get(key) ?? new Set<number>()
+    if (numbers.has(row.installment_no) || row.installment_no < 1 || row.installment_no > row.installment_count) {
+      affected.add(row.card_id)
+    }
+    numbers.add(row.installment_no)
+    plans.set(key, numbers)
+  }
+  for (const [key, numbers] of plans) {
+    if (Math.max(...numbers) - Math.min(...numbers) + 1 > numbers.size) affected.add(key.split('/')[0])
+  }
+  return affected
+}
+
 export function buildFocusActions(
   data: FocusActionsInput,
   cashFlow: CashFlowSummary,
@@ -264,6 +284,21 @@ export function buildFocusActions(
       tone: 'emerald',
       icon: 'check',
       priority: 20,
+    })
+  }
+
+  const suspectCards = suspectPlanCards(data.cardInstallments)
+  if (suspectCards.size) {
+    const [cardId] = suspectCards
+    actions.push({
+      id: 'installment-sequence',
+      title: 'Taksit sırasını kontrol et',
+      description: 'Bir planda taksit numarası eksik, tekrarlı veya geçersiz görünüyor. Banka ekstresiyle karşılaştır.',
+      to: suspectCards.size === 1 ? '/kartlar?section=kartlar&card=' + cardId + '&panel=taksitler' : '/veri-sagligi',
+      cta: 'Taksitleri incele',
+      tone: 'amber',
+      icon: 'alert',
+      priority: 5,
     })
   }
 

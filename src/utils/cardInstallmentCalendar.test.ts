@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Card, CardInstallment } from '../types/database'
-import { buildCardInstallmentCalendar, buildCardInstallmentTotalsByCard, buildUpcomingInstallmentPlans, isInstallmentSettled } from './cardInstallmentCalendar'
+import { buildCardInstallmentCalendar, buildCardInstallmentTotalsByCard, buildUpcomingInstallmentPlans, installmentProgress, isInstallmentSettled } from './cardInstallmentCalendar'
 
 const base = { id: 'id', user_id: 'u', created_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z' }
 
@@ -181,5 +181,18 @@ describe('isInstallmentSettled', () => {
   it('keeps scheduled and unarchived posted rows unsettled', () => {
     expect(isInstallmentSettled({ status: 'scheduled' })).toBe(false)
     expect(isInstallmentSettled({ status: 'posted', statement_archive: null })).toBe(false)
+  })
+})
+
+describe('installmentProgress', () => {
+  const note = '2/3 taksit ekstre öncesinde tamamlandı'
+  const last = makeInstallment({installment_no:3, status:'paid'})
+  it('ayrı ödeme kanıtı yoksa devir notunu ödeme saymaz', () => {
+    expect(installmentProgress(3,note,[last])).toEqual({historical:2,paid:1,missing:0,invalid:false,completed:true})
+    expect(installmentProgress(3,note,[last,{...last,installment_no:1}])).toMatchObject({historical:1,paid:2})
+  })
+  it('eksik veya tekrarlı taksiti bitmiş göstermez', () => {
+    expect(installmentProgress(3,null,[last])).toMatchObject({missing:2,completed:false})
+    expect(installmentProgress(3,note,[last,last])).toMatchObject({invalid:true,completed:false})
   })
 })
