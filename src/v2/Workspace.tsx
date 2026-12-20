@@ -4,7 +4,7 @@ import { smsHealth, smsWindow } from '../utils/automationHealth'
 import { Agenda, Allocation, WalletCard } from './Insights'
 import { ArrowDownLeft, ArrowUpRight, ArrowRightLeft, Bell, CalendarDays, ChartPie, ChevronRight, CircleCheck, Coins, CreditCard, Landmark, ListChecks, Plus, ReceiptText, ShieldCheck, Target, TrendingUp, UsersRound, Wallet, type LucideIcon } from 'lucide-react'
 import { Link } from 'react-router'
-import { useState, type ReactNode } from 'react'
+import { lazy, Suspense, useState, type ReactNode } from 'react'
 import type { Card, Asset, TransactionHistory } from '../types/database'
 import type { DashboardUpcomingItem } from '../utils/dashboardUpcoming'
 import type { FocusAction } from '../components/dashboard/DashboardInsights'
@@ -33,6 +33,8 @@ type Props = {
   today: string
   ratesAge: string | null
 }
+
+const ControlCenter = lazy(() => import('./ControlCenter'))
 
 function Tile({ title, to, children }: { title: string; to?: string; children: ReactNode }) {
   return <section className="v-tile"><div className="v-heading"><h2>{title}</h2>
@@ -134,7 +136,7 @@ export default function Workspace({ page, summary: s, cards, assets, history, up
       <Row icon={Bell} title="Bildirim ayarları" to="/veri-sagligi/islemler#bildirimler"/>
     </>}
   </Tile>
-  if (page === 'bildirim') return <div className="v-column">{reminders(true)}</div>
+  if (page === 'bildirim') return user ? <Suspense fallback={<p>Kontrol merkezi açılıyor…</p>}><ControlCenter key={user.id} owner={user.id}>{reminders(true)}</ControlCenter></Suspense> : reminders(true)
   if (page === 'hesaplar') return <div className="v-grid">
     <div className="v-column">
       {total('Toplam nakit', s.totalCashAssets, 'Banka hesapları ve nakit varlıklar', '/kartlar?section=hesaplar')}

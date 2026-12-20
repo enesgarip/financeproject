@@ -1,5 +1,9 @@
 # Priority Backlog
 
+- [x] Bildirim merkezinde finansal incelemeleri süz, önceliğe göre göster ve ertele.
+- [x] Tekrarlanan sorunları öneriye dönüştür. Yerel taslaktan Codex görev metni ve sabit GitHub şablonu sun.
+- [ ] Sunucuda yetkilendirilmiş kodlama ajanı, yalıtılmış dal, önizleme ve yayın onayı. Tarayıcıya depo anahtarı koyma.
+
 - [x] Gece yedeğini kontrol et ve defter farklarını salt okunur sorgula.
 - [x] Tekli ve toplu varlık silmeden önce isteğe bağlı kurtarma dosyası sun.
 - [x] Bağlı ekstre satırları, taksit istisnaları, kart otomasyonları ve düzenli harcama sapmalarını göster.
