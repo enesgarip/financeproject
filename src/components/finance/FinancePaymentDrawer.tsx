@@ -41,6 +41,7 @@ type FinancePaymentDrawerProps = {
   onSubmit: (payload: AccountPaymentSubmit) => Promise<void> | void
   saving?: boolean
   uncertain?: boolean
+  pendingPaidAt?: string
   pendingSkipSourceDebit?: boolean
   pendingSmsMovementId?: string
   externalError?: string
@@ -80,6 +81,7 @@ function PaymentDrawer({
   onSubmit,
   saving = false,
   uncertain = false,
+  pendingPaidAt,
   pendingSkipSourceDebit,
   pendingSmsMovementId,
   externalError = '',
@@ -191,6 +193,7 @@ function PaymentDrawer({
       submitLabel={uncertain ? 'Sonucu doğrula' : submitLabelForObligation(intent)}
       saving={saving}
       confirming={uncertain}
+      pendingPaidAt={pendingPaidAt}
       externalError={externalError}
       amountEditable={obligationAmountEditable(intent)}
       paymentMethodControl={isPersonalDebt && !uncertain ? (

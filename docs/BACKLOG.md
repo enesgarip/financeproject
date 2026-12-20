@@ -1,5 +1,6 @@
 # Priority Backlog
 
+- [x] V2 mobil ödeme onayı, belirsiz işlemde ilk gün ve makbuz kontrolü, dokunmatik arama ve PWA dosya kontrolleri.
 - [x] V2 uzun hesap listeleri, menüde arama, klavye odağı, filtreleri geri alma ve Denge simgeleri.
 - [x] V2 ilk kullanım, yükleme ve eksik veri durumları ile kayıt sonrası gezinme.
 - [x] V2 kayıt önizlemesi, silme hedefi, ödeme kaynağı ve SMS sorgusu bekleme kontrolü.

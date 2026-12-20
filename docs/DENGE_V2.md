@@ -108,3 +108,11 @@ Hareketler içinde Temizle seçili kaynağı korur. Geri al önceki aramayı, y�
 Klasik görünüm ve V2 aynı uygulama simgesini kullanır. Ana kaynak `public/icon.svg` dosyasıdır. Güncellemede 180 piksel Apple, 192 ve 512 piksel PWA simgelerini, 1200 × 630 paylaşım görselini ve simge sürümünü birlikte kontrol et. Sürüm AppMark, HTML, manifest ve servis çalışanında aynı olmalıdır. Paylaşım kartında kişisel kayıt bulunmaz.
 
 ![Denge paylaşım kartı](../public/denge-share.png)
+
+## Dokunmatik kullanım ve ödeme güvenliği
+
+Ödeme önizlemesinde banka hesabı etkileniyorsa tahmini yeni bakiye gösterilir. Çevrimdışı onayda istek gönderilmez. Yanıt alınamadığında pencereyi kapatmak ödemeyi iptal etmez. Desteklenen işlemlerde ilk ödeme günü, hesap ve tutar doğrulama sırasında sabit kalır. Aynı işlem kimliğiyle sonuç alındığında bildirim doğrulama yapıldığını belirtir.
+
+Mobil senaryolar sentetik hesaplarla çalışır. Daraltılmış ekran klavye için ayrılan alanı temsil eder. Telefonun kendi klavyesi, ana ekrana kurulum ve gerçek banka bakiyesi bu testin kapsamına girmez.
+
+![Banka hesabından ödeme önizlemesi](screenshots/v2/balance.png)

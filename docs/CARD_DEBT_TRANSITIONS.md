@@ -1,5 +1,7 @@
 # Card Debt Transitions
 
+Yanıtı kayıp işlemde doğrulama, ekranda açılan makbuz kimliğiyle cihazdaki kimlik eşleşirse gönderilir. Silinen veya değiştirilen makbuz için yeni ödeme oluşturulmaz. SMS nedeniyle hesap hareketi atlandığında tahmini yeni bakiye gösterilmez.
+
 V2 hesap özetinde ilk üç kredi kartı görünür. Diğer kartlar aynı bölümde açılır. Özet toplamları tüm kartları kapsar. Hareketlerde geri alma yalnızca filtreleri değiştirir.
 
 V2 kart borcu ve ekstre ödeme formu, seçilen hesap ve tutar için başlatılan SMS sorgusunu bekler. Sorgu başarısızsa uyarır. Eşleşmede mevcut tekrar düşmeme seçimi onayda bakiye etkisi olarak görünür. Sonucu belirsiz önceki istek aynı makbuzla doğrulanır. RPC ve defter kuralları değişmez.

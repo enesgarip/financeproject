@@ -1,5 +1,7 @@
 # AI Context Index
 
+Mobil ödeme ve bağlantı kesintisi için `src/hooks/useFinancePaymentDrawer.ts`, `src/components/finance/AccountPaymentModal.tsx`, `src/lib/navigationSafety.ts` ve `tests/e2e/v2-mobile.spec.ts` kullanılır.
+
 Denge simgesi için `public/icon.svg`, PWA ve paylaşım görselleri için `public/manifest.webmanifest`, `index.html`, `public/sw.js`, `src/components/AppMark.tsx` ve `docs/DENGE_V2.md` birlikte kontrol edilir.
 
 V2 ilk kullanım ve kısmi hatalar için `src/v2/Workspace.tsx`, `src/v2/Timeline.tsx` ve `tests/e2e/v2-feedback.spec.ts`, kayıt sonrası bağlantılar için `src/hooks/useActionFeedback.ts` ve `src/v2/Shell.tsx` kullanılır.

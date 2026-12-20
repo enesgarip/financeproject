@@ -244,3 +244,12 @@
 .v-more-wallet[aria-expanded=true] svg {transform:rotate(-90deg)}
 .v-search:focus-within input:focus-visible {outline:none}
 .v-menu-head .v-search:has(button:focus-visible) {outline:none}
+
+/* Form portals are siblings of the shell. Keep iOS from zooming on focus. */
+@media(max-width:930px), (pointer:coarse) {
+  :root:has(.v2) [role=dialog] :is(input:not([type=checkbox],[type=radio]),select,textarea) {
+    font-size:16px;min-width:0;max-width:100%;scroll-margin-block:5rem 1rem
+  }
+  :root:has(.v2) [role=dialog] input[type=date] {appearance:none;display:block}
+  :root:has(.v2) [role=dialog] fieldset button {min-height:44px}
+}
