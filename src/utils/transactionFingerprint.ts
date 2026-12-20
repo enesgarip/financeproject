@@ -76,3 +76,14 @@ export function descriptionsProveDistinct(
   const rightComponent = chargeComponentMarker(right)
   return Boolean(leftComponent && rightComponent && leftComponent !== rightComponent)
 }
+
+export function purchaseMerchant(value: string) {
+  return normalizedTransactionDescription(value)
+    .replace(/^(iyzico|iyzi) +/, '')
+    .replace(/ (?:peş|pes) taksit \d+ tk(?: anapara)?$/, '')
+}
+
+// Scoped to one card. A similarity key is never a bank reference.
+export function purchaseKey(date: string, description: string, amountKurus: number) {
+  return JSON.stringify([date.slice(0,10), purchaseMerchant(description), amountKurus])
+}

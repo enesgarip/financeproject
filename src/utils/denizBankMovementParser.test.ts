@@ -182,6 +182,12 @@ Dönem İçi 08.07.2026 BEYLER OPTİK Bursa Peş. Taksit 2.Tk Anapara Talimatlı
 
 describe('matchDenizBankMovements', () => {
   const [petrol, flex, cafe] = parseDenizBankMovementPdf(SAMPLE_TEXT).movements
+  it("belge kimliğini ilk benzer satıra kaptırmaz", () => {
+    const other = {...petrol}
+    const result = matchDenizBankMovements([other, petrol], [{spent_at: petrol.date, amount: petrol.amount, status: "posted", description: petrol.description, source_event_id: "doc"}], undefined, new Map([[petrol,"doc"]]))
+    expect(result.matched[0]).toBe(petrol)
+    expect(result.unmatched[0]).toBe(other)
+  })
 
   it('matches by date and amount without reusing the same existing expense', () => {
     const result = matchDenizBankMovements(

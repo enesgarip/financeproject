@@ -66,6 +66,7 @@ export function RefundTrackingPanel({ data, context, onChange }: { data: Finance
         {!candidates.length ? <p className="text-xs">Bu okumada uyumlu hareket görülmedi.</p> : candidates.map(candidate => <div key={`${candidate.kind}:${candidate.id}`} className="space-y-1 rounded-lg bg-page p-2">
           <p>{maskText(data.cards.find(row => row.id === candidate.cardId)?.card_name ?? 'Hesap')} · {formatDate(candidate.date.slice(0, 10))}</p>
           <p className="break-words text-xs text-ink-muted">{maskText(candidate.note ?? 'Uyumlu tutarlı hareket')}</p>
+          {candidate.warning ? <p className="text-xs text-warning">{candidate.warning}. İade olduğunu doğrula.</p> : null}
           <Button size="sm" variant="outline" disabled={busy} onClick={() => void write(() => matchTrackedRefund(refund.id, candidate.kind, candidate.id), 'İade mevcut harekete bağlandı; bakiye yeniden değiştirilmedi.')}>Bu hareketin iade olduğunu onayla</Button>
         </div>)}
         <Button size="sm" variant="ghost" disabled={busy} onClick={() => void write(() => cancelRefundTracking(refund.id), 'İade beklentisi kapatıldı.')}>İade beklentisini kapat</Button>

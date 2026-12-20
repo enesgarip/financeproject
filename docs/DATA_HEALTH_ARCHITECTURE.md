@@ -1,5 +1,13 @@
 # Data Health Architecture Note
 
+## İşlem takibi ve aylık kontrol
+
+Son 90 gündeki farklı kaynaklı kart kayıtlarında aynı gün, iş yeri ve kuruş tutarı incelemeye sunulur. Açık banka farkı uygulama eksi banka yönünde, karşılaştırmadan önceki yedi günün hesap giriş ve çıkışlarıyla karşılaştırılır. Aynı oluşturma ve işlem anındaki tekil eş tutarlı çıkış ile başka hesaba giriş veya kart borcu düşüşü olası aktarım ya da ödeme olarak gösterilir. İade eşleştirmesi kullanıcı onayı ister.
+
+Kategori önerisinde üç farklı günde tutarlı seçim aranır. İptal ve Diğer göz ardı edilir. Form hafızası son 400 satırı, takip ekranı finans özetindeki kayıtları kullanır.
+
+İşlem takibi açılınca İstanbul tarihine göre bir önceki ayın kesinleşmiş kart alışverişleri toplanır. Taksitli alışveriş tam tutarıyla sayılır. Devir ve iptal kapsam dışıdır, provizyon ayrı sayılır. Onay mevcut activity_reviews tablosunda weekly:month:YYYY-MM anahtarıyla tutulur. Geç gelen veya değişen kayıtlar özeti yeniden açar. Kontrol muhasebe dönemini kilitlemez.
+
 Kart SMS’i alınırken kart sorgusu ağ hatası, dört saniyelik zaman aşımı veya 502/503/504 yanıtında 250 ms sonra bir kez tekrarlanır. Finansal yazma isteği otomatik tekrarlanmaz.
 
 ## Otomasyon sağlığı

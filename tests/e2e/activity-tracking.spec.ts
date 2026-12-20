@@ -65,3 +65,14 @@ test('Özet takip başlangıcını yalnız açık kullanıcı eylemiyle kaydeder
   await expect(summary.getByRole('button', { name: 'Değişiklik takibini başlat' })).toBeVisible()
   expect(writes).toHaveLength(1)
 })
+
+test('aylık kart kontrolü tamamlanır ve yeniden açılır', async ({page}) => {
+  await mockApp(page, 'light', {card_expenses:[{...expense, spent_at:'2026-09-19'}]})
+  await page.goto('/kartlar?tracking=1#islem-takibi')
+  await page.clock.resume()
+  await page.getByText(/Aylık kart kontrolü · 2026-09/).click()
+  await expect(page.getByText(/1 kesinleşmiş alışveriş/)).toBeVisible()
+  await page.getByRole('button',{name:'Aylık kontrolü tamamla'}).click()
+  await page.getByRole('button',{name:'Aylık kontrolü yeniden aç'}).click()
+  await expect(page.getByRole('button',{name:'Aylık kontrolü tamamla'})).toBeVisible()
+})

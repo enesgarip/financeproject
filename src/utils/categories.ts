@@ -10,6 +10,7 @@
  *    "taksit"e yapışmasın diye (eskiden tüm taksitli alışveriş Ulaşım'a düşüyordu).
  * SMS harcama otomasyonu da inferExpenseCategory'yi kullanır.
  */
+import { purchaseMerchant } from './transactionFingerprint'
 import { normalizeSearchText } from './searchText'
 
 export const expenseCategories = [
@@ -239,13 +240,33 @@ export type CategoryMemory = Map<string, string>
  * description, the most frequently used category wins (ties favour the most
  * recent, so pass rows newest-first). Only known categories are kept.
  */
-export function buildCategoryMemory(rows: Array<{ description: string | null; category: string | null }>): CategoryMemory {
+type MemoryRow = { description: string | null; category: string | null; spent_at?: string; status?: string }
+
+export function merchantRules(rows: MemoryRow[]) {
+  const groups = new Map<string, { categories: Set<string>; days: Set<string> }>()
+  for (const row of rows) {
+    const key = purchaseMerchant(row.description ?? '')
+    if (key.length < 3 || !row.spent_at || row.status === 'cancelled' || !row.category ||
+        row.category === 'Diğer' || !expenseCategories.includes(row.category)) continue
+    const group = groups.get(key) ?? { categories: new Set<string>(), days: new Set<string>() }
+    group.categories.add(row.category)
+    group.days.add(row.spent_at.slice(0, 10))
+    groups.set(key, group)
+  }
+  const rules = new Map<string, string>()
+  for (const [key, group] of groups) {
+    if (group.days.size >= 3 && group.categories.size === 1) rules.set(key, [...group.categories][0])
+  }
+  return rules
+}
+
+export function buildCategoryMemory(rows: MemoryRow[]): CategoryMemory {
   const counts = new Map<string, Map<string, number>>()
 
   for (const row of rows) {
     const key = normalizeDescription(row.description ?? '')
     const category = (row.category ?? '').trim()
-    if (!key || !category || !expenseCategories.includes(category)) continue
+    if (row.status === 'cancelled' || !key || !category || !expenseCategories.includes(category)) continue
     const inner = counts.get(key) ?? new Map<string, number>()
     inner.set(category, (inner.get(category) ?? 0) + 1)
     counts.set(key, inner)
@@ -263,6 +284,7 @@ export function buildCategoryMemory(rows: Array<{ description: string | null; ca
     }
     if (best) memory.set(key, best)
   }
+  for (const [merchant, category] of merchantRules(rows)) memory.set('rule:' + merchant, category)
   return memory
 }
 
@@ -285,11 +307,11 @@ export function explainExpenseCategory(description: string, memory?: CategoryMem
   if (!normalized) return null
 
   if (memory && memory.size > 0) {
-    const exact = memory.get(normalized)
+    const exact = memory.get('rule:' + purchaseMerchant(description)) ?? memory.get(normalized)
     if (exact) return { category: exact, source: 'memory-exact', match: normalized }
 
     for (const [key, category] of memory) {
-      if (key.length >= 3 && (normalized.includes(key) || key.includes(normalized))) {
+      if (!key.startsWith('rule:') && key.length >= 3 && (normalized.includes(key) || key.includes(normalized))) {
         return { category, source: 'memory-partial', match: key }
       }
     }

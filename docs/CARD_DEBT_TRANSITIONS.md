@@ -1,5 +1,7 @@
 # Card Debt Transitions
 
+Hareket PDF’sinde taksitsiz satırlar önce aynı kaynak olay kimliğine ayrılır. Farklı kaynaklarda aynı kart, gün, iş yeri ve tutar yalnız inceleme nedenidir. Transfer ve kart ödemesi ipuçları, kategori önerileri ve aylık kontrol onayı borç veya bakiye yazmaz.
+
 SMS durum ekranındaki yenileme yalnız kayıtları okur. Hata satırlarını yeniden harcamaya dönüştürmez ve kart borcuna etki etmez.
 
 ## Açık ekstre sürümleri
