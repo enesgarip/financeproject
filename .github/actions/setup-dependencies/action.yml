@@ -14,7 +14,7 @@ runs:
       uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
       with:
         node-version: 24
-        cache: npm
+        package-manager-cache: false
 
     - name: Identify Linux runner image
       id: image
@@ -29,6 +29,15 @@ runs:
       with:
         path: node_modules
         key: npm-installed-v1-${{ steps.image.outputs.id }}-${{ runner.arch }}-${{ steps.node.outputs.node-version }}-${{ hashFiles('package.json', 'package-lock.json', '.npmrc') }}
+
+    - name: Restore npm downloads only for a clean install
+      if: steps.dependencies.outputs.cache-hit != 'true'
+      uses: actions/cache@v4
+      with:
+        path: ~/.npm/_cacache
+        key: npm-downloads-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+        restore-keys: |
+          npm-downloads-${{ runner.os }}-${{ runner.arch }}-
 
     - name: Install dependencies
       if: steps.dependencies.outputs.cache-hit != 'true'

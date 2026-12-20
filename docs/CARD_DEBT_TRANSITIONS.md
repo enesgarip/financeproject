@@ -1,5 +1,7 @@
 # Card Debt Transitions
 
+Kart borcu kontrolleri tam birim test paketinde kalır. CI tarayıcı testlerini dört gruba dağıtır. Yayın kapıları için [PIPELINE.md](PIPELINE.md) belgesine bakın.
+
 Hesaplarım kartlarında borç etiketi ve tutar sağ sütunda gösterilir. Kart genişliği 310 piksel veya altındaysa borç satırı adın altına geçer. Bu yerleşim borç ve ortak limit hesaplarını değiştirmez.
 
 V2 dönem karşılaştırması takvim ayındaki kesinleşmiş harcamaları `buildCategorySpending` üzerinden okur. Provizyon ve iptaller dahil edilmez. Yaklaşan nakit açığı uyarısı aynı günlü giriş ve çıkışları `cashImpactAmount` ile toplar. Kart borcu veya limit üzerinde yazma yapmaz.

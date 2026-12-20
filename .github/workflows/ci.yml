@@ -123,6 +123,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
+          PARALLEL_BUILD: "1"
           VITE_SUPABASE_URL: https://example.supabase.co
           VITE_SUPABASE_ANON_KEY: ci-anon-key
 
@@ -222,14 +223,14 @@ jobs:
           if-no-files-found: error
 
   e2e:
-    name: Playwright Smoke (${{ matrix.shard }}/2)
+    name: Playwright Smoke (${{ matrix.shard }}/${{ strategy.job-total }})
     needs: changes
     if: ${{ github.event_name != 'schedule' && needs.changes.outputs.frontend == 'true' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2]
+        shard: [1, 2, 3, 4]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -237,24 +238,34 @@ jobs:
       - name: Setup Node dependencies
         uses: ./.github/actions/setup-dependencies
 
+      - name: Identify locked Chromium version
+        id: browser
+        run: |
+          version=$(node -p "require('playwright-core/package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
       - name: Restore Playwright Chromium
-        id: playwright-cache
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          key: playwright-shell-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.browser.outputs.version }}
 
-      - name: Install Chromium system dependencies
-        run: npx playwright install-deps chromium
-
-      - name: Install Playwright Chromium
-        if: ${{ steps.playwright-cache.outputs.cache-hit != 'true' }}
-        run: npx playwright install chromium
+      - name: Ensure headless Chromium starts
+        run: |
+          npx playwright install --only-shell chromium
+          check_browser() {
+            node -e "require('playwright').chromium.launch().then(browser => browser.close())"
+          }
+          if ! check_browser; then
+            npx playwright install-deps chromium
+            check_browser
+          fi
 
       - name: Run Playwright smoke tests
-        run: npm run test:e2e -- --shard="$SHARD/2"
+        run: npm run test:e2e -- --shard="$SHARD/$TOTAL"
         env:
           SHARD: ${{ matrix.shard }}
+          TOTAL: ${{ strategy.job-total }}
           CI: "1"
           VITE_SUPABASE_URL: https://example.supabase.co
           VITE_SUPABASE_ANON_KEY: ci-anon-key

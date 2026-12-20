@@ -1,5 +1,7 @@
 # Priority Backlog
 
+- [x] Playwright testlerini dört gruba dağıt, gereksiz kurulumları azalt ve CI ile üretim derlemesinde TypeScript ve Vite adımlarını paralel çalıştır.
+
 - [x] Hesaplarım kredi kartlarında uzun adlarla borç tutarının sağ hizasını koru.
 
 - [x] V2 üretim varsayılanı, eski bağlantı uyumluluğu, canlı giriş denetimi ve dört önizleme adresinin yayın sonrası temizliği.
