@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { StatementDetails, AutomationHistory } from './ReliabilityDetails'
+import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useActivityTracking } from '../../app/useActivityTracking'
 import { useFinanceSnapshot } from '../../app/useFinanceSnapshot'
@@ -44,12 +45,14 @@ export function ActivityTrackingPanel({ compact = false }: { compact?: boolean }
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Takip durumu kaydedilemedi.') }
     finally { setBusy(false) }
   }
+  const items = useMemo(() => tracking.data && snapshot.data
+    ? buildActivityReviewItems(snapshot.data, tracking.data, foreign.data?.rows ?? [], trackingToday(new Date(tracking.data.read_at)))
+    : [], [tracking.data, snapshot.data, foreign.data])
   if (tracking.isPending || snapshot.isPending) return <p role="status" className="text-sm text-ink-muted">İşlem takibi yükleniyor…</p>
   if (tracking.isError || snapshot.isError || !tracking.data || !snapshot.data) return <QueryError title="İşlem takibi doğrulanamadı" message="Güncel kayıtlar alınamadı; takibi yenile." onRetry={() => void Promise.all([tracking.refetch(), snapshot.refetch()])} />
   const context = tracking.data
   const data = snapshot.data
   const today = trackingToday(new Date(context.read_at))
-  const items = buildActivityReviewItems(data, context, foreign.data?.rows ?? [], today)
   const visible = items.filter(item => !reviewIsHidden(item, context.reviews, new Date(context.read_at)))
   const fresh = recentActivity(context)
   const balances = balanceExplanations(context)
@@ -87,6 +90,8 @@ export function ActivityTrackingPanel({ compact = false }: { compact?: boolean }
     </DeferredDetails> : null}
     {!compact ? <>
       {params.get('story') ? refundPanel : null}
+      <DeferredDetails summary="Ekstre farkları ve satırlar" summaryClassName="cursor-pointer py-3 font-semibold"><StatementDetails data={data} /></DeferredDetails>
+      <DeferredDetails summary="Otomasyon geçmişi" summaryClassName="cursor-pointer py-3 font-semibold"><AutomationHistory data={data} context={context} /></DeferredDetails>
       <DeferredDetails summary="Bakiye neden değişti?" summaryClassName="cursor-pointer py-3 font-semibold">
         <p className="text-xs text-ink-muted">Son incelenen okuma ile bu okuma karşılaştırılır. Geri tarihli kayıtlar eklenme zamanıyla hesaba katılır. Bu döküm banka bakiyesinin doğruluğunu kanıtlamaz.</p>
         {balances.length ? balances.map(row => <div key={row.cardId} className="space-y-1 border-b border-line py-3 text-sm">

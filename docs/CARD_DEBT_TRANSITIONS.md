@@ -1,5 +1,7 @@
 # Card Debt Transitions
 
+Çevrimdışı sıra yalnız kullanıcı onaylı, araç ve gider grubu etiketi olmayan manuel kredi kartı harcamalarını tutar. Kayıt beklerken bakiye veya borç değiştirilmez. Gönderimde mevcut add_card_expense RPC’si aynı kaynak olay kimliğiyle çağrılır. Taksit dökümü, iade sonrası kalan plan ve banka farkı uyarıları salt okunurdur. Bankanın iade sonrası taksitleri açık tutması mümkündür.
+
 Hareket PDF’sinde taksitsiz satırlar önce aynı kaynak olay kimliğine ayrılır. Farklı kaynaklarda aynı kart, gün, iş yeri ve tutar yalnız inceleme nedenidir. Transfer ve kart ödemesi ipuçları, kategori önerileri ve aylık kontrol onayı borç veya bakiye yazmaz.
 
 SMS durum ekranındaki yenileme yalnız kayıtları okur. Hata satırlarını yeniden harcamaya dönüştürmez ve kart borcuna etki etmez.

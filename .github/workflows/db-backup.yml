@@ -74,3 +74,13 @@ jobs:
           path: backup-*.sql.gpg
           retention-days: 30
           if-no-files-found: error
+
+      - name: Check encrypted dump and financial integrity
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' && github.workflow == 'Database Backup'
+        run: |
+          set -euo pipefail
+          gpg --quiet --batch --pinentry-mode loopback --passphrase-fd 3 --decrypt "$BACKUP_FILE" 3<<<"$BACKUP_PASSPHRASE" |
+            awk '/^-- PostgreSQL database dump complete$/ {complete=1} END {exit !complete}'
+          PGSSLMODE=require /usr/lib/postgresql/17/bin/psql -Xq -v ON_ERROR_STOP=1 \
+            -h "$POOLER_HOST" -p 5432 -U "postgres.${PROJECT_REF}" -d postgres \
+            -f scripts/financial-integrity.sql

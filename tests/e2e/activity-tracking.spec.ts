@@ -56,7 +56,7 @@ test('Özet takip başlangıcını yalnız açık kullanıcı eylemiyle kaydeder
     writes.push(route.request().postDataJSON())
     return route.fulfill({ status: 500, json: { message: 'Test: kayıt reddedildi.' } })
   })
-  await page.goto('/')
+  await page.goto('/?v2=0')
   const summary = page.getByRole('region', { name: 'Son baktığından beri' })
   await expect(summary.getByRole('button', { name: 'Değişiklik takibini başlat' })).toBeVisible()
   expect(writes).toHaveLength(0)

@@ -1,5 +1,15 @@
 # Data Health Architecture Note
 
+## Finansal güvenilirlik
+
+İşlem takibinde ekstre satırları ve otomasyon geçmişi ilk açılışa kadar hesaplanmaz. Finans özeti, yabancı para SMS’leri ve takip okuması değişmedikçe inceleme listesi yeniden oluşturulmaz. Ekstre satırları kart ve arşiv kimliğiyle gruplanır. Tek çekim kesinleşmiş satırlar ve o arşive bağlı taksitler toplanır. Banka tutarı yoksa ekstre borcu referans alınır. Devir, iade, masraf ve okuma penceresi fark yaratabilir. Bu ekran yeni PDF okumaz. Geçmiş son 30 içe aktarılan veya otomatik kart hareketini ve SMS hatalarını birlikte gösterir.
+
+Son üç tam ayda aynı kart ve iş yerinde ayda bir kesinleşmiş alışveriş aranır. Gün aralığı en çok üç, en yüksek tutar en düşüğün en fazla %110’u olmalıdır. Olağan son gün üzerinden üç gün geçince eksik hareket, önceki en yüksek tutarın %25 üzerinde veya eşit artışta zam uyarısı üretilir. Gelecek taksitler iptal, iade, ödeme işareti, sıra ve plan sayısıyla karşılaştırılır. Bulgular otomatik düzeltme yapmaz.
+
+Veri Sağlığı açıkken son beş desteklenen düzeltme en yeniden başlanarak geri alınabilir. Varlık silmeden önce indirilen JSON şifresizdir. Seçilen tüm kimliklerin geri yüklenebilir listede olduğu kontrol edilir. Yükleme tam yedek kapsamını değiştirir. Silme işlemi yedeği kendiliğinden yüklemez.
+
+Çevrimdışı kayıt için sayfa önceden yüklenmiş olmalıdır. sessionStorage kuyruğu kullanıcı kimliğiyle ayrılır ve sekme kapanınca kaybolabilir. Ağ dönüşünde oturum kontrol edilir. İlk başarısızlıkta sıra durur. Aynı kimlikle tekrar gönderilebilir veya sunucu hareketleri kontrol edildikten sonra ilk kayıt sıradan çıkarılabilir.
+
 ## İşlem takibi ve aylık kontrol
 
 Son 90 gündeki farklı kaynaklı kart kayıtlarında aynı gün, iş yeri ve kuruş tutarı incelemeye sunulur. Açık banka farkı uygulama eksi banka yönünde, karşılaştırmadan önceki yedi günün hesap giriş ve çıkışlarıyla karşılaştırılır. Aynı oluşturma ve işlem anındaki tekil eş tutarlı çıkış ile başka hesaba giriş veya kart borcu düşüşü olası aktarım ya da ödeme olarak gösterilir. İade eşleştirmesi kullanıcı onayı ister.

@@ -1,3 +1,4 @@
+import { AssetRecovery } from './AssetRecovery'
 import { useActionFeedback } from '../hooks/useActionFeedback'
 import { v2 } from '../v2/enabled'
 import { RecordReview } from '../v2/RecordReview'
@@ -903,6 +904,7 @@ export function CrudPage<T extends CrudTableName>({
         onCancel={() => setDeleteId(null)}
         onConfirm={() => void confirmDelete()}
       >
+        {table === "assets" && deleteId && <AssetRecovery key={deleteId} ids={[deleteId]} busy={deleting} setBusy={setDeleting} />}
         {v2 && deletingRow && <div className="v-review">
           <strong>{renderTitle(deletingRow)}</strong>
           <p>{renderSubtitle?.(deletingRow)}</p>
