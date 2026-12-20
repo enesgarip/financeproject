@@ -27,6 +27,7 @@ export const directory: Record<string, [string, string][]> = {
     ['Gider grupları', '/odemeler/baglamlar'],
     ['Geçmiş ve mutabakat', '/?odak=gecmis'],
     ['Analiz', '/analiz'],
+    ['Dönem karşılaştırması', '/analiz#karsilastirma'],
     ['Raporlar ve araçlar', '/analiz/detay#raporlar'],
   ],
   plan: [
@@ -77,6 +78,7 @@ export function destination(pathname: string, search: string, hash: string) {
   const landing = !tool && !hash && !entry && !params.has('new') &&
     ((path === '/' && !params.has('odak')) || path === '/analiz/detay')
   function resolveLabel() {
+    if (path === '/analiz' && hash==='#karsilastirma') return entry?.label
     if (path === '/analiz/detay' && !landing) {
       return params.has('new') ? 'Kredi notu' : entry?.label ?? 'Raporlar ve araçlar'
     }

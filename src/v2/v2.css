@@ -113,7 +113,7 @@
   .v-today>.v-column {display:contents}
   .v-today .v-hero {order:-4}
   .v-today .v-mode {order:-3}
-  .v-today .v-actions {order:-2}
+  .v-today .v-tools {order:-2}
   .v-today>.v-column:last-child>.v-tile:first-child {order:-1}
 }
 @media(max-width:930px){
@@ -252,4 +252,33 @@
   }
   :root:has(.v2) [role=dialog] input[type=date] {appearance:none;display:block}
   :root:has(.v2) [role=dialog] fieldset button {min-height:44px}
+}
+
+.v-tools,.v-actions>* {min-width:0}
+.v-tools summary,.v-tools label,.v-tools button:not(.v-actions button),.v-compare-link,.v-compare a {
+  display:flex;align-items:center;gap:8px;min-height:44px;color:var(--primary);font-weight:650;font-size:14px;cursor:pointer
+}
+.v-tools summary {justify-content:center;list-style:none;color:var(--ink-muted);font-size:13px}
+.v-tools summary::-webkit-details-marker {display:none}
+.v-tools label {justify-content:space-between;color:var(--ink);border-bottom:1px solid var(--line);padding:5px 0}
+.v-tools select {max-width:64%;font-size:16px;border-radius:12px;min-height:44px;background:var(--track);padding:0 8px}
+.v-tools input {height:21px;width:21px;accent-color:var(--primary)}
+.v-tools small {color:var(--ink-muted)}
+.v-compare .v-mode {max-width:440px;width:100%;margin:0}
+.v-compare button {min-height:44px}
+.v-compare svg {width:100%;display:block}
+.v-compare .v-meter {height:10px}
+.v-compare .v-meter i {transform-origin:left}
+.v-compare .v-tile>div:nth-of-type(2) .v-meter i {background:var(--ink-muted)}
+.v-change {display:block;font-size:clamp(20px,4vw,28px);letter-spacing:-.035em;overflow-wrap:anywhere}
+.v-pair {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:10px 0;font-size:14px;overflow-wrap:anywhere}
+.v-pair span {color:var(--ink-muted)}
+.v-compare .v-advice,.v-compare-link {background:var(--accent);padding:14px 16px;margin:10px 0;border-radius:16px}
+.v-compare .v-advice {align-items:start;flex-direction:column;font-weight:500;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:no-preference) {
+  .v-actions>*:active,.v-mode button:active,.v-tools summary:active {transform:scale(.97)}
+  .v-actions>*,.v-mode button,.v-tools summary {transition:transform .14s ease,background-color .18s ease}
+  .v-tools details[open] .v-tile {animation:v-in .18s ease-out}
+  .v-compare .v-meter i {animation:v-grow .32s ease-out}
+  @keyframes v-grow {from{transform:scaleX(0)}}
 }

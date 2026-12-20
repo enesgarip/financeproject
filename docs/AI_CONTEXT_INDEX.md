@@ -1,5 +1,7 @@
 # AI Context Index
 
+V2 favorileri için `src/v2/useTodayPreferences.ts`, karşılaştırmalar için `src/v2/comparisonModel.ts` ve `src/v2/Comparison.tsx`, gezinme ve gizlilik için `tests/e2e/v2-today.spec.ts` kullanılır.
+
 Mobil ödeme ve bağlantı kesintisi için `src/hooks/useFinancePaymentDrawer.ts`, `src/components/finance/AccountPaymentModal.tsx`, `src/lib/navigationSafety.ts` ve `tests/e2e/v2-mobile.spec.ts` kullanılır.
 
 Denge simgesi için `public/icon.svg`, PWA ve paylaşım görselleri için `public/manifest.webmanifest`, `index.html`, `public/sw.js`, `src/components/AppMark.tsx` ve `docs/DENGE_V2.md` birlikte kontrol edilir.

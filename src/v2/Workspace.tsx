@@ -7,10 +7,12 @@ import type { DashboardUpcomingItem } from '../utils/dashboardUpcoming'
 import type { FocusAction } from '../components/dashboard/DashboardInsights'
 import type { CashFlowSummary, FinancialPositionSummary } from '../utils/financeSummary'
 import { buildActivityFeed } from '../utils/activityFeed'
-import { formatDate } from '../utils/date'
+import { addDays, dateInputValue, formatDate } from '../utils/date'
 import { sumTL } from '../utils/money'
 import { useBalancePrivacy } from '../hooks/useBalancePrivacy'
-import { useQuickActions } from '../components/QuickActions'
+import { useAuth } from '../auth/useAuth'
+import { TodayTools } from './TodayTools'
+import { useTodayPreferences } from './useTodayPreferences'
 
 type Props = {
   page: string
@@ -78,7 +80,8 @@ export default function Workspace({ page, summary: s, cards, assets, history, up
   const accounts = cards.filter(c=>c.card_type==='banka_karti')
   const credit = cards.filter(c=>c.card_type==='kredi_karti')
   const bank = sumTL(accounts.map(c=>c.current_balance))
-  const { toggle } = useQuickActions()
+  const { user } = useAuth()
+  const preferences = useTodayPreferences(user?.id)
   const total = (title: string, value: number | null, note: string, to: string) =>
     <Link className="v-hero" to={to}>
       <span>{title}<ArrowUpRight size={21} aria-hidden/></span>
@@ -99,9 +102,15 @@ export default function Workspace({ page, summary: s, cards, assets, history, up
         {item.children && <details><summary>Kalemleri göster</summary>{item.children.map(child => <Row key={child.id} icon={ReceiptText} title={child.title} note={child.subtitle} value={child.amount}/>)}</details>}
       </div>)}
   </Tile>
+  const horizon = dateInputValue(addDays(new Date(today+'T00:00:00'),7))
+  const week = upcoming.filter(row=>row.obligation.date<=horizon)
+  const gap = stale || hidden || available===null ? undefined : [...new Set(week.map(row=>row.obligation.date))].sort().find(day=>
+    sumTL([s.totalCashAssets,...week.filter(row=>row.obligation.date<=day).map(row=>row.direction==='inflow' ? row.cashImpactAmount : -row.cashImpactAmount)])<0)
+  const visibleActions = gap ? actions.filter(a=>!['cash-gap','urgent-upcoming','all-clear'].includes(a.id)) : actions
   const reminders = (all: boolean) => <Tile title={all ? 'Kontrol listesi' : 'Bugünün odağı'} to={all ? undefined : '/?bolum=bildirim'}>
-    {actions.slice(0, all ? undefined : 2).map(action => <Row key={action.id} icon={action.icon === 'check' ? CircleCheck : Bell} title={action.title} note={all ? action.description : action.cta} to={action.to}/>)}
-    {!actions.length && <p>Bekleyen öneri yok.</p>}
+    {gap && <Row icon={Bell} title={formatDate(gap)+' için nakit açığı riski'} note="Planlanan giriş ve çıkışları kontrol et" to="/?bolum=plan"/>}
+    {visibleActions.slice(0, all ? undefined : gap ? 1 : 2).map(action => <Row key={action.id} icon={action.icon === 'check' ? CircleCheck : Bell} title={action.title} note={all ? action.description : action.cta} to={action.to}/>)}
+    {!gap && !actions.length && <p>Bekleyen öneri yok.</p>}
     {all && <>
       <Row icon={CreditCard} title="Provizyonları incele" note="Eşleşmeler ve olası tekrarlar" to={provisionPath}/>
       <Row icon={ListChecks} title="İşlem takibi ve iadeler" to="/kartlar?tracking=1"/>
@@ -217,31 +226,27 @@ export default function Workspace({ page, summary: s, cards, assets, history, up
             disabled={id==='day' && (available===null || available<0)}
             onClick={()=>{ setMetric(id); try { localStorage.setItem('denge.today.metric',id) } catch { /* Private browsing */ } }}>{label}</button>)}
       </div>}
-      <div className="v-actions">
-        <button onClick={toggle}><Plus/>İşlem ekle</button>
-        <Link to={transferPath}><ArrowRightLeft/>Aktar</Link>
-        <Link to="/odemeler"><ReceiptText/>Öde</Link>
-      </div>
-      {salary && <Link className="v-salary" to="/?bolum=plan"><CalendarDays size={17}/>Sonraki maaş <b>{salary.date}</b><ChevronRight size={15}/></Link>}
+      <TodayTools {...preferences}/>
+      {salary && !upcoming.slice(0,3).includes(salary) && <Link className="v-salary" to="/?bolum=plan"><CalendarDays size={17}/>Sonraki maaş <b>{salary.date}</b><ChevronRight size={15}/></Link>}
       {due(false)}
-      <Tile title="Son işlemler" to="/analiz/detay">
+      {preferences.value.recent && recent.length>0 && <Tile title="Son işlemler" to="/analiz/detay">
         {recent.map(item => <Row key={item.id} icon={item.direction === 'inflow' ? ArrowDownLeft : ReceiptText} title={item.title} note={formatDate(item.timestamp.slice(0,10))} value={item.amountTL} to="/analiz/detay" recentId={item.id}/>)}
-        {!recent.length && <p>Kayıtlı işlem yok. Hesap ve kart hareketleri için Tümü’ne dokun.</p>}
-      </Tile>
+      </Tile>}
     </div>
     <div className="v-column">
-      {reminders(false)}
-      <Tile title="Genel durum" to="/analiz">
+      {!stale && (gap || actions.some(a=>a.id!=='all-clear')) && reminders(false)}
+      {preferences.value.summary && <Tile title="Genel durum" to="/analiz">
         <Row icon={Wallet} title="Nakit" value={s.totalCashAssets} to="/?bolum=hesaplar"/>
         <Row icon={CreditCard} title="Kart borcu" value={s.totalCreditCardDebt} to="/kartlar?section=kartlar"/>
         <Row icon={ChartPie} title="Net değer" value={s.netWorth} note={ratesAge ?? undefined} to="/?bolum=portfoy"/>
-      </Tile>
-      <details className="v-fold"><summary>Ayın raporları</summary><Tile title="Ayın özeti">
+      </Tile>}
+      <details className="v-fold"><summary>Raporlar ve geçmiş</summary><div className="v-tile">
+        <Row icon={TrendingUp} title="Dönem karşılaştırması" to="/analiz#karsilastirma"/>
         <Row icon={ReceiptText} title="Aylık harcamalar ve faturalar" to="/?overview=1"/>
         <Row icon={ChartPie} title="Harcama dağılımı" to="/analiz#kategori-analizi"/>
         <Row icon={CalendarDays} title="Aylık rapor" to="/analiz#aylik-rapor"/>
         <Row icon={ListChecks} title="Geçmiş ve mutabakat" to="/?odak=gecmis"/>
-      </Tile></details>
+      </div></details>
     </div>
   </div>
 }

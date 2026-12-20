@@ -116,3 +116,17 @@ Klasik görünüm ve V2 aynı uygulama simgesini kullanır. Ana kaynak `public/i
 Mobil senaryolar sentetik hesaplarla çalışır. Daraltılmış ekran klavye için ayrılan alanı temsil eder. Telefonun kendi klavyesi, ana ekrana kurulum ve gerçek banka bakiyesi bu testin kapsamına girmez.
 
 ![Banka hesabından ödeme önizlemesi](screenshots/v2/balance.png)
+
+## Bugün ve dönem karşılaştırması
+
+Bugün → Bugünü düzenle ile iki favori seçilebilir. Aynı favori seçildiğinde bağlantılar yer değiştirir. İşlem ekle her zaman erişilebilir. Son işlemler ve Genel durum ayrı ayrı gizlenebilir. Bu tercihler cihazdaki kullanıcıya göre saklanır. Kullanıcı tutarları tercihlere yazılmaz.
+
+Bugün ve takip eden yedi günün tahmini gün sonu nakit bakiyesi eksiye iniyorsa ilk tarih Planım ekranına bağlanır. Eksik, güncel olmayan veya gizli bakiyede bu öneri gösterilmez. Özet, yaklaşan hareketler listesinde zaten görünen maaşı tekrarlamaz.
+
+Hareketler → Dönem karşılaştırması veya Bugün → Raporlar ve geçmiş üzerinden iki takvim ayı karşılaştırılır. Aynı günler kısa ayın son gününü aşmaz. Son iki tam ay seçeneği farklı uzunluktaki ayların tamamını kapsar. Kayıtsız dönem sıfır kabul edilmez. Öneri yalnızca iki dönemde de kaydı olan kategorilerdeki artışa dayanır. Daha az harcama otomatik olarak birikim sayılmaz.
+
+Net değer grafiği seçilen aralığın ilk ve son kaydını tarihleriyle verir. Bu fark yatırım getirisi değildir. Gizlilik açıkken grafikler ve öneriler gizlenir. Düğme ve grafik hareketleri cihazın azaltılmış hareket tercihini izler.
+
+| Ana ekran tercihleri | Dönem karşılaştırması |
+| --- | --- |
+| ![Favoriler](screenshots/v2/favorites.png) | ![Harcama ve net değer](screenshots/v2/comparison.png) |

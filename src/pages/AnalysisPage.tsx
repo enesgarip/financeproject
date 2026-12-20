@@ -1,3 +1,5 @@
+import { v2 } from '../v2/enabled'
+import { Comparison } from '../v2/Comparison'
 import { Link, useLocation } from 'react-router'
 import { useFinanceSnapshot } from '../app/useFinanceSnapshot'
 import { QueryError } from '../components/ui/query-error'
@@ -73,8 +75,14 @@ export function AnalysisPage() {
     )
   }
 
+  if (v2 && hash==='#karsilastirma') return <>
+    {auxiliaryError && <QueryError title="Net değer geçmişi alınamadı" message="Harcama karşılaştırması ayrı yüklenir." onRetry={()=>void retryAuxiliary()}/>}
+    <Comparison cards={data.cards} snapshots={auxiliaryError ? null : auxiliaryLoading ? undefined : snapshots}/>
+  </>
+
   return (
     <section className="space-y-6">
+      {v2 && <Link className="v-compare-link" to="/analiz#karsilastirma">Harcama ve net değer karşılaştırması →</Link>}
       {goalsIncomplete ? <p role="alert" className="text-sm text-ink-muted">Bazı hedef kaynakları veya güncel fiyatları doğrulanamadı; hedef tutarlarını eksik veriyle değerlendirmeyin.</p> : null}
       {auxiliaryError ? <QueryError title="Geçmiş veriler yüklenemedi" message="Trend ve fiyat karşılaştırmaları şu an doğrulanamıyor." onRetry={() => void retryAuxiliary()} /> : null}
       <nav aria-label="Analiz konusu" className="grid gap-2 sm:grid-cols-2 xl:grid-cols-5">

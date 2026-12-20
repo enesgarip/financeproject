@@ -1,5 +1,7 @@
 # Card Debt Transitions
 
+V2 dönem karşılaştırması takvim ayındaki kesinleşmiş harcamaları `buildCategorySpending` üzerinden okur. Provizyon ve iptaller dahil edilmez. Yaklaşan nakit açığı uyarısı aynı günlü giriş ve çıkışları `cashImpactAmount` ile toplar. Kart borcu veya limit üzerinde yazma yapmaz.
+
 Yanıtı kayıp işlemde doğrulama, ekranda açılan makbuz kimliğiyle cihazdaki kimlik eşleşirse gönderilir. Silinen veya değiştirilen makbuz için yeni ödeme oluşturulmaz. SMS nedeniyle hesap hareketi atlandığında tahmini yeni bakiye gösterilmez.
 
 V2 hesap özetinde ilk üç kredi kartı görünür. Diğer kartlar aynı bölümde açılır. Özet toplamları tüm kartları kapsar. Hareketlerde geri alma yalnızca filtreleri değiştirir.
