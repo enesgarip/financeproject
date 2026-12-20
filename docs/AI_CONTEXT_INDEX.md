@@ -1,5 +1,9 @@
 # AI Context Index
 
+SMS kart sorgusu için geçici hata yönetimi `supabase/functions/parse-sms/index.ts` ve `tests/edge/parseSms.test.ts` içindedir.
+
+SMS durum özeti için `src/utils/automationHealth.ts`, `src/components/finance/SmsLogPanel.tsx` ve `tests/e2e/automation-health.spec.ts` dosyalarına bakın.
+
 Ekstre geçmişi ve geri alma için `supabase/migrations/20261220160000_statement_versions.sql`, `supabase/tests/statement_versions.sql` ve `src/components/finance/StatementImportModal.tsx` dosyalarına bakın.
 
 Ekstre ön kontrolü için `src/utils/statementReview.ts`, `src/components/finance/StatementImportModal.tsx` ve `tests/e2e/statement-review.spec.ts` dosyalarına bakın. Ödeme kanıtı ile devir ayrımı `src/utils/cardInstallmentCalendar.ts` içindedir.

@@ -46,7 +46,7 @@ export function buildActivityReviewItems(data: FinanceSnapshot, context: Activit
   }
   for (const sms of context.sms_errors) items.push({ key: `sms:${sms.id}`, fingerprint: sms.created_at,
     title: 'İşlenemeyen banka SMS’i', reason: 'SMS işleme hatası kaydı var. Kaynak mesajı ve güncel hareketleri karşılaştır.',
-    href: '/veri-sagligi/islemler#sms', priority: 1, group: 'movements' })
+    href: '/veri-sagligi/islemler?sms=' + encodeURIComponent(sms.id) + '#otomasyon', priority: 1, group: 'movements' })
   for (const sms of foreign) items.push({ key: `foreign:${sms.id}`, fingerprint: sms.updated_at,
     title: 'Kesin TL tutarı bekleniyor', reason: `${sms.currency} işlemi henüz TL toplamlarına dahil değil.`,
     href: '/kartlar?section=kartlar#doviz-sms', priority: 1, group: 'movements' })

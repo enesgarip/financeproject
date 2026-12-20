@@ -91,3 +91,25 @@ it('belirsiz hesap RPC hatasını başarı saymaz ve sahibine bağlı hata kayd�
   expect(logs).toHaveLength(1)
   expect(logs[0]).toMatchObject({ user_id: env.SMS_OWNER_USER_ID, status: 'error', sms_type: 'account_movement', amount: 34820 })
 })
+
+it('geçici kart sorgusu hatasını bir kez tekrarlar, finansal kaydı tek kez gönderir', async () => {
+  let reads = 0
+  let writes = 0
+  const transport = vi.fn<typeof fetch>().mockImplementation(async input => {
+    if (String(input).endsWith('/resolve_sms_card_alias')) {
+      if (++reads === 1) return new Response(null,{status:503})
+      return Response.json([{card_id:'card',cards:{id:'card',user_id:env.SMS_OWNER_USER_ID,card_name:'Test'}}])
+    }
+    if (String(input).endsWith('/record_card_sms_delivery')) writes++
+    return Response.json({replayed:false})
+  })
+  expect((await harness(transport).handle(foreignSms.replace('USD','TL'))).status).toBe(200)
+  expect([reads,writes]).toEqual([2,1])
+})
+
+it('kart sorgusu bağlantı hatasında iki denemeden sonra yazmadan durur', async () => {
+  const transport = vi.fn<typeof fetch>().mockRejectedValue(new TypeError('offline'))
+  expect((await harness(transport).handle(foreignSms)).status).toBe(502)
+  expect(transport.mock.calls.filter(([input])=>String(input).endsWith('/resolve_sms_card_alias'))).toHaveLength(2)
+  expect(transport.mock.calls.some(([input])=>String(input).endsWith('/queue_foreign_card_sms'))).toBe(false)
+})

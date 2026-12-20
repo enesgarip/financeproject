@@ -1,5 +1,7 @@
 # Card Debt Transitions
 
+SMS durum ekranındaki yenileme yalnız kayıtları okur. Hata satırlarını yeniden harcamaya dönüştürmez ve kart borcuna etki etmez.
+
 ## Açık ekstre sürümleri
 
 Yeni istemci `save_statement_version` üzerinden mevcut atomik ekstre işlemini çağırır. Dosya yerine tutar, tarihler ve yapılandırılmış satırlar `private.statement_versions` tablosuna yazılır. Kart silindiğinde ilgili sürümler de silinir. Liste yalnız sahibine son 20 kaydın özetini verir. Önceki istemciyle yapılan yüklemeler geriye dönük oluşturulmaz. Aynı içerik ve aynı kart durumu tekrar gönderilirse yeni sürüm oluşturulmaz.

@@ -1,3 +1,6 @@
+import { useQuery } from '@tanstack/react-query'
+import { fetchSmsOutcomes } from '../data/repositories/smsLogRepo'
+import { smsHealth, smsWindow } from '../utils/automationHealth'
 import { Agenda, Allocation, WalletCard } from './Insights'
 import { ArrowDownLeft, ArrowUpRight, ArrowRightLeft, Bell, CalendarDays, ChartPie, ChevronRight, CircleCheck, Coins, CreditCard, Landmark, ListChecks, Plus, ReceiptText, ShieldCheck, Target, TrendingUp, UsersRound, Wallet, type LucideIcon } from 'lucide-react'
 import { Link } from 'react-router'
@@ -53,6 +56,18 @@ function Row({ icon: Icon, title, note, value, to, recentId, onClick }: {
 
 const provisionPath = '/kartlar?section=kartlar&view=summary&panel=provizyon'
 const transferPath = '/kartlar?section=hesaplar&task=transfer'
+
+function SmsReviewRow() {
+  const { user } = useAuth()
+  const query = useQuery({
+    queryKey: ['sms-outcomes', user?.id], enabled: !!user,
+    queryFn: () => fetchSmsOutcomes(smsWindow), refetchOnMount: 'always', retry: 1,
+  })
+  const health = smsHealth(query.data ?? [], query.dataUpdatedAt)
+  if (query.isError) return <Row icon={Bell} title="SMS durumu alınamadı" note="Yeniden kontrol et" onClick={() => void query.refetch()}/>
+  return <Row icon={ShieldCheck} title={health.title} note={query.isPending ? 'Kontrol ediliyor…' : health.note}
+    to="/veri-sagligi/islemler#otomasyon"/>
+}
 
 function WalletRows({ children, unit }: { children: ReactNode[]; unit: string }) {
   const [expanded, setExpanded] = useState(false)
@@ -112,6 +127,7 @@ export default function Workspace({ page, summary: s, cards, assets, history, up
     {visibleActions.slice(0, all ? undefined : gap ? 1 : 2).map(action => <Row key={action.id} icon={action.icon === 'check' ? CircleCheck : Bell} title={action.title} note={all ? action.description : action.cta} to={action.to}/>)}
     {!gap && !actions.length && <p>Bekleyen öneri yok.</p>}
     {all && <>
+      <SmsReviewRow/>
       <Row icon={CreditCard} title="Provizyonları incele" note="Eşleşmeler ve olası tekrarlar" to={provisionPath}/>
       <Row icon={ListChecks} title="İşlem takibi ve iadeler" to="/kartlar?tracking=1"/>
       <Row icon={ShieldCheck} title="Veri kontrolü" to="/veri-sagligi"/>

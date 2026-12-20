@@ -1,5 +1,20 @@
 # Data Health Architecture Note
 
+Kart SMS’i alınırken kart sorgusu ağ hatası, dört saniyelik zaman aşımı veya 502/503/504 yanıtında 250 ms sonra bir kez tekrarlanır. Finansal yazma isteği otomatik tekrarlanmaz.
+
+## Otomasyon sağlığı
+
+Kontrol listesi son 50 SMS kaydının zaman, sonuç ve tür alanlarını sorgular. Üç ardışık hata veya son kaydın öncesindeki 14 gün içinde en az dört farklı Türkiye gününde başarı görülmüşken yedi günlük sessizlik dikkat çeker. Sessizlik olası bir belirtidir. SMS ulaşmaması tek başına arıza kanıtı değildir. Kontrol ekran açıldığında yapılır. Dövizli SMS kurtarma sorgusu bağımsızdır.
+
+İşlem takibindeki SMS bağlantısı kimliğiyle tek kaydı açar. Tüm geçmişe dönülünce son 50 kayıt görünür. Yenileme yalnız sorguyu tekrarlar.
+
+## İlk altı tur için mevcut altyapı
+
+- Kimlik ve mükerrer kontrolü için `sourceEventId.ts`, `transactionFingerprint.ts` ve kart SMS teslim kaydı kullanılıyor. Yeni işleme denemesi orijinal kaynak kimliğini korumalı.
+- `activityTracking.ts` içindeki `balanceExplanations` son kontrol ile güncel bakiye arasındaki açıklanamayan farkı hesaplıyor. Aynı modülde iade adayları ve haftalık inceleme mevcut.
+- Kart ödemesi eşleşmeleri `paymentMatching.ts` ile veritabanı işlevlerinde, kategori hafızası `categories.ts` içinde. Kişisel kural önerileri bu kanıtlarla sınanmalı.
+- Aylık özet `monthlySummary.ts` içinde. Kalıcı ay kapanışı için sonradan eklenen geçmiş kayıtların nasıl tespit edileceği ayrıca belirlenmeli.
+
 Bugünün odağı aynı plana ait görünen taksit numaralarının arasında boşluk, tekrar veya geçersiz numara varsa inceleme önerir. Devir öncesi görünmeyen taksitler uyarıya yol açmaz. Ekstre önizlemesinde tekil iş yeri, tarih, tutar ve taksit adedi eşleşmesi yalnız Diğer kategorisini tamamlar. Öneri taslakta geri alınabilir.
 
 Ekstre ön kontrolü dosya yüklenince çalışır. Aynı karttaki benzer satırlar inceleme için işaretlenir. Kesim bakiyesi ve iadeler düşüldükten sonraki dönem hareketleri ayrı gösterilir. PDF özeti eksikse kontrol sonucu bilinmiyor olarak kalır. Taksit panelinde eksik veya tekrarlı sıra numaraları için yerinde uyarı gösterilir.
