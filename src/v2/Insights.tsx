@@ -16,10 +16,13 @@ export function WalletCard({ card, cards }: { card: Card; cards: Card[] }) {
   return <details className="v-plastic" style={bankHueStyle(card.bank_name,cards)}>
     <summary>
       <span><CreditCard size={18}/>{maskText(card.bank_name)}<ChevronRight size={18}/></span>
-      <span>{maskText(card.card_name)}<strong><small className="text-xs">Borç </small>{formatAmount(card.debt_amount)}</strong></span>
+      <span className="v-card-debt">
+        <span>{maskText(card.card_name)}</span>
+        <strong><small>Borç</small> <span>{formatAmount(card.debt_amount)}</span></strong>
+      </span>
       {stats.sharedLimit > 0 && <>
         {!hidden && <span className="v-track"><i style={{width: stats.usageRate+'%'}}/></span>}
-        <span>{stats.isShared ? 'Ortak limitten kalan' : 'Kalan limit'}<b>{formatAmount(stats.availableLimit)}</b></span>
+        <span className="v-card-limit">{stats.isShared ? 'Ortak limitten kalan' : 'Kalan limit'}<b>{formatAmount(stats.availableLimit)}</b></span>
       </>}
     </summary>
     <nav aria-label={maskText(card.card_name)+' ayrıntıları'}>

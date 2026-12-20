@@ -1,5 +1,7 @@
 # Card Debt Transitions
 
+Hesaplarım kartlarında borç etiketi ve tutar sağ sütunda gösterilir. Kart genişliği 310 piksel veya altındaysa borç satırı adın altına geçer. Bu yerleşim borç ve ortak limit hesaplarını değiştirmez.
+
 V2 dönem karşılaştırması takvim ayındaki kesinleşmiş harcamaları `buildCategorySpending` üzerinden okur. Provizyon ve iptaller dahil edilmez. Yaklaşan nakit açığı uyarısı aynı günlü giriş ve çıkışları `cashImpactAmount` ile toplar. Kart borcu veya limit üzerinde yazma yapmaz.
 
 Yanıtı kayıp işlemde doğrulama, ekranda açılan makbuz kimliğiyle cihazdaki kimlik eşleşirse gönderilir. Silinen veya değiştirilen makbuz için yeni ödeme oluşturulmaz. SMS nedeniyle hesap hareketi atlandığında tahmini yeni bakiye gösterilmez.

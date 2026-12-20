@@ -143,13 +143,20 @@
 .v-fold>summary,.v-refine>summary {cursor:pointer;font-weight:650;font-size:14px;padding:15px 0;color:var(--primary)}
 .v-fold>summary {border:1px solid var(--line);border-radius:18px;background:var(--card);padding:18px}
 .v-fold[open]>summary {margin-bottom:8px}
-.v-plastic {margin:4px 0 12px;border-radius:18px;background:var(--page)}
+.v-plastic {container:wallet / inline-size;margin:4px 0 12px;border-radius:18px;background:var(--page)}
 .v-tile .v-plastic summary {list-style:none;color:white;display:grid;gap:16px;border-radius:18px;padding:20px;background:radial-gradient(ellipse at 110% -50%,#ffffff36 43%,transparent 43.5% 52%,#ffffff0c 52.5% 62%,transparent 62.5%),linear-gradient(112deg,hsl(var(--bank-hue) 51% 16%),hsl(var(--bank-hue) 55% 30%))}
 .v-plastic summary::-webkit-details-marker {display:none}
-.v-plastic summary>span:first-child {justify-content:start}
-.v-plastic summary>span:nth-child(2) {font-size:16px}
-.v-plastic summary strong {font-size:20px;letter-spacing:-.03em}
-.v-plastic summary>span:nth-child(4) {font-size:12px;color:#eefaff;margin-top:-7px}
+.v-plastic summary>span:first-child {display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+.v-plastic summary>.v-card-debt {display:grid;grid-template-columns:minmax(0,1fr) fit-content(56%);gap:12px;font-size:16px;line-height:1.25}
+.v-card-debt strong {display:grid;gap:2px;text-align:right;font-size:clamp(16px,6cqi,20px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.v-card-debt small {font-size:12px;letter-spacing:normal}
+.v-plastic summary>.v-card-limit {font-size:12px;color:#eefaff}
+.v-plastic .v-track+.v-card-limit {margin-top:-7px}
+.v-card-limit b {margin-left:auto;text-align:right}
+@container wallet (max-width:310px) {
+  .v-plastic summary>.v-card-debt {grid-template-columns:minmax(0,1fr);gap:6px}
+  .v-card-debt strong {display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+}
 .v-track {background:#ffffff38;border-radius:10px;overflow:hidden}
 .v-track i {height:5px;background:#a3f5d3}
 .v-plastic[open] svg:last-child {transform:rotate(90deg)}
