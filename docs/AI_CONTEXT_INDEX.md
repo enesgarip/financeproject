@@ -1,5 +1,7 @@
 # AI Context Index
 
+Ekstre geçmişi ve geri alma için `supabase/migrations/20261220160000_statement_versions.sql`, `supabase/tests/statement_versions.sql` ve `src/components/finance/StatementImportModal.tsx` dosyalarına bakın.
+
 Ekstre ön kontrolü için `src/utils/statementReview.ts`, `src/components/finance/StatementImportModal.tsx` ve `tests/e2e/statement-review.spec.ts` dosyalarına bakın. Ödeme kanıtı ile devir ayrımı `src/utils/cardInstallmentCalendar.ts` içindedir.
 
 Yayın süresi ve paralel derleme için `docs/PIPELINE.md`, `scripts/build.mjs` ve `.github/workflows/ci.yml` dosyalarına bakın.

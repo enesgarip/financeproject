@@ -1,5 +1,11 @@
 # Card Debt Transitions
 
+## Açık ekstre sürümleri
+
+Yeni istemci `save_statement_version` üzerinden mevcut atomik ekstre işlemini çağırır. Dosya yerine tutar, tarihler ve yapılandırılmış satırlar `private.statement_versions` tablosuna yazılır. Kart silindiğinde ilgili sürümler de silinir. Liste yalnız sahibine son 20 kaydın özetini verir. Önceki istemciyle yapılan yüklemeler geriye dönük oluşturulmaz. Aynı içerik ve aynı kart durumu tekrar gönderilirse yeni sürüm oluşturulmaz.
+
+Geri alma, aynı kesim gününün değişmemiş açık dönemindeki son yüklemeyi önceki kayıtlı satırlarla yeniden kurar. İlk yüklemede, planlı ödeme veya düzeltme içeren çiftlerde ve geri alınmış sürümde seçenek yoktur. Sunucu kartı kilitler, kullanıcıyı ve son sürümü kontrol eder. Kart, taksit, ekstre, ödeme ve ilişkili kayıtlarda değişiklik ya da borç projeksiyonunda fark varsa geri alma durur. Defter geçmişi değiştirilmez. Başarılı geri alma da geçmişe eklenir. Sunucu geçişini istemciden önce uygulayın.
+
 ## PDF yüklemeden önce kontrol
 
 Kartın bilinen son dört hanesi ekstreyle çelişirse işlem durur. Doğrulanamayan kart, tutarsız toplam, tekrar adayı ve elle girilen taksit için ayrıca onay gerekir. Kart geçmişi seçili kartla sınırlı olarak kimlik üzerinden sayfalanır. PDF satırının kimliği, gün, iş yeri, kuruş tutarı ve taksit sayısı incelemeye yardımcı olur. Bu karşılaştırmalar kayıt silmez ve plan bağlamaz. Kesin kayıt daha önce olduğu gibi `replace_card_statement_import` ile yapılır.

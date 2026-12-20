@@ -1,9 +1,10 @@
 import type { CardAlias, CardExpense } from '../types/database'
 import { checkStatementParseTotals, type ParsedStatement, type ParsedTransaction } from './denizBankStatementParser'
+import { expenseCategories } from './categories'
 import { diffTL, sumTL, toKurus, toTL } from './money'
 import { normalizedTransactionDescription } from './transactionFingerprint'
 
-type Evidence = Pick<CardExpense, 'status' | 'spent_at' | 'description' | 'amount' | 'installment_count' | 'source_event_id' | 'source'>
+type Evidence = Pick<CardExpense, 'status' | 'spent_at' | 'description' | 'amount' | 'installment_count' | 'source_event_id' | 'source' | 'category'>
 type Input = { transaction: ParsedTransaction, sourceEventId: string }
 
 export function statementCardCheck(cardId: string, pdfDigits: string, aliases: Pick<CardAlias, 'card_id' | 'last_four_digits'>[]) {
@@ -62,6 +63,9 @@ export function reviewStatementRows(rows: Input[], expenses: Evidence[]) {
         ? 'SMS tek çekim, ekstre taksitli' : 'Kayıttaki taksit sayısı farklı'
       : count > 1 ? 'Mevcut planla tarih, iş yeri, adet ve tutar uyumlu'
       : candidate.source === 'sms' ? 'SMS ile tarih, iş yeri ve tutar uyumlu' : 'Mevcut harcamayla uyumlu'
-    return { reason, future, needsCheck: ambiguous || repeated || conflict }
+    const needsCheck = ambiguous || repeated || conflict
+    const category = !needsCheck && candidate && tx.category === 'Diğer' && candidate.category !== 'Diğer'
+      && expenseCategories.includes(candidate.category) ? candidate.category : null
+    return { reason, future, needsCheck, category }
   })
 }

@@ -5,7 +5,7 @@ const transaction = { date: '2026-05-15', amount: 2000, description: 'Amazon Pe�
   isInstallment: true, installmentCount: 6, installmentNo: 3, category: 'Diğer', remainingDebt: null }
 const row = { transaction, sourceEventId: 'pdf:1' }
 const expense = { status: 'posted', spent_at: transaction.date, description: 'IYZICO/AMAZON', amount: 12000,
-  installment_count: 6, source: 'sms' } as const
+  installment_count: 6, source: 'sms', category:'Market' } as const
 
 it('aynı kartın farklı takma adlarını ve ortak son dört haneyi ayırır', () => {
   const aliases = [{card_id:'a', last_four_digits:'1111'}, {card_id:'a', last_four_digits:'2222'}]
@@ -36,4 +36,10 @@ it('önceki borç, ödemeler ve iadeleri ayırır, eksik özete onay vermez', ()
   expect(statementBalances(parsed)).toMatchObject({net:1990, header:{checked:false}, lines:{checked:false}})
   expect(statementBalances({...parsed, previousBalance:100, payments:50, periodSpending:1990, feesAndInterest:0}))
     .toMatchObject({header:{checked:true, residualTL:0},lines:{checked:true,residualTL:0}})
+})
+
+it('yalnız tekil eşleşmede boş kategoriyi tamamlar', () => {
+  expect(reviewStatementRows([row],[expense])[0].category).toBe('Market')
+  expect(reviewStatementRows([row],[expense,expense])[0].category).toBeNull()
+  expect(reviewStatementRows([{...row,transaction:{...transaction,category:'Ulaşım'}}],[expense])[0].category).toBeNull()
 })

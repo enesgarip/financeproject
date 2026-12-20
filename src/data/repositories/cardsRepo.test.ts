@@ -338,7 +338,7 @@ describe('cardsRepo statement replacement contract', () => {
     })
 
     expect(result.ok).toBe(true)
-    expect(supabaseMocks.rpc).toHaveBeenCalledWith('replace_card_statement_import', {
+    expect(supabaseMocks.rpc).toHaveBeenCalledWith('save_statement_version', {
       p_card_id: 'card-1',
       p_statement_date: '2026-08-05',
       p_due_date: '2026-08-15',

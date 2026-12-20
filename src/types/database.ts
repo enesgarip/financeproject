@@ -1303,6 +1303,24 @@ export type Database = {
         }
         Returns: void
       }
+      list_statement_versions: {
+        Args: { p_card_id: string }
+        Returns: StatementVersion[]
+      }
+      restore_statement_version: {
+        Args: { p_card_id: string; p_version_id: string }
+        Returns: Json
+      }
+      save_statement_version: {
+        Args: {
+          p_card_id: string
+          p_statement_date: string
+          p_due_date: string | null
+          p_bank_amount: number
+          p_actions: Json
+        }
+        Returns: Json
+      }
       replace_card_statement_import: {
         Args: {
           p_card_id: string
@@ -1342,3 +1360,13 @@ export type RowFor<T extends TableName> = Database['public']['Tables'][T]['Row']
 export type CrudTableName = { [K in TableName]: 'id' extends keyof RowFor<K> ? K : never }[TableName]
 export type InsertFor<T extends TableName> = Database['public']['Tables'][T]['Insert']
 export type UpdateFor<T extends TableName> = Database['public']['Tables'][T]['Update']
+
+export type StatementVersion = {
+  version_id: string
+  created_at: string
+  statement_date: string
+  bank_amount: number
+  row_count: number
+  restored: boolean
+  restore_amount: number | null
+}

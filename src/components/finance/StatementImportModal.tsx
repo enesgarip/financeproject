@@ -6,6 +6,8 @@ import { useDialogA11y } from '../ui/use-dialog-a11y'
 import { invalidateCategoryMemory, useCategoryMemory } from '../../hooks/useCategoryMemory'
 import {
   fetchCardExpenseMatchRows,
+  listStatementVersions,
+  restoreStatementVersion,
   fetchCardPaymentMatchRows,
   reconcileCardPaymentExpenses,
   replaceCardStatementImport,
@@ -15,7 +17,7 @@ import {
 } from '../../data/repositories/cardsRepo'
 import { fetchAllCardAliases } from '../../data/repositories/cardAliasesRepo'
 import { useBalancePrivacy } from '../../hooks/useBalancePrivacy'
-import type { Card } from '../../types/database'
+import type { Card, StatementVersion } from '../../types/database'
 import { getCardStatementPeriod } from '../../utils/cardStatement'
 import { dateRangeFromIsoDates, rowsInReviewPeriod } from '../../utils/importReviewPeriod'
 import {
@@ -178,6 +180,31 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
   const [step, setStep] = useState<Step>('upload')
   const [parsing, setParsing] = useState(false)
   const [parseError, setParseError] = useState('')
+  const [history, setHistory] = useState<StatementVersion[] | null>(null)
+  const [confirmRestore, setConfirmRestore] = useState(false)
+
+  async function loadHistory() {
+    setParseError('')
+    setConfirmRestore(false)
+    const result = await listStatementVersions(card.id)
+    if (result.ok) setHistory(result.data)
+    else setParseError(result.error.message)
+  }
+
+  async function restore(version: StatementVersion) {
+    if (!confirmRestore || importing || parsing || version.restore_amount == null) return
+    setImporting(true)
+    const result = await restoreStatementVersion(card.id, version.version_id)
+    setImporting(false)
+    if (!result.ok) {
+      setHistory(null)
+      setConfirmRestore(false)
+      setParseError(result.error.message)
+      return
+    }
+    invalidateCategoryMemory()
+    onSuccess()
+  }
   const [importing, setImporting] = useState(false)
   const [importError, setImportError] = useState('')
 
@@ -315,7 +342,14 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
         }))
 
       const rows = attachPlannedPayments(importable, paymentsResult.data, card.id, sourceEventIds)
-      setChecks(reviewStatementRows(rows, expenses))
+      const matches = reviewStatementRows(rows, expenses)
+      setChecks(matches)
+      setEdits(rows.flatMap((row, i) => {
+        const after = matches[i].category
+        return !row.plannedPayment && after ? [{
+          id: row.sourceEventId, title: row.transaction.description, before: row.transaction.category, after,
+        }] : []
+      }))
       setImportRows(rows)
       setAdjustments(attachStatementAdjustments(parsed.adjustments ?? []))
       setManualReview(manual)
@@ -484,7 +518,7 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
 
             <button
               type="button"
-              disabled={parsing}
+              disabled={parsing || importing}
               onClick={() => fileRef.current?.click()}
               className="flex w-full flex-col items-center gap-3 rounded-xl border-2 border-dashed border-line-strong bg-page p-6 transition hover:bg-black/[.03] dark:hover:bg-white/[.04] disabled:opacity-60"
             >
@@ -502,6 +536,28 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
             <p className="rounded-xl border border-success/20 bg-success/8 p-3 text-xs text-success">
               PDF açık ekstre döneminin kaynak gerçeğidir. Ödenmiş geçmiş ve ekstre tarihinden sonraki hareketler korunarak dönem atomik biçimde yeniden kurulur.
             </p>
+
+            <button type="button" className="min-h-11 font-bold text-primary" disabled={parsing || importing}
+              aria-expanded={history !== null} onClick={() => history ? setHistory(null) : void loadHistory()}>
+              {history ? 'Geçmişi kapat' : 'İçe aktarma geçmişi'}
+            </button>
+            {history && <div className="space-y-3 text-xs">
+              <p className="text-ink-muted">{history.length ? 'Son 20 kayıt gösterilir. Yalnızca değişmemiş açık dönemde uygun bir önceki sürüme dönebilirsin.' : 'Bu kart için henüz kayıtlı sürüm yok.'}</p>
+              {history.map(version => <div key={version.version_id} className="rounded-xl bg-page p-3 space-y-2">
+                <div className="flex flex-wrap justify-between gap-2 font-bold">
+                  <span>{formatShortDate(version.statement_date)} ekstresi</span>
+                  <span>{formatAmount(version.bank_amount)}</span>
+                </div>
+                <p>{version.restored ? 'Geri alındı' : 'İçe aktarıldı'} · {version.row_count} satır · {new Date(version.created_at).toLocaleString('tr-TR')}</p>
+                {version.restore_amount != null && (confirmRestore ? <>
+                  <p>Son yüklemenin yerine önceki sürüm uygulanacak. Ekstre borcu {formatAmount(version.restore_amount)} olacak.</p>
+                  <button type="button" disabled={importing || parsing} className="min-h-11 font-bold text-destructive" onClick={() => void restore(version)}>
+                    {importing ? 'Uygulanıyor…' : 'Önceki sürümü uygula'}
+                  </button>
+                  <button type="button" className="ml-4 min-h-11" disabled={importing} onClick={() => setConfirmRestore(false)}>Vazgeç</button>
+                </> : <button type="button" disabled={parsing || importing} className="min-h-11 font-bold text-primary" onClick={() => setConfirmRestore(true)}>Son yüklemeyi geri al</button>)}
+              </div>)}
+            </div>}
 
             <input
               ref={fileRef}
@@ -624,6 +680,8 @@ export function StatementImportModal({ card, onClose, onSuccess }: Props) {
                                 }` : ''}
                               </p>
                             )}
+                            {check.category && !plannedPayment && categories.get(item.sourceEventId) === check.category &&
+                              <p className="text-xs text-ink-muted">Kategori mevcut işlemden alındı.</p>}
                             {check.reason && <p className={check.needsCheck ? 'text-xs text-warning' : 'text-xs text-ink-muted'}>{check.reason}</p>}
                             {knownPlan && !isLastInstallment && <p className="text-xs">
                               {tx.remainingDebt == null ? 'Tahmini gelecek borç' : 'Bankada gelecek borç'} {formatAmount(tx.remainingDebt ?? check.future)}

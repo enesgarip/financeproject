@@ -408,7 +408,7 @@ export type ReplaceCardStatementImportInput = {
 }
 
 export async function replaceCardStatementImport(input: ReplaceCardStatementImportInput): Promise<Result<void>> {
-  const { error } = await supabase.rpc('replace_card_statement_import', {
+  const { error } = await supabase.rpc('save_statement_version', {
     p_card_id: input.cardId,
     p_statement_date: input.statementDate,
     p_due_date: input.dueDate,
@@ -559,4 +559,14 @@ export async function fetchExpenseSourceRows(sinceIso: string): Promise<Result<E
 export async function reconcileCardPaymentExpenses(): Promise<Result<number>> {
   const { data, error } = await supabase.rpc('reconcile_card_payment_expenses')
   return resultFromSupabase(data ?? 0, error, 'Banka kayıtları ödeme planıyla eşleştirilemedi.')
+}
+
+export async function listStatementVersions(cardId: string) {
+  const { data, error } = await supabase.rpc('list_statement_versions', { p_card_id: cardId })
+  return resultFromSupabase(data ?? [], error, 'Ekstre geçmişi yüklenemedi.')
+}
+
+export async function restoreStatementVersion(cardId: string, versionId: string) {
+  const { error } = await supabase.rpc('restore_statement_version', { p_card_id: cardId, p_version_id: versionId })
+  return voidResultFromSupabase(error, 'Önceki ekstreye dönülemedi.')
 }
