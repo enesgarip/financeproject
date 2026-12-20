@@ -1,5 +1,7 @@
 # AI Context Index
 
+Yayın süresi ve paralel derleme için `docs/PIPELINE.md`, `scripts/build.mjs` ve `.github/workflows/ci.yml` dosyalarına bakın.
+
 Hesaplarım kart yerleşimi için `src/v2/Insights.tsx` ve `src/v2/v2.css`, mobil hizalama testi için `tests/e2e/v2-wallet.spec.ts` dosyalarına bakın.
 
 Üretim görünümü ve eski bağlantılar için `src/v2/enabled.ts`, canlı kontrol ve önizleme temizliği için `scripts/promote-vercel-deployment.mjs`, `tests/e2e/auth-smoke.spec.ts` ve `docs/DENGE_V2.md` kullanılır.

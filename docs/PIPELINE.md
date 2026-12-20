@@ -176,6 +176,11 @@ sonucunu beklemeden aynı commit'in `dist` çıktısını ölçer. Lighthouse me
 bilgilendirici (`continue-on-error`) konumunu korur. Gece koşusunda checks,
 build ve quality atlanır; Lighthouse kendi tek build'ini yapar.
 
+CI ve üretim derlemesinde `PARALLEL_BUILD=1` ile TypeScript ve Vite birlikte
+başlar. TypeScript projeleri `noEmit` kullanır. İkisi de başarılı olunca
+kaynak haritaları arşivlenir. Yerel varsayılan sıralıdır. Küçük arayüz
+değişiklikleri de tüm tarayıcı ve finans testlerinden geçer.
+
 Lint `--cache-strategy content` kullanır: checkout dosya zamanını değiştirse
 de içerik aynıysa önbellek geçerlidir. Lint cache anahtarı lockfile + ESLint
 config'e; ayrı TypeScript cache'i lockfile + tsconfig'e bağlıdır. PR cache'leri
@@ -184,7 +189,7 @@ production env içeren `.vercel` dizini cache'lenmez.
 
 CI ve deploy'un ortak `.github/actions/setup-dependencies/action.yml` adımı
 işletim sistemi sürümü, mimari, kesin Node sürümü ve npm girdileri eşleştiğinde
-kurulu `node_modules` ağacını geri yükler. Eşleşme yoksa
+kurulu `node_modules` ağacını geri yükler. Yalnızca eşleşme yoksa npm indirme önbelleği aranır ve
 `npm ci --no-audit --no-fund` çalışır. Güvenlik kapısı ayrı
 `npm audit --omit=dev --audit-level=high` adımıdır ve cache isabetinde de koşar.
 Kalite işi kurulumu lint/build öncesi kaydeder. Build, Lighthouse ve Playwright
@@ -213,10 +218,11 @@ sekmesi arka planda kaldığında animasyon ilerlemeyip çalışan login formu i
 Lighthouse, ayrı Playwright tarayıcısı indirmek yerine GitHub runner'da hazır
 Chrome'u headless kullanır; bu hem browser kurulumunu kaldırır hem de
 LHCI/Playwright Chromium kilitlenmesini önler. Playwright smoke aynı test
-kümesini `fullyParallel` ile iki runner'a dağıtır. İki parça da sonuca ulaşır
-ve `playwright-report-1` / `playwright-report-2` artifact'larını ayrı yükler.
-Tarayıcı cache'i package-lock'a bağlıdır. Cache kaçırıldığında
-`npx playwright install chromium` çalışır. Sabit `mcr.microsoft.com/playwright:vX-noble` imajını
+kümesini `fullyParallel` ile dört runner'a dağıtır. Her grup kendi raporunu
+yükler. Grup sayısı matristen gelir. Chromium headless shell önbelleği
+Playwright sürümü, mimari ve işletim sistemine bağlıdır. Kurucu eksik dosyaları
+indirir. Tarayıcı açılamazsa sistem paketleri kurulur ve açılış tekrar sınanır.
+İkinci deneme de başarısız olursa iş durur. Sabit `mcr.microsoft.com/playwright:vX-noble` imajını
 geri getirme: Dependabot paket sürümünü yükselttiğinde imaj geride kalıp CI'ı
 günlerce kırmızı bırakmıştı (2026-06-22..07-02).
 GitHub runner'da Lighthouse `provided` throttling ve daha uzun FCP/load bekleme

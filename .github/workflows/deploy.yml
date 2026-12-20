@@ -130,6 +130,7 @@ jobs:
     outputs:
       deployment_url: ${{ steps.stage.outputs.url }}
     env:
+      PARALLEL_BUILD: "1"
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
     steps:

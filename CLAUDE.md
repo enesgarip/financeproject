@@ -152,7 +152,7 @@ iptal edemez.
 kaynağı indirme gecikmesiydi; sonraki runner Chrome 150 koşularında gerçek neden
 tüm rotayı ilk karede görünmez yapan page transition'dı. Bunları skor hatası sanıp
 kovalama; önce rapor üretilip üretilmediğini kontrol et.
-Playwright smoke kümesi iki runner'a bölünür ve her parça kendi raporunu yükler.
+Playwright smoke kümesi dört runner'a bölünür ve her parça kendi raporunu yükler.
 Tarayıcı package-lock
 sürümünden kurulur ve browser cache'i kullanır; sabit sürümlü Playwright docker
 imajı KULLANMA — Dependabot paket sürümünü yükselttiğinde imaj geride kalıp CI'ı kırıyor.
