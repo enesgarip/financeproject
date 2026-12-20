@@ -1,5 +1,15 @@
 # Card Debt Transitions
 
+V2 dönem karşılaştırması takvim ayındaki kesinleşmiş harcamaları `buildCategorySpending` üzerinden okur. Provizyon ve iptaller dahil edilmez. Yaklaşan nakit açığı uyarısı aynı günlü giriş ve çıkışları `cashImpactAmount` ile toplar. Kart borcu veya limit üzerinde yazma yapmaz.
+
+Yanıtı kayıp işlemde doğrulama, ekranda açılan makbuz kimliğiyle cihazdaki kimlik eşleşirse gönderilir. Silinen veya değiştirilen makbuz için yeni ödeme oluşturulmaz. SMS nedeniyle hesap hareketi atlandığında tahmini yeni bakiye gösterilmez.
+
+V2 hesap özetinde ilk üç kredi kartı görünür. Diğer kartlar aynı bölümde açılır. Özet toplamları tüm kartları kapsar. Hareketlerde geri alma yalnızca filtreleri değiştirir.
+
+V2 kart borcu ve ekstre ödeme formu, seçilen hesap ve tutar için başlatılan SMS sorgusunu bekler. Sorgu başarısızsa uyarır. Eşleşmede mevcut tekrar düşmeme seçimi onayda bakiye etkisi olarak görünür. Sonucu belirsiz önceki istek aynı makbuzla doğrulanır. RPC ve defter kuralları değişmez.
+
+V2 ortak ödeme ekranı, yalnızca doğrulanmış başarı sonucunda Hareketler bağlantısı gösterir. Kart hareketleri yenilenemezse önceki sonuçlar uyarıyla korunur.
+
 Kart geçmişi üzerinden doğrulanan sabit ödeme bağlantısı yalnız finans özetinde okunur. Borç, vade, provizyon ve işlem geçmişine yazılmaz.
 
 İptal edilen SMS kopyasının yerine etkin kopyayı gösterme işlemi yalnız okuma sırasında çalışır. Kart borcu, provizyon, plan vadesi ve geçmiş satırı değişmez. Açıkça geri alınan ödemeler geçmişteki ters kayıt üzerinden geri alınmış kalır.

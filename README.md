@@ -1,6 +1,6 @@
 # Denge
 
-<img src="public/icon.svg" width="64" height="64" alt="Denge sapphire app icon" />
+<img src="public/icon.svg" width="64" height="64" alt="Denge app icon" />
 
 **English** · [Türkçe](README.tr.md)
 
@@ -13,24 +13,19 @@ how much cash may be available at the end of the month.
 
 `React · TypeScript · Supabase · PWA` · Turkish lira · Turkish interface
 
-![Denge finance overview with monthly spending and bill status](docs/screenshots/dashboard.png)
+![Denge](docs/screenshots/v2/desktop.png)
 
 ## Find what you need
 
-| Screen | What you can do |
+| Section | Tasks |
 | --- | --- |
-| **Özet** | Review recorded monthly spending by category, current-month bills and subscriptions, cash and upcoming due dates. |
-| **Hesaplar** | See bank and cash balances or switch to credit cards. Record movements, inspect statements, import PDFs and review pending authorizations and installments. |
-| **Ödemeler** | See upcoming obligations and collections in a list or calendar. Manage saved plans and spending groups. Open budgeting, savings goals and purchase tools from the same area. |
-| **Varlıklar** | Follow assets, salary history, gold and stock trades, and vehicle running costs. |
-| **Kişiler · Krediler** | Manage personal debts, receivables and tracking-only entries. Review loan repayments and their installment schedules. |
-| **Analiz** | Review income, spending, net worth and transaction history. Check month-end items, export a report or open the assistant. |
-| **Kontrol** | Review data consistency findings, run supported repairs, manage backups and notifications, or inspect usage statistics. |
+| **Bugün** | Review projected cash, upcoming payments and shortfalls. Choose two favorite shortcuts. |
+| **Hesaplarım** | Manage accounts, cards, statements, pending charges, personal debts and loans. |
+| **Hareketler** | Search transactions, track refunds and compare spending across periods. |
+| **Planım** | Track bills, collections, salary, budgets and savings goals. |
+| **Portföyüm** | Review asset allocation, gold, stocks and vehicle costs. |
 
-On mobile, **Diğer** opens Kişiler, Krediler, Analiz and Kontrol. **İşlem**
-opens common recording tasks from the header, and **Ara ve keşfet** finds
-features by name or task. The app follows the system theme and supports manual
-light and dark themes. The amount visibility control applies across screens.
+Use the menu to find screens by name, change themes, check data and manage backups. [User guide in Turkish](docs/DENGE_V2.md)
 
 Denge supports home-screen installation, an offline app shell and Web Push.
 Card and bill matching uses SMS processing and statement imports where
@@ -43,22 +38,11 @@ See the interface and route guides for implementation details.
 
 ## Screenshots
 
-Captured on 5 December 2026 from the running app with synthetic demo data.
-[All screenshots and reproduction instructions](docs/screenshots/README.md)
+[Current gallery with synthetic data](docs/DENGE_V2.md).
 
-| Phone overview | Dark overview |
-| --- | --- |
-| ![Phone overview](docs/screenshots/dashboard-mobile.png) | ![Dark overview](docs/screenshots/dashboard-dark.png) |
-
-| Accounts and cards | Assets |
-| --- | --- |
-| ![Accounts and cards](docs/screenshots/accounts.png) | ![Assets](docs/screenshots/assets.png) |
-| **Upcoming payments** | **Analysis** |
-| ![Upcoming payments](docs/screenshots/payments.png) | ![Analysis](docs/screenshots/analysis.png) |
-| **Budget and goals** | **Data checks** |
-| ![Budget and goals](docs/screenshots/planning.png) | ![Data checks](docs/screenshots/control.png) |
-
-[Sign-in](docs/screenshots/login.png) · [Credit cards](docs/screenshots/credit-cards.png) · [Loans](docs/screenshots/loans.png) · [Assistant](docs/screenshots/assistant.png) · [Purchase decision](docs/screenshots/decision.png)
+| Bugün | Planım | Portföyüm |
+| --- | --- | --- |
+| ![Bugün](docs/screenshots/v2/today.png) | ![Planım](docs/screenshots/v2/plan.png) | ![Portföyüm](docs/screenshots/v2/portfolio.png) |
 
 ## Privacy & security
 

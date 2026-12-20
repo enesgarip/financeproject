@@ -1,5 +1,5 @@
 import { Camera, CheckCircle2, ClipboardPaste, Heart, Image as ImageIcon, LoaderCircle, RotateCcw, Save, ScanLine } from 'lucide-react'
-import { v2 } from '../v2/navigation'
+import { v2 } from '../v2/enabled'
 import { useConfirmDialog } from '../components/ui/use-confirm-dialog'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'

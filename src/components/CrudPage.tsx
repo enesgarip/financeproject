@@ -1,3 +1,6 @@
+import { useActionFeedback } from '../hooks/useActionFeedback'
+import { v2 } from '../v2/enabled'
+import { RecordReview } from '../v2/RecordReview'
 import { QueryError } from './ui/query-error'
 import { useQueryClient } from '@tanstack/react-query'
 import { CalendarDays, Check, ChevronDown, MoreVertical, Pencil, Plus, Search, Trash2 } from 'lucide-react'
@@ -193,12 +196,17 @@ export function CrudPage<T extends CrudTableName>({
   const { user } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
+  const notify = useActionFeedback()
   const queryClient = useQueryClient()
   // Sıralama varsayılanı anahtara da girdiği için TEK yerde çözülür.
   const ascending = orderAscending ?? (orderBy.includes('date') || orderBy.includes('day'))
   const rowsQuery = useCrudRows(table, orderBy, ascending)
   const rows = rowsQuery.data ?? EMPTY_ROWS
   const loading = rowsQuery.isPending
+  const [reviewing, setReviewing] = useState(false)
+  const [initialValues, setInitialValues] = useState<Record<string,string>>({})
+  const deletingRef = useRef(false)
+  const [deleteError, setDeleteError] = useState('')
   const [saving, setSaving] = useState(false)
   const submitting = useRef(false)
   const [error, setError] = useState('')
@@ -307,7 +315,10 @@ export function CrudPage<T extends CrudTableName>({
 
   const openCreate = useCallback(() => {
     setEditing(null)
-    setFormValues(toFormValues(getInitialValues()))
+    const values = toFormValues(getInitialValues())
+    setInitialValues(values)
+    setReviewing(false)
+    setFormValues(values)
     setFormErrors({})
     setFormError('')
     setModalOpen(true)
@@ -337,7 +348,10 @@ export function CrudPage<T extends CrudTableName>({
 
   function openEdit(row: RowFor<T>) {
     setEditing(row)
-    setFormValues(toFormValues(getInitialValues(row)))
+    const values = toFormValues(getInitialValues(row))
+    setInitialValues(values)
+    setReviewing(false)
+    setFormValues(values)
     setFormErrors({})
     setFormError('')
     setModalOpen(true)
@@ -355,50 +369,67 @@ export function CrudPage<T extends CrudTableName>({
   }
 
   async function confirmDelete() {
-    if (!deleteId || deleting) return
-
-    setDeleting(true)
-    const deletedRow = rows.find((row) => row.id === deleteId) ?? null
-    const validationError = deletedRow ? validateDelete?.(deletedRow, rows) : null
-    if (validationError) { setError(validationError); setDeleting(false); setDeleteId(null); return }
-    const deleteResult = await deleteCrudRow(table, deleteId)
-    if (!deleteResult.ok) {
-      setError(deleteResult.error.message ?? 'Kayıt silinemedi.')
-      setDeleting(false)
+    if (!deleteId || deletingRef.current) return
+    const deletedRow = rows.find(row => row.id === deleteId)
+    if (!deletedRow || !(canDeleteRow?.(deletedRow, rows) ?? true)) {
+      setError('Bu kayıt artık silinemiyor. Listeyi kontrol et.')
+      setDeleteId(null)
       return
     }
-
+    const validationError = validateDelete?.(deletedRow, rows)
+    if (validationError) { setError(validationError); setDeleteId(null); return }
+    deletingRef.current = true
+    setDeleting(true)
+    setDeleteError('')
     try {
-      await afterDelete?.(deletedRow, { reload, setError })
-    } catch (deleteFollowUpError) {
-      setError(deleteFollowUpError instanceof Error ? deleteFollowUpError.message : 'Silme sonrası işlem tamamlanamadı.')
-    }
+      const deleteResult = await deleteCrudRow(table, deleteId)
+      if (!deleteResult.ok) {
+        setDeleteError(deleteResult.error.message ?? 'Kayıt silinemedi.')
+        return
+      }
+      try {
+        await afterDelete?.(deletedRow, { reload, setError })
+      } catch (deleteFollowUpError) {
+        setError(deleteFollowUpError instanceof Error ? deleteFollowUpError.message : 'Silme sonrası işlem tamamlanamadı.')
+      }
 
-    // Satır anında düşer (eski davranış); arka plan invalidation eski desenin
-    // "silme reload yapmaz, türetilmiş veri bayatlar" tuzağını da kapatır.
-    queryClient.setQueryData<RowFor<T>[]>(crudRowsKey(table, user?.id, orderBy, ascending), (current) =>
-      current?.filter((row) => row.id !== deleteId),
-    )
-    void reload()
-    setDeleteId(null)
-    setDeleting(false)
+      // Satır anında düşer (eski davranış); arka plan invalidation eski desenin
+      // "silme reload yapmaz, türetilmiş veri bayatlar" tuzağını da kapatır.
+      queryClient.setQueryData<RowFor<T>[]>(crudRowsKey(table, user?.id, orderBy, ascending), (current) =>
+        current?.filter((row) => row.id !== deleteId),
+      )
+      void reload()
+      setDeleteId(null)
+    } catch {
+      setDeleteError('Silme sonucu doğrulanamadı. Listeyi yenileyip kaydı kontrol et.')
+      void reload()
+    } finally {
+      deletingRef.current = false
+      setDeleting(false)
+    }
   }
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (!user || submitting.current) return
-
-    const formData = new FormData(event.currentTarget)
+  async function handleSubmit(event?: React.FormEvent<HTMLFormElement>) {
+    event?.preventDefault()
+    if (!user || submitting.current || !formRef.current) return
+    if (!event && !reviewing) return
+    const formData = new FormData(formRef.current)
     const validationErrors = {
       ...validateFields(visibleFields, formData),
       ...(validateForm?.(formData, formValues, editing, rows) ?? {}),
     }
     if (Object.keys(validationErrors).length > 0) {
+      setReviewing(false)
       setFormErrors(validationErrors)
       setFormError('Lütfen zorunlu alanları ve hatalı değerleri kontrol et.')
       return
     }
 
+    if (v2 && event) {
+      setReviewing(true)
+      return
+    }
+    setReviewing(false)
     submitting.current = true
     setSaving(true)
     try {
@@ -437,6 +468,7 @@ export function CrudPage<T extends CrudTableName>({
       setEditing(null)
       setFormErrors({})
       setSaving(false)
+      notify(action === 'create' ? 'Kayıt eklendi.' : 'Değişiklikler kaydedildi.')
       await reload()
     } catch (cause) {
       setFormError(cause instanceof Error ? cause.message : 'Kayıt tamamlanamadı; yeniden dene.')
@@ -584,6 +616,7 @@ export function CrudPage<T extends CrudTableName>({
                           onClick={(e) => {
                             e.stopPropagation()
                             setMenuOpenId(null)
+                            setDeleteError('')
                             setDeleteId(row.id)
                           }}
                           className="flex w-full items-center gap-2 px-3 py-2 text-sm text-destructive hover:bg-destructive/10"
@@ -719,7 +752,7 @@ export function CrudPage<T extends CrudTableName>({
             }}>İlk boş alana git</button>}
           </div>}
           <Button type="submit" form={formId} disabled={saving} className="h-12 w-full">
-            {saving ? 'Kaydediliyor...' : 'Kaydet'}
+            {saving ? 'Kaydediliyor...' : v2 ? 'Kontrol et' : 'Kaydet'}
           </Button>
         </div>}
       >
@@ -743,7 +776,7 @@ export function CrudPage<T extends CrudTableName>({
               'aria-describedby': [fieldError && errorId, hintText && hintId].filter(Boolean).join(' ') || undefined,
             }
 
-            return (
+            const control = (
               <div key={field.name} data-crud-field className={cn('min-w-0 text-sm font-semibold text-ink', field.type === 'textarea' && 'sm:col-span-2')}>
                 <label htmlFor={id}>
                   {field.label}
@@ -834,10 +867,31 @@ export function CrudPage<T extends CrudTableName>({
                 {hintText ? <span id={hintId} className="mt-1 block wrap-anywhere text-xs text-ink-muted">{hintText}</span> : null}
               </div>
             )
+            if (v2 && field.type === 'textarea' && field.name === 'note' && !field.required && !initialValues.note && !fieldError) {
+              return <details key={field.name} className="sm:col-span-2">
+                <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary">
+                  {formValues.note ? 'Notu göster veya düzenle' : 'Not ekle'}
+                </summary>
+                {control}
+              </details>
+            }
+            return control
           })}
           </FormSection>
         </form>
       </SimpleModal>
+
+      {v2 && <ConfirmDialog
+        open={modalOpen && reviewing}
+        title={editing ? 'Değişiklikleri kontrol et' : 'Yeni kaydı kontrol et'}
+        description={editing ? renderTitle(editing) : addLabel}
+        cancelLabel="Düzenle"
+        confirmLabel="Kaydet"
+        onCancel={() => setReviewing(false)}
+        onConfirm={() => void handleSubmit()}
+      >
+        {reviewing && <RecordReview fields={visibleFields} values={formValues} initial={initialValues} editing={Boolean(editing)}/>}
+      </ConfirmDialog>}
 
       <ConfirmDialog
         open={Boolean(deleteId)}
@@ -848,7 +902,14 @@ export function CrudPage<T extends CrudTableName>({
         loading={deleting}
         onCancel={() => setDeleteId(null)}
         onConfirm={() => void confirmDelete()}
-      />
+      >
+        {v2 && deletingRow && <div className="v-review">
+          <strong>{renderTitle(deletingRow)}</strong>
+          <p>{renderSubtitle?.(deletingRow)}</p>
+          {renderDetails(deletingRow).slice(0,2).map((line,index)=><p key={index}>{line}</p>)}
+        </div>}
+        {deleteError && <Alert variant="destructive">{deleteError}</Alert>}
+      </ConfirmDialog>
 
     </section>
   )

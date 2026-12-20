@@ -1,3 +1,4 @@
+import { v2 } from '../../v2/enabled'
 import { useEffect, useState, type ReactNode } from 'react'
 import {
   accountLabelForObligation,
@@ -40,6 +41,7 @@ type FinancePaymentDrawerProps = {
   onSubmit: (payload: AccountPaymentSubmit) => Promise<void> | void
   saving?: boolean
   uncertain?: boolean
+  pendingPaidAt?: string
   pendingSkipSourceDebit?: boolean
   pendingSmsMovementId?: string
   externalError?: string
@@ -79,6 +81,7 @@ function PaymentDrawer({
   onSubmit,
   saving = false,
   uncertain = false,
+  pendingPaidAt,
   pendingSkipSourceDebit,
   pendingSmsMovementId,
   externalError = '',
@@ -103,7 +106,7 @@ function PaymentDrawer({
   const [applyAccountMovement, setApplyAccountMovement] = useState(false)
   // Önceki sürümden kalan belirsiz SMS isteği aynı makbuzla doğrulanır.
   const useRecordedMovement = Boolean(pendingSmsMovementId)
-  const [smsDebit, setSmsDebit] = useState<{ key: string; match: RecentSmsAccountMovement | null }>({ key: '', match: null })
+  const [smsDebit, setSmsDebit] = useState<{ key: string; match: RecentSmsAccountMovement | null; failed?: boolean }>({ key: '', match: null })
   const [skipDebitChecked, setSkipDebitChecked] = useState(true)
   const parsedAmount = parseNumber(amountValue)
   const smsDebitKey = open && !useRecordedMovement && isCardPayment && selectedAccountId && parsedAmount > 0
@@ -119,12 +122,16 @@ function PaymentDrawer({
       if (cancelled) return
       setSmsDebit({ key: smsDebitKey, match })
       if (match) setSkipDebitChecked(true)
+    }).catch(() => {
+      if (!cancelled) setSmsDebit({ key: smsDebitKey, match: null, failed: true })
     })
     return () => {
       cancelled = true
     }
   }, [smsDebitKey])
 
+  const checkingSms = Boolean(v2 && !uncertain && smsDebitKey && smsDebit.key !== smsDebitKey)
+  const smsFailed = Boolean(v2 && smsDebitKey && smsDebit.key === smsDebitKey && smsDebit.failed)
   const smsDebitMatch = smsDebitKey && smsDebit.key === smsDebitKey ? smsDebit.match : null
   const skipSourceDebit = uncertain ? Boolean(pendingSkipSourceDebit) : isPersonalDebt ? !applyAccountMovement : Boolean(smsDebitMatch && skipDebitChecked)
   const movementControl = useRecordedMovement
@@ -167,6 +174,10 @@ function PaymentDrawer({
   return (
     <AccountPaymentModal
       title={modalTitleForObligation(intent)}
+      recordName={intent?.title}
+      checkingSms={checkingSms}
+      smsFailed={smsFailed}
+      submitDisabled={checkingSms}
       open={open}
       onClose={onClose}
       accounts={accounts}
@@ -182,6 +193,7 @@ function PaymentDrawer({
       submitLabel={uncertain ? 'Sonucu doğrula' : submitLabelForObligation(intent)}
       saving={saving}
       confirming={uncertain}
+      pendingPaidAt={pendingPaidAt}
       externalError={externalError}
       amountEditable={obligationAmountEditable(intent)}
       paymentMethodControl={isPersonalDebt && !uncertain ? (

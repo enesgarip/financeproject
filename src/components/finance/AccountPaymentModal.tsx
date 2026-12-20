@@ -1,7 +1,9 @@
+import { v2 } from '../../v2/enabled'
+import { ConfirmDialog } from '../ui/confirm-dialog'
 import { useMemo, useState, type ReactNode } from 'react'
 import { useBalancePrivacy } from '../../hooks/useBalancePrivacy'
 import type { Card } from '../../types/database'
-import { dateInputValue } from '../../utils/date'
+import { dateInputValue, formatDate } from '../../utils/date'
 import { parseNumber } from '../../utils/formatCurrency'
 import { diffTL, greaterThanTL } from '../../utils/money'
 import { SimpleModal } from '../SimpleModal'
@@ -23,10 +25,14 @@ type AccountPaymentModalProps = {
    * eskiden tarih "planlanan gün" olarak sabit gösteriliyor, erken/geç ödeme
    * gerçek günüyle kaydedilemiyordu.
    */
+  pendingPaidAt?: string
   paidAtEditable?: boolean
   outsideAccountsValue?: string
   open: boolean
   title: string
+  recordName?: string
+  checkingSms?: boolean
+  smsFailed?: boolean
   accounts: Card[]
   selectedAccountId: string
   onSelectedAccountChange: (value: string) => void
@@ -94,13 +100,16 @@ export function AccountPaymentModal({
   children,
   validate,
   successAction = false,
+  pendingPaidAt,
   paidAtEditable = false,
   outsideAccountsValue,
   paymentMethodControl,
   recordedMovementControl,
   submitDisabled = false,
+  recordName, checkingSms, smsFailed,
 }: AccountPaymentModalProps) {
-  const { formatAmount } = useBalancePrivacy()
+  const { formatAmount, maskText } = useBalancePrivacy()
+  const [reviewing, setReviewing] = useState(false)
   const [validationError, setValidationError] = useState('')
   const today = dateInputValue(new Date())
   const [paidAt, setPaidAt] = useState(today)
@@ -115,8 +124,10 @@ export function AccountPaymentModal({
     onClose()
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
+  function handleSubmit(event?: React.FormEvent<HTMLFormElement>) {
+    event?.preventDefault()
+    if (!event && !reviewing) return
+    setReviewing(false)
     if (saving || submitDisabled) return
     setValidationError('')
 
@@ -163,12 +174,20 @@ export function AccountPaymentModal({
       }
     }
 
+    if (v2 && event) {
+      setReviewing(true)
+      return
+    }
     void onSubmit({ account: paymentAccount, amount, ...(paidAtEditable ? { paidAt } : {}) })
   }
 
-  return (
+  const affectsAccount = accountSelectionRequired && !outsideAccounts && selectedAccount && previewAmount !== 0
+  const effect = !affectsAccount ? 'Hesap bakiyesi değişmeyecek'
+    : selectedAccount.card_type === 'kredi_karti' ? 'Kart borcuna eklenecek'
+    : previewAmount < 0 ? 'Hesaba eklenecek' : 'Hesaptan düşülecek'
+  return (<>
     <SimpleModal busy={saving} title={title} open={open} onClose={handleClose}>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <form data-payment-pending={confirming || undefined} onSubmit={handleSubmit} className="flex flex-col gap-4">
         {children ? (
           <div className="rounded-lg border border-line-strong bg-page p-3 text-sm text-ink-muted">
             {confirming ? <p className="mb-2 font-semibold">Alanlar ilk gönderdiğin kaydı gösteriyor; güncel sonuç henüz doğrulanmadı.</p> : null}
@@ -186,7 +205,7 @@ export function AccountPaymentModal({
             Ödeme günü
             <input
               type="date"
-              value={paidAt}
+              value={confirming ? pendingPaidAt ?? '' : paidAt}
               max={today}
               onChange={(event) => {
                 setValidationError('')
@@ -194,7 +213,7 @@ export function AccountPaymentModal({
               }}
               className="mt-1 min-h-11 w-full rounded-lg border border-line-strong bg-raised px-3 text-sm tabular-nums text-ink"
             />
-            <span className="mt-1 block text-xs font-normal text-ink-muted">Varsayılan bugün; erken/geç ödediysen gerçek günü yaz.</span>
+            <span className="mt-1 block text-xs font-normal text-ink-muted">{confirming ? 'İlk gönderimdeki ödeme günü' : 'Bankadaki işlem gününü seç.'}</span>
           </label>
         ) : null}
 
@@ -226,12 +245,29 @@ export function AccountPaymentModal({
         </fieldset>
 
         {info ? <Alert variant="success">{info}</Alert> : null}
+        {smsFailed && <Alert variant="destructive">SMS geçmişi okunamadı. Aynı ödemenin hesaptan düşülmediğini kontrol et.</Alert>}
         {displayedError ? <Alert variant="destructive">{displayedError}</Alert> : null}
 
         <Button type="submit" disabled={saving || submitDisabled} variant={successAction ? 'success' : 'default'} size="xl" className="w-full">
-          {saving ? 'Kaydediliyor…' : submitLabel}
+          {saving ? (confirming ? 'Doğrulanıyor…' : 'Kaydediliyor…') : checkingSms ? 'SMS kayıtları kontrol ediliyor…' : v2 && !confirming ? 'Kontrol et' : submitLabel}
         </Button>
       </form>
     </SimpleModal>
-  )
+    {v2 && <ConfirmDialog open={open && reviewing && !confirming}
+      title="İşlemi kontrol et" description={maskText(recordName || title)}
+      cancelLabel="Düzenle" confirmLabel={submitLabel} loading={saving}
+      onCancel={()=>setReviewing(false)} onConfirm={()=>handleSubmit()}>
+      <dl className="v-review">
+        <div><dt>{amountLabel}</dt><dd>{formatAmount(amount)}</dd></div>
+        {paidAtEditable && <div><dt>Ödeme günü</dt><dd>{formatDate(paidAt)}</dd></div>}
+        <div><dt>{accountLabel}</dt><dd>{outsideAccounts ? 'Başka bir yerden ödendi' :
+          accountSelectionRequired && selectedAccount ? maskText(selectedAccount.bank_name+' · '+selectedAccount.card_name) : 'Hesap hareketi yok'}</dd></div>
+        <div><dt>Bakiyeye etkisi</dt><dd>{effect}</dd></div>
+        {affectsAccount && selectedAccount && selectedAccount.card_type !== 'kredi_karti' &&
+          <div><dt>Tahmini yeni bakiye</dt><dd>{formatAmount(diffTL(selectedAccount.current_balance, previewAmount))}</dd></div>}
+      </dl>
+      {smsFailed && <p className="text-sm text-destructive">SMS geçmişi doğrulanamadı. Önce hesap hareketlerini kontrol et.</p>}
+      <p className="mt-3 text-xs text-ink-muted">Yalnızca kayıt oluşturulur. Bankadan para gönderilmez.</p>
+    </ConfirmDialog>}
+  </>)
 }

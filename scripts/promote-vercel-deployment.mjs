@@ -74,7 +74,7 @@ const getCanonicalProductionDomain = async () => {
 
 const smokeProduction = async (domain) => {
   const origin = new URL(`https://${domain}`).origin
-  const env = { ...process.env, PLAYWRIGHT_BASE_URL: origin }
+  const env = { ...process.env, PLAYWRIGHT_BASE_URL: origin, EXPECT_DENGE_V2: '1' }
   delete env.VERCEL_TOKEN
   let lastError
 
@@ -147,4 +147,28 @@ try {
   throw new Error(
     `Production smoke başarısız; rollback tamamlandı: ${smokeError.message}`,
   )
+}
+
+// One-time V2 cutover. Only branch aliases, never deployments or production
+// domains. A cleanup failure must not roll back a healthy release.
+if (previousDeploymentId === 'dpl_DQ3obJrDjFZsJYhtRKhZsdp9SSJE' && staged.id !== previousDeploymentId) {
+  for (const branch of ['denge-v2', 'denge-flow', 'denge-ux-yenileme', 'denge-focus']) {
+    const hostname = `financeproject-git-codex-${branch}-enesgarips-projects.vercel.app`
+    try {
+      const alias = await api(`/v4/aliases/${hostname}`)
+      if (alias.alias !== hostname || alias.projectId !== VERCEL_PROJECT_ID || !alias.uid || !alias.deploymentId || alias.redirect) {
+        throw new Error('Alias identity mismatch')
+      }
+      const preview = await api(`/v13/deployments/${encodeURIComponent(alias.deploymentId)}`)
+      if (preview.projectId !== VERCEL_PROJECT_ID || preview.target != null ||
+          preview.meta?.githubCommitRef !== `codex/${branch}` || preview.id === staged.id ||
+          (await getProject()).targets?.production?.id !== staged.id) {
+        throw new Error('Preview identity mismatch')
+      }
+      await api(`/v2/aliases/${encodeURIComponent(alias.uid)}`, {method:'DELETE'})
+      console.log(`Removed preview alias: ${hostname}`)
+    } catch (error) {
+      console.warn(`::warning::Preview alias ${hostname}: ${error.message}`)
+    }
+  }
 }

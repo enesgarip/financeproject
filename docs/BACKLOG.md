@@ -1,7 +1,17 @@
 # Priority Backlog
 
+- [x] V2 üretim varsayılanı, eski bağlantı uyumluluğu, canlı giriş denetimi ve dört önizleme adresinin yayın sonrası temizliği.
+- [x] Geliştirme bağımlılıkları için tam npm denetimi, Vite ve test araçlarının güvenlik güncellemeleri.
+- [x] V2 Bugün favorileri, yaklaşan nakit açığı, dönem karşılaştırması, hareket tercihi ve özet sadeleştirmesi.
+- [x] V2 mobil ödeme onayı, belirsiz işlemde ilk gün ve makbuz kontrolü, dokunmatik arama ve PWA dosya kontrolleri.
+- [x] V2 uzun hesap listeleri, menüde arama, klavye odağı, filtreleri geri alma ve Denge simgeleri.
+- [x] V2 ilk kullanım, yükleme ve eksik veri durumları ile kayıt sonrası gezinme.
+- [x] V2 kayıt önizlemesi, silme hedefi, ödeme kaynağı ve SMS sorgusu bekleme kontrolü.
+- [x] V2 hareket listesinden hesaba gidip dönüş, son işlem odağı ve tek tek kaldırılan filtreler.
+- [x] V2 ekran dizini, arama konumları, ayrıntı başlıkları ve üst bölüme dönüş.
 - [x] Ayrı V2 önizlemesinde beş bölümlü gezinme, bildirim merkezi, hareket listesi, vade seçimi ve harcama onayı.
-- [ ] V2 önizleme geri bildirimi ve üretime geçiş.
+- [x] V2 isteğe bağlı üretim geçişi, ana gösterge seçimi, kart özeti, takvim ve dağılım.
+- [ ] V2 ayrıntılarında işyeri kimliği ve geçmiş yatırım getirilerini doğrulanmış kaynaklarla genişlet.
 
 - [x] Günlük öncelikler, hareket süzme, analiz soruları, altın ayrıntıları, provizyon incelemesi, bakım konuları ve harcama türü seçimi.
 

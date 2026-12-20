@@ -101,3 +101,15 @@ it('banka hesabı olmadan kayıt açılır ve hesapsız kayıp yanıt aynı makb
   expect(mocks.submit.mock.calls[1][0]).toEqual(mocks.submit.mock.calls[0][0])
   expect(readPaymentAttempt('u1', intent)).toBeNull()
 })
+
+it('kayıp yanıtın makbuzu başka sekmede silinirse yeni ödeme başlatmaz', async () => {
+  mocks.submit.mockResolvedValue({error:{message:'Failed to fetch'}})
+  const hook = renderHook(useFinancePaymentDrawer)
+  await act(async () => hook.result.current.openPaymentDrawer(intent, {cards:[account]}))
+  await act(async () => hook.result.current.drawerProps.onSubmit({account, amount:100}))
+  localStorage.clear()
+  await act(async () => hook.result.current.drawerProps.onSubmit({account, amount:100}))
+  expect(mocks.submit).toHaveBeenCalledTimes(1)
+  expect(hook.result.current.drawerProps.externalError).toContain('Yeni ödeme gönderilmedi')
+  expect(hook.result.current.drawerProps.uncertain).toBe(true)
+})

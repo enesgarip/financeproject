@@ -150,7 +150,8 @@ export async function findRecentSmsAccountMovement(
     .order('occurred_at', { ascending: false })
     .limit(1)
 
-  if (error || !data || data.length === 0) return null
+  if (error) throw error
+  if (!data || data.length === 0) return null
   const row = data[0] as { occurred_at: string; title: string }
   return { occurredAt: row.occurred_at, title: row.title }
 }

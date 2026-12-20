@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import { createPortal } from "react-dom"
-import { AlertTriangle, X } from "lucide-react"
+import { AlertTriangle, ClipboardCheck, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -67,7 +67,7 @@ function ConfirmDialog({
                 : "bg-primary/10 text-primary",
             )}
           >
-            <AlertTriangle size={19} />
+            {isDestructive ? <AlertTriangle size={19} /> : <ClipboardCheck size={19} />}
           </div>
           <div className="min-w-0 flex-1">
             <h2 id="confirm-dialog-title" className="text-base font-extrabold leading-snug text-ink">

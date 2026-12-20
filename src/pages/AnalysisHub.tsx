@@ -1,4 +1,4 @@
-import { v2 } from '../v2/navigation'
+import { v2 } from '../v2/enabled'
 import { Outlet, useLocation } from 'react-router'
 import { HubNav } from '../components/HubNav'
 import { analysisHubTabs } from '../components/navigation'

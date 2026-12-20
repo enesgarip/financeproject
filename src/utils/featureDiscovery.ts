@@ -49,16 +49,20 @@ function fold(value: string) {
   return normalizeSearchText(value).normalize('NFD').replace(/\p{M}/gu, '').replace(/ı/g, 'i')
 }
 
-const indexedFeatures = appFeatures.map(feature => ({ feature, title: fold(feature.title), text: fold(`${feature.title} ${feature.description} ${feature.group} ${feature.location} ${feature.keywords}`) }))
+export function createFeatureSearch(features: readonly AppFeature[]) {
+  const indexedFeatures = features.map(feature => ({ feature, title: fold(feature.title), text: fold(`${feature.title} ${feature.description} ${feature.group} ${feature.location} ${feature.keywords}`) }))
 
-export function searchFeatures(query: string): readonly AppFeature[] {
-  const normalized = fold(query)
-  const words = normalized.split(' ').filter(Boolean)
-  if (!words.length) return appFeatures
-  return indexedFeatures.filter(item => words.every(word => item.text.includes(word)))
-    .toSorted((a, b) => Number(b.title === normalized) - Number(a.title === normalized) || Number(b.title.startsWith(normalized)) - Number(a.title.startsWith(normalized)))
-    .map(item => item.feature)
+  return (query: string): readonly AppFeature[] => {
+    const normalized = fold(query)
+    const words = normalized.split(' ').filter(Boolean)
+    if (!words.length) return features
+    return indexedFeatures.filter(item => words.every(word => item.text.includes(word)))
+      .toSorted((a, b) => Number(b.title === normalized) - Number(a.title === normalized) || Number(b.title.startsWith(normalized)) - Number(a.title.startsWith(normalized)))
+      .map(item => item.feature)
+  }
 }
+
+export const searchFeatures = createFeatureSearch(appFeatures)
 
 export function featureFavoritesKey(userId: string) { return `denge:feature-favorites:${userId}` }
 

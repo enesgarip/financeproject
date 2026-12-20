@@ -16,7 +16,7 @@ import { ForeignCardSmsNotice } from '../components/dashboard/ForeignCardSmsNoti
 import { MonthlySpendingPanel } from '../components/dashboard/MonthlySpendingPanel'
 import { MonthlyBillsPanel } from '../components/dashboard/MonthlyBillsPanel'
 import { FeatureSection } from '../components/FeatureSection'
-import { v2 } from '../v2/navigation'
+import { v2 } from '../v2/enabled'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityTrackingPanel } from '../components/finance/ActivityTrackingPanel'
 import { useFinanceSnapshot, useInvalidateFinanceSnapshot } from '../app/useFinanceSnapshot'
@@ -65,7 +65,7 @@ import { buildHealthCounts } from '../utils/dataHealthSummary'
 import { buildFocusActions } from '../utils/dashboardInsights'
 import { buildDashboardUpcomingItems } from '../utils/dashboardUpcoming'
 import { buildStatementReminders } from '../utils/statementReminder'
-import { SkeletonDashboard } from '../components/ui/skeleton'
+import { SkeletonDashboard, SkeletonCard, Skeleton } from '../components/ui/skeleton'
 import { CreditScoreReminder } from '../components/dashboard/CreditScoreReminder'
 import { useOnlineStatus } from '../hooks/useOnlineStatus'
 import { userMessage } from '../utils/userMessage'
@@ -297,9 +297,20 @@ export function DashboardPage() {
     return <QueryError title="Çevrimdışısın" message="Bu açılışta gösterilebilecek bir finans özeti yok. İnternete bağlandığında güncel veriler yüklenecek." onRetry={() => void snapshotQuery.refetch()} retrying={snapshotQuery.isFetching} />
   }
   if (loading) {
+    if (v2) return <div className="v-column" role="status" aria-busy="true">
+      <span className="text-sm text-ink-muted">Finans bilgilerin yükleniyor…</span>
+      <div className="v-grid">
+        <div className="v-column"><Skeleton className="h-44"/><SkeletonCard lines={4}/></div>
+        <SkeletonCard lines={5}/>
+      </div>
+    </div>
     return <SkeletonDashboard />
   }
 
+  if (v2 && snapshotQuery.isError && !snapshotQuery.data) {
+    return <QueryError title="Finans bilgileri alınamadı" message="Bağlantını kontrol edip tekrar dene. Bu açılışta gösterilebilecek kayıt yok."
+      onRetry={()=>void snapshotQuery.refetch()} retrying={snapshotQuery.isFetching}/>
+  }
   if (error && !snapshotQuery.data) {
     return (
       <section
@@ -341,7 +352,10 @@ export function DashboardPage() {
         subscriptionIds={error ? [] : subscriptionReviewIds}
         onLastTopicReviewed={() => dashboardRef.current?.focus({ preventScroll: true })}
       />}
-      {error ? <p role="alert" className="text-sm text-warning">Güncel özet alınamadı. Son başarılı okumadaki veriler gösteriliyor. {userMessage(error)}</p> : null}
+      {v2 && error ? <div role="alert" className="v-retry">
+        <div><strong>Son alınan bilgiler gösteriliyor.</strong><span>Güncel bakiyeler doğrulanamadı.</span></div>
+        <button disabled={snapshotQuery.isFetching} onClick={()=>void snapshotQuery.refetch()}>{snapshotQuery.isFetching ? 'Yenileniyor…' : 'Tekrar dene'}</button>
+      </div> : error ? <p role="alert" className="text-sm text-warning">Güncel özet alınamadı. Son başarılı okumadaki veriler gösteriliyor. {userMessage(error)}</p> : null}
       {/* Kapsam/risk uyarılarından sonra günlük odak: harcamalar, kategoriler ve faturalar. */}
 
       {attentionLine && (!v2 || !params.has('bolum')) ? (
@@ -367,7 +381,7 @@ export function DashboardPage() {
         <Suspense fallback={<SkeletonDashboard />}>
           <Workspace page={params.get('bolum') ?? 'bugun'} summary={summary} cards={data.cards} assets={data.assets}
             history={data.transactionHistory} actions={focusActions} upcoming={sortedUpcoming} onPay={handleUpcomingPay}
-            available={safeToSpend.calculationKnown ? safeToSpend.amount : null} daily={dailyAllowance}
+            stale={Boolean(error) || !online} available={online && !error && safeToSpend.calculationKnown ? safeToSpend.amount : null} daily={dailyAllowance}
             today={todayStamp} ratesAge={staleRatesLabel} onboarding={isOnboarding}/>
         </Suspense>
       ) : <>

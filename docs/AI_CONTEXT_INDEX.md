@@ -1,6 +1,24 @@
 # AI Context Index
 
+Üretim görünümü ve eski bağlantılar için `src/v2/enabled.ts`, canlı kontrol ve önizleme temizliği için `scripts/promote-vercel-deployment.mjs`, `tests/e2e/auth-smoke.spec.ts` ve `docs/DENGE_V2.md` kullanılır.
+Geliştirme araçlarında güvenlik güncellemeleri ve kilit dosyası denetimi için `docs/LOCAL_TESTING.md` içindeki Bağımlılık denetimi bölümüne bak.
+
+V2 favorileri için `src/v2/useTodayPreferences.ts`, karşılaştırmalar için `src/v2/comparisonModel.ts` ve `src/v2/Comparison.tsx`, gezinme ve gizlilik için `tests/e2e/v2-today.spec.ts` kullanılır.
+
+Mobil ödeme ve bağlantı kesintisi için `src/hooks/useFinancePaymentDrawer.ts`, `src/components/finance/AccountPaymentModal.tsx`, `src/lib/navigationSafety.ts` ve `tests/e2e/v2-mobile.spec.ts` kullanılır.
+
+Denge simgesi için `public/icon.svg`, PWA ve paylaşım görselleri için `public/manifest.webmanifest`, `index.html`, `public/sw.js`, `src/components/AppMark.tsx` ve `docs/DENGE_V2.md` birlikte kontrol edilir.
+
+V2 ilk kullanım ve kısmi hatalar için `src/v2/Workspace.tsx`, `src/v2/Timeline.tsx` ve `tests/e2e/v2-feedback.spec.ts`, kayıt sonrası bağlantılar için `src/hooks/useActionFeedback.ts` ve `src/v2/Shell.tsx` kullanılır.
+
+V2 kayıt ve ödeme kontrolü için `CrudPage.tsx`, `src/v2/RecordReview.tsx`, `AccountPaymentModal.tsx`, `FinancePaymentDrawer.tsx` ve `tests/e2e/v2-forms.spec.ts` kullanılır.
+
+Hareketlere geri dönüş ve defter filtreleri için `src/v2/Timeline.tsx`, `src/v2/timelineMemory.ts`, `src/pages/AnalysisPage.activity.tsx` ve `tests/e2e/v2.spec.ts` kullanılır.
+
+V2 seçimi için `src/v2/enabled.ts`, ekran yerleşimi ve gezinme için `src/v2/navigation.ts`, `src/v2/Shell.tsx`, `src/components/FeatureExplorer.tsx` ve `tests/e2e/v2-navigation.spec.ts` kullanılır.
+
 V2 arayüzü için [Denge V2](DENGE_V2.md) ve `src/v2` dizinine bak.
+Günlük gösterge, kart, takvim ve varlık dağılımı için `src/v2/Workspace.tsx`, `src/v2/Insights.tsx` ve `tests/e2e/v2.spec.ts` kullanılır.
 
 Günlük akışlar için `docs/UI_ARCHITECTURE.md` içindeki Günlük kullanım ve ayrıntılar bölümüne bak. Provizyon grupları `CardsPage.statements.tsx`, ödeme bağlantıları `paymentHistory.ts` içinde.
 

@@ -12,7 +12,10 @@ export function hasUnsavedInput(scope?: Element) {
   return [...edited.keys()].some(field => !scope || scope.contains(field))
 }
 const busy = (scope: ParentNode = document) => !!scope.querySelector('[data-navigation-busy="true"]') || (scope instanceof Element && scope.getAttribute('data-navigation-busy') === 'true')
-const confirmDiscard = (scope?: Element) => !busy(scope) && (!hasUnsavedInput(scope) || window.confirm('Kaydedilmemiş değişikliklerin var. Değişiklikleri bırakıp devam edilsin mi?'))
+const confirmDiscard = (scope?: Element) => !busy(scope) && (!hasUnsavedInput(scope) || window.confirm(
+  scope?.querySelector('[data-payment-pending]')
+    ? 'Ödeme sonucu henüz doğrulanmadı. Kapatmak işlemi iptal etmez. Pencere kapatılsın mı?'
+    : 'Kaydedilmemiş değişikliklerin var. Değişiklikleri bırakıp devam edilsin mi?'))
 
 export function installNavigationSafety() {
   document.addEventListener('focusin', event => {

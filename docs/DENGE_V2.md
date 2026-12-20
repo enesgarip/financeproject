@@ -1,8 +1,14 @@
 # Denge V2
 
-## Deneme ve geri dönüş
+## Canlı kullanım ve geri dönüş
 
-Ayrı sürüm dalı `codex/denge-v2`. Önizleme adresinde `/?v2=1` ile aç. Tercih aynı sekmenin oturumunda kalır. Menü ve tercihler içinden Klasik görünüme dön veya `/?v2=0` kullan. Varsayılan geçiş için derleme değişkeni `VITE_DENGE_V2=1` desteklenir. Varsayılan klasik kalır. Bu tercih veri ortamını değiştirmez. Önizlemede bir işlem kaydetmek bağlı veri tabanına yazar.
+[Uygulamayı aç](https://financeproject-kappa.vercel.app/). Üretim derlemesi varsayılan olarak V2 ile açılır. Ana ekran ve PWA için ayrı bir önizleme adresi gerekmez. Aynı Supabase hesabı ve kayıtları kullanılır. Eski adreslerdeki `v2=1` seçimi sekmeye uygulanır ve parametre temizlenir. Diğer parametreler ile bölüm bağlantıları korunur.
+
+Menü ve tercihler → Klasik görünüme dön geçerli sekmeyi klasik sürüme geçirir. Aynı sekmede yeniden V2 için `/?v2=1` kullan. Geliştirme sunucusunda varsayılan klasik görünümdür. `VITE_DENGE_V2=1` ile geliştirmede de V2 seçilebilir.
+
+## Yayın denetimi
+
+Ana dalın yayın akışı hazırlanan sürümü canlıya taşır ve giriş ekranını yeni bir Chrome oturumunda denetler. V2 açılmazsa önceki üretim sürümüne geri döner. Geçişte başarılı kontrolden sonra yalnızca Denge geliştirme dallarına bağlı dört Vercel önizleme takma adı kaldırılır. Dağıtım kayıtları, canlı alan adı ve geri dönüş sürümü korunur. Takma adları kaldırma hataları yayın günlüğünde ayrı uyarı olarak görünür.
 
 ## Kullanım incelemesi
 
@@ -41,3 +47,92 @@ Sentetik veriyle 320, 390 ve 1366 pikselde gezinme, tutar gizleme ve bildirim ge
 | ![Planım](screenshots/v2/plan.png) | ![Portföyüm](screenshots/v2/portfolio.png) | ![Onay](screenshots/v2/confirmation.png) |
 
 ![Dar ekranda koyu tema](screenshots/v2/dark.png)
+
+## Günlük görünüm
+
+Bugün ekranındaki ana gösterge tercihi cihazda `denge.today.metric` altında saklanır. Tutar kaydedilmez. Açık veya eksik hesap varsa günlük pay seçeneği ay sonu durumuna döner. Kartın açılan ayrıntıları mevcut limit grubu ve ekstre hesaplarını kullanır.
+
+Takvim bugün ile 30 gün sonrasını kapsar. Seçilen günün tahmini, bugünkü nakde o gün dahil takvimdeki yönlü nakit etkilerinin kuruş hassasiyetiyle eklenmesidir. Sadece takvimdeki hareketleri kapsar. Kayıt dışı harcamalar tahmine dahil edilmez. Kartla yapılan ödemenin nakit etkisi sıfır ise tutar ikinci kez düşülmez. Bu tahmin harcanabilir tutardan farklıdır.
+
+Dağılım banka hesapları ile kayıtlı varlıkları birlikte gösterir. Negatif bileşen veya gizlilik modunda pasta grafiği gösterilmez. Gerçek değerler Varlık kayıtları içinde incelenebilir. Hareketlerde yön, hesap ve ay seçimleri Filtreler altındadır.
+
+## Ekranların yeri
+
+Alt çubuk ve sol menü beş ana bölümü açar. Menü ve tercihler içindeki ekran dizininde bir defada tek bölüm açılır. Ekranın üstündeki ok bağlı olduğu bölüme gider. Tarayıcının geri komutu önceki adresi izler.
+
+| Bölüm | İçerik |
+| --- | --- |
+| Bugün | Günlük göstergeler, aylık özet ve bildirimler |
+| Hesaplarım | Bankalar, kartlar, ekstre, taksit, provizyon, kredi ve kişisel borçlar |
+| Hareketler | İşlem listesi, iadeler, gider grupları, geçmiş, mutabakat, analiz ve raporlar |
+| Planım | Nakit akışı, takvim, ödemeler, maaş, bütçe, hedef ve alışveriş |
+| Portföyüm | Varlık kayıtları, altın, hisse, araç ve enflasyon karşılaştırması |
+| Araçlar | Asistan, veri kontrolü, bakım ve kullanım istatistikleri |
+
+Klasik bağlantılar korunur. Menü, seçili bölüm ve arama dizini V2'de `src/v2/navigation.ts` eşlemesini kullanır. Araçlarda ana sekme seçilmez, üst ok Bugün'e gider.
+
+![Mobil ekran dizini](screenshots/v2/menu.png)
+
+## Hareket listesine dönüş
+
+Bugün içindeki bir son işlem, Hareketler sayfasında kendi satırını açar. Defter satırındaki “Kaynağa git” ile açılan hesabın üst oku listeye geri döner. Doğrudan açılan hesap için normal bölüm oku korunur. Listeye yeni bir bağlantıdan gitmek temiz bir görünüm açar.
+
+Son 12 liste görünümü oturumdaki kullanıcıya bağlı arayüz belleğinde tutulur. Arama, yön, hesap, ay, açık satır, filtre paneli, görünür satır sayısı ve kaydırma konumu tarayıcı geçmişindeki sayfa anahtarıyla eşleşir. Yenileme ve çıkış belleği temizler. Arama metni URL veya kalıcı depolamaya yazılmaz.
+
+Tümü görünümü geçmişle çakışan otomatik satırları tekilleştirir. Bir defter veya hesap seçildiğinde ilgili defter kayıtları doğrudan gösterilir. Bu bir görüntüleme kuralıdır, kayıtları değiştirmez.
+
+## Kaydetmeden önce
+
+Boş ve isteğe bağlı not alanları Not ekle altında açılır. Ortak kayıt formu doğrulamadan sonra yeni kaydın doldurulan alanlarını, düzenlemede ise değişen görünür alanların eski ve yeni değerlerini gösterir. Düzenle ile forma dönülebilir. Silme onayı satırın başlığını, alt başlığını ve ilk iki ayrıntısını gösterir. Hisse silme gibi özel uyarılar korunur.
+
+Ortak ödeme ekranında kaynak, tutar, desteklenen işlemlerde ödeme tarihi ve bakiye etkisi kontrol edilir. Kart ödemesinde SMS eşleşmesi henüz aranıyorsa işlem bekler. SMS kontrolü başarısızsa kullanıcıya hesap geçmişini kontrol etmesi hatırlatılır. Belirsiz sonuç için mevcut makbuzu doğrulama akışı devam eder.
+
+| Değişiklikler | Ödeme kontrolü |
+| --- | --- |
+| ![Maaş düzenleme](screenshots/v2/edit.png) | ![Fatura ödemesi](screenshots/v2/payment.png) |
+
+## İlk kullanım ve geri bildirim
+
+İlk yanıt beklenirken örnek tutar gösterilmez. Yeni profilde Bugün ekranı ilk hesap, gelir, ödeme ve varlık adımlarını sunar. Özet güncellenemezse son başarılı okumaya ait olduğu belirtilir. Hareketler ekranında kart ve hesap kaynakları ayrı değerlendirilir. Yeniden denerken arama ve önceki sonuçlar korunur.
+
+Ortak formda kayıt tamamlandığında ilgili bölüme dönüş, ödeme veya tahsilat doğrulandığında Hareketler bağlantısı sunulur. Geçiş kullanıcıya bırakılır.
+
+| İlk açılış | Kart hareketleri alınamadığında |
+| --- | --- |
+| ![Yeni profil](screenshots/v2/welcome.png) | ![Hareketleri yeniden deneme](screenshots/v2/retry.png) |
+
+## Uzun listeler, arama ve geri alma
+
+Hesaplarım ekranında ilk üç hesap ve ilk üç kart görünür. Kalanlar kendi listesinden açılır. Menüde bölüm veya ekran adı aranabilir. Örneğin `maas` araması Planım altındaki Maaş ve gelir ekranını bulur. Tek sonuçta Enter ekranı açar. Escape önce dolu aramayı temizler, ardından menüyü kapatır.
+
+Hareketler içinde Temizle seçili kaynağı korur. Geri al önceki aramayı, yönü, hesabı, ayı ve açık ayrıntıyı geri getirir. Başka bir filtre veya kaynak seçilince bu seçenek kalkar. Finansal kayıtlar değişmez.
+
+![Koyu temada ekran arama](screenshots/v2/screen-search.png)
+
+## Denge simgesi ve paylaşım
+
+Klasik görünüm ve V2 aynı uygulama simgesini kullanır. Ana kaynak `public/icon.svg` dosyasıdır. Güncellemede 180 piksel Apple, 192 ve 512 piksel PWA simgelerini, 1200 × 630 paylaşım görselini ve simge sürümünü birlikte kontrol et. Sürüm AppMark, HTML, manifest ve servis çalışanında aynı olmalıdır. Paylaşım kartında kişisel kayıt bulunmaz.
+
+![Denge paylaşım kartı](../public/denge-share.png)
+
+## Dokunmatik kullanım ve ödeme güvenliği
+
+Ödeme önizlemesinde banka hesabı etkileniyorsa tahmini yeni bakiye gösterilir. Çevrimdışı onayda istek gönderilmez. Yanıt alınamadığında pencereyi kapatmak ödemeyi iptal etmez. Desteklenen işlemlerde ilk ödeme günü, hesap ve tutar doğrulama sırasında sabit kalır. Aynı işlem kimliğiyle sonuç alındığında bildirim doğrulama yapıldığını belirtir.
+
+Mobil senaryolar sentetik hesaplarla çalışır. Daraltılmış ekran klavye için ayrılan alanı temsil eder. Telefonun kendi klavyesi, ana ekrana kurulum ve gerçek banka bakiyesi bu testin kapsamına girmez.
+
+![Banka hesabından ödeme önizlemesi](screenshots/v2/balance.png)
+
+## Bugün ve dönem karşılaştırması
+
+Bugün → Bugünü düzenle ile iki favori seçilebilir. Aynı favori seçildiğinde bağlantılar yer değiştirir. İşlem ekle her zaman erişilebilir. Son işlemler ve Genel durum ayrı ayrı gizlenebilir. Bu tercihler cihazdaki kullanıcıya göre saklanır. Kullanıcı tutarları tercihlere yazılmaz.
+
+Bugün ve takip eden yedi günün tahmini gün sonu nakit bakiyesi eksiye iniyorsa ilk tarih Planım ekranına bağlanır. Eksik, güncel olmayan veya gizli bakiyede bu öneri gösterilmez. Özet, yaklaşan hareketler listesinde zaten görünen maaşı tekrarlamaz.
+
+Hareketler → Dönem karşılaştırması veya Bugün → Raporlar ve geçmiş üzerinden iki takvim ayı karşılaştırılır. Aynı günler kısa ayın son gününü aşmaz. Son iki tam ay seçeneği farklı uzunluktaki ayların tamamını kapsar. Kayıtsız dönem sıfır kabul edilmez. Öneri yalnızca iki dönemde de kaydı olan kategorilerdeki artışa dayanır. Daha az harcama otomatik olarak birikim sayılmaz.
+
+Net değer grafiği seçilen aralığın ilk ve son kaydını tarihleriyle verir. Bu fark yatırım getirisi değildir. Gizlilik açıkken grafikler ve öneriler gizlenir. Düğme ve grafik hareketleri cihazın azaltılmış hareket tercihini izler.
+
+| Ana ekran tercihleri | Dönem karşılaştırması |
+| --- | --- |
+| ![Favoriler](screenshots/v2/favorites.png) | ![Harcama ve net değer](screenshots/v2/comparison.png) |

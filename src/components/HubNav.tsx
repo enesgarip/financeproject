@@ -1,4 +1,4 @@
-import { v2 } from '../v2/navigation'
+import { v2 } from '../v2/enabled'
 import { ChevronDown } from 'lucide-react'
 import { NavLink, useLocation } from 'react-router'
 import { cn } from '../lib/utils'
@@ -8,15 +8,8 @@ export function HubNav({ tabs, secondaryTabs = [] }: { tabs: HubTab[]; secondary
   const { pathname } = useLocation()
   const selectedTool = secondaryTabs.find((tab) => pathname === tab.to)
 
-  if (v2) {
-    const choices = [...tabs, ...secondaryTabs].filter(tab => tab.to !== pathname)
-    return <details className="v-tools" key={pathname}>
-      <summary>İlgili sayfalar <ChevronDown size={17} aria-hidden/></summary>
-      <nav aria-label="İlgili sayfalar">
-        {choices.map(tab => <HubLink key={tab.to} tab={tab} detailed/>)}
-      </nav>
-    </details>
-  }
+  // The V2 directory owns sibling links, including pages that changed sections.
+  if (v2) return null
   return (
     <nav aria-label="Sayfa bölümleri" className="mb-5 flex flex-wrap items-center gap-1 rounded-xl border border-line bg-raised p-1.5 shadow-sm">
       {tabs.map((tab) => <HubLink key={tab.to} tab={tab} />)}

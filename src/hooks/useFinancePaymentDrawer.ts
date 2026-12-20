@@ -1,3 +1,4 @@
+import { useActionFeedback } from './useActionFeedback'
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '../auth/useAuth'
@@ -63,6 +64,7 @@ type FinancePaymentDrawerState = {
 
 export function useFinancePaymentDrawer(source: UsageSource) {
   const { user } = useAuth()
+  const notify = useActionFeedback()
   const queryClient = useQueryClient()
   const submitting = useRef(false)
   const [state, setState] = useState<FinancePaymentDrawerState | null>(null)
@@ -120,6 +122,11 @@ export function useFinancePaymentDrawer(source: UsageSource) {
     let attempt: PaymentAttempt
     try {
       const stored = readPaymentAttempt(user.id, current.intent)
+      // Another tab may have resolved or replaced the receipt while this drawer was open.
+      if (current.uncertain && (!stored || stored.id !== current.attempt?.id)) {
+        setState({ ...current, error: 'İşlem kimliği değişti veya bulunamadı. Yeni ödeme gönderilmedi. Hareketlerini kontrol et.' })
+        return
+      }
       attempt = stored ?? {
         id: crypto.randomUUID(), accountId: account?.id ?? null, amount,
         obligationAmount: current.intent.amount, skipSourceDebit: skipSourceDebit ?? false, smsMovementId, paidAt,
@@ -177,9 +184,11 @@ export function useFinancePaymentDrawer(source: UsageSource) {
     clearPaymentAttempt(user.id, current.intent)
     if (!attempt.smsMovementId && (attempt.accountId || current.intent.action === 'pay_payment')) setLastUsed(lastUsedKeyForObligation(current.intent), attempt.accountId ?? 'outside-accounts')
     setState((latest) => latest?.intent.id === current.intent.id ? null : latest)
+    const receipt = current.intent.action === 'collect_debt' ? 'Tahsilat' : 'Ödeme'
+    notify(receipt + (current.uncertain ? ' doğrulandı.' : ' kaydedildi.'), 'activity')
     await Promise.allSettled([current.reload?.(), current.afterSuccess?.(), invalidateSms()])
     submitting.current = false
-  }, [queryClient, state, trackPaymentAttempt, user])
+  }, [notify, queryClient, state, trackPaymentAttempt, user])
 
   const drawerProps = useMemo(() => ({
     intent: state?.intent ?? null,
@@ -193,6 +202,7 @@ export function useFinancePaymentDrawer(source: UsageSource) {
     onSubmit: handleSubmit,
     saving: state?.saving ?? false,
     uncertain: state?.uncertain ?? false,
+    pendingPaidAt: state?.attempt?.paidAt,
     pendingSkipSourceDebit: state?.attempt?.skipSourceDebit,
     pendingSmsMovementId: state?.attempt?.smsMovementId,
     externalError: state?.error ?? '',

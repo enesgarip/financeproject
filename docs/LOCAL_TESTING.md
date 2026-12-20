@@ -84,3 +84,9 @@ altına eklenen her `.sql` CI'da otomatik koşar** (ci.yml + deploy.yml döngü 
 S4 düzeltmesi) — tek tek CI adımı/script bağlama kuralı kalktı. Yerelde tamamını
 koşmak için: `npm run db:test:all` (`scripts/run-db-tests.mjs`, Windows uyumlu).
 İstersen tek dosya için `db:test:*` script'i eklemek serbest ama zorunlu değil.
+
+## Bağımlılık denetimi
+
+`npm audit --omit=dev` üretim ağacını, `npm audit` geliştirme ve test araçlarını da denetler. Geçişli bağımlılıklar birden fazla üst paketi etkileyebildiğinden sonuç sayısı GitHub uyarılarıyla bire bir karşılaştırılamaz.
+
+`minimatch@^10.0.0` için geçici olarak 11.0.8 veya üzeri 11.x kullanılır. ESLint ve TypeScript ESLint bağımlılıkları güvenli sürümü doğrudan desteklediğinde bu kuralı kaldırıp `npm ci --dry-run`, `npm audit` ve `npm run verify` ile doğrula.
