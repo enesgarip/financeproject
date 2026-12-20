@@ -1,5 +1,7 @@
 # AI Context Index
 
+Geliştirme araçlarında güvenlik güncellemeleri ve kilit dosyası denetimi için `docs/LOCAL_TESTING.md` içindeki Bağımlılık denetimi bölümüne bak.
+
 V2 favorileri için `src/v2/useTodayPreferences.ts`, karşılaştırmalar için `src/v2/comparisonModel.ts` ve `src/v2/Comparison.tsx`, gezinme ve gizlilik için `tests/e2e/v2-today.spec.ts` kullanılır.
 
 Mobil ödeme ve bağlantı kesintisi için `src/hooks/useFinancePaymentDrawer.ts`, `src/components/finance/AccountPaymentModal.tsx`, `src/lib/navigationSafety.ts` ve `tests/e2e/v2-mobile.spec.ts` kullanılır.

@@ -1,5 +1,6 @@
 # Priority Backlog
 
+- [x] Geliştirme bağımlılıkları için tam npm denetimi, Vite ve test araçlarının güvenlik güncellemeleri.
 - [x] V2 Bugün favorileri, yaklaşan nakit açığı, dönem karşılaştırması, hareket tercihi ve özet sadeleştirmesi.
 - [x] V2 mobil ödeme onayı, belirsiz işlemde ilk gün ve makbuz kontrolü, dokunmatik arama ve PWA dosya kontrolleri.
 - [x] V2 uzun hesap listeleri, menüde arama, klavye odağı, filtreleri geri alma ve Denge simgeleri.
