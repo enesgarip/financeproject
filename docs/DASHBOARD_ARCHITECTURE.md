@@ -1,5 +1,8 @@
 # Dashboard Architecture Note
 
+Bugün ekranının zili `src/v2/Workspace.tsx` içindeki bildirim görünümünü açar. `src/v2/ControlCenter.tsx` açık incelemeleri filtreler. Geliştirme sekmesi ilk seçimde yüklenir. Klasik Özet görünümü ayrı kalır.
+
+
 [Denge V2](DENGE_V2.md) aynı hesapları ayrı bir gezinme yapısı ve beş ana bölümde sunar.
 
 `MonthFocus` aynı veriyi Tümü, Faturalar, Nakit akışı ve Geçmiş görünümlerinde sunar. `odak` arama parametresi tarayıcı geçmişinde kalır. Bölüm bağlantıları önceliklidir. Kapsam ve hata uyarıları her görünümde kalır.

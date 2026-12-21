@@ -58,3 +58,31 @@ describe('AI-context docs guard', () => {
     assert.deepEqual(surfaces.filter((name) => !index.includes(name)), [])
   })
 })
+
+it('checks local links, current file references and npm commands across repository guides', () => {
+  const scripts = JSON.parse(readFileSync('package.json','utf8')).scripts
+  const files = globSync(['*.md', 'docs/**/*.md','src/**/*.md','supabase/**/*.md','tests/**/*.md','.github/**/*.md'])
+  const broken = []
+  for (const file of files) {
+    const content = readFileSync(file,'utf8').replace(/```[\s\S]*?```/g,'')
+    for (const [,ref] of content.matchAll(/(?:\]\(|<img src=")([^"\s)]+)/g)) {
+      if (/^[a-z]+:|^\/\//i.test(ref)) continue
+      const [name,fragment] = decodeURIComponent(ref).split('#')
+      const target = name ? path.resolve(path.dirname(file),name.split('?')[0]) : path.resolve(file)
+      if (!statSync(target,{throwIfNoEntry:false})?.isFile()) broken.push(file+' → '+ref)
+      else if (fragment && target.endsWith('.md')) {
+        const titles = [...readFileSync(target,'utf8').matchAll(/^#+ (.+)$/gm)]
+          .map(([,title])=>title.trim().toLowerCase().replace(/[^\p{L}\p{N} _-]/gu,'').replaceAll(' ','-'))
+        if (!titles.includes(fragment)) broken.push(file+' → '+ref)
+      }
+    }
+    if (/archive\/|audit-evidence\/|2026-\d\d-\d\d/.test(file)) continue
+    for (const [,name] of content.matchAll(/`((?:src|supabase|scripts|docs|tests|\.github)\/[\w./-]+\.[a-z]+)`/g)) {
+      if (!statSync(name,{throwIfNoEntry:false})?.isFile()) broken.push(file+' → '+name)
+    }
+    for (const [,name] of content.matchAll(/npm run ([a-z][\w:-]*)/g)) {
+      if (!Object.hasOwn(scripts,name)) broken.push(file+' → npm run '+name)
+    }
+  }
+  assert.deepEqual(broken,[])
+})

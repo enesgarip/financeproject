@@ -1,5 +1,8 @@
 # Yerel Fonksiyonel Test Rehberi
 
+Üretim derlemesi V2, geliştirme sunucusu klasik arayüzle başlar. Tarayıcı testinde görünümü açıkça `/?v2=1` veya `/?v2=0` ile seç. Merkezler için `npx playwright test centers.spec automation-health`, çevrimdışı gönderim için `npx playwright test reliability.spec` çalıştır. Testler sentetik hesap kullanır.
+
+
 Amaç: bir AI/geliştirici oturumunun, **prod'a dokunmadan** ve **UI login duvarına
 takılmadan** gerçek RPC'leri yerel Supabase'de test edebilmesi.
 

@@ -1,5 +1,10 @@
 # Denge — Türkçe arayüz sözlüğü
 
+## Üretim görünümü
+
+Ana başlıklar **Bugün, Hesaplarım, Hareketler, Planım, Portföyüm**. Bugün ekranındaki **Bildirim merkezi** iki sekme sunar. **Finansal kontrol** açık incelemeleri, **Geliştirme** öneri ve taslakları gösterir. Aşağıdaki Günlük grubu klasik menüye aittir.
+
+
 ## Günlük gezinme
 
 Masaüstünde **Günlük** sırası Özet, Hesaplar, Ödemeler ve Varlıklar'dır.

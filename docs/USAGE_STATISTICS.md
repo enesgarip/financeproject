@@ -1,5 +1,8 @@
 # Kullanım istatistikleri
 
+Geliştirme merkezi yedi günlük `fetch_usage_insights` özetini kullanır. Açık finansal incelemeler haftalık sayaçlardan ayrı değerlendirilir. Eşikler [veri sağlığı rehberinde](DATA_HEALTH_ARCHITECTURE.md) ve `src/utils/improvementCenter.ts` içindedir.
+
+
 ## Güncel görünüm · Aralık 2026
 
 Dönem seçiminden sonra özet kartları son 7 veya 30 günün değerlerini gösterir.

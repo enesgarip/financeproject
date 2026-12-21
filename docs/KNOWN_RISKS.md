@@ -1,5 +1,8 @@
 # Known Risks
 
+Çevrimdışı harcama sırası sekme kapanınca kaybolabilir. Başarısız gönderimi elle yeniden girmeden önce hareketleri kontrol et. Yerel fikirler ve indirilen JSON yedeği şifresizdir. Tam geri yükleme daha yeni kayıtları değiştirebilir. [Kurtarma sınırları](DATA_HEALTH_ARCHITECTURE.md).
+
+
 TL kart SMS’lerinde aynı tam metin farklı telefon kimliklerinde de bir kez işlenir. DenizBank’ın iki saniye hassasiyetli TL alışveriş şablonunda aynı kart, saniye, işyeri ve tutara sahip iki gerçek alışveriş birbirinden ayırt edilemez. Diğer TL şablonlarında tam metnin aynı olması bu riski taşır. Eski sürümde yalnız telefon kimliğiyle kaydedilmiş bir harcama, ilk tekrar farklı kimlikle gelirse geriye dönük tanınamayabilir.
 
 9 Kasım: JSON restore artık eski REST reset/replay yoluna düşmez.

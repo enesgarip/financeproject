@@ -1,8 +1,11 @@
 # Priority Backlog
 
+- [x] Belge bağlantıları, başlıklar, kaynak yolları ve npm komutları için kapsamı genişletilmiş kontrol.
+- [x] Depo sahibinin sabit GitHub göreviyle çalışan isteğe bağlı Codex akışı ve ayrı yama doğrulaması.
+- [ ] Anahtar ve maliyet ayarı sonrası onaylı ilk çalışmayı doğrula. Yama için otomatik PR ve önizleme henüz yok.
+
 - [x] Bildirim merkezinde finansal incelemeleri süz, önceliğe göre göster ve ertele.
 - [x] Tekrarlanan sorunları öneriye dönüştür. Yerel taslaktan Codex görev metni ve sabit GitHub şablonu sun.
-- [ ] Sunucuda yetkilendirilmiş kodlama ajanı, yalıtılmış dal, önizleme ve yayın onayı. Tarayıcıya depo anahtarı koyma.
 
 - [x] Gece yedeğini kontrol et ve defter farklarını salt okunur sorgula.
 - [x] Tekli ve toplu varlık silmeden önce isteğe bağlı kurtarma dosyası sun.
@@ -15,8 +18,9 @@
 - [x] Tutarlı kategori tercihlerini öner ve geçen ayın kart kontrolünü hazırla.
 
 - [x] Kontrol listesine SMS durumunu ekle, hatalı işleme doğrudan ulaş ve kayıtları yeniden sorgula.
-- [ ] Kaynak kimliğini koruyan başarısız işlem tekrarları ve kaynaklar arası tekilleştirme.
-- [ ] Mutabakat farklarını açıklama, transfer ve iadeler, kişisel kurallar, ay kapanışı.
+- [x] Manuel kart kuyruğunda tekrar denemede kaynak kimliğini koru. Farklı kaynaklardan olası kopyaları incelemeye sun.
+- [x] Mutabakat farkı ve transfer ipuçları, iade takibi, öğrenilen kategoriler ve aylık kart kontrolü.
+- [ ] Kullanıcının tanımladığı otomasyon kuralları ve tüm hesapları kapsayan ay kapanışı.
 
 - [x] Ekstrede kart kimliği, taksit ve tekrar kontrolleri, uzun kart geçmişi, taslak kategori düzeltmeleri ve eksik ödeme kanıtı gösterimi.
 - [x] Aynı açık kesimde sürüm geçmişi ve korumalı geri alma, tekil kategori eşleştirme ve taksit sıra uyarısı.
@@ -59,6 +63,10 @@ DenizBank maskeli TRY ve son dört haneli TL mesajları aynı kart, saniye, işy
 SMS geçmişi aynı içerik ve sonuçları teslim sayısıyla gruplar. Türkçe banka metinleri için ayrıştırma kapsamı genişletildi. Kayıtlı planlar ve eşleşmeler birlikte yenilenebilir.
 
 Altın dışındaki varlıklar tür bazında toplu silinebilir. Arama sonuçlarından seçim ve kalıcı silme onayı destekleniyor.
+
+## Tarihli çalışma kayıtları
+
+Aşağıdaki durumlar her turun kendi tarihindeki doğrulamayı ve açık işleri gösterir. Güncel kullanım için [V2 rehberini](DENGE_V2.md), yayın için [iş akışını](PIPELINE.md) esas al.
 
 ## 2026-12-05 — Ekstre taksitlerinde yanlış tekrar uyarısı
 
@@ -3962,7 +3970,7 @@ bulundu ve düzeltildi:
 
 ## 2026-08-02 — Tam uygulama denetimi + kontrollü iyileştirme
 
-Kanıta dayalı tam denetim (rapor: `docs/APPLICATION_AUDIT_2026-08-02.md`). Olgun kod
+Kanıta dayalı tam denetim (rapor: `docs/archive/APPLICATION_AUDIT_2026-08-02.md`). Olgun kod
 tabanı; para/güvenlik/veri-bütünlüğü katmanları temiz doğrulandı (P0/P1 hata yok).
 
 - ~~**F-01 — Ölü/stale SMS kategori ikizi.**~~ DONE. `utils/smsParser.ts`'teki
@@ -4342,7 +4350,7 @@ Canlı uygulama + kod incelemesinden çıkan bulgular tek pakette kapatıldı:
   - debt paid
   - 2026-06-15 review added credit-card funded `pay_payment`, ledger repair/correction, reset flow, and shared debt-breakdown helpers.
   - 2026-06-15 follow-up verified the transition matrix against `docs/RPC_ACTION_REFERENCE.md`, current card repositories/services, and latest card migrations; future behavior changes should update the source-of-truth doc in the same change.
-- ~~Continue banking simplification from `docs/BANKING_SIMPLIFICATION_AUDIT.md`.~~ DONE.
+- ~~Continue banking simplification from `docs/archive/BANKING_SIMPLIFICATION_AUDIT.md`.~~ DONE.
   - ~~normalized upcoming obligations view~~ DONE for dashboard upcoming, analysis calendar, payments-page obligation calendar, payment drawer intents, forecast buckets, and dashboard monthly load.
   - 2026-06-15 audit refresh moved the completed CardsPage module split out of remaining work and narrowed the open banking UX candidate to data-health maintenance polish.
   - 2026-06-15 data reset flow now takes an automatic JSON backup before calling the destructive reset RPC.
@@ -4656,13 +4664,13 @@ pattern'ler ve açık düzeltme planı yer alıyor.
 - `CardsPage.sections.tsx` is now a thin nav/automation module; overview, statement/provision panels, and help copy live in focused `CardsPage.*` files.
 - `CardsPage.tsx` data loading, account movement, statement payment, and section navigation orchestration now lives in `CardsPage.hooks.ts`.
 - `CardsPage.tsx` CRUD form mapping, card metadata renderers, limit usage extra block, bank hue styling, grouping, and row action button now live in `CardsPage.crud.tsx`; the route file is mostly orchestration and modal wiring.
-- `docs/SHARED_PAYMENT_DRAWER_PLAN.md` captures the shared payment drawer migration path across planned payments, card statement/manual debt payment, loan installments, and personal debt settlement.
+- `docs/archive/SHARED_PAYMENT_DRAWER_PLAN.md` captures the shared payment drawer migration path across planned payments, card statement/manual debt payment, loan installments, and personal debt settlement.
 - Shared payment drawer phase 1 is implemented: `PaymentsPage` now uses `useFinancePaymentDrawer` and `FinancePaymentDrawer`.
 - Shared payment drawer phase 2 is implemented: `CardsPage` statement payment now uses the shared drawer.
 - Shared payment drawer phase 3 is implemented: `LoansPage` loan installment payment now uses the shared drawer.
 - Shared payment drawer phase 4 is implemented: `DebtsPage` personal debt settlement and receivable collection now use the shared drawer.
 - All four large page files split into focused modules: `CardsPage` (hooks/sections/crud), `LoansPage` (helpers/components), `AnalysisPage` (panels/atoms/reports/trends/wealth), `DataHealthPage` (logic/components/actions). No file exceeds ~450 lines.
-- `docs/BANKING_SIMPLIFICATION_AUDIT.md` now reflects the completed CardsPage module split and no longer lists it as remaining banking-simplification work.
+- `docs/archive/BANKING_SIMPLIFICATION_AUDIT.md` now reflects the completed CardsPage module split and no longer lists it as remaining banking-simplification work.
 - `docs/RPC_ACTION_REFERENCE.md` now mirrors the refreshed card debt transition source of truth for planned card-funded payments, card resets, and ledger repair/correction.
 - Data Health "Tüm veriyi sil" now downloads a reset-before JSON backup before the destructive reset call and tells the user this preflight will happen.
 - Data Health JSON backup restore already exists; the remaining P3 import work is narrowed to a guided CSV/manual mapping flow.

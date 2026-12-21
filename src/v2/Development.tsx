@@ -1,3 +1,4 @@
+import { agentTemplate } from '../utils/agentTopics'
 import { Link } from 'react-router'
 import { repeatedErrorCount } from '../data/repositories/clientErrorsRepo'
 import { useState } from 'react'
@@ -44,6 +45,7 @@ export default function Development({owner,items}:{owner:string;items:ReviewItem
   if (hidden) return <p>Özel notlarını görmek için tutar gizliliğini kapat.</p>
   if (!list) return <p role="alert">Taslaklar okunamadı. Tarayıcı depolamasını kontrol et.</p>
   const template = edit && publicTemplate(edit.topic)
+  const agent = edit && agentTemplate(edit.topic)
   return <div className="space-y-3 pb-3 text-sm">
     <h2 className="text-lg font-bold">Geliştirme merkezi</h2>
     {edit && template ? <>
@@ -66,6 +68,14 @@ export default function Development({owner,items}:{owner:string;items:ReviewItem
         <p>Yalnız aşağıdaki sabit şablon GitHub’a iletilir. Özel notların eklenmez. Yayın kararını GitHub’da verirsin.</p>
         <strong>{template.title}</strong><p>{template.body}</p>
         <a href={template.url} target="_blank" rel="noreferrer" className="inline-block py-2 font-semibold text-primary">GitHub’da şablonu aç ↗</a>
+        {agent ? <details className="border-t border-line">
+          <summary>Codex ile değişiklik hazırla</summary>
+          <p>Depo sahibi bu görevi GitHub’da yayımladığında, ajan etkinse ücretli API kullanımı başlar. İlk gönderimde metni değiştirme. Sonradan düzenlemek başlamış görevi iptal etmez.</p>
+          <strong>{agent.title}</strong><p>{agent.body}</p>
+          <p>Görev ve üretilen dosyalar herkese açıktır. Notların eklenmez. Ajan canlıya yayın yapamaz.</p>
+          <a className="block py-2 font-semibold text-primary" target="_blank" rel="noreferrer" href={'https://github.com/enesgarip/financeproject/issues/new?' + new URLSearchParams(agent)}>GitHub’da ajan görevini incele ↗</a>
+          <a className="block py-2 underline" target="_blank" rel="noreferrer" href="https://github.com/enesgarip/financeproject/actions/workflows/denge-codex.yml">Çalışmaları ve sonuçları gör ↗</a>
+        </details> : <p>Özel fikirler otomatik çalıştırılmaz. Görevi kopyalayıp Codex’te açabilirsin.</p>}
       </div>}
     </> : <>
       <Button onClick={()=>create('idea','')}>Yeni fikir yaz</Button>

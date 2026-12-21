@@ -1,5 +1,8 @@
 # Uygulama çalışma zamanı performansı
 
+Giriş paketi ve toplam JS gzip bütçeleri için `scripts/check-bundle-size.mjs` esas alınır. Çevrimdışı sıra oturum sonrasında, kontrol merkezi bildirim ekranında, geliştirme önerileri ilk sekme seçiminde yüklenir. Ekstre satırları ve otomasyon geçmişi ilk açılışa kadar hesaplanmaz.
+
+
 9 Kasım: push abonelik onarımı oturumdan sonra dinamik yüklenir; aynı
 onarım akışı korunur, izin istemez. Bekleyen işlem paneli lazy yüklenir.
 Entry/toplam bundle bütçeleri artırılmadı. Tam-geçmiş okumaları 500 satırlı

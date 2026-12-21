@@ -1,5 +1,7 @@
 # Codex Guide — task çerçeveleme
 
+Uygulama içindeki [Codex görevleri](DEVELOPMENT_AGENT.md) sabit şablonlarla sınırlıdır. GitHub iş akışı yalnız inceleme için yama hazırlar.
+
 > **Kurallar burada değil.** Kanonik kural seti `CLAUDE.md`, giriş noktası kök
 > `AGENTS.md`. Görev bazlı en ucuz okuma rotası `docs/AI_CONTEXT_INDEX.md`; hızlı
 > task→dosya tablosu da onun içinde. Bu dosya yalnız Codex'e **iyi task

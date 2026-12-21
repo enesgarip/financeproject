@@ -2,7 +2,7 @@
 
 <img src="public/icon.svg" width="64" height="64" alt="Denge uygulama simgesi" />
 
-[English](README.md) · **Türkçe**
+[English](README.md) · **Türkçe** · [Belge dizini](docs/README.md)
 
 **Aylık harcamalarını, hesap bakiyelerini ve yaklaşan ödemelerini tek yerde gör.**
 
@@ -14,6 +14,15 @@ ne kadar nakdin kalabileceğini görebilirsin.
 `React · TypeScript · Supabase · PWA` · Türk lirası · Türkçe arayüz
 
 ![Denge](docs/screenshots/v2/desktop.png)
+
+
+## Günlük kontrol
+
+Bugün ekranındaki zil [Finansal kontrol merkezini](https://financeproject-kappa.vercel.app/?bolum=bildirim) açar. İncelediğin veya bir gün ertelediğin kayıtlar bakiyeyi değiştirmez. Geliştirme sekmesi tekrarlanan bulgulardan ve son yedi günün kullanımından öneriler üretir. Kaydettiğin notlar bu tarayıcıda kalır.
+
+[İsteğe bağlı Codex görevleri](docs/DEVELOPMENT_AGENT.md) sabit ve herkese açık şablonlar kullanır. Etkinleştirilen görevi yalnız depo sahibi başlatabilir. Sonucu elle incelemek gerekir.
+
+Önceden yüklenmiş sayfada etiketsiz manuel kredi kartı harcamalarını çevrimdışı sıraya alabilirsin. Gönderim bitene kadar sekmeyi açık tut. Varlık silmeden önce indirebileceğin JSON yedeği şifresizdir. Güvenli sakla. Geri yükleme desteklenen tüm verileri değiştirir.
 
 ## Hangi iş nerede?
 

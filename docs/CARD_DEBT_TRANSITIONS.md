@@ -1,5 +1,7 @@
 # Card Debt Transitions
 
+[Geliştirme ajanı](DEVELOPMENT_AGENT.md) hesap, borç, SMS ve ödeme kayıtlarını girdi olarak almaz. Finans hesaplarını etkileyen öneriler kullanıcı incelemesi ve normal yayın kontrollerinden geçmelidir.
+
 Finansal kontrol merkezi yalnız mevcut set_activity_review üzerinden inceleme durumunu yazar. Erteleme ve incelendi işareti borç, ödeme veya iade hareketi üretmez. Geliştirme taslaklarının finansal kayıtlara yazma yetkisi yoktur.
 
 Çevrimdışı sıra yalnız kullanıcı onaylı, araç ve gider grubu etiketi olmayan manuel kredi kartı harcamalarını tutar. Kayıt beklerken bakiye veya borç değiştirilmez. Gönderimde mevcut add_card_expense RPC’si aynı kaynak olay kimliğiyle çağrılır. Taksit dökümü, iade sonrası kalan plan ve banka farkı uyarıları salt okunurdur. Bankanın iade sonrası taksitleri açık tutması mümkündür.

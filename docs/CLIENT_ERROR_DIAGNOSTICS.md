@@ -1,5 +1,8 @@
 # İstemci hata teşhisi
 
+Geliştirme sekmesi son yedi gündeki en yeni 100 hata için sadece fingerprint alanını ister. Aynı izin en yüksek tekrar sayısı tarayıcıda hesaplanır. Hata metni ve çağrı yığını öneriye eklenmez.
+
+
 20 Ekim 2026: `lib/errorReport.ts` kendi Supabase `client_errors` tablosuna teknik
 olay yazar. Üçüncü taraf hata servisi veya yeni servis anahtarı gerekmez.
 Finans kayıtları, bakiyeler ve ledger bu akışa dahil değildir.
