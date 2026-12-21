@@ -1,3 +1,4 @@
+import { frequentCards } from '../utils/frequentCards'
 import { useQuery } from '@tanstack/react-query'
 import { fetchSmsOutcomes } from '../data/repositories/smsLogRepo'
 import { smsHealth, smsWindow } from '../utils/automationHealth'
@@ -5,7 +6,7 @@ import { Agenda, Allocation, WalletCard } from './Insights'
 import { ArrowDownLeft, ArrowUpRight, ArrowRightLeft, Bell, CalendarDays, ChartPie, ChevronRight, CircleCheck, Coins, CreditCard, Landmark, ListChecks, Plus, ReceiptText, ShieldCheck, Target, TrendingUp, UsersRound, Wallet, type LucideIcon } from 'lucide-react'
 import { Link } from 'react-router'
 import { lazy, Suspense, useState, type ReactNode } from 'react'
-import type { Card, Asset, TransactionHistory } from '../types/database'
+import type { Card, CardExpense, Asset, TransactionHistory } from '../types/database'
 import type { DashboardUpcomingItem } from '../utils/dashboardUpcoming'
 import type { FocusAction } from '../components/dashboard/DashboardInsights'
 import type { CashFlowSummary, FinancialPositionSummary } from '../utils/financeSummary'
@@ -21,6 +22,7 @@ type Props = {
   page: string
   summary: FinancialPositionSummary & { cashFlow: CashFlowSummary }
   cards: Card[]
+  expenses: CardExpense[]
   assets: Asset[]
   history: TransactionHistory[]
   actions: FocusAction[]
@@ -86,7 +88,7 @@ function WalletRows({ children, unit }: { children: ReactNode[]; unit: string })
   </>
 }
 
-export default function Workspace({ page, summary: s, cards, assets, history, upcoming, actions, onPay, daily, available, stale, onboarding, today, ratesAge }: Props) {
+export default function Workspace({ page, summary: s, cards, expenses, assets, history, upcoming, actions, onPay, daily, available, stale, onboarding, today, ratesAge }: Props) {
   const { formatAmount, hidden } = useBalancePrivacy()
   const [selectedDate, setSelectedDate] = useState('')
   const date = selectedDate
@@ -95,7 +97,7 @@ export default function Workspace({ page, summary: s, cards, assets, history, up
   })
   const salary = upcoming.find(item=>item.kind==='salary')
   const accounts = cards.filter(c=>c.card_type==='banka_karti')
-  const credit = cards.filter(c=>c.card_type==='kredi_karti')
+  const credit = page === 'hesaplar' ? frequentCards(cards, expenses, today) : []
   const bank = sumTL(accounts.map(c=>c.current_balance))
   const { user } = useAuth()
   const preferences = useTodayPreferences(user?.id)

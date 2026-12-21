@@ -140,3 +140,5 @@ Net değer grafiği seçilen aralığın ilk ve son kaydını tarihleriyle verir
 | Ana ekran tercihleri | Dönem karşılaştırması |
 | --- | --- |
 | ![Favoriler](screenshots/v2/favorites.png) | ![Harcama ve net değer](screenshots/v2/comparison.png) |
+
+Hesaplarım → Kredi kartları bölümünde son 90 günün (bugün dahil) pozitif tutarlı, kesinleşmiş harcama kayıtları sayılır. Her kayıt taksit sayısından bağımsız olarak bir kez sayılır. Eşitlikte mevcut kart sırası korunur. İlk üç kart doğrudan görünür.

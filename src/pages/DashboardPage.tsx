@@ -379,7 +379,7 @@ export function DashboardPage() {
 
       {v2 && !hash && !view && !params.has('overview') ? (
         <Suspense fallback={<SkeletonDashboard />}>
-          <Workspace page={params.get('bolum') ?? 'bugun'} summary={summary} cards={data.cards} assets={data.assets}
+          <Workspace page={params.get('bolum') ?? 'bugun'} summary={summary} cards={data.cards} expenses={data.cardExpenses} assets={data.assets}
             history={data.transactionHistory} actions={focusActions} upcoming={sortedUpcoming} onPay={handleUpcomingPay}
             stale={Boolean(error) || !online} available={online && !error && safeToSpend.calculationKnown ? safeToSpend.amount : null} daily={dailyAllowance}
             today={todayStamp} ratesAge={staleRatesLabel} onboarding={isOnboarding}/>
