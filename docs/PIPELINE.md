@@ -1,5 +1,7 @@
 # Development and Deploy Pipeline
 
+[İsteğe bağlı ajan akışı](DEVELOPMENT_AGENT.md) yayın zincirinden bağımsızdır. GitHub issues opened olayında yalnız depo sahibinin sabit şablonu kabul edilir. Doğrulanmış çıktı ayrı bir yamadır.
+
 Günlük 02.00 UTC ve doğrudan elle başlatılan Database Backup işinde şifreli arşiv yüklendikten sonra GPG okuması ve pg_dump kapanış satırı kontrol edilir. Bu adım tam geri yükleme tatbikatının yerini tutmaz. Ardından `scripts/financial-integrity.sql` 60 saniye sınırıyla salt okunur tek sorguda hesap bakiyesi ve kart borcunu ilgili defterlerin kuruş toplamıyla karşılaştırır. Mükerrer veya geçersiz taksit numarası, kopuk harcama bağlantısı ve iptal sonrası bekleyen taksit de denetlenir. Bulgu GitHub Actions işini hata durumuna getirir. Günlükte bulgu türü görünür, finansal değer veya kullanıcı kimliği yazılmaz. Üretim yayınının çağırdığı migration öncesi yedek bu ek kontrolü çalıştırmaz.
 
 > Kanonik özet `CLAUDE.md`'de. Bu dosya CI/deploy detayını tutar.

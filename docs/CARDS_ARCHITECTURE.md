@@ -1,5 +1,8 @@
 # Cards Architecture Note
 
+[İşlem takibi](ACTIVITY_TRACKING.md) ekstreye bağlı tek çekim ve taksitleri ayrı satırlarda gösterir. Borç, devir ve iade etkilerinin açıklaması [veri sağlığı rehberinde](DATA_HEALTH_ARCHITECTURE.md). Manuel kredi kartı harcamaları için sekmeye bağlı çevrimdışı sıranın giriş noktası `src/components/ExpenseOutbox.tsx` dosyasıdır.
+
+
 ## Kart kapsamı · 18 Aralık 2026
 
 Kredi kartlarında **Kartlarım** başlangıç ekranıdır. **Toplu özet** (`view=summary`) tüm kartların dökümlerini, limitlerini, tahminlerini ve ödeme döngüsünü içerir. Kart listesi ile toplu özet aynı anda gösterilmez. Kart satırı tek giriş noktasıdır.

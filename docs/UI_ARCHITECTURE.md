@@ -1,5 +1,8 @@
 # Denge arayüz mimarisi
 
+Bildirim merkezi `/?bolum=bildirim` yolundadır. Finansal kontrol ve Geliştirme aynı sayfada yerel sekmelerdir. Sekme değiştirmek düzenlemeyi korur. Kalıcı yerel kopya için Taslağı kaydet gerekir.
+
+
 Üretim varsayılanı [Denge V2](DENGE_V2.md). Aşağıdaki klasik ekran eşlemeleri geri dönüş görünümü için korunur.
 
 [Denge V2](DENGE_V2.md) aynı hesapları ayrı bir gezinme yapısı ve beş ana bölümde sunar.

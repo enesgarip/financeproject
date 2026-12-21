@@ -2,7 +2,7 @@
 
 <img src="public/icon.svg" width="64" height="64" alt="Denge app icon" />
 
-**English** · [Türkçe](README.tr.md)
+**English** · [Türkçe](README.tr.md) · [Documentation index](docs/README.md)
 
 **Follow spending, account balances and upcoming payments in one place.**
 
@@ -14,6 +14,15 @@ how much cash may be available at the end of the month.
 `React · TypeScript · Supabase · PWA` · Turkish lira · Turkish interface
 
 ![Denge](docs/screenshots/v2/desktop.png)
+
+
+## Daily review
+
+Open the bell on Today to [review pending items](https://financeproject-kappa.vercel.app/?bolum=bildirim). Marking an item reviewed or postponing it for a day leaves balances unchanged. The Development tab suggests improvements from repeated issues and seven days of usage. Saved notes stay in this browser.
+
+[Optional Codex tasks](docs/DEVELOPMENT_AGENT.md) use fixed public templates. Only the repository owner can trigger a configured run. Results require manual review.
+
+On an already loaded page, untagged manual credit card purchases can wait for reconnection. Keep the tab open until the queue clears. Before deleting assets you can download an unencrypted JSON backup. Store it privately. Restoring replaces the full supported dataset.
 
 ## Find what you need
 

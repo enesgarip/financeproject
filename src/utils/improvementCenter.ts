@@ -1,17 +1,8 @@
+import { topics, type Topic } from './agentTopics'
+export type { Topic } from './agentTopics'
 import type { ReviewItem } from '../types/activityTracking'
 import { usageActions, type UsageInsights } from './usageStatistics'
 
-const topics = {
-  client: ['Tekrarlanan uygulama hatasını araştır', 'Aynı hata grubunu örnek verilerle yeniden üret. Hata sonrası güvenli dönüş ve tekrar denemeyi test et.'],
-  sms: ['SMS okuma hatalarını azalt', 'Tanınmayan biçimler için sentetik mesajlarla ayrıştırma testi ekle. Tekrar gelen mesaj ikinci bir harcama oluşturmamalı.'],
-  copies: ['Olası mükerrer kayıtları karşılaştır', 'İki kaynağı yan yana göster. Ayrı alışverişleri otomatik birleştirme.'],
-  category: ['Kategori seçimini hızlandır', 'Benzer işlemler için kategori öner. Kullanıcı onayı olmadan geçmiş kayıtları değiştirme.'],
-  plan: ['Taksit planı uyarılarını açıkla', 'Plan ile ekstre satırları arasındaki farkı ve kontrol edilecek adımı göster.'],
-  flow: ['Yarım kalan adımları sadeleştir', 'Formdan çıkıldığında taslağı koruma ve kaldığı adıma dönme seçeneklerini incele.'],
-  failure: ['Tekrarlanan işlem hatalarını incele', 'Başarısız gönderimi örnek verilerle yeniden üret. Tekrar denemede çift kayıt oluşmadığını doğrula.'],
-  idea: ['Yeni özellik önerisi', 'Kullanıcı akışını ve kabul ölçütlerini yalnız sentetik örneklerle açıkla.'],
-} as const
-export type Topic = keyof typeof topics
 export type Proposal = { topic: Topic; count: number; label: string; evidence: string }
 export function suggestions(items: ReviewItem[], usage?: UsageInsights | null, recurringErrors = 0) {
   const result: Proposal[] = []
@@ -52,4 +43,18 @@ export function saveDrafts(owner:string, previous:Draft[], next:Draft[]) {
 }
 export function taskBrief(draft:Draft) {
   return [draft.title,draft.text,'Önce mevcut akışı incele. Örnek verilerle mobil ve masaüstü testleri ekle. Gerçek finans verilerini kullanma. Değişikliği inceleme için hazırla, canlıya alma.'].join('\n\n')
+}
+
+/** Compare recorded events, not unique transactions or causal impact. */
+export function weeklyTrend(usage?: UsageInsights | null) {
+  const current = usage?.comparison
+  const previous = usage?.previous
+  if (!current || !previous) return null
+  const before = previous.failed + previous.completed
+  const after = current.failed + current.completed
+  if (Math.min(before, after) < 10) return null
+  const ratio = (failed: number, total: number) =>
+    (failed * 100 / total).toLocaleString('tr-TR', { maximumFractionDigits: 1 })
+  return 'Başarısız denemelerin payı önceki 7 günde %' + ratio(previous.failed, before)
+    + ', son 7 günde %' + ratio(current.failed, after) + '.'
 }
