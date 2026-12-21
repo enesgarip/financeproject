@@ -1,5 +1,14 @@
 # Denge V2
 
+Öneriden kod değişikliği hazırlamak için [Codex görevleri ve gizlilik sınırları](DEVELOPMENT_AGENT.md) rehberini kullan.
+
+## Bildirim merkezi
+
+Bugün → zil → [Finansal kontrol](https://financeproject-kappa.vercel.app/?bolum=bildirim). Hareketler, vadeler ve hesaplar arasında geçiş yap. İlk dört açık konu öncelik sırasındadır. İncelenenleri yönet bağlantısından geçmiş kararı yeniden açabilirsin. Geliştirme sekmesinde öneri seç veya kendi fikrini yaz. Taslağı kaydetmeden sayfadan ayrılırsan metin kaybolabilir.
+
+[İşlem takibi](ACTIVITY_TRACKING.md) ekstre farklarını, otomasyon geçmişini ve aylık kontrolü içerir. [Veri sağlığı](DATA_HEALTH_ARCHITECTURE.md) kurtarma ve çevrimdışı sıranın sınırlarını anlatır.
+
+
 ## Hesaplarım kartları
 
 Uzun kart adları kendi sütununda satıra bölünür. Dar kartlarda borç ayrı satırda gösterilir. Borç ve kalan limit tutarları sağa hizalanır.

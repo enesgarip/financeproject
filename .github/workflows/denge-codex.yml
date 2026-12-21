@@ -1,0 +1,99 @@
+name: Denge Codex
+run-name: Denge Codex · issue ${{ github.event.issue.number }}
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: denge-codex-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: >-
+      github.repository == 'enesgarip/financeproject' &&
+      github.actor == github.repository_owner &&
+      github.triggering_actor == github.actor &&
+      github.event.issue.user.login == github.actor &&
+      startsWith(github.event.issue.title, '[Denge Codex] ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    outputs:
+      generated: ${{ steps.patch.outputs.generated }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Match exact public template
+        id: request
+        run: node scripts/agent-request.mjs
+      - name: Check opt-in and create isolated branch
+        env:
+          APPROVED: ${{ steps.request.outputs.approved }}
+          ENABLED: ${{ vars.DENGE_CODEX_ENABLED }}
+          CONFIGURED: ${{ secrets.DENGE_CODEX_API_KEY != '' }}
+        run: |
+          test "$APPROVED" = true || { echo 'Unrecognized template'; exit 1; }
+          test "$ENABLED" = true && test "$CONFIGURED" = true || { echo 'Denge Codex is not configured'; exit 1; }
+          git switch -c "codex/issue-${{ github.event.issue.number }}-${{ github.run_id }}"
+          cp scripts/agent-patch.mjs "$RUNNER_TEMP/check.mjs"
+      - uses: openai/codex-action@72a8252ca7bc8723ad872daa57b92783c378dc11
+        with:
+          openai-api-key: ${{ secrets.DENGE_CODEX_API_KEY }}
+          codex-version: '0.179.0'
+          prompt: ${{ steps.request.outputs.prompt }}
+          allow-users: enesgarip
+          safety-strategy: drop-sudo
+          permission-profile: ':workspace'
+      - name: Collect proposed changes
+        id: patch
+        run: |
+          git add -A
+          node "$RUNNER_TEMP/check.mjs" "$RUNNER_TEMP/proposal.patch"
+          echo 'generated=true' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: unverified-proposal
+          path: ${{ runner.temp }}/proposal.patch
+          retention-days: 1
+          if-no-files-found: error
+
+  verify:
+    needs: prepare
+    if: needs.prepare.outputs.generated == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: unverified-proposal
+          path: ${{ runner.temp }}/incoming
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Validate changes against original guard
+        run: |
+          cp scripts/agent-patch.mjs "$RUNNER_TEMP/check.mjs"
+          git apply --index --whitespace=error "$RUNNER_TEMP/incoming/proposal.patch"
+          node "$RUNNER_TEMP/check.mjs" "$RUNNER_TEMP/review.patch"
+      - run: npm ci
+      - run: npm run verify
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: review-issue-${{ github.event.issue.number }}-${{ github.sha }}
+          path: ${{ runner.temp }}/review.patch
+          retention-days: 7
+          if-no-files-found: error

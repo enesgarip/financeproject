@@ -1,5 +1,7 @@
 # AI Context Index
 
+Geliştirme ajanı için [kurulum ve onay akışı](DEVELOPMENT_AGENT.md), `src/utils/agentTopics.ts`, `scripts/agent-request.mjs`, `scripts/agent-patch.mjs` ve `.github/workflows/denge-codex.yml` birlikte okunur.
+
 Bildirim merkezi içinde finansal inceleme ve geliştirme taslakları için `src/v2/ControlCenter.tsx`, `src/v2/Development.tsx`, `src/utils/improvementCenter.ts` ve `tests/e2e/centers.spec.ts` dosyalarına bak. Veri sınırları DATA_HEALTH_ARCHITECTURE.md içinde.
 
 Finansal güvenilirlik için `scripts/financial-integrity.sql`, `src/utils/reliability.ts`, `src/components/finance/ReliabilityDetails.tsx` ve `src/utils/expenseOutbox.ts` dosyalarına bak. Geri yükleme girişleri `DataHealthPage` ve `AssetRecovery` bileşenlerinde. Kapsam ve kısıtlar DATA_HEALTH_ARCHITECTURE.md içinde.

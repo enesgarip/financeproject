@@ -1,5 +1,10 @@
 # Denge proje bağlamı
 
+## Current entry points
+
+The production default is [Denge V2](DENGE_V2.md). The Today bell opens `/?bolum=bildirim`. Its two views share open reviews. [Activity tracking](ACTIVITY_TRACKING.md) owns review state. Development notes are stored per browser and user. [Data health](DATA_HEALTH_ARCHITECTURE.md) covers recovery, outbox and review semantics.
+
+
 For AI/Codex sessions, start with `docs/AI_CONTEXT_INDEX.md` to choose the
 smallest relevant context path before reading this full project map.
 

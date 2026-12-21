@@ -1,5 +1,8 @@
 # Özellik arama ve keşif
 
+[Finansal kontrol ve Geliştirme](DENGE_V2.md) için Bugün ekranındaki zili kullan. İki sekme aynı ekranı paylaşır.
+
+
 Konu düğmeleri listeyi gruba göre daraltır. Metin girişi grubu temizler ve tüm araçlarda arar. Boş aramada Tümü seçiliyken favoriler gösterilir.
 
 Başlıkta **Ara ve keşfet** düğmesi vardır. Metinli görünümde **Ara**,

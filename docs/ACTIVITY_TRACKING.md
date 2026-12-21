@@ -1,5 +1,12 @@
 # Günlük işlem takibi ve otomasyonlar
 
+## Kullanımdaki akış
+
+Bugün ekranındaki zil açık konuları gösterir. [İşlem takibi](https://financeproject-kappa.vercel.app/kartlar?tracking=1) aynı inceleme kararlarını, ekstre farklarını, otomasyon geçmişini, iadeleri ve geçen ayın kart kontrolünü gösterir. Taksitli alışveriş aylık alışveriş özetinde toplam bedeliyle, ekstre dökümünde o döneme bağlı taksitle yer alır. Hesaplama ve uyarı sınırları [veri sağlığı rehberinde](DATA_HEALTH_ARCHITECTURE.md).
+
+## İlk sürümün tarihçesi
+
+
 28 Kasım 2026: kullanıcı tüm önerileri ve doğrulama sonrası PR üzerinden canlı
 yayını onayladı. Uygulama planı:
 

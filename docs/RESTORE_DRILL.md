@@ -1,5 +1,8 @@
 # Yedekten Dönüş Tatbikatı (Restore Drill)
 
+Günlük iş, yüklenen dosyanın yerel kopyasında GPG okumasını ve SQL kapanış satırını doğrular. `scripts/financial-integrity.sql` canlı veritabanına salt okunur sorgu çalıştırır. Bunlar aşağıdaki bağımsız geri yükleme tatbikatından farklı kontrollerdir. Kullanıcının JSON dosyası için [uygulama içi kurtarma](DATA_HEALTH_ARCHITECTURE.md) akışını kullan.
+
+
 Last reviewed: 2026-08-25 (ilk gerçek koşu — üç runbook kusuru bulundu ve düzeltildi)
 
 Yedeğin **var olması** ile **çalıştığını bilmek** farklı şeylerdir. Bu runbook,
