@@ -25,3 +25,11 @@ Bir günlük **unverified-proposal** ara dosyası testten geçmemiştir. Yalnız
 ## Doğrulama
 
 `node --test tests/guards/agent.guard.test.mjs` kimlik, sabit şablon, dosya kapsamı ve temiz çalışma ağacına uygulamayı sınar. `npx playwright test centers.spec` bağlantı önizlemesini dışarıya kayıt göndermeden doğrular. Gerçek API çağrısı ancak etkinleştirme ve görev onayı sonrasında sınanabilir.
+
+## Gece taraması ve sonuç ölçümü
+
+Ana dalda GitHub Actions etkinse Denge layout discovery her gece Türkiye saatiyle 03.17 için planlanır. Actions ekranından da başlatılabilir. Bu akış Codex anahtarı kullanmaz. Chrome üzerinde 320, 390 ve 1440 pikselde Bugün, Hesaplarım, Planım ve Portföyüm ekranlarını sentetik verilerle açar. Yatay sayfa taşması, bölüm başlığı ve kart borcu satırını ölçer. Herhangi bir ekran yüklenmezse öneri üretmez.
+
+Başlık veya kart borcu taşarsa yalnızca önceden tanımlanmış satır kaydırma kurallarını geçici çalışma alanında bir kez dener. Desteklenmeyen taşma, eksik rapor veya başarısız doğrulama elle inceleme gerektirir. Aynı koşulların tekrar ölçümü, kart ve merkez testleri ile genel doğrulama geçerse ilgili çalışmadan yedi gün boyunca layout.patch indirilebilir. Otomatik birleştirme veya yayın yoktur. Düzeltilmemiş sorun sonraki gece tekrar tespit edilebilir. Yerel kontrol için `npx playwright test discovery.spec` çalıştır.
+
+Bildirimler → Geliştirme ekranında son yedi gün ve önceki yedi gün karşılaştırılır. İki dönemde de en az on sonuç varsa başarısız kayıt sayısı, tamamlanan ve başarısız kayıtların toplamına bölünür. Bu oran denemeleri ölçer. Bir güncellemenin etkisini tek başına kanıtlamaz. Kullanım bilgileri GitHub'a aktarılmaz.

@@ -1,0 +1,42 @@
+name: Denge layout discovery
+on:
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: denge-layout-discovery
+  cancel-in-progress: false
+jobs:
+  scan:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      PLAYWRIGHT_BROWSER_CHANNEL: chrome
+      VITE_SUPABASE_URL: https://example.supabase.co
+      VITE_SUPABASE_ANON_KEY: test-anon-key
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-dependencies
+      - name: Measure synthetic screens
+        run: DENGE_LAYOUT_SCAN=1 npx playwright test discovery.spec --workers=1 --retries=0
+      - id: proposal
+        run: node scripts/layout-discovery.mjs
+      - name: Recheck original scenarios and verify candidate
+        if: steps.proposal.outputs.changed == 'true'
+        run: |
+          npx playwright test discovery.spec frequent-cards.spec centers.spec --workers=1 --retries=0
+          npm run verify
+          git diff --check
+          git diff -- src/v2/v2.css > layout.patch
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: steps.proposal.outputs.changed == 'true'
+        with:
+          name: layout-review-${{ github.sha }}
+          path: layout.patch
+          if-no-files-found: error
+          retention-days: 7

@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import type { ReviewItem } from '../types/activityTracking'
 import type { UsageInsights } from './usageStatistics'
-import { publicTemplate, readDrafts, saveDrafts, suggestions, taskBrief, type Draft } from './improvementCenter'
+import { weeklyTrend, publicTemplate, readDrafts, saveDrafts, suggestions, taskBrief, type Draft } from './improvementCenter'
 
 afterEach(()=>vi.unstubAllGlobals())
 const draft:Draft = {id:'local',title:'Kişisel not',text:'Özel veri',topic:'sms',done:false}
@@ -31,4 +31,12 @@ it('hesaplar ayrı tutulur ve eski sekme yeni taslağı ezemez',()=>{
   expect(readDrafts('a')).toEqual([draft])
   saveDrafts('a',[draft],[])
   expect(readDrafts('a')).toEqual([])
+})
+
+it('iki dönemde de yeterli sonuç olduğunda başarısız denemelerin payını karşılaştırır',()=>{
+  const usage = {comparison:{failed:1,completed:9}, previous:{failed:1,completed:19}} as UsageInsights
+  expect(weeklyTrend(usage)).toContain('önceki 7 günde %5, son 7 günde %10')
+  usage.previous.completed = 8
+  expect(weeklyTrend(usage)).toBeNull()
+  expect(weeklyTrend()).toBeNull()
 })

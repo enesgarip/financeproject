@@ -44,3 +44,17 @@ export function saveDrafts(owner:string, previous:Draft[], next:Draft[]) {
 export function taskBrief(draft:Draft) {
   return [draft.title,draft.text,'Önce mevcut akışı incele. Örnek verilerle mobil ve masaüstü testleri ekle. Gerçek finans verilerini kullanma. Değişikliği inceleme için hazırla, canlıya alma.'].join('\n\n')
 }
+
+/** Compare recorded events, not unique transactions or causal impact. */
+export function weeklyTrend(usage?: UsageInsights | null) {
+  const current = usage?.comparison
+  const previous = usage?.previous
+  if (!current || !previous) return null
+  const before = previous.failed + previous.completed
+  const after = current.failed + current.completed
+  if (Math.min(before, after) < 10) return null
+  const ratio = (failed: number, total: number) =>
+    (failed * 100 / total).toLocaleString('tr-TR', { maximumFractionDigits: 1 })
+  return 'Başarısız denemelerin payı önceki 7 günde %' + ratio(previous.failed, before)
+    + ', son 7 günde %' + ratio(current.failed, after) + '.'
+}

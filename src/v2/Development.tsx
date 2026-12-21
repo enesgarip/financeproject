@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { fetchUsageInsights } from '../data/repositories/usageStatisticsRepo'
 import type { ReviewItem } from '../types/activityTracking'
-import { publicTemplate, readDrafts, saveDrafts, suggestions, taskBrief, type Draft, type Topic } from '../utils/improvementCenter'
+import { weeklyTrend, publicTemplate, readDrafts, saveDrafts, suggestions, taskBrief, type Draft, type Topic } from '../utils/improvementCenter'
 import { Button } from '../components/ui/button'
 import { useBalancePrivacy } from '../hooks/useBalancePrivacy'
 
@@ -25,6 +25,7 @@ export default function Development({owner,items}:{owner:string;items:ReviewItem
   }})
   const errors = useQuery({queryKey:['development-errors',owner],staleTime:60000,queryFn:repeatedErrorCount})
   const ideas = suggestions(items,usage.data,errors.data)
+  const trend = weeklyTrend(usage.data)
   function open(draft:Draft) {
     setEdit(draft)
     setPreview(false)
@@ -82,6 +83,7 @@ export default function Development({owner,items}:{owner:string;items:ReviewItem
       {usage.data?.comparison && <div className="rounded-xl border border-line p-3">
         <h3 className="font-bold">Son 7 gün</h3>
         <p>{usage.data.comparison.completed} tamamlanan işlem · {usage.data.comparison.failed} başarısız deneme</p>
+        <p>{trend ?? "Karşılaştırma için iki 7 günlük dönemin her birinde en az 10 işlem sonucu gerekiyor."}</p>
         <Link className="text-primary underline" to="/veri-sagligi/kullanim">Kullanım ayrıntıları</Link>
       </div>}
       <h3 className="font-bold">İyileştirme fırsatları</h3>
