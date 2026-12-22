@@ -1,3 +1,4 @@
+import LayoutScan from './LayoutScan'
 import { agentTemplate } from '../utils/agentTopics'
 import { Link } from 'react-router'
 import { repeatedErrorCount } from '../data/repositories/clientErrorsRepo'
@@ -80,6 +81,7 @@ export default function Development({owner,items}:{owner:string;items:ReviewItem
       </div>}
     </> : <>
       <Button onClick={()=>create('idea','')}>Yeni fikir yaz</Button>
+      <LayoutScan/>
       {usage.data?.comparison && <div className="rounded-xl border border-line p-3">
         <h3 className="font-bold">Son 7 gün</h3>
         <p>{usage.data.comparison.completed} tamamlanan işlem · {usage.data.comparison.failed} başarısız deneme</p>

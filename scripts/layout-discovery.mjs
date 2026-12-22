@@ -26,6 +26,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       rows.push(row)
     }
   }
+  const summary = rows.map(({heading,debt,page}) => Number(heading) + 2 * Number(debt) + 4 * Number(page)).join('')
+  if (/^[0-7]{12}$/.test(summary)) appendFileSync(process.env.GITHUB_OUTPUT, 'summary=' + summary + '\n')
   const path = 'src/v2/v2.css'
   const patch = propose(rows, readFileSync(path,'utf8'))
   if (patch) appendFileSync(path, patch)

@@ -1,9 +1,15 @@
-// Production opens the new interface without a special link. A tab can still
-// opt out, and an explicit deployment flag can change the build default.
+// Legacy interface switches are only available on the local dev server.
 function enabled() {
   const url = new URL(window.location.href)
   const opt = url.searchParams.get('v2')
-  const fallback = import.meta.env.VITE_DENGE_V2 ?? (import.meta.env.PROD ? '1' : '0')
+  if (import.meta.env.PROD) {
+    if (opt !== null) {
+      url.searchParams.delete('v2')
+      window.history.replaceState(window.history.state, '', url.href)
+    }
+    return true
+  }
+  const fallback = import.meta.env.VITE_DENGE_V2 ?? '0'
   let selected = opt
   try {
     if (opt === '1' || opt === '0') {

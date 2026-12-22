@@ -3,7 +3,7 @@
 Bildirim merkezi `/?bolum=bildirim` yolundadır. Finansal kontrol ve Geliştirme aynı sayfada yerel sekmelerdir. Sekme değiştirmek düzenlemeyi korur. Kalıcı yerel kopya için Taslağı kaydet gerekir.
 
 
-Üretim varsayılanı [Denge V2](DENGE_V2.md). Aşağıdaki klasik ekran eşlemeleri geri dönüş görünümü için korunur.
+Üretim varsayılanı [Denge V2](DENGE_V2.md). Aşağıdaki klasik ekran eşlemeleri yerel uyumluluk testleri için korunur.
 
 [Denge V2](DENGE_V2.md) aynı hesapları ayrı bir gezinme yapısı ve beş ana bölümde sunar.
 V2 içinde bölüm dizini, arama grupları ve üst bölüm oku `src/v2/navigation.ts` içindeki eşlemeyi izler. Klasik sürümde `HubNav` korunur.
