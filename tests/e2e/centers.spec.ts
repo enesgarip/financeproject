@@ -6,8 +6,8 @@ test('Finansal inceleme ve özel geliştirme taslağı ayrı tutulur',async ({pa
   await mockApp(page,'light',{card_expenses:['a','b'].map(id=>({...base,id,card_id:'credit-1',spent_at:'2026-10-24',category:'Diğer',source:'sms',description:'Özel kayıt '+id,amount:17,installment_count:1,status:'posted'}))})
   await page.route('**/rest/v1/client_errors*',route=>{
     if (route.request().method() !== 'GET') return route.fallback()
-    expect(new URL(route.request().url()).searchParams.get('select')).toBe('fingerprint')
-    return route.fulfill({json:[{fingerprint:'same'},{fingerprint:'same'}]})
+    expect(new URL(route.request().url()).searchParams.get('select')).toBe('fingerprint,source')
+    return route.fulfill({json:[{source:'error',fingerprint:'same'},{source:'error',fingerprint:'same'},{source:'network',fingerprint:'net'},{source:'network',fingerprint:'net'}]})
   })
   await page.route('**/rest/v1/rpc/fetch_usage_insights',r=>r.fulfill({json:{flows:[],comparison:{completed:19,failed:1},previous:{completed:16,failed:4},automation:{sms_errors:3}}}))
   const actions = 'https://api.github.com/repos/enesgarip/financeproject/actions/'
@@ -24,6 +24,7 @@ test('Finansal inceleme ve özel geliştirme taslağı ayrı tutulur',async ({pa
   const review = page.getByRole('article').filter({hasText:'Özel kayıt a'})
   await expect(review).toBeVisible()
   await page.getByRole('button',{name:'Geliştirme',exact:true}).click()
+  await expect(page.getByText('Tekrarlanan bağlantı hatalarını araştır')).toBeVisible()
   await expect(page.getByText('Tekrarlanan uygulama hatasını araştır')).toBeVisible()
   await expect(page.getByText(/önceki 7 günde %20, son 7 günde %5/)).toBeVisible()
   const scan = page.getByRole('region',{name:'Son ekran taraması'})

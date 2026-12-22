@@ -1,6 +1,7 @@
 // İstemci hata kayıtları (client_errors — Sentry'siz izleme). Yazan taraf
 // lib/errorReport (lib katmanı, doğrudan supabase); burası yalnız DataHealth
 // yüzeyinin OKUMA + temizleme yolu.
+import { recurringErrors } from '../../utils/improvementCenter'
 import { supabase } from '../../lib/supabase'
 import type { ClientError } from '../../types/database'
 import { resultFromSupabase, type Result } from '../result'
@@ -24,15 +25,11 @@ export async function clearClientErrors(): Promise<Result<null>> {
 }
 
 /** Only aggregate recurrence is used by the development center. */
-export async function repeatedErrorCount() {
+export async function fetchRecurringErrors() {
   const { data, error } = await supabase.from('client_errors')
-    .select('fingerprint')
+    .select('fingerprint,source')
     .gte('created_at', new Date(Date.now() - 7 * 86400000).toISOString())
     .order('created_at', { ascending: false }).limit(100)
   if (error) throw new Error('Hata özeti alınamadı.')
-  const counts = new Map<string, number>()
-  for (const { fingerprint } of data ?? []) {
-    if (fingerprint) counts.set(fingerprint, (counts.get(fingerprint) ?? 0) + 1)
-  }
-  return Math.max(0, ...counts.values())
+  return recurringErrors(data ?? [])
 }

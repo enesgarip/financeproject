@@ -3,8 +3,33 @@ export type { Topic } from './agentTopics'
 import type { ReviewItem } from '../types/activityTracking'
 import { usageActions, type UsageInsights } from './usageStatistics'
 
+import type { ClientError, ClientErrorSource } from '../types/database'
+
+const errorTopics = {
+  error:'client', boundary:'boundary', network:'network', security:'security',
+  resource:'resource', unhandledrejection:'rejection',
+} as const satisfies Record<ClientErrorSource,Topic>
+
+export function recurringErrors(rows: Pick<ClientError,'source'|'fingerprint'>[]) {
+  const groups = new Map<string,number>()
+  const totals = new Map<Topic,{count:number; groups:number}>()
+  for (const {source,fingerprint} of rows) {
+    if (!fingerprint || !Object.hasOwn(errorTopics,source)) continue
+    const key = source + ':' + fingerprint
+    const count = (groups.get(key) ?? 0) + 1
+    groups.set(key,count)
+    if (count < 2) continue
+    const topic = errorTopics[source]
+    const total = totals.get(topic) ?? {count:0,groups:0}
+    total.count += count === 2 ? 2 : 1
+    if (count === 2) total.groups++
+    totals.set(topic,total)
+  }
+  return Array.from(totals, ([topic,total])=>({topic,...total}))
+}
+
 export type Proposal = { topic: Topic; count: number; label: string; evidence: string }
-export function suggestions(items: ReviewItem[], usage?: UsageInsights | null, recurringErrors = 0) {
+export function suggestions(items: ReviewItem[], usage?: UsageInsights | null, errors: ReturnType<typeof recurringErrors> = []) {
   const result: Proposal[] = []
   const push = (topic: Topic, count: number, evidence: string, prefix = '') => {
     if (count >= 2) result.push({topic,count,evidence,label:prefix + topics[topic][0]})
@@ -13,7 +38,7 @@ export function suggestions(items: ReviewItem[], usage?: UsageInsights | null, r
     const key = topic === 'category' ? 'category:' : 'reconciliation:' + topic + ':'
     push(topic,items.filter(row => row.key.startsWith(key)).length,'açık inceleme')
   }
-  push('client',recurringErrors,'son 7 günde aynı uygulama hatası')
+  for (const error of errors) push(error.topic,error.count, 'kayıt · ' + error.groups + ' tekrarlayan hata grubu')
   push('sms',usage?.automation?.sms_errors ?? 0,'son 7 günde SMS hatası')
   for (const flow of usage?.flows ?? []) {
     if (!Object.hasOwn(usageActions,flow.subject)) continue

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { diagnosticException, diagnosticRoute, diagnosticText, diagnosticUrl } from './errorDiagnostics'
+import { fingerprintMessage, diagnosticException, diagnosticRoute, diagnosticText, diagnosticUrl } from './errorDiagnostics'
 
 describe('teşhis verisi sınırı', () => {
   it('adres sorgusunu, parolayı ve dinamik yol kimliklerini taşımaz', () => {
@@ -31,4 +31,12 @@ describe('teşhis verisi sınırı', () => {
     expect(diagnosticText('at https://app.test/assets/a.js:1:123456')).toBe('at https://app.test/assets/a.js:1:123456')
     expect(diagnosticText('Key (title)=(Alice) already exists. Failing row contains (secret, 500)')).not.toMatch(/Alice|secret|500/)
   })
+})
+
+it('HTTP hata grubu süre ve istek kimliğinden bağımsızdır, durum kodunu korur', () => {
+  const request = {method:'GET',url:'/cards',status:503,duration_ms:200,request_id:'abc'}
+  const first = fingerprintMessage('503 (200 ms)', {kind:'network',request})
+  expect(fingerprintMessage('503 (350 ms)', {kind:'network',request:{...request,duration_ms:350,request_id:'xyz'}})).toBe(first)
+  expect(fingerprintMessage('403 (200 ms)', {kind:'network',request:{...request,status:403}})).not.toBe(first)
+  expect(fingerprintMessage('Offline', {kind:'network',request:{...request,status:null}})).toBe('Offline')
 })
