@@ -17,7 +17,7 @@
 .v-body {margin-left:238px;padding-inline:clamp(20px,4vw,72px)}
 .v-top,.v-body>main {max-width:1130px;margin-inline:auto;min-width:0}
 .v-body>main {padding:12px 0 64px}
-.v-top {display:flex;align-items:center;gap:8px;min-height:92px;position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--page) 94%,transparent);backdrop-filter:blur(14px);padding-top:env(safe-area-inset-top)}
+.v-top {--top-inset:env(safe-area-inset-top,0px);display:flex;align-items:center;gap:8px;min-height:92px;position:sticky;top:0;z-index:20;background:var(--page);padding-top:var(--top-inset)}
 .v-top h1 {font:800 clamp(22px,2vw,32px)/1.12 'Denge Display',sans-serif;letter-spacing:-.04em;margin-right:auto;overflow-wrap:anywhere}
 .v-top>button,.v-top>a,.v-top .shell-tool,.v-menu button {display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:14px;background:var(--raised);color:var(--ink);border:1px solid var(--line)}
 .v-rail {width:238px;position:fixed;inset:0 auto 0 0;background:#0e292d;color:#dce8e7;display:flex;flex-direction:column;overflow:auto;padding:32px 18px;gap:28px;z-index:25}
@@ -72,7 +72,7 @@
 @media(max-width:930px){
   .v-body {margin:auto;padding-inline:16px;max-width:730px}
   .v-rail {display:none}
-  .v-top {min-height:68px;gap:4px}
+  .v-top {min-height:calc(68px + var(--top-inset));gap:4px}
   .v-top>button,.v-top>a,.v-top .shell-tool {background:transparent;border:none}
   .v-body>main {padding:4px 0 calc(156px + env(safe-area-inset-bottom))}
   .v-dock {position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 2px calc(6px + env(safe-area-inset-bottom));background:var(--raised);border-top:1px solid var(--line);z-index:30}
