@@ -28,8 +28,9 @@
 .v-rail nav a[aria-current] {background:#21484a;color:#9ef7d1}
 .v-add {background:#a1f2cd;color:#10312f;justify-content:center;font-weight:800}
 .v-add {margin-top:auto}
-.v-menu {background:var(--raised);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:20px;margin:auto;width:min(400px,94vw);max-height:88dvh}
-.v-menu::backdrop {background:#061b2299;backdrop-filter:blur(4px)}
+.v-menu {background:var(--raised);color:var(--ink);border:1px solid var(--line);border-radius:22px;position:fixed;inset:0;margin:auto;width:min(448px,94vw);overflow-y:auto;box-shadow:0 18px 60px #061b2233}
+html:has(.v-menu[open]) {overflow:hidden}
+.v-menu::backdrop {background:var(--overlay);backdrop-filter:blur(4px)}
 .v-menu label,.v-menu>a {justify-content:space-between;background:var(--track)}
 .v-menu select {min-height:44px;background:var(--track)}
 .v-menu>button {border:0}
@@ -200,7 +201,7 @@
 
 .v-title {margin-right:auto;min-width:0}
 .v-title small,.v-menu h3 {display:block;color:var(--ink-muted);font-size:12px;font-weight:650}
-.v-menu {padding:0 16px 16px;overscroll-behavior:contain;max-height:85dvh}
+.v-menu {padding:0 16px 16px;overscroll-behavior:contain;max-height:min(680px,85dvh)}
 .v-menu .v-heading {background:var(--raised);padding:10px 0;z-index:1}
 .v-menu h3 {padding:18px 14px 6px;border-top:1px solid var(--line);margin-top:10px}
 .v-directory details {border-top:1px solid var(--line)}
@@ -213,8 +214,10 @@
 .v-menu nav a:hover,.v-directory summary:hover {text-decoration:underline;text-underline-offset:4px}
 .v-menu>button {width:100%}
 .v-menu>button:first-of-type {background:var(--accent);color:var(--primary);margin:0 0 12px}
-@media(max-width:500px){
+@media(max-width:500px) and (pointer:coarse){
   .v-menu {width:100%;max-width:none;max-height:88dvh;margin:auto 0 0;border-radius:24px 24px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+@media(max-width:500px){
   .v-title h1 {font-size:clamp(17px,4.6vw,21px);overflow-wrap:normal;line-height:1.15}
   .v-top {gap:0}
 }

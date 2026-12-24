@@ -11,6 +11,22 @@ for (const width of [320, 1366]) {
     const menu = page.getByRole('dialog',{name:'Menü ve tercihler'})
     const main = page.getByRole('navigation',{name:width<931?'Mobil gezinme':'Ana gezinme'})
     await open.click()
+    await expect(menu).toBeVisible()
+    const bounds = (await menu.boundingBox())!
+    if (width <= 500 && await page.evaluate(() => matchMedia("(pointer:coarse)").matches)) {
+      expect(bounds.y + bounds.height).toBeCloseTo(800, 0)
+    } else {
+      expect(bounds.y).toBeGreaterThan(0)
+      expect(bounds.y + bounds.height / 2).toBeCloseTo(400, 0)
+      expect(bounds.x + bounds.width / 2).toBeCloseTo(width / 2, 0)
+    }
+    if (width >= 931) {
+      await menu.evaluate(el => { el.scrollTop = el.scrollHeight })
+      await expect(menu.getByRole('button',{name:'Menüyü kapat'})).toBeInViewport()
+      await page.keyboard.press('Escape')
+      await expect(open).toBeFocused()
+      await open.click()
+    }
     await menu.locator('summary').filter({hasText:'Planım'}).click()
     await page.screenshot({path:info.outputPath('menu.png'),animations:'disabled'})
     await menu.getByRole('link',{name:'Maaş ve gelir'}).click()
