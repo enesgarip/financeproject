@@ -171,13 +171,21 @@
 .v-days small,.v-key,.v-agenda>small {font-size:12px;color:var(--ink-muted);padding:9px 0;display:block}
 .v-days button {font-size:14px;position:relative;height:44px;font-weight:600;border-radius:13px;font-variant-numeric:tabular-nums;padding-bottom:4px}
 .v-days button[aria-current=date] {outline:1px solid var(--primary);outline-offset:-2px}
-.v-days button:has(i) {background:var(--track)}
+.v-days button:has(b) {background:var(--track)}
 .v-days button[aria-pressed=true] {background:var(--primary);color:var(--primary-foreground)}
 .v-days button span,.v-key {display:flex;gap:4px;align-items:center;justify-content:center}
-.v-days button span {position:absolute;inset:auto 0 5px}
-.v-agenda i,.v-mix i {display:inline-block;flex-shrink:0;background:#169477;width:6px;height:6px;border-radius:50%}
-.v-agenda .cost {background:#e48541}
-.v-key .cost {margin-left:12px}
+.v-days button span {position:absolute;inset:auto 0 2px;gap:0;line-height:13px;font-size:13px}
+.v-days button:has(b) {padding-bottom:12px}
+.v-days button[aria-pressed=true] b {color:inherit}
+.v-key {gap:12px;flex-wrap:wrap}
+.v-flow small {display:block;font-size:11px;letter-spacing:0}
+.v-inflow {color:#06704e}
+.v-outflow {color:#b12b3b}
+.v-card {color:#345daf}
+.dark .v-inflow {color:#74e5b6}
+.dark .v-outflow {color:#ff9da5}
+.dark .v-card {color:#a0c6ff}
+.v-mix i {display:inline-block;flex-shrink:0;background:#169477;width:6px;height:6px;border-radius:50%}
 .v-day-total {display:grid;gap:6px;margin:8px 0}
 .v-risk {background:var(--track);color:var(--ink);width:100%}
 .v-mix {display:grid;grid-template-columns:35% minmax(0,1fr);align-items:center;gap:14px}

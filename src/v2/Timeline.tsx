@@ -1,3 +1,4 @@
+import { FlowAmount } from './FlowAmount'
 import { Skeleton } from '../components/ui/skeleton'
 import { EmptyState } from '../components/EmptyState'
 import { ArrowDownLeft, ArrowUpRight, ChevronDown, ReceiptText, RefreshCw, Search, X } from 'lucide-react'
@@ -20,7 +21,7 @@ export function Timeline(props: Props) {
 }
 
 function TimelineList({ data, items: combined, ledgerItems, loading, refreshing, unavailable, refresh }: Props) {
-  const { formatAmount, maskText } = useBalancePrivacy()
+  const { maskText } = useBalancePrivacy()
   const { key, state } = useLocation()
   const memory = useContext(TimelineMemory)
   const [saved] = useState(() => memory?.read(key))
@@ -156,7 +157,7 @@ function TimelineList({ data, items: combined, ledgerItems, loading, refreshing,
                 setExpanded(expanded===item.id ? '' : item.id)
               }}><span className="v-icon"><Icon size={17}/></span>
                 <span className="v-label">{maskText(item.title)}<small>{maskText(card?.card_name ?? sources[item.source])}</small></span>
-                {item.amountTL != null && <strong>{item.direction === 'inflow' ? '+' : item.direction === 'outflow' ? '−' : ''}{formatAmount(Math.abs(item.amountTL))}</strong>}
+                {item.amountTL != null && <FlowAmount flow={item.direction} value={item.amountTL} ledger={item.source==='card_ledger'}/>}
                 <ChevronDown size={16} className="v-chevron"/>
               </summary>
               <p>{maskText(item.detail || sources[item.source])} · {formatDate(day)}</p>

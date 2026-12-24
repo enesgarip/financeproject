@@ -62,16 +62,20 @@ export function Agenda({ items, today, date, select, cash }: AgendaProps) {
         const key = dateInputValue(day)
         const rows = items.filter(i=>i.obligation.date===key)
         const income = rows.some(i=>i.direction==='inflow')
-        const cost = rows.some(i=>i.direction==='outflow')
+        const cost = rows.some(i=>i.direction==='outflow' && i.settlement !== 'credit_card')
+        const card = rows.some(i=>i.settlement==='credit_card')
         return <button key={key} style={index ? undefined : {gridColumn: (first.getDay()+6)%7+1}}
-          aria-label={formatDate(key)+', '+rows.length+' hareket'+(income?', giriş':'')+(cost?', çıkış':'')}
+          aria-label={formatDate(key)+', '+rows.length+' hareket'+(income?', giriş':'')+(cost?', çıkış':'')+(card?', karta yansır':'')}
           aria-current={index===0?'date':undefined} aria-pressed={key===date}
           onClick={()=>select(key===date?'':key)}>
-          {day.getDate()===1 ? <small className="v-first">{day.toLocaleDateString("tr-TR",{day:"numeric",month:"short"})}</small> : day.getDate()}<span>{income && <i/>}{cost && <i className="cost"/>}</span>
+          {day.getDate()===1 ? <small className="v-first">{day.toLocaleDateString("tr-TR",{day:"numeric",month:"short"})}</small> : day.getDate()}<span aria-hidden="true">
+            {income && <b className="v-inflow">+</b>}{cost && <b className="v-outflow">−</b>}{card && <b className="v-card">K</b>}
+          </span>
         </button>
       })}
     </div>
-    <div className="v-key"><i/>Giriş<i className="cost"/>Çıkış</div>
+    <div className="v-key"><b className="v-inflow">+ Giriş</b><b className="v-outflow">− Çıkış</b>
+      {items.some(i=>i.settlement==='credit_card') && <b className="v-card">K · Karta yansır</b>}</div>
     {date && <div role="status" className="v-day-total">
       <b>{formatDate(date)}</b>
       {cash!==null && <span>Tahmini gün sonu nakdi <strong>{formatAmount(balance(date))}</strong></span>}

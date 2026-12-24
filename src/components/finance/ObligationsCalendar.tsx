@@ -134,7 +134,7 @@ function calendarCellLines(
   // Kart ödemesi nakit çıkışı DEĞİL; yalnız başka satır yoksa gösterilir ki hücre
   // boş görünmesin.
   if (lines.length === 0 && totals.cardSettled > 0) {
-    lines.push({ compact: formatCalendarCellAmount(totals.cardSettled), full: `Kart ${formatAmount(totals.cardSettled)}`, tone: 'card' })
+    lines.push({ compact: `K ${formatCalendarCellAmount(totals.cardSettled)}`, full: `Kart ${formatAmount(totals.cardSettled)}`, tone: 'card' })
   }
   // Ödenmiş kalemler soluk bir "✓" satırı olarak kalır; ay sonunda "ne ödedim"
   // takvimden okunur (UX turu B10).
@@ -148,14 +148,14 @@ function calendarCellLines(
 // Sınıflar açık yazılır: `text-x`→`bg-x` dönüşümü Tailwind'in tarayıcısına
 // görünmez olduğu için üretimde renk kaybolur.
 const CELL_LINE_CLASS: Record<CalendarCellLine['tone'], string> = {
-  outflow: 'text-ink',
+  outflow: 'text-destructive',
   inflow: 'text-success',
   card: 'text-info',
   paid: 'text-ink-muted line-through decoration-ink-muted/60',
 }
 
 const CELL_DOT_CLASS: Record<CalendarCellLine['tone'], string> = {
-  outflow: 'bg-primary',
+  outflow: 'bg-destructive',
   inflow: 'bg-success',
   card: 'bg-info',
   paid: 'bg-ink-muted',
@@ -193,8 +193,8 @@ function ObligationRow({ item, formatAmount, onPayObligation, showDate = false }
         </div>
       </div>
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 pl-12 sm:justify-end sm:pl-0">
-        <span className={cn('finance-value text-sm font-black tabular-nums', item.settled ? 'text-ink-muted line-through' : item.direction === 'inflow' ? 'text-success' : 'text-ink')}>
-          {item.direction === 'inflow' ? '+' : ''}{formatAmount(item.amount)}
+        <span className={cn('finance-value text-sm font-black tabular-nums', item.settled ? 'text-ink-muted line-through' : item.settlement === 'credit_card' ? 'text-info' : item.direction === 'inflow' ? 'text-success' : 'text-destructive')}>
+          {item.settled ? '' : item.settlement === 'credit_card' ? 'Karta yansır · ' : item.direction === 'inflow' ? 'Giriş +' : 'Çıkış −'}{formatAmount(item.amount)}
         </span>
         {item.settled ? null : item.action && onPayObligation ? (
           <Button type="button" size="sm" variant="outline" onClick={() => onPayObligation(item)}>

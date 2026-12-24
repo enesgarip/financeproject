@@ -151,3 +151,7 @@ Net değer grafiği seçilen aralığın ilk ve son kaydını tarihleriyle verir
 | ![Favoriler](screenshots/v2/favorites.png) | ![Harcama ve net değer](screenshots/v2/comparison.png) |
 
 Hesaplarım → Kredi kartları bölümünde son 90 günün (bugün dahil) pozitif tutarlı, kesinleşmiş harcama kayıtları sayılır. Her kayıt taksit sayısından bağımsız olarak bir kez sayılır. Eşitlikte mevcut kart sırası korunur. İlk üç kart doğrudan görünür.
+
+## Para yönü
+
+Planım takviminde yeşil + giriş, kırmızı − çıkış, mavi K ise karta yansıyacak tutarı belirtir. Aynı güne denk gelen yönler ayrı görünür. Bugün ve Hareketler listelerinde yön bilgisi olan tutarlar etiketlidir. Kart defterinde işaret borcun değişimini gösterir. Borç azalması hesaba para girişi sayılmaz. Yönü belirsiz hareketlerde işaret yoktur.
