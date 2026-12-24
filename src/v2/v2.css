@@ -30,7 +30,14 @@
 .v-add {margin-top:auto}
 .v-menu {background:var(--raised);color:var(--ink);border:1px solid var(--line);border-radius:22px;position:fixed;inset:0;margin:auto;width:min(448px,94vw);overflow-y:auto;box-shadow:0 18px 60px #061b2233}
 html:has(.v-menu[open]) {overflow:hidden}
-.v-menu::backdrop {background:var(--overlay);backdrop-filter:blur(4px)}
+.v-menu::backdrop {
+  background:var(--overlay);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+}
+@media (prefers-reduced-transparency:reduce) {
+  .v-menu::backdrop {background:#061b22cc;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
 .v-menu label,.v-menu>a {justify-content:space-between;background:var(--track)}
 .v-menu select {min-height:44px;background:var(--track)}
 .v-menu>button {border:0}
