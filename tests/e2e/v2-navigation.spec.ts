@@ -11,6 +11,16 @@ for (const width of [320, 1366]) {
     const menu = page.getByRole('dialog',{name:'Menü ve tercihler'})
     const main = page.getByRole('navigation',{name:width<931?'Mobil gezinme':'Ana gezinme'})
     await open.click()
+    await expect(menu).toBeVisible()
+    const bounds = (await menu.boundingBox())!
+    expect(bounds.y + bounds.height).toBeCloseTo(800, 0)
+    if (width >= 931) {
+      expect(bounds.y).toBe(0)
+      expect(bounds.x + bounds.width).toBeCloseTo(width, 0)
+      await page.keyboard.press('Escape')
+      await expect(open).toBeFocused()
+      await open.click()
+    }
     await menu.locator('summary').filter({hasText:'Planım'}).click()
     await page.screenshot({path:info.outputPath('menu.png'),animations:'disabled'})
     await menu.getByRole('link',{name:'Maaş ve gelir'}).click()

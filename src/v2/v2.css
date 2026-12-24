@@ -254,6 +254,21 @@
   .v-menu-head {position:static}
   .v-menu {scroll-padding-top:0;max-height:96dvh}
 }
+@media(min-width:931px) {
+  html:has(.v-menu[open]) {overflow:hidden;scrollbar-gutter:auto}
+  .v-menu {
+    position:fixed;
+    inset:0 0 0 auto;
+    margin:0;
+    height:100dvh;
+    max-height:none;
+    overflow-y:auto;
+    border-radius:0;
+    border-width:0 0 0 1px;
+    box-shadow:-12px 0 40px #061b2226;
+  }
+  .v-menu::backdrop {backdrop-filter:none;background:#061b2266}
+}
 .v-more-wallet {display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;padding:0 12px;background:var(--accent);color:var(--primary);border-radius:12px;font-size:14px;font-weight:650}
 .v-more-wallet svg {transform:rotate(90deg)}
 .v-more-wallet[aria-expanded=true] svg {transform:rotate(-90deg)}
