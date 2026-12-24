@@ -13,10 +13,16 @@ for (const width of [320, 1366]) {
     await open.click()
     await expect(menu).toBeVisible()
     const bounds = (await menu.boundingBox())!
-    expect(bounds.y + bounds.height).toBeCloseTo(800, 0)
+    if (width <= 500 && await page.evaluate(() => matchMedia("(pointer:coarse)").matches)) {
+      expect(bounds.y + bounds.height).toBeCloseTo(800, 0)
+    } else {
+      expect(bounds.y).toBeGreaterThan(0)
+      expect(bounds.y + bounds.height / 2).toBeCloseTo(400, 0)
+      expect(bounds.x + bounds.width / 2).toBeCloseTo(width / 2, 0)
+    }
     if (width >= 931) {
-      expect(bounds.y).toBe(0)
-      expect(bounds.x + bounds.width).toBeCloseTo(width, 0)
+      await menu.evaluate(el => { el.scrollTop = el.scrollHeight })
+      await expect(menu.getByRole('button',{name:'Menüyü kapat'})).toBeInViewport()
       await page.keyboard.press('Escape')
       await expect(open).toBeFocused()
       await open.click()
