@@ -96,3 +96,9 @@ export function diagnosticException(value: unknown): { message: string; stack: s
   visit(value, 0)
   return { message, stack, causes: causes.slice(0, 6) }
 }
+
+/** Keep diagnostic timing in the stored message but out of HTTP error grouping. */
+export function fingerprintMessage(message: string, {kind,request}: Pick<ErrorDiagnostics,'kind'|'request'>) {
+  if (kind !== 'network' || !request || request.status === null) return message
+  return JSON.stringify([request.method,request.url,request.status])
+}

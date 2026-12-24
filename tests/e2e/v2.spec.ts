@@ -72,12 +72,12 @@ test('V2 · hareket araması, vade seçimi ve kaydetmeden geri dönüş', async 
   await expect(form.getByLabel('Açıklama',{exact:true})).toHaveValue('Market')
   await page.getByRole('button',{name:'Menü ve tercihler'}).click()
   const discard = page.waitForEvent('dialog')
-  const leaving = page.getByText('Klasik görünüme dön').click()
+  const leaving = page.getByRole('dialog').getByRole('link',{name:'Veri kontrolü'}).click()
   const prompt = await discard
   expect(prompt.message()).toContain('Kaydedilmemiş')
   await prompt.accept()
   await leaving
-  await expect(page.getByRole('heading',{name:'Finans özeti',exact:true})).toBeVisible()
+  await expect(page).toHaveURL(/\/veri-sagligi$/)
 })
 
 test('V2 · ana gösterge, kart ayrıntısı, nakit tahmini ve dağılım gizliliği', async ({page})=>{

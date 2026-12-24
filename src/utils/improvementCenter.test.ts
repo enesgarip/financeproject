@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import type { ReviewItem } from '../types/activityTracking'
 import type { UsageInsights } from './usageStatistics'
-import { weeklyTrend, publicTemplate, readDrafts, saveDrafts, suggestions, taskBrief, type Draft } from './improvementCenter'
+import { recurringErrors, weeklyTrend, publicTemplate, readDrafts, saveDrafts, suggestions, taskBrief, type Draft } from './improvementCenter'
 
 afterEach(()=>vi.unstubAllGlobals())
 const draft:Draft = {id:'local',title:'Kişisel not',text:'Özel veri',topic:'sms',done:false}
@@ -39,4 +39,15 @@ it('iki dönemde de yeterli sonuç olduğunda başarısız denemelerin payını 
   usage.previous.completed = 8
   expect(weeklyTrend(usage)).toBeNull()
   expect(weeklyTrend()).toBeNull()
+})
+
+it('yalnız tekrarlanan izleri tür başına bir öneride toplar ve özel izleri çıkarır',()=>{
+  const errors = recurringErrors([
+    ...['a','a','a','b','b','unique',''].map(fingerprint=>({source:'network' as const,fingerprint})),
+    {source:'boundary',fingerprint:'a'},
+    {source:'resource',fingerprint:'private'},{source:'resource',fingerprint:'private'},
+  ])
+  expect(errors).toEqual([{topic:'network',count:5,groups:2},{topic:'resource',count:2,groups:1}])
+  expect(suggestions([],null,errors).map(item=>item.topic)).toEqual(['network','resource'])
+  expect(JSON.stringify(errors)).not.toContain('private')
 })

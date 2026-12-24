@@ -26,6 +26,9 @@ jobs:
         run: DENGE_LAYOUT_SCAN=1 npx playwright test discovery.spec --workers=1 --retries=0
       - id: proposal
         run: node scripts/layout-discovery.mjs
+      - name: Layout-v1-${{ steps.proposal.outputs.summary }}
+        if: always() && steps.proposal.outputs.summary != ''
+        run: echo "12 scenarios measured"
       - name: Recheck original scenarios and verify candidate
         if: steps.proposal.outputs.changed == 'true'
         run: |

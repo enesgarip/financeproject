@@ -2,7 +2,7 @@
 import { supabase } from './supabase'
 import type { ClientErrorSource, Json } from '../types/database'
 import { sha256Hex } from '../utils/sourceEventId'
-import { diagnosticException, diagnosticRoute, diagnosticText, diagnosticUrl, type DiagnosticBreadcrumb, type ErrorDiagnostics } from './errorDiagnostics'
+import { fingerprintMessage, diagnosticException, diagnosticRoute, diagnosticText, diagnosticUrl, type DiagnosticBreadcrumb, type ErrorDiagnostics } from './errorDiagnostics'
 
 const SESSION_CAP = 50
 const QUEUE_CAP = 20
@@ -49,7 +49,7 @@ async function flush() {
       row.owner = currentOwner
       const owner: string = currentOwner
       try {
-        const fingerprint = await sha256Hex(JSON.stringify([row.source, row.message, row.route,
+        const fingerprint = await sha256Hex(JSON.stringify([row.source, fingerprintMessage(row.message, row.diagnostics), row.route,
           row.diagnostics.filename, row.diagnostics.line, row.stack, __APP_COMMIT__]))
         if (currentOwner !== owner || queue[0] !== row) continue
         // Aynı UUID ile retry: sunucuda kaydedilip yanıtı kaybolan rapor çoğalmaz.
