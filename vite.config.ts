@@ -36,6 +36,8 @@ export default defineConfig({
         // Aylarca değişmeyen vendor'lar ayrı chunk'ta tarayıcı cache'inde kalır.
         manualChunks(id: string) {
           const normalized = id.replace(/\\/g, '/')
+          // Teşhis yardımcıları yalnız dinamik hata kaydedici ve bakım paneliyle yüklenir.
+          if (normalized.endsWith('/src/lib/errorDiagnostics.ts')) return 'error-diagnostics'
           // Katalog yalnız ilgili sayfalar ve rapor tarafından kullanılır.
           if (normalized.endsWith('/src/utils/usageStatistics.ts')) return 'usage-statistics'
           if (!normalized.includes('node_modules')) return undefined

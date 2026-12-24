@@ -17,7 +17,7 @@ Uzun kart adları kendi sütununda satıra bölünür. Dar kartlarda borç ayrı
 
 [Uygulamayı aç](https://financeproject-kappa.vercel.app/). Üretim derlemesi varsayılan olarak V2 ile açılır. Ana ekran ve PWA için ayrı bir önizleme adresi gerekmez. Aynı Supabase hesabı ve kayıtları kullanılır. Eski adreslerdeki `v2=1` seçimi sekmeye uygulanır ve parametre temizlenir. Diğer parametreler ile bölüm bağlantıları korunur.
 
-Menü ve tercihler → Klasik görünüme dön geçerli sekmeyi klasik sürüme geçirir. Aynı sekmede yeniden V2 için `/?v2=1` kullan. Geliştirme sunucusunda varsayılan klasik görünümdür. `VITE_DENGE_V2=1` ile geliştirmede de V2 seçilebilir.
+Üretimde eski arayüz seçimi ve `v2=0` bağlantıları da V2 açar. Menüde Sistem, Açık ve Koyu tema tercihleri korunur. Yerel geliştirmede klasik arayüz testleri için `/?v2=0` kullanılabilir.
 
 ## Yayın denetimi
 
@@ -35,7 +35,7 @@ Ana dalın yayın akışı hazırlanan sürümü canlıya taşır ve giriş ekra
 | Planım | Ne zaman ödeyeceğim? | 30 günlük vade seçimi, ödeme ve tahsilat, maaş, abonelik, bütçe, kasa, hedef, alışveriş |
 | Portföyüm | Varlıklarım nasıl dağılmış? | Banka, varlık türü, altın, hisse, araç, net değer ve enflasyon |
 | Bildirimler | Neyi kontrol etmeliyim? | Dövizli SMS, veri kontrolü, provizyon, işlem takibi, tercihler |
-| Menü | Hangi araca ihtiyacım var? | Analiz, asistan, bakım, kullanım, tema, çıkış, klasik arayüz |
+| Menü | Hangi araca ihtiyacım var? | Analiz, asistan, bakım, kullanım, tema, çıkış |
 
 ## Tasarım ve uygulama
 
@@ -45,7 +45,7 @@ Ana dalın yayın akışı hazırlanan sürümü canlıya taşır ve giriş ekra
 
 ## Kabul ve yayın
 
-Sentetik veriyle 320, 390 ve 1366 pikselde gezinme, tutar gizleme ve bildirim geçişleri denenir. Ayrı senaryolar vade, arama, harcama onayından dönme, kaydedilmemiş form koruması ve klasik görünüme dönüşü kapsar. Mevcut sayfalar için mobil taşma kontrolü sürer. Kontrollü yayından önce önizlemede günlük işlemler gözden geçirilir.
+Sentetik veriyle 320, 390 ve 1366 pikselde gezinme, tutar gizleme ve bildirim geçişleri denenir. Ayrı senaryolar vade, arama, harcama onayından dönme, kaydedilmemiş form koruması ve tema menüsünü kapsar. Mevcut sayfalar için mobil taşma kontrolü sürer. Kontrollü yayından önce önizlemede günlük işlemler gözden geçirilir.
 
 ## Örnek verilerle önizleme
 
@@ -151,3 +151,7 @@ Net değer grafiği seçilen aralığın ilk ve son kaydını tarihleriyle verir
 | ![Favoriler](screenshots/v2/favorites.png) | ![Harcama ve net değer](screenshots/v2/comparison.png) |
 
 Hesaplarım → Kredi kartları bölümünde son 90 günün (bugün dahil) pozitif tutarlı, kesinleşmiş harcama kayıtları sayılır. Her kayıt taksit sayısından bağımsız olarak bir kez sayılır. Eşitlikte mevcut kart sırası korunur. İlk üç kart doğrudan görünür.
+
+## Para yönü
+
+Planım takviminde yeşil + giriş, kırmızı − çıkış, mavi K ise karta yansıyacak tutarı belirtir. Aynı güne denk gelen yönler ayrı görünür. Bugün ve Hareketler listelerinde yön bilgisi olan tutarlar etiketlidir. Kart defterinde işaret borcun değişimini gösterir. Borç azalması hesaba para girişi sayılmaz. Yönü belirsiz hareketlerde işaret yoktur.

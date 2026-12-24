@@ -1,3 +1,4 @@
+import { FlowAmount, type Flow } from './FlowAmount'
 import { frequentCards } from '../utils/frequentCards'
 import { useQuery } from '@tanstack/react-query'
 import { fetchSmsOutcomes } from '../data/repositories/smsLogRepo'
@@ -43,14 +44,14 @@ function Tile({ title, to, children }: { title: string; to?: string; children: R
     {to && <Link to={to} aria-label={title + ' · tümü'}>Tümü <ChevronRight size={15}/></Link>}</div>{children}</section>
 }
 
-function Row({ icon: Icon, title, note, value, to, recentId, onClick }: {
-  icon: LucideIcon; title: string; note?: string; value?: number | null; to?: string; recentId?: string; onClick?: () => void
+function Row({ icon: Icon, title, note, value, flow, to, recentId, onClick }: {
+  icon: LucideIcon; title: string; note?: string; flow?: Flow; value?: number | null; to?: string; recentId?: string; onClick?: () => void
 }) {
   const { formatAmount, maskText } = useBalancePrivacy()
   const body = <>
     <span className="v-icon"><Icon size={18} aria-hidden/></span>
     <span className="v-label">{maskText(title)}{note && <small>{maskText(note)}</small>}</span>
-    {value != null && <strong>{formatAmount(value)}</strong>}
+    {value != null && (flow ? <FlowAmount value={value} flow={flow}/> : <strong>{formatAmount(value)}</strong>)}
     {(to || onClick) && <ChevronRight className="v-chevron" aria-hidden size={15}/>}
   </>
   if (to) return <Link className="v-row" to={to} state={recentId ? {recentId} : undefined}>{body}</Link>
@@ -117,8 +118,8 @@ export default function Workspace({ page, summary: s, cards, expenses, assets, h
       <div key={item.id}>
         <Row icon={item.direction === 'inflow' ? ArrowDownLeft : CalendarDays} title={item.title}
           note={item.date + (item.obligation.action ? (item.direction === 'inflow' ? ' · Tahsil et' : ' · Öde') : ' · ' + item.subtitle)}
-          value={item.amount} onClick={item.obligation.action ? () => onPay(item.obligation) : undefined}/>
-        {item.children && <details><summary>Kalemleri göster</summary>{item.children.map(child => <Row key={child.id} icon={ReceiptText} title={child.title} note={child.subtitle} value={child.amount}/>)}</details>}
+          value={item.amount} flow={item.settlement === 'credit_card' ? 'card' : item.direction} onClick={item.obligation.action ? () => onPay(item.obligation) : undefined}/>
+        {item.children && <details><summary>Kalemleri göster</summary>{item.children.map(child => <Row key={child.id} icon={ReceiptText} title={child.title} note={child.subtitle} value={child.amount} flow="card"/>)}</details>}
       </div>)}
   </Tile>
   const horizon = dateInputValue(addDays(new Date(today+'T00:00:00'),7))
@@ -250,7 +251,7 @@ export default function Workspace({ page, summary: s, cards, expenses, assets, h
       {salary && !upcoming.slice(0,3).includes(salary) && <Link className="v-salary" to="/?bolum=plan"><CalendarDays size={17}/>Sonraki maaş <b>{salary.date}</b><ChevronRight size={15}/></Link>}
       {due(false)}
       {preferences.value.recent && recent.length>0 && <Tile title="Son işlemler" to="/analiz/detay">
-        {recent.map(item => <Row key={item.id} icon={item.direction === 'inflow' ? ArrowDownLeft : ReceiptText} title={item.title} note={formatDate(item.timestamp.slice(0,10))} value={item.amountTL} to="/analiz/detay" recentId={item.id}/>)}
+        {recent.map(item => <Row key={item.id} icon={item.direction === 'inflow' ? ArrowDownLeft : ReceiptText} title={item.title} note={formatDate(item.timestamp.slice(0,10))} value={item.amountTL} flow={item.direction} to="/analiz/detay" recentId={item.id}/>)}
       </Tile>}
     </div>
     <div className="v-column">

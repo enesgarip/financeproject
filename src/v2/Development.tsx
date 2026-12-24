@@ -1,6 +1,7 @@
+import LayoutScan from './LayoutScan'
 import { agentTemplate } from '../utils/agentTopics'
 import { Link } from 'react-router'
-import { repeatedErrorCount } from '../data/repositories/clientErrorsRepo'
+import { fetchRecurringErrors } from '../data/repositories/clientErrorsRepo'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { fetchUsageInsights } from '../data/repositories/usageStatisticsRepo'
@@ -23,7 +24,7 @@ export default function Development({owner,items}:{owner:string;items:ReviewItem
     if (!result.ok || !result.data || !Array.isArray(result.data.flows)) throw new Error()
     return result.data
   }})
-  const errors = useQuery({queryKey:['development-errors',owner],staleTime:60000,queryFn:repeatedErrorCount})
+  const errors = useQuery({queryKey:['development-errors',owner],staleTime:60000,queryFn:fetchRecurringErrors})
   const ideas = suggestions(items,usage.data,errors.data)
   const trend = weeklyTrend(usage.data)
   function open(draft:Draft) {
@@ -80,6 +81,7 @@ export default function Development({owner,items}:{owner:string;items:ReviewItem
       </div>}
     </> : <>
       <Button onClick={()=>create('idea','')}>Yeni fikir yaz</Button>
+      <LayoutScan/>
       {usage.data?.comparison && <div className="rounded-xl border border-line p-3">
         <h3 className="font-bold">Son 7 gün</h3>
         <p>{usage.data.comparison.completed} tamamlanan işlem · {usage.data.comparison.failed} başarısız deneme</p>
@@ -87,6 +89,7 @@ export default function Development({owner,items}:{owner:string;items:ReviewItem
         <Link className="text-primary underline" to="/veri-sagligi/kullanim">Kullanım ayrıntıları</Link>
       </div>}
       <h3 className="font-bold">İyileştirme fırsatları</h3>
+      {!!errors.data?.length && <p>İstemci hataları · Son 7 gün, en fazla 100 kayıt. <Link className="text-primary underline" to="/veri-sagligi/islemler#otomasyon">İstemci hatalarını incele</Link></p>}
       {errors.isError && <p>Hata özeti alınamadı. <button className="underline" onClick={()=>void errors.refetch()}>Hataları yenile</button></p>}
       {usage.isError && <p>Haftalık kullanım özeti alınamadı. <button className="underline" onClick={()=>void usage.refetch()}>Yenile</button></p>}
       {usage.isPending && <p>Son hafta inceleniyor…</p>}

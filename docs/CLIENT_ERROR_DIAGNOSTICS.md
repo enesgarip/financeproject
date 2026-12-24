@@ -1,6 +1,6 @@
 # İstemci hata teşhisi
 
-Geliştirme sekmesi son yedi gündeki en yeni 100 hata için sadece fingerprint alanını ister. Aynı izin en yüksek tekrar sayısı tarayıcıda hesaplanır. Hata metni ve çağrı yığını öneriye eklenmez.
+Geliştirme sekmesi son yedi gündeki en yeni 100 kayıt için yalnızca `fingerprint` ve `source` alanlarını okur. Aynı tür ve iz en az iki kez görülürse o grubun kayıtları sayılır. Her tür için bir düzeltme taslağı önerilir. GitHub şablonu sabittir. Hata metni, iz, tekrar sayısı ve çağrı yığını paylaşılmaz. Yeni HTTP hatalarında süre ve istek kimliği gruplamaya girmez. Yöntem, temizlenmiş adres, durum kodu, ekran ve sürüm korunur. Önceki kayıtlar değişmez.
 
 
 20 Ekim 2026: `lib/errorReport.ts` kendi Supabase `client_errors` tablosuna teknik

@@ -138,7 +138,6 @@ export default function Shell({ status, title, preference, chooseTheme }: { stat
       <label>Tema<select value={preference} onChange={e => chooseTheme(e.target.value as ThemePreference)}>
         <option value="system">Sistem</option><option value="light">Açık</option><option value="dark">Koyu</option>
       </select></label>
-      <a href="/?v2=0">Klasik görünüme dön <ChevronRight size={16}/></a>
       <button onClick={() => void signOut()}><LogOut size={17}/>Çıkış yap</button>
       </>}
     </dialog>

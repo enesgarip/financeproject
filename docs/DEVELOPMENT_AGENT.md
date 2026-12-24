@@ -33,3 +33,7 @@ Ana dalda GitHub Actions etkinse Denge layout discovery her gece Türkiye saatiy
 Başlık veya kart borcu taşarsa yalnızca önceden tanımlanmış satır kaydırma kurallarını geçici çalışma alanında bir kez dener. Desteklenmeyen taşma, eksik rapor veya başarısız doğrulama elle inceleme gerektirir. Aynı koşulların tekrar ölçümü, kart ve merkez testleri ile genel doğrulama geçerse ilgili çalışmadan yedi gün boyunca layout.patch indirilebilir. Otomatik birleştirme veya yayın yoktur. Düzeltilmemiş sorun sonraki gece tekrar tespit edilebilir. Yerel kontrol için `npx playwright test discovery.spec` çalıştır.
 
 Bildirimler → Geliştirme ekranında son yedi gün ve önceki yedi gün karşılaştırılır. İki dönemde de en az on sonuç varsa başarısız kayıt sayısı, tamamlanan ve başarısız kayıtların toplamına bölünür. Bu oran denemeleri ölçer. Bir güncellemenin etkisini tek başına kanıtlamaz. Kullanım bilgileri GitHub'a aktarılmaz.
+
+### Son ekran taraması
+
+Bildirimler → Geliştirme, ana dalın son taramasını herkese açık GitHub Actions API üzerinden okur. Otomatik ve elle başlatılan çalışmalar ayrılır. Saat Türkiye saatidir. Üç genişlik ve dört ekran için başlık, kart borcu ve sayfa taşmaları ölçülür. Çalışma kaydındaki Layout-v1 adımı ilk ölçümü taşır. Düzeltme hazırlansa da ilk bulgular görünür. Doğrulanan yama için çalışma kaydındaki Artifacts bölümünü aç. GitHub erişilemediğinde Yenile ile tekrar dene. Tarayıcı GitHub'a hesap bilgisi veya finansal veri göndermez.
