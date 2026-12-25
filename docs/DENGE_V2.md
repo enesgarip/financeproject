@@ -17,6 +17,8 @@ Uzun kart adları kendi sütununda satıra bölünür. Dar kartlarda borç ayrı
 
 [Uygulamayı aç](https://financeproject-kappa.vercel.app/). Üretim derlemesi varsayılan olarak V2 ile açılır. Ana ekran ve PWA için ayrı bir önizleme adresi gerekmez. Aynı Supabase hesabı ve kayıtları kullanılır. Eski adreslerdeki `v2=1` seçimi sekmeye uygulanır ve parametre temizlenir. Diğer parametreler ile bölüm bağlantıları korunur.
 
+Bugün ve Bildirimler ekranlarındaki provizyon önerisi, Hesaplarım ve menüyle aynı bekleyen provizyon listesini açar. Ekstreler ve taksitler ayrı dökümlere gider. Veri sağlığında hesap hareketleri banka hesaplarına, taksit planı uyarıları taksit dökümüne yönlendirir.
+
 Üretimde eski arayüz seçimi ve `v2=0` bağlantıları da V2 açar. Masaüstünde menü onay penceresi gibi ekranın ortasında açılır. Menü açıkken arka plan bulanıklaşır. Saydamlığı azaltma tercihi algılandığında yalnızca kararır. Menü kaydırıldığında başlık ve arama görünür kalır. Telefonda alttan açılır. Menüde Sistem, Açık ve Koyu tema tercihleri korunur. Yerel geliştirmede klasik arayüz testleri için `/?v2=0` kullanılabilir.
 
 ## Yayın denetimi
