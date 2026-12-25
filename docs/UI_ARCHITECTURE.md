@@ -1,5 +1,7 @@
 # Denge arayüz mimarisi
 
+Sayfa ve arama listeleri kaydırma çubuğu için sabit yer ayırır. Fareyle kullanılan ekranlarda çubuk tema renklerini kullanır. Dokunmatik ekranlarda ve zorunlu sistem renklerinde tarayıcının çizimi korunur. Menü ve formlar `useBodyScrollLock` ile açılır. Kilit, oluğun genişliğini arka plana aktarır. Böylece karartma bütün pencereyi kaplar, içerik aynı yerde kalır ve son pencere kapandığında kaydırma konumu geri gelir. [V2 kabul testleri](DENGE_V2.md#gezinti-ve-kaydırma-denetimi).
+
 Bildirim merkezi `/?bolum=bildirim` yolundadır. Finansal kontrol ve Geliştirme aynı sayfada yerel sekmelerdir. Sekme değiştirmek düzenlemeyi korur. Kalıcı yerel kopya için Taslağı kaydet gerekir.
 
 

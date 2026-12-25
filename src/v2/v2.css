@@ -20,7 +20,7 @@
 .v-top {--top-inset:env(safe-area-inset-top,0px);display:flex;align-items:center;gap:8px;min-height:92px;position:sticky;top:0;z-index:20;background:var(--page);padding-top:var(--top-inset)}
 .v-top h1 {font:800 clamp(22px,2vw,32px)/1.12 'Denge Display',sans-serif;letter-spacing:-.04em;margin-right:auto;overflow-wrap:anywhere}
 .v-top>button,.v-top>a,.v-top .shell-tool,.v-menu button {display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:14px;background:var(--raised);color:var(--ink);border:1px solid var(--line)}
-.v-rail {width:238px;position:fixed;inset:0 auto 0 0;background:#0e292d;color:#dce8e7;display:flex;flex-direction:column;overflow:auto;padding:32px 18px;gap:28px;z-index:25}
+.v-rail {--scroll-thumb:#779693;--scroll-hover:#b0c7cb;--scroll-active:#9ef7d1;width:238px;position:fixed;inset:0 auto 0 0;background:#0e292d;color:#dce8e7;display:flex;flex-direction:column;overflow:auto;padding:32px 18px;gap:28px;z-index:25}
 .v-logo {display:flex;align-items:center;gap:10px;font:800 25px 'Denge Display',sans-serif;letter-spacing:-.045em;color:white;padding-left:12px}
 .v-rail nav+nav {border-top:1px solid #ffffff20;padding-top:20px}
 .v-rail nav a,.v-add,.v-menu a,.v-menu label,.v-menu>button {display:flex;gap:13px;align-items:center;min-height:48px;padding:0 14px;border-radius:14px;font-size:14px;font-weight:600;margin:4px 0}
@@ -29,7 +29,9 @@
 .v-add {background:#a1f2cd;color:#10312f;justify-content:center;font-weight:800}
 .v-add {margin-top:auto}
 .v-menu {background:var(--raised);color:var(--ink);border:1px solid var(--line);border-radius:22px;position:fixed;inset:0;margin:auto;width:min(448px,94vw);overflow-y:auto;box-shadow:0 18px 60px #061b2233}
-html:has(.v-menu[open]) {overflow:hidden}
+@media (pointer:fine) and (forced-colors:none) {
+  .v-menu::-webkit-scrollbar-track {margin-block:16px}
+}
 .v-menu::backdrop {
   background:var(--overlay);
   -webkit-backdrop-filter:blur(10px);
@@ -93,7 +95,7 @@ html:has(.v-menu[open]) {overflow:hidden}
   .v-actions>* {flex-direction:column;gap:2px;font-size:12px;min-height:64px}
 }
 @media(max-width:480px){
-  .v-row {grid-template-columns:34px minmax(0,1fr) auto 12px;font-size:13px;gap:7px}
+  .v-row {grid-template-columns:34px minmax(0,1fr) auto 15px;font-size:13px;gap:7px}
   .v-icon {height:33px;width:33px;border-radius:12px}
   .v-row strong {max-width:13ch}
   .v-top h1 {font-size:18px}
@@ -208,7 +210,7 @@ html:has(.v-menu[open]) {overflow:hidden}
 
 .v-title {margin-right:auto;min-width:0}
 .v-title small,.v-menu h3 {display:block;color:var(--ink-muted);font-size:12px;font-weight:650}
-.v-menu {padding:0 16px 16px;overscroll-behavior:contain;max-height:min(680px,85dvh)}
+.v-menu {padding:0 16px 16px;overscroll-behavior:contain;scrollbar-gutter:stable;height:min(680px,85dvh);max-height:85dvh}
 .v-menu .v-heading {background:var(--raised);padding:10px 0;z-index:1}
 .v-menu h3 {padding:18px 14px 6px;border-top:1px solid var(--line);margin-top:10px}
 .v-directory details {border-top:1px solid var(--line)}
@@ -222,7 +224,7 @@ html:has(.v-menu[open]) {overflow:hidden}
 .v-menu>button {width:100%}
 .v-menu>button:first-of-type {background:var(--accent);color:var(--primary);margin:0 0 12px}
 @media(max-width:500px) and (pointer:coarse){
-  .v-menu {width:100%;max-width:none;max-height:88dvh;margin:auto 0 0;border-radius:24px 24px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  .v-menu {width:100%;max-width:none;height:88dvh;max-height:88dvh;margin:auto 0 0;border-radius:24px 24px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 }
 @media(max-width:500px){
   .v-title h1 {font-size:clamp(17px,4.6vw,21px);overflow-wrap:normal;line-height:1.15}
@@ -250,8 +252,8 @@ html:has(.v-menu[open]) {overflow:hidden}
 @media(prefers-reduced-motion:reduce){.v2 .skeleton-shimmer,.v2 .animate-pulse,.v2 .animate-spin{animation:none}}
 
 .v-menu-head {position:sticky;top:0;z-index:2;background:var(--raised);padding-bottom:10px}
-.v-menu-head .v-search {margin:0;background:var(--track);padding-right:4px}
-.v-menu-head .v-search button {border:0;background:transparent}
+.v-menu-head .v-search {position:relative;margin:0;background:var(--track);padding-right:52px}
+.v-menu-head .v-search button {position:absolute;right:4px;border:0;background:transparent}
 .v-menu {scroll-padding-top:132px}
 .v-menu nav[aria-label="Menü sonuçları"] a {justify-content:space-between;min-height:58px}
 .v-menu nav small,.v-menu nav p {display:block;color:var(--ink-muted);font-size:13px}
@@ -262,7 +264,7 @@ html:has(.v-menu[open]) {overflow:hidden}
 .v-menu select,.v-filter select {font-size:16px}
 @media(max-height:500px) {
   .v-menu-head {position:static}
-  .v-menu {scroll-padding-top:0;max-height:96dvh}
+  .v-menu {scroll-padding-top:0;height:96dvh;max-height:96dvh}
 }
 .v-more-wallet {display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;padding:0 12px;background:var(--accent);color:var(--primary);border-radius:12px;font-size:14px;font-weight:650}
 .v-more-wallet svg {transform:rotate(90deg)}

@@ -380,7 +380,7 @@
 }
 
 body {
-  min-width: 320px;
+  min-width: min(320px, 100%);
   min-height: 100dvh;
   margin: 0;
   /* DÜZ zemin, gradyan yok. Nocturne'den kalan jade radyal gradyan alt barın
@@ -397,17 +397,54 @@ body {
   color: var(--foreground);
 }
 
-@supports (scrollbar-color: auto) {
-  * {
-    scrollbar-color: color-mix(in srgb, var(--muted-foreground) 30%, transparent) transparent;
-    scrollbar-width: thin;
-  }
+/* Kısa sayfa, kilitli arka plan ve süzülen listeler aynı genişlikte kalır.
+   Üstte yüzen sistem çubukları için tarayıcı boşluk ayırmaz. */
+html,
+.feature-explorer-scroll {
+  scrollbar-gutter: stable;
 }
 
-.feature-explorer-scroll {
-  scrollbar-color: var(--ink-muted) transparent;
-  scrollbar-gutter: stable;
-  scrollbar-width: auto;
+@media (pointer: fine) and (forced-colors: none) {
+  :root {
+    --scroll-thumb: color-mix(in srgb, var(--ink-muted) 80%, var(--page));
+    --scroll-hover: var(--ink-muted);
+    --scroll-active: var(--primary);
+  }
+
+  @supports selector(::-webkit-scrollbar) {
+    ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--scroll-thumb);
+      background-clip: padding-box;
+      border: 3px solid transparent;
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: var(--scroll-hover);
+      border-width: 2px;
+    }
+
+    ::-webkit-scrollbar-thumb:active {
+      background-color: var(--scroll-active);
+    }
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-color: var(--scroll-thumb) transparent;
+      scrollbar-width: thin;
+    }
+  }
 }
 
 @layer base {
@@ -532,10 +569,6 @@ button:disabled {
     letter-spacing: 0.01em;
     text-transform: none;
     color: var(--muted-foreground);
-  }
-
-  .finance-scrollbar {
-    scrollbar-width: thin;
   }
 
   /* Skeleton shimmer */

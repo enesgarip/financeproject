@@ -7,6 +7,7 @@ import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import { Link, Outlet, useLocation, useNavigate, useNavigationType } from 'react-router'
 import { FeatureExplorerLauncher } from '../components/FeatureExplorerLauncher'
 import { useBalancePrivacy } from '../hooks/useBalancePrivacy'
+import { useBodyScrollLock } from '../components/ui/use-body-scroll-lock'
 import { useQuickActions } from '../components/QuickActions'
 import { PullToRefresh } from '../components/PullToRefresh'
 import { useAuth } from '../auth/useAuth'
@@ -40,6 +41,8 @@ export default function Shell({ status, title, preference, chooseTheme }: { stat
   const navigate = useNavigate()
   const returnToList = pathname==='/kartlar' && state?.fromTimeline && memory.read(state.fromTimeline)
   const menu = useRef<HTMLDialogElement>(null)
+  const [menuKey, setMenuKey] = useState<string | null>(null)
+  useBodyScrollLock(menuKey === key)
   const [term, setTerm] = useState('')
   const menuSearch = useRef<HTMLInputElement>(null)
   const fold = (text: string) => normalizeSearchText(text).normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı','i')
@@ -62,7 +65,10 @@ export default function Shell({ status, title, preference, chooseTheme }: { stat
   useEffect(() => {
     document.title = heading + ' · Denge'
     menu.current?.close()
-    if (!hash && navigation !== 'POP') window.scrollTo(0, 0)
+    // Bu adresler sayfa değiştirir. Gerçek bölüm hedeflerini FeatureSection kaydırır.
+    if (navigation !== 'POP' && (!hash || hash === '#karsilastirma' || hash === '#raporlar' || hash === '#islem-takibi')) {
+      window.scrollTo(0, 0)
+    }
   }, [key, hash, navigation, heading])
   const links = sections.map(({ key, name, to, icon: Icon }) =>
     <Link key={key} to={to} aria-current={section === key ? (landing ? 'page' : 'location') : undefined}><Icon aria-hidden size={21}/>{name}</Link>)
@@ -92,6 +98,7 @@ export default function Shell({ status, title, preference, chooseTheme }: { stat
         <button onClick={toggleHidden} aria-label={hidden ? 'Tutarları göster' : 'Tutarları gizle'}>{hidden ? <EyeOff size={19}/> : <Eye size={19}/>}</button>
         {landing && <Link to="/?bolum=bildirim" aria-label="Bildirim merkezi"><Bell size={19}/></Link>}
         <button aria-label="Menü ve tercihler" aria-haspopup="dialog" onClick={() => {
+          setMenuKey(key)
           menu.current?.showModal()
           menu.current?.scrollTo(0,0)
         }}><Menu size={20}/></button>
@@ -102,7 +109,7 @@ export default function Shell({ status, title, preference, chooseTheme }: { stat
     </div>
     {!tucked && <nav aria-label="Mobil gezinme" className="v-dock">{links}</nav>}
 
-    <dialog ref={menu} onClose={()=>setTerm('')} onCancel={event=>{
+    <dialog ref={menu} onClose={() => { setMenuKey(null); setTerm('') }} onCancel={event=>{
       if (term) { event.preventDefault(); clearMenuSearch() }
     }} className="v-menu" aria-label="Menü ve tercihler">
       <div className="v-menu-head">

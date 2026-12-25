@@ -1,5 +1,6 @@
 import { v2 } from '../v2/enabled'
-import { useState } from 'react'
+import { useTheme } from '../hooks/useTheme'
+import { useEffect, useState } from 'react'
 import { ArrowRight, Eye, EyeOff } from 'lucide-react'
 import { Navigate, useLocation, type Location } from 'react-router'
 import { useAuth } from '../auth/useAuth'
@@ -24,6 +25,7 @@ function authErrorMessage(error: unknown) {
 }
 
 export function LoginPage() {
+  useTheme()
   const { signIn, signUp, user } = useAuth()
   const location = useLocation()
   const [mode, setMode] = useState<'login' | 'register'>('login')
@@ -35,6 +37,10 @@ export function LoginPage() {
   const [submitting, setSubmitting] = useState(false)
   const registering = mode === 'register'
   const heading = registering ? 'Hesap oluştur' : 'Giriş yap'
+
+  useEffect(() => {
+    if (!user) document.title = heading + ' · Denge'
+  }, [heading, user])
 
   if (user) {
     const from = (location.state as { from?: Location } | null)?.from

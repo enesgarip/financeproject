@@ -5,13 +5,7 @@
 
 Konu düğmeleri listeyi gruba göre daraltır. Metin girişi grubu temizler ve tüm araçlarda arar. Boş aramada Tümü seçiliyken favoriler gösterilir.
 
-Başlıkta **Ara ve keşfet** düğmesi vardır. Metinli görünümde **Ara**,
-erişilebilir adı **Ara ve keşfet** olarak kullanılır. Panel, özellik
-dizini ve favoriler açılışta yüklenir. Kişiler, Krediler, Analiz ve
-Kontrol masaüstünde **Yönetim**, mobilde **Diğer** grubundadır. Arama
-sonuçları her iki genişlikte de hedef ekranın adını doğrudan gösterir. Kayıt
-görevlerine başlıktaki **İşlem** menüsü de götürür.
-[Ortak gezinme](UI_ARCHITECTURE.md#konum-ve-gezinme)
+V2’de **Ara ve keşfet** sonuçları ekranın bağlı olduğu ana bölüm veya Araçlar altında gösterilir. Provizyonlar, ekstreler, taksitler, işlem takibi ve iadeler, dönem karşılaştırması, bildirim merkezi ve kullanım istatistikleri doğrudan açılabilir ve favorilere eklenebilir. Bu yedi kısayolun kimliği yerelde saklanır. Sunucudaki keşif sayacı mevcut özellik kimlikleriyle sınırlıdır. Panel kapatıldığında konu ve metin süzgeci temizlenir.
 
 12 Kasım. Başlık ve arama alanı panelde sabit kalır. Favoriler, sonuç sayısı
 ve özellik listesi tek iç alanda kayar. Kaydırma çubuğu tema metin rengine

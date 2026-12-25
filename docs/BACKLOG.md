@@ -1,5 +1,7 @@
 # Priority Backlog
 
+- [x] V2 gezinme ve kaydırma denetimi. Masaüstü menüsünde konum sabit, eski bağlantılarda seçim korunuyor. Kredi notu geçmişi ve incelenen işlemler doğrudan açılıyor. [Bulgular ve kabul testleri](DENGE_V2.md#gezinti-ve-kaydırma-denetimi).
+
 - [x] Belge bağlantıları, başlıklar, kaynak yolları ve npm komutları için kapsamı genişletilmiş kontrol.
 - [x] Depo sahibinin sabit GitHub göreviyle çalışan isteğe bağlı Codex akışı ve ayrı yama doğrulaması.
 - [ ] Anahtar ve maliyet ayarı sonrası onaylı ilk çalışmayı doğrula. Yama için otomatik PR ve önizleme henüz yok.

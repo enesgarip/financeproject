@@ -66,10 +66,10 @@ export const searchFeatures = createFeatureSearch(appFeatures)
 
 export function featureFavoritesKey(userId: string) { return `denge:feature-favorites:${userId}` }
 
-export function parseFeatureFavorites(raw: string | null): string[] {
+export function parseFeatureFavorites(raw: string | null, features = appFeatures): string[] {
   try {
     const value: unknown = JSON.parse(raw ?? '[]')
     if (!Array.isArray(value)) return []
-    return [...new Set(value.filter((id): id is string => typeof id === 'string' && appFeatures.some(feature => feature.id === id)))]
+    return [...new Set(value.filter((id): id is string => typeof id === 'string' && features.some(feature => feature.id === id)))]
   } catch { return [] }
 }

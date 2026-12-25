@@ -1,5 +1,7 @@
 # Card Debt Transitions
 
+V2 menüsünden ve aramadan açılan Provizyonlar, Ekstreler ve Taksitler tüm kartları gösterir. Eski kart bağlantısındaki kart seçimi varsa döküm o kartla sınırlıdır. Döküm açmak ve incelenenleri göstermek borç veya takip kaydı oluşturmaz.
+
 [Geliştirme ajanı](DEVELOPMENT_AGENT.md) hesap, borç, SMS ve ödeme kayıtlarını girdi olarak almaz. Finans hesaplarını etkileyen öneriler kullanıcı incelemesi ve normal yayın kontrollerinden geçmelidir.
 
 Finansal kontrol merkezi yalnız mevcut set_activity_review üzerinden inceleme durumunu yazar. Erteleme ve incelendi işareti borç, ödeme veya iade hareketi üretmez. Geliştirme taslaklarının finansal kayıtlara yazma yetkisi yoktur.

@@ -29,6 +29,7 @@ export const directory: Record<string, [string, string][]> = {
     ['Geçmiş ve mutabakat', '/?odak=gecmis'],
     ['Analiz', '/analiz'],
     ['Dönem karşılaştırması', '/analiz#karsilastirma'],
+    ['Kredi notum', '/analiz/detay#kredi-notu'],
     ['Raporlar ve araçlar', '/analiz/detay#raporlar'],
   ],
   plan: [
@@ -56,12 +57,21 @@ const destinations = sections.flatMap(group => directory[group.key].map(([label,
   || b.target.searchParams.size - a.target.searchParams.size)
 
 export function destination(pathname: string, search: string, hash: string) {
-  const path = pathname.replace(/\/+$/, '') || '/'
+  const path = pathname.toLowerCase().replace(/\/+$/, '') || '/'
   const params = new URLSearchParams(search)
+  // Kart ekranının desteklediği eski adresler de aynı menü satırını seçer.
+  if (path === '/kartlar') {
+    const section = params.get('section')
+    if (section === 'ekstreler' || section === 'islemler' || section === 'ozet') {
+      params.set('section', 'kartlar')
+      if (section === 'ekstreler' && !params.has('panel')) params.set('panel', 'ekstreler')
+    }
+    if (params.has('panel') && !params.has('view')) params.set('view', 'summary')
+  }
   const match = (target: URL) => {
     if (target.pathname !== path || (target.hash && target.hash !== hash)) return false
     return Array.from(target.searchParams).every(([key,value]) =>
-      params.get(key) === value || (key === 'view' && params.has('card') && target.searchParams.has('panel')))
+      params.get(key) === value)
   }
   const tool = path.startsWith('/veri-sagligi') || path === '/analiz/asistan'
   const entry = destinations.find(item=>match(item.target))

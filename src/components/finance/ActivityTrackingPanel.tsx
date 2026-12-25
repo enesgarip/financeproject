@@ -1,6 +1,7 @@
 import { StatementDetails, AutomationHistory } from './ReliabilityDetails'
 import { useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { FeatureSection } from '../FeatureSection'
+import { Link, useLocation, useSearchParams } from 'react-router'
 import { useActivityTracking } from '../../app/useActivityTracking'
 import { useFinanceSnapshot } from '../../app/useFinanceSnapshot'
 import { useForeignCardSms } from '../../app/useForeignCardSms'
@@ -32,7 +33,9 @@ export function ActivityTrackingPanel({ compact = false }: { compact?: boolean }
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
-  const [showReviewed, setShowReviewed] = useState(false)
+  const { hash, key } = useLocation()
+  const [reviewFilter, setReviewFilter] = useState<{ key: string; checked: boolean }>()
+  const showReviewed = reviewFilter?.key === key ? reviewFilter.checked : hash === '#incelenenler'
   const [selectedStep, setSelectedStep] = useState<ReviewItem['group'] | null>(null)
   async function write(action: () => Promise<Result<void>>, success: string) {
     if (busy) return
@@ -102,8 +105,8 @@ export function ActivityTrackingPanel({ compact = false }: { compact?: boolean }
           <ul>{row.events.map(event => <li key={event.id} className="flex flex-wrap justify-between gap-2 py-1 text-xs"><span>{formatDate(event.occurred_at.slice(0, 10))} · {maskText(hints.get(event.id) ?? event.note ?? (event.amount_kurus > 0 ? 'Para girişi' : 'Para çıkışı'))}</span><span>{formatAmount(toTL(event.amount_kurus))}</span></li>)}</ul>
         </div>) : <p className="py-3 text-sm text-ink-muted">Karşılaştırma için ilk okumayı kaydet. Önceki kontrol 90 günden eskiyse yeni bir başlangıç gerekir.</p>}
       </DeferredDetails>
-      <div className="space-y-3 border-t border-line pt-4">
-        <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">İncelenecek işlemler · {visible.length}</h3><label className="flex min-h-11 items-center gap-2 text-xs"><input type="checkbox" checked={showReviewed} onChange={event => setShowReviewed(event.target.checked)} />İncelenenleri de göster</label></div>
+      <FeatureSection id="incelenenler" className="space-y-3 border-t border-line pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">İncelenecek işlemler · {visible.length}</h3><label className="flex min-h-11 items-center gap-2 text-xs"><input type="checkbox" checked={showReviewed} onChange={event => setReviewFilter({ key, checked: event.target.checked })} />İncelenenleri de göster</label></div>
         <p className="text-xs text-ink-muted">İncelendi ve Çözüldü yalnız takip durumudur. Yeni kanıt geldiğinde konu yeniden açılır; finans kayıtları değişmez.</p>
         {!rows.length ? <p className="text-sm">Bu okumada inceleme bekleyen işlem yok.</p> : <ul className="divide-y divide-line">{rows.map(item => <li key={item.key} className="space-y-2 py-3">
           <div className="flex flex-wrap justify-between gap-2"><Link className="font-semibold text-primary" to={item.href}>{maskText(item.title)} →</Link>{item.amount !== undefined ? <span className="text-sm">{formatAmount(item.amount)}</span> : null}</div>
@@ -115,7 +118,7 @@ export function ActivityTrackingPanel({ compact = false }: { compact?: boolean }
           </div>}
           {reviewIsHidden(item, context.reviews, new Date(context.read_at)) ? <Button size="sm" variant="ghost" disabled={busy} onClick={() => void write(() => setActivityReview(item.key, item.fingerprint, 'open'), 'Konu yeniden açıldı.')}>Yeniden aç</Button> : null}
         </li>)}</ul>}
-      </div>
+      </FeatureSection>
       {!params.get('story') ? refundPanel : null}
       <DeferredDetails summary={`Aylık kart kontrolü · ${month.month} · ${closed ? 'Tamamlandı' : changed ? 'Kayıtlar değişti' : 'İncele'}`} summaryClassName="cursor-pointer py-3 font-semibold">
         <div className="space-y-2 text-sm">

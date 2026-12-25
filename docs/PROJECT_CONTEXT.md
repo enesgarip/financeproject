@@ -174,14 +174,15 @@ Ekran adreslerinin kaynağı `src/App.tsx`, etiketlerin kaynağı
 | `/login` | Oturum açma. |
 
 Finans ekranları `ProtectedRoute` ile oturum gerektirir. Eski adresler
-aşağıdaki hedeflere yönlenir.
+filtre ve bölüm hedefini koruyarak aşağıdaki adreslere yönlenir.
 
 - `/borclar` ve `/krediler` → `/borclar/krediler`
 - `/borclar/kartlar` → `/kartlar?section=kartlar`
 - `/alsam-mi` → `/odemeler/alsam-mi`
 - `/analiz/araclar` → `/varliklar/araclar`
 - `/analiz/trendler` → `/analiz`
-- `/analiz/servet` ve `/analiz/kayitlar` → `/analiz/detay`
+- `/analiz/servet` → `/analiz/detay#enflasyon`
+- `/analiz/kayitlar` → `/analiz/detay`
 - Tanınmayan adresler → `/`
 
 ## Database Notes
