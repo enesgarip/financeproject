@@ -124,6 +124,15 @@ function routeElement(page: ReactNode, key: string) {
   )
 }
 
+/** Taşınan sayfanın filtrelerini, bölüm hedefini ve geri dönüş bilgisini koru. */
+function LegacyRedirect({ to }: { to: string }) {
+  const { search, hash, state } = useLocation()
+  const target = new URL(to, 'https://denge.invalid')
+  const params = new URLSearchParams(search)
+  target.searchParams.forEach((value, key) => params.set(key, value))
+  return <Navigate replace state={state} to={{ pathname: target.pathname, search: params.toString(), hash: hash || target.hash }} />
+}
+
 function AppRoutes() {
   return (
     <Routes>
@@ -152,10 +161,10 @@ function AppRoutes() {
             (UI-1 ile sekme oraya yönlenmişti; yetim /borclar/kartlar sayfası
             2026-09-08'de kaldırıldı, eski adres yönlendirilir). */}
         <Route path="borclar" element={<LiabilitiesHub />}>
-          <Route index element={<Navigate to="/borclar/krediler" replace />} />
+          <Route index element={<LegacyRedirect to="/borclar/krediler" />} />
           <Route path="krediler" element={routeElement(<LoansPage />, 'borclar-krediler')} />
           <Route path="kisiler" element={routeElement(<DebtsPage />, 'borclar-kisiler')} />
-          <Route path="kartlar" element={<Navigate to="/kartlar?section=kartlar" replace />} />
+          <Route path="kartlar" element={<LegacyRedirect to="/kartlar?section=kartlar" />} />
         </Route>
 
         <Route path="odemeler" element={<PlanningHub />}>
@@ -166,16 +175,16 @@ function AppRoutes() {
           <Route path="baglamlar" element={routeElement(<ExpenseContextsPage />, 'odemeler-baglamlar')} />
         </Route>
         {/* Legacy redirect: purchase decision moved from /alsam-mi into the Plan hub. */}
-        <Route path="alsam-mi" element={<Navigate to="/odemeler/alsam-mi" replace />} />
+        <Route path="alsam-mi" element={<LegacyRedirect to="/odemeler/alsam-mi" />} />
         <Route path="analiz" element={<AnalysisHub />}>
           <Route index element={routeElement(<AnalysisPage />, 'analiz')} />
           <Route path="detay" element={routeElement(<AnalysisDetailPage />, 'analiz-detay')} />
           <Route path="asistan" element={routeElement(<AssistantPage />, 'analiz-asistan')} />
           {/* Legacy redirect: cars moved from Analiz to the Varlıklar hub. */}
-          <Route path="araclar" element={<Navigate to="/varliklar/araclar" replace />} />
-          <Route path="trendler" element={<Navigate to="/analiz" replace />} />
-          <Route path="servet" element={<Navigate to="/analiz/detay" replace />} />
-          <Route path="kayitlar" element={<Navigate to="/analiz/detay" replace />} />
+          <Route path="araclar" element={<LegacyRedirect to="/varliklar/araclar" />} />
+          <Route path="trendler" element={<LegacyRedirect to="/analiz" />} />
+          <Route path="servet" element={<LegacyRedirect to="/analiz/detay#enflasyon" />} />
+          <Route path="kayitlar" element={<LegacyRedirect to="/analiz/detay" />} />
         </Route>
 
         <Route path="veri-sagligi" element={<DataHealthHub />}>
@@ -185,7 +194,7 @@ function AppRoutes() {
         </Route>
 
         {/* Legacy redirect: loans moved from /krediler to /borclar/krediler. */}
-        <Route path="krediler" element={<Navigate to="/borclar/krediler" replace />} />
+        <Route path="krediler" element={<LegacyRedirect to="/borclar/krediler" />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

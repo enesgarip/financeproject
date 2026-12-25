@@ -102,7 +102,7 @@ const cardPanelTitles = {
 } as const
 
 export function CardsPage() {
-  const { state: navigationState } = useLocation()
+  const { state: navigationState, key: navigationKey } = useLocation()
   const [taskParams, setTaskParams] = useSearchParams()
   const selectingTransfer = taskParams.get('task') === 'transfer'
   const transferEntry = selectingTransfer ? usageSourceFrom(navigationState, 'direct') : null
@@ -318,7 +318,7 @@ export function CardsPage() {
     )
   }
 
-  const trackingPanel = panel !== 'manuel' ? <DeferredDetails className="mt-4" summary="İşlem takibi, iadeler ve haftalık kontrol" summaryClassName="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary" openRequestKey={taskParams.get('tracking') === '1' ? `tracking:${taskParams.get('story') ?? ''}` : undefined}>
+  const trackingPanel = panel !== 'manuel' ? <DeferredDetails className="mt-4" summary="İşlem takibi, iadeler ve haftalık kontrol" summaryClassName="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary" openRequestKey={taskParams.get('tracking') === '1' ? navigationKey : undefined}>
     <Suspense fallback={<p role="status">İşlem takibi yükleniyor…</p>}><ActivityTrackingPanel /></Suspense>
   </DeferredDetails> : null
 

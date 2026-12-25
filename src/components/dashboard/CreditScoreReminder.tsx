@@ -13,7 +13,7 @@ export function CreditScoreReminder({ today }: { today: string }) {
     return <div className="h-[72px] animate-pulse rounded-xl bg-raised" role="status" aria-label="Kredi notu yükleniyor" />
   }
 
-  const destination = status.due ? '/analiz/detay?new=1' : '/analiz/detay'
+  const destination = status.due ? '/analiz/detay?new=1' : '/analiz/detay#kredi-notu'
   const description = query.isError
     ? 'Kredi notu kayıtları şu an yüklenemedi.'
     : !current

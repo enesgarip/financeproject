@@ -79,7 +79,7 @@ export default function ControlCenter({owner,children}:{owner:string;children:Re
           {!filtered.length && !incomplete && <p>Bu listede bekleyen inceleme yok.</p>}
           {filtered.length>limit && <button className="min-h-11 font-semibold text-primary" onClick={()=>setLimit(n=>n+6)}>Daha fazla göster ({filtered.length-limit})</button>}
           {message && <p role="status">{message}</p>}
-          <p>İnceleme durumu bakiyeni değiştirmez. <Link className="underline" to="/kartlar?tracking=1#islem-takibi">İncelenenleri yönet</Link></p>
+          <p>İnceleme durumu bakiyeni değiştirmez. <Link className="underline" to="/kartlar?tracking=1#incelenenler">İncelenenleri yönet</Link></p>
         </>}
       </>}
     </section>

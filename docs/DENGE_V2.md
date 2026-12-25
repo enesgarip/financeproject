@@ -21,6 +21,20 @@ Bugün ve Bildirimler ekranlarındaki provizyon önerisi, Hesaplarım ve menüyl
 
 Üretimde eski arayüz seçimi ve `v2=0` bağlantıları da V2 açar. Masaüstünde menü onay penceresi gibi ekranın ortasında açılır. Menü açıkken arka plan bulanıklaşır. Saydamlığı azaltma tercihi algılandığında yalnızca kararır. Menü kaydırıldığında başlık ve arama görünür kalır. Telefonda alttan açılır. Menüde Sistem, Açık ve Koyu tema tercihleri korunur. Yerel geliştirmede klasik arayüz testleri için `/?v2=0` kullanılabilir.
 
+## Gezinti ve kaydırma denetimi
+
+| Bulgu | Beklenen davranış |
+| --- | --- |
+| Masaüstünde menü açılırken sayfa genişliğinin değişmesi | Uzun ve kısa sayfada başlık aynı yerde kalır. Menü pencerenin ortasında açılır. Escape önce aramayı temizler, sonra menüyü kapatır. |
+| Sonuçlar azalınca arama kutusunun yer değiştirmesi | Menü yüksekliği, kaydırma alanı ve temizleme düğmesinin yeri korunur. |
+| 320 pikselde yatay taşma ve satır oklarında hizasızlık | Sayfa kullanılabilir genişliğe sığar. Ok sütunu simgeyi kapsar. |
+| Eski yer imlerinin seçimi kaybetmesi | Kart, döküm ve bölüm hedefi korunur. Eski servet adresi varlık dağılımını ve enflasyonu açar. |
+| Geçmiş ve inceleme kısayollarının ek adım gerektirmesi | Kredi notu geçmişi Findeks bölümünü açar. İncelenenleri yönet bağlantısı ilgili listeyi önceki kararlarla gösterir. |
+| Menüde bulunan araçların aramada eksik olması | [Yedi kısayol](FEATURE_DISCOVERY.md) arama ve favorilerden açılır. |
+| Giriş ekranında eski sekme başlığı ve güncellenmeyen tema | Giriş ve kayıt başlığı seçimi izler. Sistem teması ve diğer sekmedeki tercih değişikliği uygulanır. |
+
+Sentetik verili kabul testleri `tests/e2e/v2-scroll.spec.ts`, `tests/e2e/v2-navigation.spec.ts` ve `tests/e2e/v2-routes.spec.ts` dosyalarındadır. Kaydırma testi Chromium’un masaüstü çubuğunu görünür tutar.
+
 ## Yayın denetimi
 
 Ana dalın yayın akışı hazırlanan sürümü canlıya taşır ve giriş ekranını yeni bir Chrome oturumunda denetler. V2 açılmazsa önceki üretim sürümüne geri döner. Geçişte başarılı kontrolden sonra yalnızca Denge geliştirme dallarına bağlı dört Vercel önizleme takma adı kaldırılır. Dağıtım kayıtları, canlı alan adı ve geri dönüş sürümü korunur. Takma adları kaldırma hataları yayın günlüğünde ayrı uyarı olarak görünür.

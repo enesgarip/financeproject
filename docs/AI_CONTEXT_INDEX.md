@@ -1,5 +1,7 @@
 # AI Context Index
 
+V2 yönlendirmeleri ve sayfa kayması için [gezinti denetimi](DENGE_V2.md#gezinti-ve-kaydırma-denetimi), `src/v2/navigation.ts`, `src/v2/Shell.tsx`, `src/index.css`, `src/components/ui/use-body-scroll-lock.ts`, `tests/e2e/v2-navigation.spec.ts` ve `tests/e2e/v2-scroll.spec.ts` birlikte incelenir.
+
 Geliştirme ajanı için [kurulum ve onay akışı](DEVELOPMENT_AGENT.md), `src/utils/agentTopics.ts`, `scripts/agent-request.mjs`, `scripts/agent-patch.mjs` ve `.github/workflows/denge-codex.yml` birlikte okunur.
 
 Bildirim merkezi içinde finansal inceleme ve geliştirme taslakları için `src/v2/ControlCenter.tsx`, `src/v2/Development.tsx`, `src/utils/improvementCenter.ts` ve `tests/e2e/centers.spec.ts` dosyalarına bak. Veri sınırları DATA_HEALTH_ARCHITECTURE.md içinde.

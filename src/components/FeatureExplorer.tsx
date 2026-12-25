@@ -3,13 +3,24 @@ import { Link } from 'react-router'
 import { ArrowUpRight, Star } from 'lucide-react'
 import { useAuth } from '../auth/useAuth'
 import { recordUsage } from '../lib/usageTelemetry'
+import { cardRoutes } from '../utils/cardRoutes'
 import { destination } from '../v2/navigation'
 import { v2 } from '../v2/enabled'
 import { appFeatures as classicFeatures, createFeatureSearch, featureFavoritesKey, parseFeatureFavorites, searchFeatures as searchClassic, type AppFeature } from '../utils/featureDiscovery'
 import { SimpleModal } from './SimpleModal'
 import { Input } from './ui/input'
 
-const appFeatures = v2 ? classicFeatures.map(feature => {
+const shortcuts = [
+  { id: 'provisions', title: 'Provizyonlar', to: cardRoutes.provisions, description: 'Tüm kartlardaki bekleyen provizyonları incele.', keywords: 'bekleyen kart harcaması' },
+  { id: 'statements', title: 'Ekstreler', to: cardRoutes.statements, description: 'Kart ekstrelerini ve ödeme durumlarını gör.', keywords: 'kart borcu hesap özeti' },
+  { id: 'installments', title: 'Taksitler', to: cardRoutes.installments, description: 'Gelecek taksitleri tüm kartlar için birlikte gör.', keywords: 'kart taksitli alışveriş' },
+  { id: 'tracking', title: 'İşlem takibi ve iadeler', to: '/kartlar?tracking=1', description: 'İade beklentilerini ve haftalık kontrolleri incele.', keywords: 'inceleme mutabakat' },
+  { id: 'comparison', title: 'Dönem karşılaştırması', to: '/analiz#karsilastirma', description: 'Harcama ve net değer değişimini karşılaştır.', keywords: 'karşılaştırma analiz' },
+  { id: 'control-center', title: 'Bildirim merkezi', to: '/?bolum=bildirim', description: 'Finansal kontrolleri ve geliştirme önerilerini aç.', keywords: 'inceleme bildirimler geliştirme merkezi' },
+  { id: 'usage', title: 'Kullanım istatistikleri', to: '/veri-sagligi/kullanim', description: 'Ekran ve işlem kullanımını incele.', keywords: 'kullanım sıklığı' },
+]
+
+const appFeatures = v2 ? [...classicFeatures, ...shortcuts].map(feature => {
   const url = new URL(feature.to, 'https://denge.invalid')
   const { group, landing } = destination(url.pathname, url.search, url.hash)
   const section = group?.name ?? 'Araçlar'
@@ -23,7 +34,7 @@ const appFeatures = v2 ? classicFeatures.map(feature => {
 const searchFeatures = v2 ? createFeatureSearch(appFeatures) : searchClassic
 
 function readFavorites(userId: string | undefined) {
-  try { return userId ? parseFeatureFavorites(localStorage.getItem(featureFavoritesKey(userId))) : [] }
+  try { return userId ? parseFeatureFavorites(localStorage.getItem(featureFavoritesKey(userId)), appFeatures) : [] }
   catch { return [] }
 }
 
@@ -60,9 +71,10 @@ export function FeatureExplorer({ open, onClose }: { open: boolean; onClose: () 
     setQuery(value)
     if (resultsRef.current) resultsRef.current.scrollTop = 0
   }
-  function close() { setQuery(''); onClose() }
+  function close() { setCategory(''); setQuery(''); onClose() }
   function selectFeature(feature: AppFeature) {
-    recordUsage(userId, { kind: 'discovery', subject: feature.id })
+    // Sunucudaki keşif sayacı yalnız mevcut dizin kimliklerini kabul eder.
+    if (classicFeatures.some(item => item.id === feature.id)) recordUsage(userId, { kind: 'discovery', subject: feature.id })
     close()
   }
   function toggleFavorite(id: string) {
