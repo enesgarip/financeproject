@@ -62,7 +62,17 @@ const emptyInput: FocusActionsInput = {
 describe('buildFocusActions', () => {
   it('prioritises adding a bank account when none exists', () => {
     const actions = buildFocusActions(emptyInput, cashFlow(), 0, [])
-    expect(actions[0].id).toBe('setup-bank-account')
+    expect(actions[0]).toMatchObject({id: 'setup-bank-account', to: '/kartlar?section=hesaplar&new=1'})
+  })
+
+  it('routes each recommendation to its own screen', () => {
+    const cards = [card({card_type: 'kredi_karti', provision_amount: 100})]
+    const actions = buildFocusActions({...emptyInput, cards}, cashFlow(), 85, [])
+    expect(Object.fromEntries(actions.map(a => [a.id, a.to]))).toMatchObject({
+      'card-provisions': '/kartlar?section=kartlar&view=summary&panel=provizyon',
+      'credit-usage': '/kartlar?section=kartlar',
+      'salary-setup': '/varliklar/maas',
+    })
   })
 
   it('falls back to the all-clear action and sorts by priority', () => {

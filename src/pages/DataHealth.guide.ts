@@ -1,3 +1,4 @@
+import { cardRoutes } from '../utils/cardRoutes'
 import { formatCurrency } from '../utils/formatCurrency'
 import { formatDate } from '../utils/date'
 import type { HealthIssue } from './DataHealth.logic'
@@ -188,7 +189,6 @@ const areaNavigationActions: Record<HealthIssue['area'], NavigationAction> = {
 }
 
 const cardInstallmentKinds = new Set<HealthIssue['kind']>([
-  'cardExpenseAmount',
   'cardSingleInstallments',
   'cardMissingInstallments',
   'cardInstallmentDueMonth',
@@ -244,16 +244,19 @@ export function navigationAction(issue: HealthIssue): NavigationAction {
     || kind === 'cardScheduledDebtOverlap'
     || kind === 'cardInstallmentOverflow'
   ) {
-    return { to: '/kartlar?section=islemler', label: 'Borç ve taksitleri karşılaştır' }
+    return { to: cardRoutes.installments, label: 'Borç ve taksitleri karşılaştır' }
   }
   if (id.includes('stale-installment') || id.startsWith('card-scheduled-')) {
     return { to: '/kartlar?section=islemler', label: 'Döneme dahil et' }
+  }
+  if (startsWithAny(id, ['card-expense-bank-card-', 'card-expense-zero-', 'card-expense-amount-']) || kind === 'cardExpenseAmount') {
+    return { to: '/kartlar?section=islemler', label: 'Harcamaları düzenle' }
   }
   if (
     startsWithAny(id, ['card-expense-', 'card-installment-'])
     || cardInstallmentKinds.has(kind)
   ) {
-    return { to: '/kartlar?section=islemler', label: 'Taksit planını incele' }
+    return { to: cardRoutes.installments, label: 'Taksit planını incele' }
   }
   if (
     startsWithAny(id, ['card-archive-', 'card-overdue-statement-', 'card-orphan-statement-debt-', 'card-statement-provision-leftover-'])
@@ -262,7 +265,7 @@ export function navigationAction(issue: HealthIssue): NavigationAction {
     return { to: '/kartlar?section=ekstreler', label: 'Ekstreleri aç' }
   }
   if (id.startsWith('account-ledger-drift-') || kind === 'accountLedgerDrift') {
-    return { to: '/kartlar?section=kartlar', label: 'Hesap hareketlerini incele' }
+    return { to: '/kartlar?section=hesaplar', label: 'Hesap hareketlerini incele' }
   }
   if (id.startsWith('card-ledger-drift-') || kind === 'cardLedgerDrift') {
     return { to: '/kartlar?section=kartlar', label: 'Borç hareketlerini incele' }

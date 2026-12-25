@@ -1,3 +1,4 @@
+import { cardRoutes } from '../utils/cardRoutes'
 import { FlowAmount, type Flow } from './FlowAmount'
 import { frequentCards } from '../utils/frequentCards'
 import { useQuery } from '@tanstack/react-query'
@@ -59,7 +60,6 @@ function Row({ icon: Icon, title, note, value, flow, to, recentId, onClick }: {
   return <div className="v-row">{body}</div>
 }
 
-const provisionPath = '/kartlar?section=kartlar&view=summary&panel=provizyon'
 const transferPath = '/kartlar?section=hesaplar&task=transfer'
 
 function SmsReviewRow() {
@@ -133,7 +133,7 @@ export default function Workspace({ page, summary: s, cards, expenses, assets, h
     {!gap && !actions.length && <p>Bekleyen öneri yok.</p>}
     {all && <>
       <SmsReviewRow/>
-      <Row icon={CreditCard} title="Provizyonları incele" note="Eşleşmeler ve olası tekrarlar" to={provisionPath}/>
+      <Row icon={CreditCard} title="Provizyonları incele" note="Eşleşmeler ve olası tekrarlar" to={cardRoutes.provisions}/>
       <Row icon={ListChecks} title="İşlem takibi ve iadeler" to="/kartlar?tracking=1"/>
       <Row icon={ShieldCheck} title="Veri kontrolü" to="/veri-sagligi"/>
       <Row icon={Bell} title="Bildirim ayarları" to="/veri-sagligi/islemler#bildirimler"/>
@@ -146,16 +146,16 @@ export default function Workspace({ page, summary: s, cards, expenses, assets, h
       <Tile title="Hesaplar" to="/kartlar?section=hesaplar">
         {!accounts.length && <p>Bakiyeni takip etmek için bir banka hesabı veya nakit cüzdan ekle.</p>}
         <WalletRows unit="hesap">{accounts.map(c => <Row key={c.id} icon={Landmark} title={c.card_name} note={c.bank_name} value={c.current_balance} to={'/kartlar?section=hesaplar&card=' + c.id}/>)}</WalletRows>
-        <Row icon={Plus} title="Hesap ekle" to="/kartlar?section=hesaplar&new=1"/>
+        <Row icon={Plus} title="Hesap ekle" to={cardRoutes.addAccount}/>
         {accounts.length>1 && <Row icon={ArrowRightLeft} title="Para aktar" to={transferPath}/>}
       </Tile>
     </div>
     <div className="v-column">
-      <Tile title="Kredi kartları" to="/kartlar?section=kartlar">
+      <Tile title="Kredi kartları" to={cardRoutes.credit}>
         {!credit.length && <p>Kart eklediğinde borcunu, limitini ve ekstrelerini burada görebilirsin.</p>}
         <WalletRows unit="kart">{credit.map(c => <WalletCard key={c.id} card={c} cards={cards}/>)}</WalletRows>
         <Row icon={Plus} title="Kart ekle" to="/kartlar?section=kartlar&new=1"/>
-        {!!credit.length && <Row icon={ReceiptText} title="Provizyonlar" value={s.totalCardProvision} to={provisionPath}/>}
+        {!!credit.length && <Row icon={ReceiptText} title="Provizyonlar" value={s.totalCardProvision} to={cardRoutes.provisions}/>}
       </Tile>
       <Tile title="Borçlar ve alacaklar">
         <Row icon={Landmark} title="Kalan krediler" value={s.totalLoanDebt} to="/borclar/krediler"/>
@@ -220,7 +220,7 @@ export default function Workspace({ page, summary: s, cards, expenses, assets, h
     </div>
   }
   if (!stale && onboarding && !cards.length && !assets.length && !history.length) return <div className="v-grid">
-    <Link to="/kartlar?section=hesaplar&new=1" className="v-hero">
+    <Link to={cardRoutes.addAccount} className="v-hero">
       <span>Denge’ye hoş geldin</span><strong>İlk hesabını ekle</strong>
       <small>Bugünkü bakiyenle başla →</small>
     </Link>
@@ -234,13 +234,13 @@ export default function Workspace({ page, summary: s, cards, expenses, assets, h
   return <div className="v-grid v-today">
     <div className="v-column">
       {stale ? total('Son bilinen nakit', s.totalCashAssets, 'Güncel tahmin için bağlantını kontrol et', '/?bolum=hesaplar')
-        : onboarding ? <Link to="/kartlar?section=hesaplar&new=1" className="v-hero"><span>Denge’ye hoş geldin</span><strong>İlk hesabını ekle</strong><small>Günlük planın için bakiyeni kaydet →</small></Link>
+        : onboarding ? <Link to={cardRoutes.addAccount} className="v-hero"><span>Denge’ye hoş geldin</span><strong>İlk hesabını ekle</strong><small>Günlük planın için bakiyeni kaydet →</small></Link>
         : metric==='day' && available!==null && available>=0
           ? total('Günlük harcama payı',daily,'Ay sonuna kalan '+formatAmount(available)+' · Hesabı incele','/?odak=nakit')
           : metric==='cash' ? total('Bugünkü nakit',s.totalCashAssets,'Hesaplar ve nakit varlıklar','/?bolum=hesaplar')
           : total(available !== null && available < 0 ? 'Ay sonu açığı' : 'Ay sonuna kalan', available === null ? null : Math.abs(available),
           available === null ? 'Kart kesim ve ödeme günlerini kontrol et' : available < 0 ? 'Nakit akışını incele' : 'Günlük pay ' + formatAmount(daily) + ' · ' + formatDate(today),
-          available === null ? '/kartlar?section=kartlar' : '/?odak=nakit')}
+          available === null ? cardRoutes.credit : '/?odak=nakit')}
       {!onboarding && !stale && <div className="v-mode" role="group" aria-label="Ana gösterge">
         {[['month','Ay sonu'],['day','Günlük'],['cash','Nakit']].map(([id,label])=>
           <button key={id} aria-pressed={id===(metric==='day' && (available===null || available<0) ? 'month' : metric)}
@@ -258,7 +258,7 @@ export default function Workspace({ page, summary: s, cards, expenses, assets, h
       {!stale && (gap || actions.some(a=>a.id!=='all-clear')) && reminders(false)}
       {preferences.value.summary && <Tile title="Genel durum" to="/analiz">
         <Row icon={Wallet} title="Nakit" value={s.totalCashAssets} to="/?bolum=hesaplar"/>
-        <Row icon={CreditCard} title="Kart borcu" value={s.totalCreditCardDebt} to="/kartlar?section=kartlar"/>
+        <Row icon={CreditCard} title="Kart borcu" value={s.totalCreditCardDebt} to={cardRoutes.credit}/>
         <Row icon={ChartPie} title="Net değer" value={s.netWorth} note={ratesAge ?? undefined} to="/?bolum=portfoy"/>
       </Tile>}
       <details className="v-fold"><summary>Raporlar ve geçmiş</summary><div className="v-tile">

@@ -1,3 +1,4 @@
+import { cardRoutes } from '../utils/cardRoutes'
 import { CalendarRange, ChartNoAxesCombined, House, ListFilter, Wallet } from 'lucide-react'
 
 export const sections = [
@@ -15,10 +16,10 @@ export const directory: Record<string, [string, string][]> = {
   ],
   hesaplar: [
     ['Banka hesapları', '/kartlar?section=hesaplar'],
-    ['Kredi kartları', '/kartlar?section=kartlar'],
-    ['Provizyonlar', '/kartlar?section=kartlar&view=summary&panel=provizyon'],
-    ['Ekstreler', '/kartlar?section=kartlar&view=summary&panel=ekstreler'],
-    ['Taksitler', '/kartlar?section=kartlar&view=summary&panel=taksitler'],
+    ['Kredi kartları', cardRoutes.credit],
+    ['Provizyonlar', cardRoutes.provisions],
+    ['Ekstreler', cardRoutes.statements],
+    ['Taksitler', cardRoutes.installments],
     ['Krediler', '/borclar/krediler'],
     ['Kişisel borçlar ve alacaklar', '/borclar/kisiler'],
   ],

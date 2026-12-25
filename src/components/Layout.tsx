@@ -61,7 +61,8 @@ function LayoutInner() {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [pathname, hash, navigationType])
 
-  if (v2) return <Suspense fallback={<p role="status">Denge açılıyor…</p>}>
+  // Üretimde klasik menünün kodunu derleme sırasında çıkar.
+  if (import.meta.env.PROD || v2) return <Suspense fallback={<p role="status">Denge açılıyor…</p>}>
     <V2Shell key={user?.id} preference={preference} chooseTheme={chooseTheme} title={title} status={<>
       <FinanceDataStatus />
       <Suspense fallback={null}><ExpenseOutbox /></Suspense>

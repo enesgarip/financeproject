@@ -122,7 +122,7 @@ describe('HealthIssueCard resolution actions', () => {
         title: 'Borç ve taksit farkı',
       }),
       'Kayıtları karşılaştır',
-      '/kartlar?section=islemler',
+      '/kartlar?section=kartlar&view=summary&panel=taksitler',
     ],
     [
       issue({
