@@ -1,0 +1,58 @@
+0 {
+  controlled: true,
+  cache: [ 'denge-v5' ],
+  keys: [
+    'http://127.0.0.1:4173/',
+    'http://127.0.0.1:4173/manifest.webmanifest',
+    'http://127.0.0.1:4173/icon.svg?v=denge-mint-1'
+  ],
+  url: 'http://127.0.0.1:4173/login',
+  online: true
+}
+requestfailed http://127.0.0.1:4173/assets/index-DrlrQDM8.js { errorText: 'net::ERR_FAILED' }
+requestfailed http://127.0.0.1:4173/assets/vendor-react-CBt0yqLq.js { errorText: 'net::ERR_FAILED' }
+requestfailed http://127.0.0.1:4173/assets/vendor-query-CJO62lZB.js { errorText: 'net::ERR_FAILED' }
+requestfailed http://127.0.0.1:4173/assets/vendor-supabase-gOveflsS.js { errorText: 'net::ERR_FAILED' }
+requestfailed http://127.0.0.1:4173/assets/vendor-icons-B45Ehy-L.js { errorText: 'net::ERR_FAILED' }
+requestfailed http://127.0.0.1:4173/assets/vendor-ui-CSms13UA.js { errorText: 'net::ERR_FAILED' }
+requestfailed http://127.0.0.1:4173/assets/index-HmKRZEUq.css { errorText: 'net::ERR_FAILED' }
+0 offline http://127.0.0.1:4173/login
+1 {
+  controlled: true,
+  cache: [ 'denge-v5' ],
+  keys: [
+    'http://127.0.0.1:4173/',
+    'http://127.0.0.1:4173/manifest.webmanifest',
+    'http://127.0.0.1:4173/login',
+    'http://127.0.0.1:4173/assets/index-DrlrQDM8.js',
+    'http://127.0.0.1:4173/assets/vendor-query-CJO62lZB.js',
+    'http://127.0.0.1:4173/assets/vendor-icons-B45Ehy-L.js',
+    'http://127.0.0.1:4173/assets/vendor-react-CBt0yqLq.js',
+    'http://127.0.0.1:4173/assets/vendor-supabase-gOveflsS.js',
+    'http://127.0.0.1:4173/assets/index-HmKRZEUq.css',
+    'http://127.0.0.1:4173/assets/vendor-ui-CSms13UA.js',
+    'http://127.0.0.1:4173/assets/errorReport-CP1SmIva.js',
+    'http://127.0.0.1:4173/assets/error-diagnostics-D5xT-FvA.js',
+    'http://127.0.0.1:4173/assets/LoginPage-DCOrWJnH.js',
+    'http://127.0.0.1:4173/assets/LoginPage-CuNRvxfV.css',
+    'http://127.0.0.1:4173/assets/MoneyInput-Bv6bpybb.js',
+    'http://127.0.0.1:4173/assets/vendor-analytics-DAKKK85_.js',
+    'http://127.0.0.1:4173/icon.svg?v=denge-mint-1',
+    'http://127.0.0.1:4173/_vercel/insights/script.js',
+    'http://127.0.0.1:4173/assets/manrope-latin-wght-normal-DHIcAJRg.woff2',
+    'http://127.0.0.1:4173/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2',
+    'http://127.0.0.1:4173/assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2',
+    'http://127.0.0.1:4173/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2'
+  ],
+  url: 'http://127.0.0.1:4173/login',
+  online: true
+}
+1 offline http://127.0.0.1:4173/login Denge
+Giriş yap
+
+Finans özetini görmek için hesabına giriş yap.
+
+E-posta adresi
+Şifre
+Giriş yap
+Yeni hesap oluştur

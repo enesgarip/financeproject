@@ -56,9 +56,19 @@ from (values
 -- Eski istemci olayları genel sayaçta kalır, eşleştirilmiş akışlara karışmaz.
 insert into public.usage_events (user_id, kind, subject) values (auth.uid(), 'opened', 'expense');
 
+insert into public.usage_events (user_id, kind, subject)
+select auth.uid(), 'tab', tab from unnest(array['v2-today','v2-accounts','v2-activity','v2-plan','v2-portfolio']) as t(tab);
+
 do $$
 declare result jsonb := public.fetch_usage_insights(7); flow jsonb;
 begin
+  begin
+    insert into public.usage_events (user_id, kind, subject) values (auth.uid(),'tab','v2-plan?card=secret');
+    raise exception 'V2 sekmesi serbest metin kabul etti';
+  exception when check_violation then null; end;
+  if not (result->'rows' @> '[{"kind":"tab","subject":"v2-plan","event_count":1}]'::jsonb) then
+    raise exception 'Planım sayımı eksik';
+  end if;
   if result is null
      or result->'comparison' <> '{"active_days":2,"page_views":2,"completed":1,"failed":2}'::jsonb
      or result->'previous' <> '{"active_days":2,"page_views":2,"completed":0,"failed":0}'::jsonb

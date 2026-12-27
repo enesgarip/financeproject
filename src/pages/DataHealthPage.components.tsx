@@ -81,7 +81,7 @@ export function HealthIssueCard({
               <Badge variant="outline">{issue.area}</Badge>
               <Badge variant={badge.variant}>{badge.label}</Badge>
             </div>
-            <h2 className="mt-2 text-base font-bold text-ink">{issue.title}</h2>
+            <h2 className="mt-2 text-base font-bold text-ink">{maskText(issue.title)}</h2>
             <p className="mt-1 text-sm text-ink-muted">{maskText(issue.description)}</p>
             <div className="mt-3 grid gap-2 rounded-xl border border-line-strong bg-page p-3 text-sm">
               <div>
@@ -222,6 +222,7 @@ export function FixAllModal({
   undoing: boolean
   onConfirm: () => void
 }) {
+  const { maskText } = useBalancePrivacy()
   return (
     <SimpleModal busy={Boolean(fixingId) || undoing} title="Toplu düzeltmeyi onayla" open={open} onClose={onClose}>
       <div className="space-y-4">
@@ -249,12 +250,12 @@ export function FixAllModal({
               const previews = issuePreviewDetails(issue)
               return (
               <div key={issue.id} className="rounded-lg bg-raised px-3 py-2 text-sm ring-1 ring-line-strong">
-                <p className="font-semibold text-ink">{issue.title}</p>
+                <p className="font-semibold text-ink">{maskText(issue.title)}</p>
                 <p className="mt-0.5 text-xs font-semibold text-success">{resolution.label}</p>
                 <p className="mt-1 text-xs text-ink-muted">Kaynak: {resolution.sourceOfTruth}</p>
                 {previews.length > 0 ? (
                   <div className="mt-1 grid gap-0.5 text-xs text-ink-muted">
-                    {previews.map((preview, index) => <span key={`${issue.id}-${index}`}>{preview}</span>)}
+                    {previews.map((preview, index) => <span key={`${issue.id}-${index}`}>{maskText(preview)}</span>)}
                   </div>
                 ) : null}
               </div>

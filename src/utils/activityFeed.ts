@@ -10,6 +10,7 @@
 import type { AccountLedger, CardLedger, TransactionHistory } from '../types/database'
 
 type CardLike = { id: string; card_name: string }
+import { salaryEventDay } from '../../supabase/functions/_shared/automationRules'
 import { turkishizeHistoryText } from './historyText'
 import { equalsTL, toTL } from './money'
 import { normalizeSearchText } from './searchText'
@@ -180,10 +181,13 @@ export function buildActivityFeed(
   return visible
 }
 
+// Hareketler ve maaş eşleştirmesi aynı İstanbul takvim gününü kullanır.
+export const activityDay = salaryEventDay
+
 export function groupByDate(items: ActivityItem[]): Map<string, ActivityItem[]> {
   const groups = new Map<string, ActivityItem[]>()
   for (const item of items) {
-    const date = item.timestamp.slice(0, 10)
+    const date = activityDay(item.timestamp)
     const group = groups.get(date)
     if (group) group.push(item)
     else groups.set(date, [item])

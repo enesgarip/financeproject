@@ -224,11 +224,11 @@ export async function postDueCardInstallments(): Promise<Result<number>> {
  * Dönüş: bakımın DEĞİŞTİRDİĞİ satır toplamı (taksit + kesim + ödeme eşleştirme + değerleme). 0 ise
  * çağıranın snapshot'ı yeniden çekmesi gerekmez — çoğu koşuda durum budur.
  */
-export async function runFinanceMaintenance(): Promise<number> {
+export async function runFinanceMaintenance(owner: { id: string }): Promise<number> {
   const valuationSync = (async () => {
     try {
       const snapshot = await ensureRatesLoaded()
-      const result = await syncAutoValuedRows(snapshot)
+      const result = await syncAutoValuedRows(snapshot, owner)
       return result.updated
     } catch {
       // Kur kaynağı erişilemezse son kayıtlı değerlemeyle devam edilir.

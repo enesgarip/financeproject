@@ -3,13 +3,13 @@ import { useBalancePrivacy } from '../hooks/useBalancePrivacy'
 import { Delta, HeroNumber, TrendBars } from '../components/serit'
 import type { SalaryHistory } from '../types/database'
 import { formatDate } from '../utils/date'
-import { parseNativeNumber } from '../utils/formatCurrency'
+import { parseNumberStrict } from '../utils/formatCurrency'
 import { getSalaryTrend } from '../utils/financeSummary'
 import { useInvalidateFinanceSnapshot } from '../app/useFinanceSnapshot'
 
 const salaryFields: FormField[] = [
   { name: 'title', label: 'Başlık', type: 'text', required: true },
-  { name: 'amount', label: 'Net maaş', type: 'number', min: '0', step: '0.01', required: true },
+  { name: 'amount', label: 'Net maaş', type: 'money', required: true, hint: () => 'Örnek 50.000,00 TL' },
   { name: 'effective_date', label: 'Geçerli olduğu tarih', type: 'date', required: true },
   { name: 'note', label: 'Not', type: 'textarea' },
 ]
@@ -66,14 +66,14 @@ export function SalaryPage() {
       renderBeforeList={({ loading, rows }) => (!loading ? <SalaryOverview rows={rows as SalaryHistory[]} /> : null)}
       getInitialValues={(row?: SalaryHistory) => ({
         title: row?.title ?? 'Maaş',
-        amount: row?.amount ?? 0,
+        amount: row?.amount ?? '',
         effective_date: row?.effective_date ?? new Date().toLocaleDateString('sv-SE'),
         note: row?.note ?? '',
       })}
       mapForm={(formData, userId) => ({
         user_id: userId,
         title: String(formData.get('title') ?? '').trim() || 'Maaş',
-        amount: parseNativeNumber(formData.get('amount')),
+        amount: parseNumberStrict(formData.get('amount')),
         effective_date: String(formData.get('effective_date') ?? ''),
         note: String(formData.get('note') ?? '') || null,
       })}

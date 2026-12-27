@@ -58,3 +58,19 @@ it('ay seçimini abonelik eşleşme göstergesine iletir', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Bugün' }))
   expect(onMonthChange).toHaveBeenLastCalledWith(new Date(2026, 9, 1))
 })
+
+it('gizli modda vade başlığındaki tutarı da maskeler', () => {
+  localStorage.setItem('financeproject.balancePrivacy', 'hidden')
+  render(<BalancePrivacyProvider><ObligationsCalendar data={{...data,payments:[{...payment,title:'Aidat 7.613,48 TL'}]}} /></BalancePrivacyProvider>)
+  expect(screen.getByRole('heading', {name:/Aidat ••••/})).toBeTruthy()
+  expect(document.body.textContent).not.toContain('7.613,48')
+})
+
+it.each([[0, 'Tutar bekleniyor'], [700, 'Yaklaşık 700,00']] as const)('tahmini fatura tutarının durumunu belirtir (%d)', (amount, expected) => {
+  const automatic: Payment = {...payment,amount,amount_status:'estimated',payment_method:'bank_auto',auto_source_card_id:'credit'}
+  const card = {id:'credit',card_type:'kredi_karti',debt_amount:0,statement_debt_amount:0,current_period_spending:0,due_day:null} as Card
+  render(<BalancePrivacyProvider><ObligationsCalendar data={{...data,payments:[automatic],cards:[card]}} /></BalancePrivacyProvider>)
+  const row = screen.getByText('İnternet').closest('article')
+  expect(row?.textContent).toContain(expected)
+  if (!amount) expect(row?.textContent).not.toContain('0,00')
+})

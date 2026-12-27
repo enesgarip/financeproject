@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { SeritAmountOptions } from '../../utils/formatCurrency'
+import { formatPlannedAmount, type SeritAmountOptions } from '../../utils/formatCurrency'
 import { SERIT_TEXT, type SeritTone } from './tone'
 import { useSeritAmount } from './useSeritAmount'
 
@@ -43,6 +43,7 @@ export function LineRow({
   title,
   subtitle,
   amount,
+  estimated = false,
   amountOptions,
   amountTone = 'ink',
   trailing,
@@ -53,6 +54,7 @@ export function LineRow({
   title: ReactNode
   subtitle?: ReactNode
   amount?: number | null
+  estimated?: boolean
   amountOptions?: SeritAmountOptions
   amountTone?: SeritTone
   /** Tutarın altına düşen ikincil içerik (ör. "Öde" metin butonu). */
@@ -60,7 +62,10 @@ export function LineRow({
   onClick?: () => void
 }) {
   const format = useSeritAmount()
-  const money = amount === undefined || amount === null ? null : format(amount, amountOptions)
+  const money = amount == null ? null : formatPlannedAmount(amount, estimated, value => {
+    const parts = format(value, amountOptions)
+    return `${parts.amount} ${parts.unit}`
+  })
 
   const body = (
     <>
@@ -75,7 +80,7 @@ export function LineRow({
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 sm:block sm:shrink-0 sm:text-right">
         {money ? (
           <p className="serit-num break-words text-[17px] font-semibold" style={{ color: SERIT_TEXT[amountTone] }}>
-            {money.amount} {money.unit}
+            {money}
           </p>
         ) : null}
         {trailing}

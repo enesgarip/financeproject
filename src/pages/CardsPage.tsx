@@ -22,6 +22,7 @@ import { usageSourceFrom } from '../utils/usageStatistics'
 import { ArrowLeft, CalendarClock, FileText, ScanSearch, ShieldCheck, List, Clock, ChevronRight } from 'lucide-react'
 import { CrudPage } from '../components/CrudPage'
 import { CardsPaymentCycle } from '../components/dashboard/CardPaymentCyclePanel'
+import { FeatureDetails } from '../components/FeatureSection'
 import { DeferredDetails } from '../components/ui/deferred-details'
 import { Button } from '../components/ui/button'
 import { CategoryCleanupPanel } from '../components/finance/CategoryCleanupPanel'
@@ -394,7 +395,7 @@ export function CardsPage() {
             <h3 className="mb-3 text-sm font-semibold text-ink">Önümüzdeki 3 ay · tüm kartlar</h3>
             <AllCardStatementProjectionPanel />
           </DeferredDetails>
-          <DeferredDetails defaultOpen={taskParams.get('cycle') === '1'} className="border-t border-line pt-1" summaryClassName="min-h-11 cursor-pointer py-3 text-sm font-semibold text-ink-muted" summary="Kart ödeme döngüsü"><CardsPaymentCycle /></DeferredDetails>
+          <FeatureDetails id="kart-dongusu" openRequestKey={taskParams.get('cycle') === '1' ? navigationKey : undefined} className="border-t border-line pt-1" summaryClassName="min-h-11 cursor-pointer py-3 text-sm font-semibold text-ink-muted" summary="Kart ödeme döngüsü"><CardsPaymentCycle /></FeatureDetails>
         </> : null}
         getInitialValues={(row) => ({ ...getCardInitialValues(row), ...(!row && section === 'hesaplar' ? { entry_type: 'banka_karti' } : {}) })}
         mapForm={mapCardForm}

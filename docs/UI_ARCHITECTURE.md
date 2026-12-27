@@ -1,5 +1,11 @@
 # Denge arayüz mimarisi
 
+## Tutar girişi ve okunabilirlik
+
+Maaşta metin alanı ve ondalık klavye kullanılır. Kaydetmeden önce yerel binlik grupları, kuruş hassasiyeti ve güvenli aralık doğrulanır. Örneğin `50.000,00` tam elli bin TL'dir. Kasa payı oluştururken boş tutar sıfırdır. Düzenleme sırasında silinen veya bozuk tutar reddedilir. Geçerli çoklu gruplar korunur.
+
+Alınanlar satırında fiyat, tarih ve karar süresi bağımsız sarılır. V2 metin ve rozet kontrastı ile Bildirimler bölgesi [Playwright testinde](../tests/e2e/v2-quality-ux.spec.ts) denetlenir. Canlı duyuru tekil mesajın durum veya uyarı rolündedir.
+
 Sayfa ve arama listeleri kaydırma çubuğu için sabit yer ayırır. Fareyle kullanılan ekranlarda çubuk tema renklerini kullanır. Dokunmatik ekranlarda ve zorunlu sistem renklerinde tarayıcının çizimi korunur. Menü ve formlar `useBodyScrollLock` ile açılır. Kilit, oluğun genişliğini arka plana aktarır. Böylece karartma bütün pencereyi kaplar, içerik aynı yerde kalır ve son pencere kapandığında kaydırma konumu geri gelir. [V2 kabul testleri](DENGE_V2.md#gezinti-ve-kaydırma-denetimi).
 
 Bildirim merkezi `/?bolum=bildirim` yolundadır. Finansal kontrol ve Geliştirme aynı sayfada yerel sekmelerdir. Sekme değiştirmek düzenlemeyi korur. Kalıcı yerel kopya için Taslağı kaydet gerekir.

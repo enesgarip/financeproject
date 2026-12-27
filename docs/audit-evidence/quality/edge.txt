@@ -1,0 +1,9 @@
+deno 2.9.10 (stable, release, x86_64-unknown-linux-gnu)
+v8 15.8.62.23-rusty
+typescript 6.0.3
+Check supabase/functions/ai-chat/index.ts
+Check supabase/functions/bist-quote/index.ts
+Check supabase/functions/parse-receipt/index.ts
+Check supabase/functions/parse-sms/index.ts
+Check supabase/functions/parse-statement/index.ts
+Check supabase/functions/push-notify/index.ts

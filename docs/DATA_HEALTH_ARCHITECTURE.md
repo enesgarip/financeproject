@@ -2,6 +2,24 @@
 
 [Ajan akışı](DEVELOPMENT_AGENT.md) yalnız ayrı işaretli sabit GitHub şablonunda, depo sahibinin yeni kayıt açması ve sunucu ayarlarının etkin olmasıyla çalışabilir. Uygulamanın kendisi GitHub yazma yetkisi veya API anahtarı taşımaz.
 
+## Tutar gizliliği, bildirim ve sürüm geçişi
+
+Gizli modda provizyon, ödeme ve veri kontrolü başlıkları, erişilebilir adlar ve
+toplu onarım önizlemeleri metin içindeki TL tutarlarını da maskeler. Kayıtlar ve
+düzenleme alanları özgün değerlerini korur. Dışa aktarılan JSON dosyası maskesizdir.
+
+Web Push, ekran tercihinden bağımsız olarak tüm cihazlara genel metin gönderir.
+Adlar, tutarlar, işlem açıklamaları ve kategori ayrıntıları bildirime yazılmaz.
+Tür, zamanlama, hedef ve tekilleştirme korunur. Önceki sürümden kuyrukta kalan
+bildirimlerin başlık ve gövdesi cihazda da genel bir metinle değiştirilir.
+Bekleyen faturanın tahmini sıfırsa Bugün, Planım ve Ödemeler “Tutar bekleniyor”
+gösterir. Pozitif tahminde “Yaklaşık” ifadesi bulunur.
+
+İlk kurulumda bağlantı kesilirse henüz hazır olmayan uygulama kabuğu yerine
+yeniden deneme bağlantısı görünür. İlk sahiplenme sayfayı yenilemez. Aynı
+sekmede sonraki sürüm değişimi temiz sayfayı bir kez yeniler. Açık taslakta
+kullanıcı kaydedene veya değişikliklerden vazgeçene kadar yenileme bekler.
+
 ## Finansal kontrol ve geliştirme merkezleri
 
 Yeni arayüzde Bugün ekranındaki zil `/?bolum=bildirim` sayfasını açar. Finansal kontrol mevcut işlem takibindeki açık kayıtları öncelik sırasıyla dörderli ilk görünümde sunar. Durum kayıtları işlem takibiyle ortaktır. Erteleme takip okumasından itibaren bir gündür. Yeni kanıt incelemeyi açabilir. Eksik veri için uyarı gösterilir.
@@ -328,9 +346,11 @@ Restore parsing rejects non-array tables, non-object/keyless rows, and duplicate
 row keys before anything runs. Replay itself is now one server transaction:
 `restore_user_finance_data_tx` (migration `20260826090000`) performs reset +
 parent-first insert + cross-parent ownership assertion atomically, so a failed
-restore changes nothing. The client falls back to the legacy REST replay only
-when the RPC is not yet deployed; the UI safety-export remains the recovery path
-for that fallback. `reset_user_finance_data()` itself is one auth.uid-bound
+restore changes nothing. `src/utils/backup.ts` requires the transactional RPC.
+If the RPC is unavailable the client stops before reset. If the response was lost,
+the operation may already have committed. Verify the receipt with the same backup
+file and operation identity. The client never replays individual REST writes.
+`reset_user_finance_data()` itself is one auth.uid-bound
 transaction and clears repair receipts, newly added support rows, and owner
 operation logs so restored IDs cannot inherit stale repair keys or
 notification-dedupe state.

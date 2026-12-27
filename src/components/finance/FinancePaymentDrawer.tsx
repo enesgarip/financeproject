@@ -257,7 +257,7 @@ function PaymentDrawer({
       paidAtEditable={obligationSupportsPaidAt(intent)}
     >
       {detail ?? defaultPaymentDetail(intent, formatAmount)}
-      {intent ? <PaymentContextSummary intent={intent} skipAccount={skipSourceDebit || selectedAccountId === 'outside-accounts'} /> : null}
+      {intent ? <PaymentContextSummary intent={intent} amount={parsedAmount} skipAccount={skipSourceDebit || selectedAccountId === 'outside-accounts'} /> : null}
     </AccountPaymentModal>
   )
 }

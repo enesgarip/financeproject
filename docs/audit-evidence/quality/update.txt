@@ -1,0 +1,6 @@
+form [ true, true, [ 'denge-test-1' ] ] Market
+update [ true, true, [ 'denge-test-1', 'denge-test-2' ] ] Yeni sürüm hazır. Kaydettikten sonra yenile. Market
+cancel Market
+api entries []
+form [ true, true, [ 'denge-test-1' ] ] Market
+new controller [ true, true, [ 'denge-test-2' ] ] changes 1 notice 0 draft Market

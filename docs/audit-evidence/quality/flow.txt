@@ -1,0 +1,114 @@
+version 156.0.8078.79
+click [
+  'Kaydedilmemiş değişikliklerin var. Değişiklikleri bırakıp devam edilsin mi?'
+] http://127.0.0.1:4174/kartlar?section=kartlar&panel=manuel
+enter [
+  'Kaydedilmemiş değişikliklerin var. Değişiklikleri bırakıp devam edilsin mi?'
+] http://127.0.0.1:4174/varliklar/maas
+back http://127.0.0.1:4174/kartlar?section=kartlar&panel=manuel
+forward http://127.0.0.1:4174/varliklar/maas
+start [ false, 1080 ]
+after http://127.0.0.1:4174/kartlar?section=kartlar&cycle=1 [ false, 1080 ]
+reloaded [ true, 1112 ]
+inflow Son hareketler
+Tümü
+Hesap
+Kart
+İşlemler
+Kategori
+Filtreler · 1 etkin
+Tüm yönler
+Giriş
+Çıkış
+Tüm hesap ve kartlar
+İş Bankası · Örnek kart
+Tüm aylar
+Ekim 2026
+Eylül 2026
+1 sonuç
+Temizle
+07 Eki 2026
+Borç azalışı
+Örnek kart
+Borç azaldı
+−280,00 ₺
+
+Hesap ve kart defterlerinin her birinden son 200 kayıt taranır. Daha eski hareketler için Hesaplarım bölümünü aç.
+months Tüm aylar
+Ekim 2026
+Eylül 2026 Son hareketler
+Tümü
+Hesap
+Kart
+İşlemler
+Kategori
+Filtreler
+Tüm yönler
+Giriş
+Çıkış
+Tüm aylar
+Ekim 2026
+Eylül 2026
+30 Eyl 2026
+Market
+İşlem
+Çıkış
+−70,00 ₺
+
+Hesap ve kart defterlerinin her birinden son 200 kayıt taranır. Daha eski hareketler için Hesaplarım bölümünü aç.
+refreshed [ '/rest/v1/card_ledger', '/rest/v1/account_ledger' ] Son hareketler
+Tümü
+Hesap
+Kart
+İşlemler
+Kategori
+Filtreler
+Tüm yönler
+Giriş
+Çıkış
+Tüm aylar
+Ekim 2026
+Eylül 2026
+30 Eyl 2026
+Market
+İşlem
+Çıkış
+−70,00 ₺
+
+Hesap ve kart defterlerinin her birinden son 200 kayıt taranır. Daha eski hareketler için Hesaplarım bölümünü aç.
+reload [
+  '/rest/v1/card_ledger',
+  '/rest/v1/account_ledger',
+  '/rest/v1/client_errors',
+  '/rest/v1/rpc/fetch_finance_snapshot',
+  '/rest/v1/rpc/post_due_card_installments',
+  '/rest/v1/kasa_buckets',
+  '/rest/v1/assets',
+  '/rest/v1/debts',
+  '/rest/v1/savings_goals',
+  '/rest/v1/savings_goal_sources',
+  '/rest/v1/usage_events',
+  '/rest/v1/rpc/cut_due_card_statements',
+  '/rest/v1/rpc/reconcile_card_payment_expenses',
+  '/rest/v1/card_ledger',
+  '/rest/v1/account_ledger',
+  '/rest/v1/net_worth_snapshots'
+] Son hareketler
+Tümü
+Hesap
+Kart
+İşlemler
+Kategori
+Filtreler
+04 Eki 2026
+Gezi
+İşlem
+Çıkış
+−70,00 ₺
+30 Eyl 2026
+Market
+İşlem
+Çıkış
+−70,00 ₺
+
+Hesap ve kart defterlerinin her birinden son 200 kayıt taranır. Daha eski hareketler için Hesaplarım bölümünü aç.

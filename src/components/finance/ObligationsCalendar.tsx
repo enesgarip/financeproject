@@ -14,7 +14,7 @@ import { HelpTooltip, type HelpTooltipContent } from '../ui/help-tooltip'
 import { useBalancePrivacy } from '../../hooks/useBalancePrivacy'
 import { cn } from '../../lib/utils'
 import { addDays, dateInputValue, daysUntil, formatDate, isDateInMonth, startOfMonth } from '../../utils/date'
-import { formatCompactCurrency } from '../../utils/formatCurrency'
+import { formatCompactCurrency, formatPlannedAmount } from '../../utils/formatCurrency'
 import { sumTL } from '../../utils/money'
 import {
   buildFinanceObligationsForMonth,
@@ -174,6 +174,11 @@ function SummaryStat({ label, value, tone = 'neutral', hint }: { label: string; 
 
 function ObligationRow({ item, formatAmount, onPayObligation, showDate = false }: { item: FinanceObligation; formatAmount: (value: number | null | undefined) => string; onPayObligation?: (item: FinanceObligation) => void; showDate?: boolean }) {
   const Icon = OBLIGATION_ICONS[item.kind]
+  const { maskText } = useBalancePrivacy()
+  const estimated = item.kind === 'payment' && Boolean(item.isEstimate)
+  const card = item.settlement === 'credit_card'
+  const direction = item.settled || (estimated && item.amount <= 0) ? '' : card ? 'Karta yansır · ' : item.direction === 'inflow' ? 'Giriş ' : 'Çıkış '
+  const sign = item.settled || card ? '' : item.direction === 'inflow' ? '+' : '−'
   return (
     <article className="flex min-w-0 flex-col gap-2 border-b border-line px-1 py-3 last:border-b-0 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
       <div className="flex min-w-0 items-start gap-3">
@@ -182,19 +187,19 @@ function ObligationRow({ item, formatAmount, onPayObligation, showDate = false }
         </div>
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h4 className="min-w-0 break-words text-sm font-semibold text-ink">{item.title}</h4>
+            <h4 className="min-w-0 break-words text-sm font-semibold text-ink">{maskText(item.title)}</h4>
             <Badge variant={obligationBadgeVariant(item)}>{obligationKindLabel(item)}</Badge>
             {item.settled ? <Badge variant="success">Ödendi</Badge> : null}
-            {item.isEstimate ? <Badge variant="outline">Tahmini</Badge> : null}
+            {item.isEstimate && !estimated ? <Badge variant="outline">Tahmini</Badge> : null}
           </div>
           <p className="mt-1 text-xs text-ink-muted">
-            {showDate ? <><time dateTime={item.date}>{formatDate(item.date)}</time> · </> : null}{item.subtitle}
+            {showDate ? <><time dateTime={item.date}>{formatDate(item.date)}</time> · </> : null}{maskText(item.subtitle)}
           </p>
         </div>
       </div>
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 pl-12 sm:justify-end sm:pl-0">
         <span className={cn('finance-value text-sm font-black tabular-nums', item.settled ? 'text-ink-muted line-through' : item.settlement === 'credit_card' ? 'text-info' : item.direction === 'inflow' ? 'text-success' : 'text-destructive')}>
-          {item.settled ? '' : item.settlement === 'credit_card' ? 'Karta yansır · ' : item.direction === 'inflow' ? 'Giriş +' : 'Çıkış −'}{formatAmount(item.amount)}
+          {direction}{formatPlannedAmount(item.amount, estimated, amount => sign + formatAmount(amount))}
         </span>
         {item.settled ? null : item.action && onPayObligation ? (
           <Button type="button" size="sm" variant="outline" onClick={() => onPayObligation(item)}>

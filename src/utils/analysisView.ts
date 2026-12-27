@@ -18,7 +18,7 @@ import { dateInputValue, startOfMonth } from './date'
 import { formatSeritAmount } from './formatCurrency'
 import { dayOfMonthCutoff, isWithinDayOfMonth } from './monthToDate'
 import { averageOverActiveMonths } from './spendingStats'
-import { activeExpense as activeCardExpense } from './budgetAlerts'
+import { activeExpense as activeCardExpense, budgetExpenses } from './budgetAlerts'
 import { resolveBudgetRows } from './budgetAnchor'
 import type { FinanceObligationsInput } from './obligations'
 import type { FinanceSummaryInput } from './financeSummary'
@@ -217,15 +217,16 @@ export function buildCategoryInsights(data: AnalysisData): CategoryInsight[] {
   // categories appearing in only some months).
   const previousByMonth = new Map<string, Map<string, number>>()
   // Çıpalı limitler okuma anında türetilir; ham satır 0 taşır (budgetAnchor).
+  const expenses = budgetExpenses(data.cardExpenses, data.cardStatementArchives)
   const budgetsByCategory = new Map(
     resolveBudgetRows(
       data.budgets.filter((budget) => budget.month === currentMonth),
-      data.cardExpenses,
+      expenses,
       getCurrentSalary(data.salaryHistory)?.amount ?? null,
     ).map((budget) => [budget.category, budget]),
   )
 
-  for (const expense of data.cardExpenses.filter(activeCardExpense)) {
+  for (const expense of expenses.filter(activeCardExpense)) {
     if (!isWithinDayOfMonth(expense.spent_at, throughDay)) continue
     const category = expense.category || 'Diğer'
     const expenseMonth = monthKeyFor(expense.spent_at)

@@ -64,6 +64,7 @@ function UsageResults({ data }: { data: UsageInsights }) {
       <Card>
         <CardHeader><CardTitle><h2>Sayfalar ve sekmeler</h2></CardTitle></CardHeader>
         <CardContent className="space-y-2">
+          <p className="text-sm text-ink-muted">Sayfa sayacı aynı adresteki bölüm geçişlerini içermez. V2 sekmeleri ayrı sayılır. Ölçüm başlamadan önceki açılışlar bölümlere dağıtılmaz.</p>
           {openedScreens.length > 0 ? <Counts rows={openedScreens} showPrevious={showPrevious} /> : <p className="text-sm text-ink-muted">Bu dönemde açılış kaydı yok.</p>}
           {unusedScreens.length > 0 ? (
             <details className="rounded-lg border border-line px-3">

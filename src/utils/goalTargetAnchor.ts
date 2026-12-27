@@ -21,7 +21,7 @@ import { addMonths, startOfMonth } from './date'
 import { formatNumber } from './formatCurrency'
 import { unitRate, type MarketRatesSnapshot } from './marketRates'
 import { roundTL } from './money'
-import { buildRealizedMonthlyOutflow } from './realizedCashFlow'
+import { buildRealizedMonthlyOutflow, type RealizedCardExpense } from './realizedCashFlow'
 import { averageOverActiveMonths } from './spendingStats'
 
 /** Çıpanın çözülmesi için gereken canlı girdiler. */
@@ -107,16 +107,23 @@ export function goalTargetAnchorLabel(goal: Pick<SavingsGoal, 'target_anchor' | 
  * "giderim düşük" yanılsaması yaratırdı.
  */
 export function averageMonthlyOutflow(
-  history: TransactionHistory[],
-  payments: Payment[],
-  cards: Array<Pick<Card, 'id' | 'card_type'>> = [],
-  monthsBack = 6,
+  data: {
+    transactionHistory?: TransactionHistory[]
+    payments: Payment[]
+    cards: Array<Pick<Card, 'id' | 'card_type'>>
+    cardExpenses?: RealizedCardExpense[]
+    missingTables?: string[]
+  },
   today: Date = new Date(),
+  monthsBack = 6,
 ): number {
+  const { transactionHistory, payments, cards, cardExpenses, missingTables } = data
+  // 0, resolveGoalTarget tarafından hesaplanamayan hedef olarak ele alınır.
+  if (!transactionHistory || !cardExpenses || missingTables?.some(name => name === 'transaction_history' || name === 'card_expenses')) return 0
   const totals: number[] = []
   for (let offset = 1; offset <= monthsBack; offset += 1) {
     const month = addMonths(startOfMonth(today), -offset)
-    totals.push(buildRealizedMonthlyOutflow(history, payments, month, cards).totalCash)
+    totals.push(buildRealizedMonthlyOutflow(transactionHistory, payments, month, cards, cardExpenses).totalCash)
   }
   return roundTL(averageOverActiveMonths(totals))
 }

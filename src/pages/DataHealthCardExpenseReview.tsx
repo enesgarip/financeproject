@@ -62,18 +62,17 @@ function shortRecordDate(value: string | null | undefined) {
 function ExpenseDetails({
   expense,
   cardsById,
-  formatAmount,
 }: {
   expense: CardExpense
   cardsById: Map<string, Card>
-  formatAmount: (value: number | null | undefined) => string
 }) {
+  const { formatAmount, maskText } = useBalancePrivacy()
   return (
     <div className="min-w-0 flex-1">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="font-bold text-ink">{expense.description.trim() || 'Açıklama eksik'}</p>
-          <p className="mt-0.5 text-xs text-ink-muted">{cardLabel(expense, cardsById)}</p>
+          <p className="font-bold text-ink">{maskText(expense.description.trim()) || 'Açıklama eksik'}</p>
+          <p className="mt-0.5 text-xs text-ink-muted">{maskText(cardLabel(expense, cardsById))}</p>
         </div>
         <p className="shrink-0 font-mono text-sm font-black tabular-nums text-ink">
           {formatAmount(expense.amount)}
@@ -117,7 +116,7 @@ function ExpenseDetails({
       </dl>
       {expense.note ? (
         <p className="mt-3 rounded-lg bg-page px-2.5 py-2 text-xs text-ink-muted">
-          <span className="font-semibold text-ink">Not:</span> {expense.note}
+          <span className="font-semibold text-ink">Not:</span> {maskText(expense.note)}
         </p>
       ) : null}
       {expense.transaction_fingerprint ? (
@@ -140,7 +139,7 @@ function ReviewContent(props: DataHealthCardExpenseReviewProps) {
     onCancelDuplicate,
     onUpdateMetadata,
   } = props
-  const { formatAmount } = useBalancePrivacy()
+  const { maskText } = useBalancePrivacy()
   const [selectedExpenseId, setSelectedExpenseId] = useState('')
   const [compared, setCompared] = useState(false)
   const [description, setDescription] = useState('')
@@ -181,8 +180,8 @@ function ReviewContent(props: DataHealthCardExpenseReviewProps) {
     >
       <div className="space-y-4" aria-busy={busy}>
         <div className="rounded-xl border border-info/20 bg-info/8 p-3 text-sm text-ink-muted">
-          <p className="font-bold text-ink">{issue.title}</p>
-          <p className="mt-1">{issue.description}</p>
+          <p className="font-bold text-ink">{maskText(issue.title)}</p>
+          <p className="mt-1">{maskText(issue.description)}</p>
           <Link
             to="/kartlar?section=islemler"
             className="mt-3 inline-flex rounded-lg border border-primary/25 bg-primary/8 px-3 py-2 text-xs font-semibold text-primary transition hover:bg-primary/12"
@@ -227,10 +226,10 @@ function ReviewContent(props: DataHealthCardExpenseReviewProps) {
                       setCompared(false)
                     }
                   }}
-                  aria-label={`Aday ${index + 1}: ${expense.description.trim() || 'Açıklama eksik'}`}
+                  aria-label={`Aday ${index + 1}: ${maskText(expense.description.trim()) || 'Açıklama eksik'}`}
                   className="mt-1 size-4 shrink-0 accent-primary"
                 />
-                <ExpenseDetails expense={expense} cardsById={cardsById} formatAmount={formatAmount} />
+                <ExpenseDetails expense={expense} cardsById={cardsById} />
               </label>
             ))}
           </fieldset>

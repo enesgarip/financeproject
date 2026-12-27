@@ -24,7 +24,7 @@ import type {
   TransactionHistory,
 } from '../types/database'
 import { addMonths, dateInputValue, daysUntil, formatDate, startOfMonth } from '../utils/date'
-import { formatSeritAmount, parseNativeNumber } from '../utils/formatCurrency'
+import { formatPlannedAmount, formatSeritAmount, parseNativeNumber } from '../utils/formatCurrency'
 import { buildCreditCardIdCheck, paymentOccurrenceInMonth, paymentUsesCreditCard, type CreditCardIdCheck } from '../utils/financeSummary'
 import { sumTL } from '../utils/money'
 import { buildPaymentEstimateSuggestion } from '../utils/paymentEstimate'
@@ -159,9 +159,7 @@ function isCardInstructedPayment(payment: Payment, isCreditCardId?: CreditCardId
 }
 
 function getPaymentAmountLabel(payment: Payment) {
-  if (payment.amount <= 0 && payment.amount_status === 'estimated') return 'Tutar bekleniyor'
-  const prefix = payment.amount_status === 'estimated' ? 'Yaklaşık ' : ''
-  return `${prefix}${formatSeritAmount(payment.amount, { decimals: 2 })}`
+  return formatPlannedAmount(payment.amount, payment.amount_status === 'estimated', formatSeritAmount)
 }
 
 function PaymentsOverview({ rows, transactionHistory }: { rows: Payment[]; transactionHistory: TransactionHistory[] }) {
@@ -247,7 +245,7 @@ function PaymentsOverview({ rows, transactionHistory }: { rows: Payment[]; trans
         {nextPayment ? (
           <>
             {' '}
-            · sıradaki <span className="text-ink">{nextPayment.title}</span> {formatDate(nextPayment.due_date)}{' '}
+            · sıradaki <span className="text-ink">{maskText(nextPayment.title)}</span> {formatDate(nextPayment.due_date)}{' '}
             <span className="serit-num font-semibold text-ink">{maskText(getPaymentAmountLabel(nextPayment))}</span>
           </>
         ) : null}
@@ -521,7 +519,7 @@ export function PaymentsPage() {
             note: String(formData.get('note') ?? '') || null,
           }
         }}
-        renderTitle={(row) => row.title}
+        renderTitle={(row) => maskText(row.title)}
         renderSubtitle={(row) => `${row.category} · ${row.status}`}
         renderDetails={(row) => [`Tutar: ${maskText(getPaymentAmountLabel(row))}`]}
         groupBy={(row) => row.category}
@@ -543,7 +541,7 @@ export function PaymentsPage() {
                   {isAuto ? <CreditCard className="size-5" /> : <Receipt className="size-5" />}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h2 className="line-clamp-2 text-base font-black leading-snug text-ink">{payment.title}</h2>
+                  <h2 className="line-clamp-2 text-base font-black leading-snug text-ink">{maskText(payment.title)}</h2>
                   <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">{payment.category} · {getPaymentScheduleLabel(payment)}</p>
                 </div>
                 <div className="shrink-0">{menu}</div>
@@ -558,7 +556,7 @@ export function PaymentsPage() {
                     type="button"
                     size="sm"
                     onClick={() => void openObligationPayment(obligation, reload)}
-                    aria-label={`${payment.title} için ödeme kaydet`}
+                    aria-label={`${maskText(payment.title)} için ödeme kaydet`}
                   >
                     Ödeme kaydet
                   </Button>

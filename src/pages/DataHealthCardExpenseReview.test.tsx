@@ -17,7 +17,7 @@ vi.mock('../hooks/useBalancePrivacy', () => ({
   useBalancePrivacy: () => ({
     hidden: false,
     toggleHidden: vi.fn(),
-    formatAmount: (value: number | null | undefined) => `${(value ?? 0).toFixed(2)} TL`,
+    maskText: (text: string) => text, formatAmount: (value: number | null | undefined) => `${(value ?? 0).toFixed(2)} TL`,
   }),
 }))
 

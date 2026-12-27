@@ -13,3 +13,8 @@ export function normalizeSearchText(value: string | null | undefined) {
     .toLowerCase()
     .replace(/\s+/g, ' ')
 }
+
+/** Yalnız kullanıcı araması için. Finansal eşleştirmede aksan farkını koru. */
+export function foldSearchText(value: string) {
+  return normalizeSearchText(value).normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı', 'i')
+}

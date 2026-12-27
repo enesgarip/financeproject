@@ -388,13 +388,12 @@ function WishlistRow({
       <div className="flex min-w-0 flex-1 flex-col">
         {purchased ? <span className="break-words text-sm font-medium text-ink-muted line-through">{item.name}</span> : <button type="button" onClick={onEvaluate} className="min-h-11 break-words text-left text-sm font-semibold text-ink underline decoration-primary/30 underline-offset-4">{item.name}</button>}
         {(item.estimated_price || purchasedDate) && (
-          <span className="truncate text-xs text-ink-muted">
-            {item.estimated_price ? formatCurrency(item.estimated_price) : ''}
-            {item.estimated_price && purchasedDate ? ' · ' : ''}
-            {purchasedDate ? purchasedDate : ''}
-            {purchased && age.decisionDays !== null
-              ? ` · ${age.decisionDays === 0 ? 'aynı gün alındı' : `${age.decisionDays} gün düşündün`}`
-              : ''}
+          <span className="flex flex-wrap gap-x-2 text-xs tabular-nums text-ink-muted [overflow-wrap:anywhere]">
+            {item.estimated_price ? <span>{formatCurrency(item.estimated_price)}</span> : null}
+            {purchasedDate && <span>{purchasedDate}</span>}
+            {purchased && age.decisionDays !== null && (
+              <span>{age.decisionDays === 0 ? 'aynı gün alındı' : `${age.decisionDays} gün düşündün`}</span>
+            )}
           </span>
         )}
         {/* Bekleme kuralı: pasif rozet + nötr dil (aksiyon dürtmesi bilinçli yok). */}

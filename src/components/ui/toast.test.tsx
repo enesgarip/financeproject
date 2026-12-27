@@ -58,3 +58,9 @@ describe('ToastItem — aciliyet rolleri', () => {
     expect(node.getAttribute('aria-live')).toBe('polite')
   })
 })
+
+it('Bildirimler bölgesi kendi canlı duyurusunu eklemeden mesajı içerir', () => {
+  const region = renderToast('info').getByRole('region', { name: 'Bildirimler' })
+  expect(region.hasAttribute('aria-live')).toBe(false)
+  expect(region.querySelectorAll('[role="status"]')).toHaveLength(1)
+})

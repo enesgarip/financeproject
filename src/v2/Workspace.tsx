@@ -1,3 +1,5 @@
+import { useUsageView } from '../app/usageStatistics'
+import { workspaceUsage } from './navigation'
 import { cardRoutes } from '../utils/cardRoutes'
 import { FlowAmount, type Flow } from './FlowAmount'
 import { frequentCards } from '../utils/frequentCards'
@@ -12,7 +14,7 @@ import type { Card, CardExpense, Asset, TransactionHistory } from '../types/data
 import type { DashboardUpcomingItem } from '../utils/dashboardUpcoming'
 import type { FocusAction } from '../components/dashboard/DashboardInsights'
 import type { CashFlowSummary, FinancialPositionSummary } from '../utils/financeSummary'
-import { buildActivityFeed } from '../utils/activityFeed'
+import { activityDay, buildActivityFeed } from '../utils/activityFeed'
 import { addDays, dateInputValue, formatDate } from '../utils/date'
 import { sumTL } from '../utils/money'
 import { useBalancePrivacy } from '../hooks/useBalancePrivacy'
@@ -45,14 +47,14 @@ function Tile({ title, to, children }: { title: string; to?: string; children: R
     {to && <Link to={to} aria-label={title + ' · tümü'}>Tümü <ChevronRight size={15}/></Link>}</div>{children}</section>
 }
 
-function Row({ icon: Icon, title, note, value, flow, to, recentId, onClick }: {
-  icon: LucideIcon; title: string; note?: string; flow?: Flow; value?: number | null; to?: string; recentId?: string; onClick?: () => void
+function Row({ icon: Icon, title, note, value, flow, estimated, to, recentId, onClick }: {
+  icon: LucideIcon; title: string; note?: string; flow?: Flow; estimated?: boolean; value?: number | null; to?: string; recentId?: string; onClick?: () => void
 }) {
   const { formatAmount, maskText } = useBalancePrivacy()
   const body = <>
     <span className="v-icon"><Icon size={18} aria-hidden/></span>
     <span className="v-label">{maskText(title)}{note && <small>{maskText(note)}</small>}</span>
-    {value != null && (flow ? <FlowAmount value={value} flow={flow}/> : <strong>{formatAmount(value)}</strong>)}
+    {value != null && (flow ? <FlowAmount value={value} flow={flow} estimated={estimated}/> : <strong>{formatAmount(value)}</strong>)}
     {(to || onClick) && <ChevronRight className="v-chevron" aria-hidden size={15}/>}
   </>
   if (to) return <Link className="v-row" to={to} state={recentId ? {recentId} : undefined}>{body}</Link>
@@ -101,6 +103,7 @@ export default function Workspace({ page, summary: s, cards, expenses, assets, h
   const credit = page === 'hesaplar' ? frequentCards(cards, expenses, today) : []
   const bank = sumTL(accounts.map(c=>c.current_balance))
   const { user } = useAuth()
+  useUsageView(workspaceUsage(page))
   const preferences = useTodayPreferences(user?.id)
   const total = (title: string, value: number | null, note: string, to: string) =>
     <Link className="v-hero" to={to}>
@@ -118,7 +121,7 @@ export default function Workspace({ page, summary: s, cards, expenses, assets, h
       <div key={item.id}>
         <Row icon={item.direction === 'inflow' ? ArrowDownLeft : CalendarDays} title={item.title}
           note={item.date + (item.obligation.action ? (item.direction === 'inflow' ? ' · Tahsil et' : ' · Öde') : ' · ' + item.subtitle)}
-          value={item.amount} flow={item.settlement === 'credit_card' ? 'card' : item.direction} onClick={item.obligation.action ? () => onPay(item.obligation) : undefined}/>
+          value={item.amount} estimated={item.kind === 'payment' && item.obligation.isEstimate} flow={item.settlement === 'credit_card' ? 'card' : item.direction} onClick={item.obligation.action ? () => onPay(item.obligation) : undefined}/>
         {item.children && <details><summary>Kalemleri göster</summary>{item.children.map(child => <Row key={child.id} icon={ReceiptText} title={child.title} note={child.subtitle} value={child.amount} flow="card"/>)}</details>}
       </div>)}
   </Tile>
@@ -251,7 +254,7 @@ export default function Workspace({ page, summary: s, cards, expenses, assets, h
       {salary && !upcoming.slice(0,3).includes(salary) && <Link className="v-salary" to="/?bolum=plan"><CalendarDays size={17}/>Sonraki maaş <b>{salary.date}</b><ChevronRight size={15}/></Link>}
       {due(false)}
       {preferences.value.recent && recent.length>0 && <Tile title="Son işlemler" to="/analiz/detay">
-        {recent.map(item => <Row key={item.id} icon={item.direction === 'inflow' ? ArrowDownLeft : ReceiptText} title={item.title} note={formatDate(item.timestamp.slice(0,10))} value={item.amountTL} flow={item.direction} to="/analiz/detay" recentId={item.id}/>)}
+        {recent.map(item => <Row key={item.id} icon={item.direction === 'inflow' ? ArrowDownLeft : ReceiptText} title={item.title} note={formatDate(activityDay(item.timestamp))} value={item.amountTL} flow={item.direction} to="/analiz/detay" recentId={item.id}/>)}
       </Tile>}
     </div>
     <div className="v-column">

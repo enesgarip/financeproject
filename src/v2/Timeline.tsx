@@ -1,21 +1,40 @@
+import { useUsageView } from '../app/usageStatistics'
 import { FlowAmount } from './FlowAmount'
 import { Skeleton } from '../components/ui/skeleton'
 import { EmptyState } from '../components/EmptyState'
 import { ArrowDownLeft, ArrowUpRight, ChevronDown, ReceiptText, RefreshCw, Search, X } from 'lucide-react'
-import { useContext, useLayoutEffect, useRef, useState } from 'react'
+import { useContext, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { TimelineMemory } from './timelineMemory'
 import { Link, useLocation } from 'react-router'
-import { groupByDate, type ActivityItem } from '../utils/activityFeed'
+import { activityDay, groupByDate, type ActivityItem } from '../utils/activityFeed'
 import { formatDate } from '../utils/date'
-import { normalizeSearchText } from '../utils/searchText'
+import { foldSearchText } from '../utils/searchText'
 import type { AnalysisData } from '../utils/analysisView'
 import { useBalancePrivacy } from '../hooks/useBalancePrivacy'
 import { CategorySpendingChart } from '../pages/AnalysisPage.categories'
 
 const sources = { card_ledger: 'Kart', account_ledger: 'Hesap', transaction_history: 'İşlem' }
+const cashDirections: Record<string, string> = { inflow: 'Giriş', outflow: 'Çıkış' }
+const debtDirections: Record<string, string> = { debtIncrease: 'Borç artışı', debtDecrease: 'Borç azalışı' }
+const allDirections = { ...cashDirections, ...debtDirections }
+
+function directionsFor(scope: string) {
+  if (scope === 'card_ledger') return debtDirections
+  if (scope === 'account_ledger' || scope === 'transaction_history') return cashDirections
+  return allDirections
+}
+
+function matchesDirection(item: ActivityItem, direction: string) {
+  if (!direction) return true
+  if (item.source !== 'card_ledger') return item.direction === direction
+  return (direction === 'debtIncrease' && item.direction === 'outflow')
+    || (direction === 'debtDecrease' && item.direction === 'inflow')
+}
+
 type Props = { data: AnalysisData; items: ActivityItem[]; ledgerItems: ActivityItem[]; loading: boolean; refreshing: boolean; unavailable: string[]; refresh: () => void }
 
 export function Timeline(props: Props) {
+  useUsageView({ kind: 'tab', subject: 'v2-activity' })
   const { key } = useLocation()
   return <TimelineList key={key} {...props}/>
 }
@@ -56,20 +75,35 @@ function TimelineList({ data, items: combined, ledgerItems, loading, refreshing,
   }, [memory,key,loading,search,account,month,scope,direction,limit,expanded,filtersOpen])
 
   const failed = unavailable.length > 0
-  const items = account || scope==='card_ledger' || scope==='account_ledger' ? ledgerItems : combined
-  const cards = new Map(data.cards.map(card=>[card.id,card]))
-  const months = [...new Set([...combined, ...ledgerItems].map(item => item.timestamp.slice(0,7)))].sort().reverse()
+  const cards = useMemo(() => new Map(data.cards.map(card => [card.id, card])), [data.cards])
+  const index = useMemo(() => {
+    const months = new Set<string>()
+    function prepare(item: ActivityItem) {
+      const month = activityDay(item.timestamp).slice(0, 7)
+      months.add(month)
+      const text = foldSearchText([item.title, item.detail, cards.get(item.cardId ?? '')?.card_name].join(' '))
+      return { item, month, text }
+    }
+    return {
+      combined: combined.map(prepare),
+      ledger: ledgerItems.map(prepare),
+      months: [...months].sort().reverse(),
+    }
+  }, [combined, ledgerItems, cards])
+  // Borç filtresinde geçmişle tekilleştirilen kart olayları da kendi yönleriyle aranır.
+  const useLedger = account || scope === 'card_ledger' || scope === 'account_ledger' || debtDirections[direction]
+  const items = useLedger ? index.ledger : index.combined
   const monthName = (value: string) => new Date(value+'-01T12:00:00').toLocaleDateString('tr-TR',{month:'long',year:'numeric'})
   const chips = [
-    { id:'direction', text:direction && (direction==='inflow' ? 'Giriş' : 'Çıkış'), clear:setDirection },
+    { id:'direction', text:allDirections[direction], clear:setDirection },
     { id:'account', text:account && maskText(cards.get(account)?.card_name ?? 'Hesap'), clear:setAccount },
     { id:'month', text:month && monthName(month), clear:setMonth },
   ].filter(chip=>chip.text)
-  const query = normalizeSearchText(search)
-  const filtered = items.filter(item =>
-    (!direction || item.direction===direction) && (!account || item.cardId === account) && item.timestamp.startsWith(month)
+  const query = foldSearchText(search)
+  const filtered = items.filter(({ item, month: itemMonth, text }) =>
+    matchesDirection(item, direction) && (!account || item.cardId === account) && (!month || month === itemMonth)
     && (!scope || item.source === scope)
-    && (!query || normalizeSearchText([item.title,item.detail, cards.get(item.cardId ?? '')?.card_name].join(' ')).includes(query)))
+    && (!query || text.includes(query)))
   const [undo, setUndo] = useState<(() => void) | null>(null)
   function reset() {
     setUndo(() => () => {
@@ -97,6 +131,7 @@ function TimelineList({ data, items: combined, ledgerItems, loading, refreshing,
         <button key={id} aria-pressed={scope === id} onClick={() => { if (scope===id) return
           setUndo(null)
           setScope(id)
+          if (direction && !directionsFor(id)[direction]) setDirection('')
           if (id==='transaction_history' || (id && !ledgerItems.some(item=>item.cardId===account && item.source===id))) setAccount('')
           setExpanded('')
           setLimit(25) }}>{label}</button>)}
@@ -107,7 +142,8 @@ function TimelineList({ data, items: combined, ledgerItems, loading, refreshing,
         <summary>Filtreler{chips.length>0 && ' · '+chips.length+' etkin'}</summary>
       <div className="v-filter">
         <select aria-label="Hareket yönü" value={direction} onChange={event=>{setUndo(null);setDirection(event.target.value);setLimit(25)}}>
-          <option value="">Tüm yönler</option><option value="inflow">Giriş</option><option value="outflow">Çıkış</option>
+          <option value="">Tüm yönler</option>
+          {Object.entries(directionsFor(scope)).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
         </select>
         {scope !== 'transaction_history' && <select aria-label="Hesap veya kart" value={account} onChange={event => {setUndo(null);setAccount(event.target.value); setLimit(25)}}>
           <option value="">Tüm hesap ve kartlar</option>
@@ -116,7 +152,7 @@ function TimelineList({ data, items: combined, ledgerItems, loading, refreshing,
         </select>}
         <select aria-label="Hareket ayı" value={month} onChange={event => {setUndo(null);setMonth(event.target.value); setLimit(25)}}>
           <option value="">Tüm aylar</option>
-          {months.map(m => <option key={m} value={m}>{monthName(m)}</option>)}
+          {index.months.map(m => <option key={m} value={m}>{monthName(m)}</option>)}
         </select>
       </div>
       </details>
@@ -146,7 +182,7 @@ function TimelineList({ data, items: combined, ledgerItems, loading, refreshing,
               action={<Link className="inline-flex min-h-11 items-center font-semibold text-primary" to={data.cards.length ? '/kartlar?section=kartlar&panel=manuel' : '/kartlar?section=hesaplar&new=1'}>
                 {data.cards.length ? 'Harcama ekle' : 'İlk hesabını ekle'}
               </Link>}/>)}
-        {[...groupByDate(filtered.slice(0,limit))].map(([day, rows]) => <div key={day}>
+        {[...groupByDate(filtered.slice(0,limit).map(row => row.item))].map(([day, rows]) => <div key={day}>
           <h3>{formatDate(day)}</h3>
           {rows.map(item => {
             const Icon = item.direction === 'inflow' ? ArrowDownLeft : item.direction === 'outflow' ? ArrowUpRight : ReceiptText

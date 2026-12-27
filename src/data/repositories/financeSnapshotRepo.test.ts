@@ -42,7 +42,7 @@ describe('financeSnapshotRepo.runFinanceMaintenance', () => {
 
     // Dönüş = değişen satır toplamı (2 taksit + 3 kesim + 1 değerleme);
     // çağıran 0'da snapshot invalidation'ını atlar.
-    await expect(runFinanceMaintenance()).resolves.toBe(6)
+    await expect(runFinanceMaintenance({ id: 'owner' })).resolves.toBe(6)
 
     // BM-5: kart talimatlı ödemeler proaktif yazılmaz (post_due_card_auto_payments kaldırıldı).
     expect(mocks.rpc).toHaveBeenNthCalledWith(1, 'post_due_card_installments')
@@ -50,7 +50,7 @@ describe('financeSnapshotRepo.runFinanceMaintenance', () => {
     expect(mocks.rpc).toHaveBeenNthCalledWith(3, 'reconcile_card_payment_expenses')
     expect(mocks.rpc).toHaveBeenCalledTimes(3)
     expect(mocks.ensureRatesLoaded).toHaveBeenCalledTimes(1)
-    expect(mocks.syncAutoValuedRows).toHaveBeenCalledWith({ rates: 'snapshot' })
+    expect(mocks.syncAutoValuedRows).toHaveBeenCalledWith({ rates: 'snapshot' }, { id: 'owner' })
   })
 
   it('surfaces missing maintenance RPC deployment instead of silently degrading', async () => {
@@ -61,10 +61,10 @@ describe('financeSnapshotRepo.runFinanceMaintenance', () => {
       })
       .mockResolvedValueOnce({ data: 0, error: null })
 
-    await expect(runFinanceMaintenance()).rejects.toThrow(
+    await expect(runFinanceMaintenance({ id: 'owner' })).rejects.toThrow(
       'Finans bakım altyapısı canlı veritabanında henüz görünmüyor. Beklenen migration/RPC deploy edilince bu işlem açılacak. Supabase kodu: PGRST202.',
     )
-    expect(mocks.syncAutoValuedRows).toHaveBeenCalledWith({ rates: 'snapshot' })
+    expect(mocks.syncAutoValuedRows).toHaveBeenCalledWith({ rates: 'snapshot' }, { id: 'owner' })
   })
 
   it('returns 0 when maintenance touches nothing so callers can skip the snapshot refetch', async () => {
@@ -73,7 +73,7 @@ describe('financeSnapshotRepo.runFinanceMaintenance', () => {
       .mockResolvedValueOnce({ data: 0, error: null })
       .mockResolvedValueOnce({ data: 0, error: null })
 
-    await expect(runFinanceMaintenance()).resolves.toBe(0)
+    await expect(runFinanceMaintenance({ id: 'owner' })).resolves.toBe(0)
   })
 })
 

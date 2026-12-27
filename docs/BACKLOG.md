@@ -1,5 +1,8 @@
 # Priority Backlog
 
+- [x] [V2 ürün kalite denetimi](PRODUCT_QUALITY_AUDIT.md) sonrası 28 madde için uygulama ve regresyonlar. Önce finansal tutarlar, sonra işlem akışları, gizlilik, erişim ve performans. [Doğrulama kaydı](PRODUCT_QUALITY_AUDIT.md#uygulama-ve-doğrulama).
+- [ ] Yayın öncesi tam Supabase zinciri ve CI, fiziksel telefonda kilit ekranı, klavye ve ekran okuyucu kontrolü. Yayın ayrıca onaylanacak.
+
 - [x] V2 gezinme ve kaydırma denetimi. Masaüstü menüsünde konum sabit, eski bağlantılarda seçim korunuyor. Kredi notu geçmişi ve incelenen işlemler doğrudan açılıyor. [Bulgular ve kabul testleri](DENGE_V2.md#gezinti-ve-kaydırma-denetimi).
 
 - [x] Belge bağlantıları, başlıklar, kaynak yolları ve npm komutları için kapsamı genişletilmiş kontrol.

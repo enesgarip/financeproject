@@ -1,5 +1,5 @@
 import { AppMark } from '../components/AppMark'
-import { normalizeSearchText } from '../utils/searchText'
+import { foldSearchText } from '../utils/searchText'
 import { ArrowLeft, Bell, ChartPie, ChevronRight, Eye, EyeOff, LogOut, Menu, Plus, Search, Settings2, ShieldCheck, Sparkles, X } from 'lucide-react'
 import { ActionFeedback } from '../hooks/useActionFeedback'
 import { useToast } from '../components/ui/toast'
@@ -45,15 +45,15 @@ export default function Shell({ status, title, preference, chooseTheme }: { stat
   useBodyScrollLock(menuKey === key)
   const [term, setTerm] = useState('')
   const menuSearch = useRef<HTMLInputElement>(null)
-  const fold = (text: string) => normalizeSearchText(text).normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı','i')
-  const query = fold(term)
+  const singleResult = useRef<HTMLAnchorElement>(null)
+  const query = foldSearchText(term)
   const results = query ? [
     ...sections.flatMap(({ key, name, to }) => [
       { name, to, section: 'Ana bölüm' },
       ...directory[key].map(([label, path]) => ({ name: label, to: path, section: name })),
     ]),
     ...tools.map(tool => ({ ...tool, section: 'Araçlar' })),
-  ].filter(item => query.split(' ').every(word => fold(item.section + ' ' + item.name).includes(word))) : []
+  ].filter(item => query.split(' ').every(word => foldSearchText(item.section + ' ' + item.name).includes(word))) : []
   function clearMenuSearch() {
     setTerm('')
     menuSearch.current?.focus()
@@ -119,14 +119,18 @@ export default function Shell({ status, title, preference, chooseTheme }: { stat
         <input ref={menuSearch} aria-label="Menüde ara" placeholder="Ekran ara" value={term}
           enterKeyHint="go" onChange={e=>{setTerm(e.target.value); menu.current?.scrollTo(0,0)}}
           onKeyDown={e=>{
-            if (e.key==='Enter' && !e.nativeEvent.isComposing && results.length===1) navigate(results[0].to)
+            if (e.key==='Enter' && !e.nativeEvent.isComposing && results.length===1) {
+              e.preventDefault()
+              // Bağlantı ile aynı kaydedilmemiş form ve devam eden işlem koruması.
+              if (!e.repeat) singleResult.current?.click()
+            }
           }}/>
         {term && <button aria-label="Aramayı temizle" onClick={clearMenuSearch}><X size={16}/></button>}
       </div>
       </div>
       {query ? <nav aria-label="Menü sonuçları">
         <p role="status">{results.length ? results.length+' ekran' : 'Ekran bulunamadı. Başka bir ad dene.'}</p>
-        {results.map(item=><Link key={item.to} to={item.to} aria-current={active===item.to?'page':undefined}>
+        {results.map(item=><Link key={item.to} ref={results.length === 1 ? singleResult : undefined} to={item.to} aria-current={active===item.to?'page':undefined}>
           <span><small>{item.section}</small>{item.name}</span><ChevronRight size={16} aria-hidden/>
         </Link>)}
       </nav> : <>

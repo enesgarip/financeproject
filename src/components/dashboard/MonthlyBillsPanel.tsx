@@ -1,3 +1,4 @@
+import { formatPlannedAmount } from '../../utils/formatCurrency'
 import { ArrowUpRight, Check, ChevronRight, Receipt, RefreshCw } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
@@ -65,7 +66,7 @@ export function MonthlyBillsPanel({ payments, history, expenses, cards, today, u
                   <li key={row.id} className="py-3">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                       <p className="min-w-0 flex-1 break-words text-sm font-semibold">{maskText(row.title)}</p>
-                      {row.amount !== null ? <span className="serit-num max-w-full [overflow-wrap:anywhere] text-sm font-medium">{row.estimated && !row.amount ? 'Tutar bekleniyor' : `${row.estimated ? '≈ ' : ''}${formatAmount(row.amount)}`}</span> : null}
+                      {row.amount !== null ? <span className="serit-num max-w-full [overflow-wrap:anywhere] text-sm font-medium">{formatPlannedAmount(row.amount, row.estimated, formatAmount)}</span> : null}
                     </div>
                     <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-muted">
                       <span className={overdue || row.status === 'reversed' ? 'font-bold text-warning' : settled ? 'font-medium text-success' : ''}>{label}</span>

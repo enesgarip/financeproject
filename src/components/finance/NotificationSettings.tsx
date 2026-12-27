@@ -270,7 +270,7 @@ export function NotificationSettings() {
       <CardContent className="space-y-4">
         <p className="text-sm text-ink-muted">
           Ekstre kesim tarihi, yaklaşan ödeme günleri ve haftalık özet için bu cihaza
-          bildirim gönderilsin. İstediğin zaman kapatabilirsin.
+          bildirim gönderilsin. Tutarlar ve adlar bildirimde görünmez. İstediğin zaman kapatabilirsin.
         </p>
 
         {blocked ? (

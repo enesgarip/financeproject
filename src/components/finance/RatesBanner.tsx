@@ -1,3 +1,4 @@
+import { useAuth } from '../../auth/useAuth'
 import { RefreshCw, TrendingUp, TriangleAlert } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { useMarketRates } from '../../hooks/useMarketRates'
@@ -25,24 +26,23 @@ function formatAsOf(iso: string | null): string {
  * reload via `onSynced`.
  */
 export function RatesBanner({ onSynced, note }: { onSynced?: () => void | Promise<void>; note?: string }) {
+  const { user } = useAuth()
   const { asOf, loading, error, source, isStale, snapshot, refresh } = useMarketRates()
 
   const onSyncedRef = useRef(onSynced)
-  const lastSyncedRef = useRef<string | null>(null)
 
   useEffect(() => {
     onSyncedRef.current = onSynced
   }, [onSynced])
 
   useEffect(() => {
-    if (!snapshot) return
-    const key = snapshot.asOf ?? snapshot.fetchedAt
-    if (lastSyncedRef.current === key) return
-    lastSyncedRef.current = key
-    void syncAutoValuedRows(snapshot).then((result) => {
-      if (result.updated > 0) void onSyncedRef.current?.()
-    })
-  }, [snapshot])
+    if (!snapshot || !user) return
+    let active = true
+    void syncAutoValuedRows(snapshot, user).then((result) => {
+      if (active && result.updated > 0) void onSyncedRef.current?.()
+    }).catch(() => { /* Kur yenilemede tekrar denenir. */ })
+    return () => { active = false }
+  }, [snapshot, user])
 
   const offline = source === 'cache' || isStale
   const noData = !snapshot

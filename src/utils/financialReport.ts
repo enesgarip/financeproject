@@ -369,7 +369,7 @@ export function buildFinancialReport(data: FinancialReportInput, options: Financ
   if (activeGoals.length) {
     const resolved = resolveSavingsGoalRows(activeGoals, data.savingsGoalComponents ?? [], data.savingsGoalSources ?? [], {
       assets: data.assets, cards: data.cards, buckets: options.kasaBuckets ?? undefined, snapshot: options.ratesSnapshot,
-      monthlyOutflow: data.transactionHistory ? averageMonthlyOutflow(data.transactionHistory, data.payments, data.cards, 6, now) : null,
+      monthlyOutflow: averageMonthlyOutflow(data, now),
     })
     sections.push({
       heading: 'Birikim Hedefleri',

@@ -137,6 +137,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       {/* Portal: top-right toast stack */}
       <div
+        role="region"
         aria-label="Bildirimler"
         className="pointer-events-none fixed right-4 top-4 z-[9999] flex flex-col gap-2 sm:right-6 sm:top-6"
         style={{ width: 'min(calc(100vw - 2rem), 24rem)' }}

@@ -1,0 +1,32 @@
+{"n":100,"i":0,"path":"/","dt":2029,"queries":[]}
+{"n":100,"i":0,"path":"/analiz/detay","dt":1088,"queries":[["odendi",36,"0 sonuç"],["ödendi",12,"1 sonuç"],["ankar",38,"99 sonuç"],["ankara mar",25,"99 sonuç"],["elektrik",19,"1 sonuç"]]}
+{"n":100,"i":0,"path":"/kartlar","dt":1021,"queries":[]}
+{"n":100,"i":0,"path":"/analiz","dt":1162,"queries":[]}
+{"n":100,"i":1,"path":"/","dt":1132,"queries":[]}
+{"n":100,"i":1,"path":"/analiz/detay","dt":1169,"queries":[["odendi",30,"0 sonuç"],["ödendi",13,"1 sonuç"],["ankar",51,"99 sonuç"],["ankara mar",30,"99 sonuç"],["elektrik",54,"1 sonuç"]]}
+{"n":100,"i":1,"path":"/kartlar","dt":563,"queries":[]}
+{"n":100,"i":1,"path":"/analiz","dt":1072,"queries":[]}
+{"n":100,"i":2,"path":"/","dt":1205,"queries":[]}
+{"n":100,"i":2,"path":"/analiz/detay","dt":1167,"queries":[["odendi",40,"0 sonuç"],["ödendi",17,"1 sonuç"],["ankar",49,"99 sonuç"],["ankara mar",31,"99 sonuç"],["elektrik",54,"1 sonuç"]]}
+{"n":100,"i":2,"path":"/kartlar","dt":630,"queries":[]}
+{"n":100,"i":2,"path":"/analiz","dt":1123,"queries":[]}
+{"n":100,"i":3,"path":"/","dt":1238,"queries":[]}
+{"n":100,"i":3,"path":"/analiz/detay","dt":1226,"queries":[["odendi",28,"0 sonuç"],["ödendi",14,"1 sonuç"],["ankar",22,"99 sonuç"],["ankara mar",16,"99 sonuç"],["elektrik",15,"1 sonuç"]]}
+{"n":100,"i":3,"path":"/kartlar","dt":554,"queries":[]}
+{"n":100,"i":3,"path":"/analiz","dt":976,"queries":[]}
+{"n":10000,"i":0,"path":"/","dt":2013,"queries":[]}
+{"n":10000,"i":0,"path":"/analiz/detay","dt":1233,"queries":[["odendi",245,"0 sonuç"],["ödendi",37,"1 sonuç"],["ankar",106,"9999 sonuç"],["ankara mar",84,"9999 sonuç"],["elektrik",78,"1 sonuç"]]}
+{"n":10000,"i":0,"path":"/kartlar","dt":1001,"queries":[]}
+{"n":10000,"i":0,"path":"/analiz","dt":1288,"queries":[]}
+{"n":10000,"i":1,"path":"/","dt":1323,"queries":[]}
+{"n":10000,"i":1,"path":"/analiz/detay","dt":1295,"queries":[["odendi",28,"0 sonuç"],["ödendi",27,"1 sonuç"],["ankar",29,"9999 sonuç"],["ankara mar",27,"9999 sonuç"],["elektrik",68,"1 sonuç"]]}
+{"n":10000,"i":1,"path":"/kartlar","dt":1193,"queries":[]}
+{"n":10000,"i":1,"path":"/analiz","dt":1500,"queries":[]}
+{"n":10000,"i":2,"path":"/","dt":1890,"queries":[]}
+{"n":10000,"i":2,"path":"/analiz/detay","dt":2011,"queries":[["odendi",156,"0 sonuç"],["ödendi",49,"1 sonuç"],["ankar",134,"9999 sonuç"],["ankara mar",62,"9999 sonuç"],["elektrik",61,"1 sonuç"]]}
+{"n":10000,"i":2,"path":"/kartlar","dt":1364,"queries":[]}
+{"n":10000,"i":2,"path":"/analiz","dt":2265,"queries":[]}
+{"n":10000,"i":3,"path":"/","dt":2216,"queries":[]}
+{"n":10000,"i":3,"path":"/analiz/detay","dt":3006,"queries":[["odendi",693,"0 sonuç"],["ödendi",99,"1 sonuç"],["ankar",87,"9999 sonuç"],["ankara mar",102,"9999 sonuç"],["elektrik",167,"1 sonuç"]]}
+{"n":10000,"i":3,"path":"/kartlar","dt":2931,"queries":[]}
+{"n":10000,"i":3,"path":"/analiz","dt":5206,"queries":[]}

@@ -1,5 +1,24 @@
 # Card Debt Transitions
 
+## V2 ödeme tahminleri ve taksit vadeleri
+
+- **F02 ve F06.** Planım, Bugün ve Kartlar üzerinden açılan çekmecede
+  tahmini asgari tutar, kartın tahsis limitine göre `minimumCardPaymentRate`
+  ile hesaplanır. 50.000 TL dahil %20, üzerinde %40 uygulanır. Arşivde
+  kısmi ödemeler düşünce kalan borç, arşivsiz kartta ekstre kovası esas
+  alınır. Dönem içi harcamanın asgarisi yoktur. Seçilen işlem tutarı elle
+  değişiklikte ve hızlı seçimde hem üst bilgiye hem onaya yansır.
+- **F05.** `scheduled` taksit kart yüküne dahildir. Karta yansıdığı gün
+  hesap bakiyesini azaltmaz. Bugün ve Planım, `getScheduledCardCashDueDate`
+  ile hesaplanan vadede aynı karta ait taksitleri tek bir tahmini nakit
+  çıkışı olarak gösterir. Bu satır ödeme başlatmaz. Tarih hesaplanamıyorsa
+  tahmini vade eklenmez. Taksit `posted` olduğunda tahmin kalkar, nakit
+  vadesini dönem içi veya açık ekstre borcu taşır.
+- **F03 ve F04.** Kartla ödenen faturanın gider hedefindeki nakit etkisi
+  ve doğrulanmış SMS/PDF kopyasının bütçeden çıkarılması yalnızca okuma
+  aşamasındadır. Kart borcu, hareket geçmişi ve defter olayları değişmez.
+  Hesap kuralları [finans kurallarında](FINANCE_RULES.md) yer alır.
+
 V2 menüsünden ve aramadan açılan Provizyonlar, Ekstreler ve Taksitler tüm kartları gösterir. Eski kart bağlantısındaki kart seçimi varsa döküm o kartla sınırlıdır. Döküm açmak ve incelenenleri göstermek borç veya takip kaydı oluşturmaz.
 
 [Geliştirme ajanı](DEVELOPMENT_AGENT.md) hesap, borç, SMS ve ödeme kayıtlarını girdi olarak almaz. Finans hesaplarını etkileyen öneriler kullanıcı incelemesi ve normal yayın kontrollerinden geçmelidir.

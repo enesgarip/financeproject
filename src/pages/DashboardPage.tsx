@@ -210,8 +210,8 @@ export function DashboardPage() {
   }, [data])
 
   const upcomingItems = useMemo(() => {
-    return buildDashboardUpcomingItems(obligationInput, UPCOMING_DAYS)
-  }, [obligationInput])
+    return buildDashboardUpcomingItems(obligationInput, UPCOMING_DAYS, monthMeta.today)
+  }, [obligationInput, monthMeta.today])
   const outflowUpcoming = useMemo(() => upcomingItems.filter((item) => item.direction === 'outflow'), [upcomingItems])
 
   const focusActions = useMemo(
@@ -394,7 +394,7 @@ export function DashboardPage() {
       {!view && !error && <FocusActionPanel compact actions={focusActions} safeToSpendAmount={safeToSpend.amount} onboarding={isOnboarding} />}
       <MonthFocus month={summary.cashFlow.monthLabel} view={view} params={params} />
       <div hidden={!!view && view !== 'faturalar'} className={view ? 'min-w-0' : 'grid min-w-0 items-start gap-4 sm:gap-5 @min-[50rem]/ozet:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]'}>
-        {!view && <MonthlySpendingPanel cards={data.cards} today={monthMeta.today} unavailable={Boolean(error)} />}
+        {!view && <FeatureSection id="aylik-harcamalar"><MonthlySpendingPanel cards={data.cards} today={monthMeta.today} unavailable={Boolean(error)} /></FeatureSection>}
         <FeatureSection id="aylik-faturalar"><MonthlyBillsPanel cards={data.cards} payments={data.payments} history={data.transactionHistory} expenses={data.cardExpenses} today={monthMeta.today} unavailable={Boolean(error)} onPay={handleUpcomingPay} /></FeatureSection>
       </div>
 

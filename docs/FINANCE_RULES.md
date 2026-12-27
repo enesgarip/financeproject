@@ -168,8 +168,12 @@ Dönem içinde ödenmiş bir SMS kaydı aynı kart, gün, kuruş tutarı ve sat�
 doğrulanmış ekstrede tek bir karşılık buluyorsa PDF kaydı bir kez sayılır.
 Belirsiz eşleşmeler geçmişteki satırlar üzerinden gösterilmeye devam eder.
 Bu nedenle takvim ayı ile ekstre kategorileri ve borç kovaları aynı sayı olmak
-zorunda değildir. Aylık rapor/bütçe/diğer kategori içgörülerinin mevcut takvim
-ayı sözleşmesi değişmez.
+zorunda değildir. Bütçe kullanımı ve limit önerileri de aynı banka kanıtını
+`budgetExpenses` üzerinden uygular (F04). Kanıtlanmış SMS/PDF çiftinde yalnız
+SMS kopyası hesap dışında kalır. Üçüncü aday, farklı satıcı veya eksik ekstre
+kanıtında otomatik eleme yapılmaz. Bütçe, kategori harcamasından farklı olarak
+provizyonları da içerir. Örneğin tekilleşmiş 500 TL harcamada 800 TL limitin
+300 TL'si kalır. Yeni bir 100 TL provizyon bu kalanı 200 TL'ye indirir.
 
 Tam kategori geçmişi snapshot sınırlarından bağımsız olarak sayfalanır.
 Herhangi bir tablo/sayfa hatası toplamı gizler ve yeniden deneme sunar.
@@ -851,6 +855,15 @@ korur; eski yedekler elle takip olarak yüklenir.
 
 ## Savings Goals
 
+Giderin katı olarak belirlenen hedefte `averageMonthlyOutflow` son altı
+tamamlanmış ayın nakit çıkışı olan aylarını esas alır (F03). Planım, Alsam mı?,
+analiz ve raporlar, gerçekleşen ödemelerle aynı `buildRealizedMonthlyOutflow`
+hesabına işlem geçmişini ve aynı dönemin kart harcamalarını birlikte verir.
+Manuel planın kredi kartıyla ödendiği, plan kimliği ve ayı eşleşen, iptal
+edilmemiş `payment_auto` satırıyla doğrulanır. Fatura karta yazıldığında
+nakit azalmaz. Ekstre ödenince nakit çıkışı sayılır. İşlem geçmişi veya kart
+harcamaları yüklenmemişse hedef doğrulanmış kabul edilmez.
+
 Savings goals support:
 
 - `TRY`
@@ -888,6 +901,14 @@ comparison were removed with the Şerit redesign; salary trend
 This means any change in card, loan, debt, or payment semantics likely affects dashboard math.
 
 ## Reporting and projection windows
+
+- Bugün ve Planım, `buildDashboardUpcomingItems` üzerinden aynı takvimi
+  kullanır (F01, F05). Ayın ilk iş günü maaş satırı görünür ve o günün
+  bakiyesinde varsayıldığı için ek nakit etkisi sıfırdır. Sonraki ayın maaşı
+  kendi tarihinde bir kez eklenir. Planlı kart taksiti karta yansırken nakit
+  etkisi sıfırdır. Hesaplanabilen son ödeme gününde tahmini çıkış olarak
+  görünür. Gün sonu nakdi ve yedi günlük açık kontrolü bu etkileri kullanır.
+  Örneklerin tarayıcı testi `tests/e2e/v2-finance-quality.spec.ts` içindedir.
 
 - AI paylaşım raporu (`src/utils/financialReport.ts`) tam snapshot'ı kullanır:
   ekstre arşivi + kısmi ödemeler, taksitler, hedef kaynakları ve işlem geçmişi.
