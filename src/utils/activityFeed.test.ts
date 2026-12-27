@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { CardLedger, TransactionHistory, TransactionHistoryType } from '../types/database'
-import { buildActivityFeed } from './activityFeed'
+import { activityDay, buildActivityFeed, groupByDate } from './activityFeed'
 
 function tx(type: TransactionHistoryType, title: string, note: string | null = null, source_table: string | null = null): TransactionHistory {
   return {
@@ -83,5 +83,24 @@ describe('buildActivityFeed — otomatik ledger yankısı (UX turu B16)', () => 
     expect(buildActivityFeed([ledgerBase], [], [], cards, 'all')).toHaveLength(1)
     const history = { ...tx('card', 'Migros', null), amount: 850, occurred_at: '2026-09-08T13:00:31.000Z' }
     expect(buildActivityFeed([ledgerBase], [], [history], cards, 'card_ledger')).toHaveLength(1)
+  })
+})
+
+describe('R05 · hareket günü İstanbul takviminde', () => {
+  it.each([
+    ['2024-02-28T20:59:59Z', '2024-02-28'],
+    ['2024-02-28T21:00:00Z', '2024-02-29'],
+    ['2024-02-29T21:00:00Z', '2024-03-01'],
+    ['2026-12-31T20:59:59Z', '2026-12-31'],
+    ['2026-12-31T21:00:00Z', '2027-01-01'],
+    ['2026-09-30', '2026-09-30'],
+  ])('%s → %s', (timestamp, expected) => expect(activityDay(timestamp)).toBe(expected))
+
+  it('UTC ve +03:00 ile gelen aynı an aynı gün altında listelenir', () => {
+    const rows = ['2026-09-30T21:30:00Z', '2026-10-01T00:30:00+03:00']
+      .map((occurred_at, index) => ({ ...tx('payment', String(index)), occurred_at }))
+    const days = groupByDate(buildActivityFeed([], [], rows, []))
+    expect([...days.keys()]).toEqual(['2026-10-01'])
+    expect(days.get('2026-10-01')).toHaveLength(2)
   })
 })

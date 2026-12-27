@@ -49,6 +49,12 @@ export function formatSeritAmount(value: number | null | undefined, options?: Se
   return `${amount} ${unit}`
 }
 
+/** Tahmini planda sıfır, henüz tutarı bilinmeyen bir faturayı temsil eder. */
+export function formatPlannedAmount(value: number, estimated: boolean, formatAmount: (value: number) => string) {
+  if (!estimated) return formatAmount(value)
+  return value <= 0 ? 'Tutar bekleniyor' : `Yaklaşık ${formatAmount(value)}`
+}
+
 const COMPACT_FORMAT = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 })
 
 /**
@@ -104,7 +110,12 @@ export function parseNumber(value: FormDataEntryValue | null) {
     .replace(/−/g, '-')
 
   if (!raw) return 0
+  const result = parseNormalizedNumber(raw)
+  return Number.isFinite(result) ? result : 0
+}
 
+// Katı ayrıştırıcıya hata bilgisini kaybetmeden döndür.
+function parseNormalizedNumber(raw: string) {
   const multiplier = raw.endsWith('k') ? 1000 : 1
   let normalized = multiplier === 1000 ? raw.slice(0, -1) : raw
 
@@ -125,7 +136,7 @@ export function parseNumber(value: FormDataEntryValue | null) {
   const parsed = Number(normalized)
   // multiplier ("5k" → 5000) sonuca uygulanır. Önceden hesaplanıp yalnız 'k'
   // harfini kesmek için kullanılıyor, çarpılmıyordu → "5k" 5000 yerine 5 veriyordu.
-  return Number.isFinite(parsed) ? parsed * multiplier : 0
+  return parsed * multiplier
 }
 
 /** HTML number input değeridir: nokta ondalıktır, yerel binlik değildir. */
@@ -142,6 +153,8 @@ export function parseNumberStrict(value: FormDataEntryValue | null | undefined):
     .replace(/^(?:₺|tl)\s*|\s*(?:₺|tl)$/g, '').replace(/\s/g, '').replace(/−/g, '-')
   const digits = raw.replace(/^[+-]/, '').replace(/k$/, '')
   if (!digits || !/^(?:\d+(?:[.,]\d+)?|[.,]\d+|\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d{1,3}(?:,\d{3})+(?:\.\d+)?)$/.test(digits)) return NaN
-  const result = parseNumber(raw)
+  // Tek virgül ondalık olabilir. Birden çok tam grup varsa hepsi binliktir.
+  const grouped = /^\d{1,3}(?:,\d{3}){2,}$/.test(digits)
+  const result = parseNormalizedNumber(grouped ? raw.replaceAll(',', '') : raw)
   return Number.isFinite(result) ? result : NaN
 }

@@ -455,7 +455,7 @@ export function buildAiFinanceContext(input: AiContextInput, options: AiContextO
   // 12) Bu ayın bütçeleri — gerçekleşmeyle birlikte. Kurallı limitler ekranların
   //     kullandığı çözümle türetilir (buildBudgetUsage → resolveBudgetRows);
   //     maaşsız salary_pct gibi çözülemeyen satır rakam uydurmaz.
-  const budgetLines = buildBudgetUsage(input.budgets, input.cardExpenses, now, salary).map((usage) => {
+  const budgetLines = buildBudgetUsage(input.budgets, input.cardExpenses, now, salary, input.cardStatements).map((usage) => {
     if (usage.limit <= 0 && usage.anchorLabel) {
       return `- ${usage.category}: kurallı limit (${usage.anchorLabel}) şu an hesaplanamıyor; harcanan ${tl(usage.spent)}`
     }
@@ -495,7 +495,7 @@ export function buildAiFinanceContext(input: AiContextInput, options: AiContextO
       cards: input.cards,
       buckets: options.kasaBuckets ?? undefined,
       snapshot: options.ratesSnapshot ?? null,
-      monthlyOutflow: averageMonthlyOutflow(history, input.payments, input.cards, 6, now),
+      monthlyOutflow: averageMonthlyOutflow(input, now),
     },
   )
   const goalLines = resolvedGoals.goals

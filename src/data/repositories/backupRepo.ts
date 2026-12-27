@@ -77,9 +77,8 @@ export async function resetOwnFinanceData(): Promise<void> {
 /**
  * Tek transaction'lı sunucu geri yüklemesi (KNOWN_RISKS #6 kapanışı): silme +
  * parent-first ekleme + doğrulama + user_id rewrite tamamı sunucuda, TEK
- * işlemde — herhangi bir adım patlarsa HİÇBİR ŞEY değişmez. RPC henüz deploy
- * edilmemişse null döner (çağıran eski REST yoluna düşer); diğer her hata
- * fırlatılır ve mesaj "hiçbir veri değişmedi" garantisini söyler.
+ * işlemde. RPC eksikse durur. Yanıt kaybında işlem uygulanmış olabilir,
+ * aynı dosya ve işlem kimliğiyle doğrulama gerekir. REST tekrarı yapılmaz.
  */
 export async function restoreViaTransactionalRpc(
   tables: Record<string, BackupRow[]>,

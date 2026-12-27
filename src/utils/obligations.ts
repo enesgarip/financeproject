@@ -368,6 +368,7 @@ export function buildFinanceObligationsForMonth(
         // çekmece tavanı ekstre tutarına kilitlenirse tam kapama reddedilir (B7).
         maxPayableAmount: cardPayableDebt(card),
         minimumPaymentBase: card.statement_debt_amount,
+        minimumPaymentRate: minimumCardPaymentRate(card.credit_limit),
         direction: 'outflow',
       })
     }

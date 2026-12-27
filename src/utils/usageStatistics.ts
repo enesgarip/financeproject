@@ -1,4 +1,9 @@
 export const usageTabs = {
+  'v2-today': 'V2 › Bugün',
+  'v2-accounts': 'V2 › Hesaplarım',
+  'v2-activity': 'V2 › Hareketler',
+  'v2-plan': 'V2 › Planım',
+  'v2-portfolio': 'V2 › Portföyüm',
   accounts: 'Hesaplar › Hesaplar ve nakit',
   cards: 'Hesaplar › Kredi kartları',
   'card-period': 'Kredi kartları › Dönem harcamaları',

@@ -2,13 +2,18 @@ import { discardUnsavedInput, hasUnsavedInput } from './navigationSafety'
 
 export function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return
-  const hadController = Boolean(navigator.serviceWorker.controller)
+  let hadController = Boolean(navigator.serviceWorker.controller)
   const register = () => void navigator.serviceWorker.register('/sw.js').catch(() => undefined)
   if (document.readyState === 'complete') register()
   else window.addEventListener('load', register, { once: true })
   let handled = false
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!hadController || handled) return
+    if (handled || !navigator.serviceWorker.controller) return
+    // İlk kurulum belgeyi yeni devraldı. Aynı sekmedeki bir sonraki değişim güncellemedir.
+    if (!hadController) {
+      hadController = true
+      return
+    }
     handled = true
     if (!hasUnsavedInput()) { window.location.reload(); return }
     const notice = document.createElement('button')

@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { Card, CardExpense } from '../types/database'
 
 vi.mock('../hooks/useBalancePrivacy', () => ({
-  useBalancePrivacy: () => ({ formatAmount: (value: number) => `${value.toFixed(2)} TL` }),
+  useBalancePrivacy: () => ({ maskText: (text: string) => text, formatAmount: (value: number) => `${value.toFixed(2)} TL` }),
 }))
 
 import { ProvisionPanel } from './CardsPage.statements'

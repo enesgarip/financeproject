@@ -12,6 +12,7 @@ import type { MonthStrip } from '../../utils/dashboardMonthStrip'
 import { monthStripTone } from '../../utils/dashboardMonthStrip'
 import { groupDashboardInstallments, type DashboardUpcomingItem } from '../../utils/dashboardUpcoming'
 import type { SafeToSpendResult } from '../../utils/safeToSpend'
+import { formatPlannedAmount } from '../../utils/formatCurrency'
 import { daysUntil } from '../../utils/date'
 import {
   DayBadge,
@@ -203,6 +204,7 @@ export function SeritOverview({
                   title={maskText(item.title)}
                   subtitle={maskText(item.subtitle)}
                   amount={item.amount}
+                  estimated={item.kind === 'payment' && item.obligation.isEstimate}
                   amountOptions={{ signed: item.direction === 'inflow' }}
                   amountTone={item.direction === 'inflow' ? 'success' : 'ink'}
                   trailing={item.obligation.action ? <span className="mt-1 flex items-center justify-end gap-1 text-xs font-medium text-primary">{item.direction === 'inflow' ? 'Tahsilat kaydet' : 'Ödeme kaydet'}<ChevronRight size={14} aria-hidden="true" /></span> : undefined}
@@ -248,7 +250,7 @@ export function SeritOverview({
                         className="serit-num py-3 pl-2 text-right text-base font-semibold [overflow-wrap:anywhere]"
                         style={{ color: inflow ? SERIT_TEXT.success : SERIT_TEXT.ink }}
                       >
-                        {money.amount} {money.unit}
+                        {formatPlannedAmount(item.amount, item.kind === 'payment' && !!item.obligation.isEstimate, () => `${money.amount} ${money.unit}`)}
                       </td>
                       {/* Ödeme aksiyonu yalnız mobilde vardı (LineRow onClick): masaüstünde
                           aynı vadeye tıklamak hiçbir şey yapmıyordu, kullanıcı ödemek için

@@ -1,0 +1,97 @@
+version 156.0.8078.79
+menu 37
+menu|/|Bugün özeti|/|Bugün|Son okuma: 26 Eki 12:00  Ay sonuna kalan|
+menu|/?overview=1|Aylık özet|/?overview=1|Aylık özet|Son okuma: 26 Eki 12:00  Günlük harcama |
+menu|/?bolum=bildirim|Bildirimler|/?bolum=bildirim|Bildirimler|Son okuma: 26 Eki 12:00  Finansal kontro|
+menu|/?bolum=hesaplar|Hesaplarım özeti|/?bolum=hesaplar|Hesaplarım|Son okuma: 26 Eki 12:00  Toplam nakit 25|
+menu|/kartlar?section=hesaplar|Banka hesapları|/kartlar?section=hesaplar|Banka hesapları|Son okuma: 26 Eki 12:00  Hesaplar ve nak|
+menu|/kartlar?section=kartlar|Kredi kartları|/kartlar?section=kartlar|Kredi kartları|Son okuma: 26 Eki 12:00  Hesaplar ve nak|
+menu|/kartlar?section=kartlar&view=summary&panel=provizyon|Provizyonlar|/kartlar?section=kartlar&view=summary&panel=provizyon|Provizyonlar|Son okuma: 26 Eki 12:00  Tüm kartlar  Be|
+menu|/kartlar?section=kartlar&view=summary&panel=ekstreler|Ekstreler|/kartlar?section=kartlar&view=summary&panel=ekstreler|Ekstreler|Son okuma: 26 Eki 12:00  Tüm kartlar  Ek|
+menu|/kartlar?section=kartlar&view=summary&panel=taksitler|Taksitler|/kartlar?section=kartlar&view=summary&panel=taksitler|Taksitler|Son okuma: 26 Eki 12:00  Tüm kartlar  Ge|
+menu|/borclar/krediler|Krediler|/borclar/krediler|Krediler|Son okuma: 26 Eki 12:00  Kredi kartı bor|
+menu|/borclar/kisiler|Kişisel borçlar ve alacaklar|/borclar/kisiler|Kişiler|Son okuma: 26 Eki 12:00  Kredi kartı bor|
+menu|/analiz/detay|Tüm hareketler|/analiz/detay|Hareketler|Son okuma: 26 Eki 12:00  Son hareketler |
+menu|/kartlar?tracking=1|İşlem takibi ve iadeler|/kartlar?tracking=1|İşlem takibi ve iadeler|Son okuma: 26 Eki 12:00  İşlem takibi, i|
+menu|/odemeler/baglamlar|Gider grupları|/odemeler/baglamlar|Gider grupları|Son okuma: 26 Eki 12:00  Aktif gruplar T|
+menu|/?odak=gecmis|Geçmiş ve mutabakat|/?odak=gecmis|Geçmiş ve mutabakat|Son okuma: 26 Eki 12:00  Ekim 2026 Tümü |
+menu|/analiz|Analiz|/analiz|Analiz|Son okuma: 26 Eki 12:00  Harcama ve net |
+menu|/analiz#karsilastirma|Dönem karşılaştırması|/analiz#karsilastirma|Dönem karşılaştırması|Son okuma: 26 Eki 12:00  Aynı günler Son|missing
+menu|/analiz/detay#kredi-notu|Kredi notum|/analiz/detay#kredi-notu|Kredi notum|Son okuma: 26 Eki 12:00  Analiz → Gider |174
+menu|/analiz/detay#raporlar|Raporlar ve araçlar|/analiz/detay#raporlar|Raporlar ve araçlar|Son okuma: 26 Eki 12:00  Analiz → Gider |226
+menu|/?bolum=plan|Planım özeti|/?bolum=plan|Planım|Son okuma: 26 Eki 12:00  Kalan ödemeler |
+menu|/?odak=nakit|Nakit akışı|/?odak=nakit|Nakit akışı|Son okuma: 26 Eki 12:00  Ekim 2026 Tümü |
+menu|/odemeler|Faturalar ve abonelikler|/odemeler|Ödemeler|Son okuma: 26 Eki 12:00  Vadeler Kayıtlı|
+menu|/odemeler?view=plans|Kayıtlı planlar|/odemeler?view=plans|Kayıtlı planlar|Son okuma: 26 Eki 12:00  Vadeler Kayıtlı|
+menu|/varliklar/maas|Maaş ve gelir|/varliklar/maas|Maaş|Son okuma: 26 Eki 12:00  Güncel maaş  50|
+menu|/odemeler/hedefler|Bütçe ve hedefler|/odemeler/hedefler|Bütçe ve hedefler|Son okuma: 26 Eki 12:00  Bu ayın bütçesi|
+menu|/odemeler/liste|Alışveriş listesi|/odemeler/liste|Alınacaklar|Son okuma: 26 Eki 12:00  Bekleyen ürünle|
+menu|/odemeler/alsam-mi|Alsam mı?|/odemeler/alsam-mi|Alsam mı?|Son okuma: 26 Eki 12:00  Bunu alsam ne o|
+menu|/?bolum=portfoy|Portföyüm özeti|/?bolum=portfoy|Portföyüm|Son okuma: 26 Eki 12:00  Toplam varlık 3|
+menu|/varliklar|Varlıklar|/varliklar|Varlıklar|Son okuma: 26 Eki 12:00  Dağılım Varlık |
+menu|/varliklar/altin|Altın|/varliklar/altin|Altın|Son okuma: 26 Eki 12:00  Canlı altın & d|
+menu|/varliklar/borsa|Hisseler|/varliklar/borsa|Hisseler|Son okuma: 26 Eki 12:00  Pozisyonlar İşl|
+menu|/varliklar/araclar|Araçlarım|/varliklar/araclar|Araçlar|Son okuma: 26 Eki 12:00  Örnek araç  TES|
+menu|/analiz/detay#enflasyon|Enflasyon karşısında|/analiz/detay#enflasyon|Enflasyon karşısında|Son okuma: 26 Eki 12:00  Analiz → Gider |170
+menu|/analiz/asistan|Asistan|/analiz/asistan|Asistan|Son okuma: 26 Eki 12:00  Finansın hakkın|
+menu|/veri-sagligi|Veri kontrolü|/veri-sagligi|Veri kontrolü|Son okuma: 26 Eki 12:00  Kontrol sonucu |
+menu|/veri-sagligi/islemler|Bakım|/veri-sagligi/islemler|Bakım|Son okuma: 26 Eki 12:00  Verilerim → Yed|
+menu|/veri-sagligi/kullanim|Kullanım istatistikleri|/veri-sagligi/kullanim|Kullanım istatistikleri|Son okuma: 26 Eki 12:00  Son 7 gün Son 3|
+search 46
+search|/|BugünHarcanabilir tutarını ve |/|Bugün|Son okuma: 26 Eki 12:00  Ay sonuna kalan|
+search|/?bolum=bildirim|Bildirim merkeziFinansal kontr|/?bolum=bildirim|Bildirimler|Son okuma: 26 Eki 12:00  Finansal kontro|
+search|/kartlar?section=hesaplar|Hesaplar ve nakitHesap hareket|/kartlar?section=hesaplar|Bildirimler|Son okuma: 26 Eki 12:00  Finansal kontro|
+search|/kartlar?section=kartlar|Kredi kartlarıKart borçlarını,|/kartlar?section=kartlar|Kredi kartları|Son okuma: 26 Eki 12:00  Hesaplar ve nak|
+search|/kartlar?section=kartlar#doviz-sms|Dövizli SMS işlemleriUSD, EUR |/kartlar?section=kartlar#doviz-sms|Kredi kartları|Son okuma: 26 Eki 12:00  Hesaplar ve nak|176
+search|/kartlar?section=kartlar&panel=manuel|Harcama ekleHesap veya kart ha|/kartlar?section=kartlar&panel=manuel|Harcama ekle|Son okuma: 26 Eki 12:00  Hesaplara dön Y|
+search|/kartlar?section=hesaplar&task=transfer|Hesaplar arası transferKaynak |/kartlar?section=hesaplar&task=transfer|Hesaplar ve kartlar|Son okuma: 26 Eki 12:00  Transfer için k|
+search|/kartlar?section=kartlar&cycle=1|Kart döngüsüEkstre ve ödeme gü|/kartlar?section=kartlar&cycle=1|Kredi kartları|Son okuma: 26 Eki 12:01  Hesaplar ve nak|
+search|/borclar/krediler|KredilerKredilerini ve kalan t|/borclar/krediler|Krediler|Son okuma: 26 Eki 12:01  Kredi kartı bor|
+search|/borclar/kisiler|Kişisel borç ve alacaklarKişil|/borclar/kisiler|Kişiler|Son okuma: 26 Eki 12:01  Kredi kartı bor|
+search|/kartlar?section=kartlar&view=summary&panel=provizyon|ProvizyonlarTüm kartlardaki be|/kartlar?section=kartlar&view=summary&panel=provizyon|Provizyonlar|Son okuma: 26 Eki 12:01  Tüm kartlar  Be|
+search|/kartlar?section=kartlar&view=summary&panel=ekstreler|EkstrelerKart ekstrelerini ve |/kartlar?section=kartlar&view=summary&panel=ekstreler|Ekstreler|Son okuma: 26 Eki 12:01  Tüm kartlar  Ek|
+search|/kartlar?section=kartlar&view=summary&panel=taksitler|TaksitlerGelecek taksitleri tü|/kartlar?section=kartlar&view=summary&panel=taksitler|Taksitler|Son okuma: 26 Eki 12:01  Tüm kartlar  Ge|
+search|/varliklar|VarlıklarNakit ve yatırımların|/varliklar|Varlıklar|Son okuma: 26 Eki 12:01  Dağılım Varlık |
+search|/varliklar/altin|Altın defteriGram ve çeyrek al|/varliklar/altin|Altın|Son okuma: 26 Eki 12:01  Canlı altın & d|
+search|/varliklar/borsa|HisselerHisse pozisyonlarını, |/varliklar/borsa|Hisseler|Son okuma: 26 Eki 12:01  Pozisyonlar İşl|
+search|/varliklar/araclar|Araç giderleriAraca harcama ba|/varliklar/araclar|Araçlar|Son okuma: 26 Eki 12:01  Örnek araç  TES|
+search|/analiz/detay#enflasyon|Varlık dağılımı ve enflasyonBi|/analiz/detay#enflasyon|Enflasyon karşısında|Son okuma: 26 Eki 12:01  Analiz → Gider |170
+search|/varliklar/maas|Maaş geçmişiGelir kayıtlarını |/varliklar/maas|Maaş|Son okuma: 26 Eki 12:01  Güncel maaş  50|
+search|/odemeler|Ödemeler ve takvimYaklaşan vad|/odemeler|Ödemeler|Son okuma: 26 Eki 12:01  Vadeler Kayıtlı|
+search|/odemeler?view=plans|Kayıtlı ödeme planlarıAylık ve|/odemeler?view=plans|Kayıtlı planlar|Son okuma: 26 Eki 12:01  Vadeler Kayıtlı|
+search|/odemeler/hedefler|Kategori bütçeleriKategori lim|/odemeler/hedefler|Bütçe ve hedefler|Son okuma: 26 Eki 12:01  Bu ayın bütçesi|
+search|/odemeler/hedefler#birikim-hedefleri|Birikim hedefleriTL, altın ve |/odemeler/hedefler#birikim-hedefleri|Bütçe ve hedefler|Son okuma: 26 Eki 12:01  Bu ayın bütçesi|224
+search|/odemeler/hedefler#aylik-hedef|Aylık hedef takibiHer ay ne ka|/odemeler/hedefler#aylik-hedef|Bütçe ve hedefler|Son okuma: 26 Eki 12:01  Bu ayın bütçesi|missing
+search|/odemeler/hedefler#kasa|Ayrılan para ve kasaBelirli am|/odemeler/hedefler#kasa|Bütçe ve hedefler|Son okuma: 26 Eki 12:01  Bu ayın bütçesi|176
+search|/odemeler/alsam-mi|Alsam mı?Bir alışverişin önümü|/odemeler/alsam-mi|Alsam mı?|Son okuma: 26 Eki 12:01  Bunu alsam ne o|
+search|/odemeler/liste|Alınacaklar listesiÜrünlerini |/odemeler/liste|Alınacaklar|Son okuma: 26 Eki 12:01  Bekleyen ürünle|
+search|/odemeler?view=plans#abonelikler|Abonelik adaylarıÖdeme planlar|/odemeler?view=plans#abonelikler|Kayıtlı planlar|Son okuma: 26 Eki 12:01  Vadeler Kayıtlı|677.5349731445312
+search|/odemeler/baglamlar|Gider gruplarıProje, etkinlik |/odemeler/baglamlar|Gider grupları|Son okuma: 26 Eki 12:01  Aktif gruplar T|
+search|/analiz#aylik-rapor|Aylık rapor ve PDFAyın finansa|/analiz#aylik-rapor|Analiz|Son okuma: 26 Eki 12:01  Harcama ve net |506.109375
+search|/analiz#ay-kapanisi|Ay kapanış kontrolüEkstre, tak|/analiz#ay-kapanisi|Analiz|Son okuma: 26 Eki 12:01  Harcama ve net |176.109375
+search|/analiz#kategori-analizi|Kategori harcama analiziKart v|/analiz#kategori-analizi|Analiz|Son okuma: 26 Eki 12:01  Harcama ve net |236.109375
+search|/analiz/detay|HareketlerFinans hareketlerini|/analiz/detay|Hareketler|Son okuma: 26 Eki 12:01  Son hareketler |
+search|/analiz/detay#kayit-arama|Kayıtlarda arama ve dışa aktar|/analiz/detay#kayit-arama|Raporlar ve araçlar|Son okuma: 26 Eki 12:01  Analiz → Gider |176
+search|/analiz/detay#kredi-notu|Kredi notumKredi notunu kaydet|/analiz/detay#kredi-notu|Kredi notum|Son okuma: 26 Eki 12:01  Analiz → Gider |176
+search|/analiz/detay#yil-sonu|Yıl sonu özetiYılın gelir, gid|/analiz/detay#yil-sonu|Raporlar ve araçlar|Son okuma: 26 Eki 12:01  Analiz → Gider |506
+search|/analiz/detay#zekat|Zekât hesaplayıcıVarlıkların ü|/analiz/detay#zekat|Raporlar ve araçlar|Son okuma: 26 Eki 12:01  Analiz → Gider |176
+search|/kartlar?tracking=1|İşlem takibi ve iadelerİade be|/kartlar?tracking=1|İşlem takibi ve iadeler|Son okuma: 26 Eki 12:01  İşlem takibi, i|
+search|/analiz#karsilastirma|Dönem karşılaştırmasıHarcama v|/analiz#karsilastirma|Dönem karşılaştırması|Son okuma: 26 Eki 12:01  Aynı günler Son|missing
+search|/analiz/asistan|Finans asistanıFinansal verile|/analiz/asistan|Asistan|Son okuma: 26 Eki 12:01  Finansın hakkın|
+search|/veri-sagligi|Veri kontrolüKayıtlardaki tuta|/veri-sagligi|Veri kontrolü|Son okuma: 26 Eki 12:01  Kontrol sonucu |
+search|/veri-sagligi/islemler#yedek|Yedek ve geri yüklemeFinans ve|/veri-sagligi/islemler#yedek|Bakım|Son okuma: 26 Eki 12:01  Verilerim → Yed|234
+search|/veri-sagligi/islemler#bildirimler|Bildirim ayarlarıHatırlatmalar|/veri-sagligi/islemler#bildirimler|Bakım|Son okuma: 26 Eki 12:01  Verilerim → Yed|394
+search|/veri-sagligi/islemler#otomasyon|SMS otomasyonu ve kayıtlarıBan|/veri-sagligi/islemler#otomasyon|Bakım|Son okuma: 26 Eki 12:01  Verilerim → Yed|176
+search|/veri-sagligi/islemler#otomasyon|İstemci hatalarıTarayıcıda kay|/veri-sagligi/islemler#otomasyon|Bakım|Son okuma: 26 Eki 12:01  Verilerim → Yed|176
+search|/veri-sagligi/kullanim|Kullanım istatistikleriEkran v|/veri-sagligi/kullanim|Kullanım istatistikleri|Son okuma: 26 Eki 12:01  Son 7 gün Son 3|
+missing [
+  '/?overview=1',
+  '/?bolum=hesaplar',
+  '/?odak=gecmis',
+  '/analiz',
+  '/analiz/detay#raporlar',
+  '/?bolum=plan',
+  '/?odak=nakit',
+  '/?bolum=portfoy',
+  '/veri-sagligi/islemler'
+]

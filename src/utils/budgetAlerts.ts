@@ -10,6 +10,7 @@ import type { Budget, CardExpense } from '../types/database'
 import { budgetAnchorLabel, resolveBudgetRows } from './budgetAnchor'
 import { dateInputValue, isDateInMonth, startOfMonth } from './date'
 import { diffTL, exceedsTL, sumTL } from './money'
+import { settledSmsCopiesInStatement, type StatementArchiveEvidence } from './statementExpenseDuplicates'
 
 export type BudgetAlertStatus = 'over' | 'warning' | 'ok'
 
@@ -37,6 +38,13 @@ export function activeExpense(expense: CardExpense) {
   return expense.status !== 'cancelled'
 }
 
+/** Kategori ekranıyla aynı banka kanıtını kullan. Provizyonlar bütçede kalır. */
+export function budgetExpenses(expenses: CardExpense[], statements?: StatementArchiveEvidence[]) {
+  if (!statements?.length) return expenses
+  const copies = settledSmsCopiesInStatement(expenses, statements)
+  return copies.size ? expenses.filter(row => !copies.has(row.id)) : expenses
+}
+
 /**
  * Single source of truth for "kategori bütçesi ne kadar kullanıldı". Returns every
  * budget for the month with its spent amount, usage rate and status. The analysis
@@ -45,11 +53,13 @@ export function activeExpense(expense: CardExpense) {
  */
 export function buildBudgetUsage(
   budgets: Budget[],
-  expenses: CardExpense[],
+  rows: CardExpense[],
   month = new Date(),
   /** Çıpalı limitlerin çözümü için güncel maaş (salary_pct); yoksa null. */
   salary: number | null = null,
+  statements?: StatementArchiveEvidence[],
 ): BudgetUsage[] {
+  const expenses = budgetExpenses(rows, statements)
   const monthKey = dateInputValue(startOfMonth(month))
   const monthlyBudgets = resolveBudgetRows(
     budgets.filter((budget) => budget.month === monthKey),

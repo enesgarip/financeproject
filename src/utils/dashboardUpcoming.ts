@@ -3,9 +3,10 @@
  * listesine uyarlar (buildDashboardUpcomingItems → önümüzdeki N gün; çıkışlar +
  * maaş girişi). Her kalemi UI'nin beklediği şekle (formatlı tutar,
  * sadeleştirilmiş kind) çevirir.
- * Burada iş kuralı YOK; sadece obligations çıktısının sunum dönüşümü.
+ * Aylık özetle aynı vade kuralından planlı taksitlerin nakit tarihini ekler.
  */
-import { formatDate } from './date'
+import { getScheduledCardCashDueDate } from './cardStatement'
+import { addDays, dateInputValue, formatDate } from './date'
 import { sumTL } from './money'
 import { formatSeritAmount } from './formatCurrency'
 import {
@@ -75,9 +76,30 @@ function obligationToDashboardUpcomingItem(item: FinanceObligation): DashboardUp
 }
 
 export function buildDashboardUpcomingItems(data: FinanceObligationsInput, days = 30, from = new Date()): DashboardUpcomingItem[] {
-  // Kişisel alacak da listelenir (UX turu B26): "Ay sonuna kalan" onu sayıyor,
-  // vadeler listesi göstermiyordu; "Tahsil et" aksiyonu buradan da açılır.
-  return buildFinanceObligationsForRange(data, { days, from })
-    .filter((item) => item.direction === 'outflow' || item.kind === 'salary' || item.kind === 'personal_receivable')
+  const today = dateInputValue(from)
+  const through = dateInputValue(addDays(from, Math.max(0, days)))
+  const items = buildFinanceObligationsForRange(data, { days, from })
+    .map((item) => item.kind === 'salary' && item.date === today
+      ? { ...item, cashImpactAmount: 0, subtitle: 'Bugünkü bakiyede varsayılır' }
+      : item)
+
+  // Karta yazılma satırı bilgilendirme amaçlı kalır. Nakit vadesi kart ve
+  // gün başına tek bir tahmindir. Kesilmiş ekstreyi ödeme eylemi üretmez.
+  const cards = new Map(data.cards.map(card => [card.id, card]))
+  const estimates = new Map<string, FinanceObligation>()
+  for (const row of data.cardInstallments) {
+    const card = cards.get(row.card_id)
+    const date = getScheduledCardCashDueDate(card, row)
+    if (!card || !date || date < today || date > through || row.amount <= 0) continue
+    const id = `scheduled-cash-${card.id}-${date}`
+    const amount = sumTL([estimates.get(id)?.amount, row.amount])
+    estimates.set(id, {
+      id, kind: 'card_debt', sourceId: card.id, relatedCardId: card.id, date, amount,
+      title: `${card.card_name} taksit vadesi`, subtitle: 'Tahmini ekstre çıkışı',
+      action: null, direction: 'outflow', isEstimate: true,
+    })
+  }
+  return [...items, ...estimates.values()]
+    .sort((a, b) => a.date.localeCompare(b.date))
     .map(obligationToDashboardUpcomingItem)
 }

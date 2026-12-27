@@ -372,7 +372,7 @@ export function MonthCloseAssistant({ data, missingTables }: { data: AnalysisDat
     const currentSalary = getCurrentSalary(data.salaryHistory)
     // Bütçe aşımı buildBudgetUsage'tan okunur (tek kaynak): eskiden buradaki
     // elle kopya %80 uyarı eşiğinden habersizdi ve çıpalı limiti çözemezdi.
-    const budgetUsage = buildBudgetUsage(data.budgets, data.cardExpenses, today, currentSalary?.amount ?? null)
+    const budgetUsage = buildBudgetUsage(data.budgets, data.cardExpenses, today, currentSalary?.amount ?? null, data.cardStatementArchives)
     const budgetOverruns = budgetUsage.filter((usage) => usage.status === 'over' && usage.limit > 0).length
     const hasBudgetLimit = budgetUsage.some((usage) => usage.limit > 0)
     return { monthKey, statementDayPassedCards, staleInstallments, openPaymentCount, budgetOverruns, hasBudgetLimit, currentSalary }

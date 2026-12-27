@@ -30,3 +30,13 @@ describe('denetim: giriş ve birim sözleşmeleri', () => {
     expect(suggestion.remaining).toBeCloseTo(0.01)
   })
 })
+
+describe('R02 · katı girişte geçerli grupları çöz, geçersizi sıfırdan ayır', () => {
+  it.each([
+    ['1,234,567', 1234567], ['1.234.567', 1234567], ['1.234,56', 1234.56],
+    ['1,234.56', 1234.56], ['1,234,567.89', 1234567.89], ['0', 0],
+  ])('%s', (text, expected) => expect(parseNumberStrict(text)).toBe(expected))
+  it.each(['1,234,56', '1,23,456', '12.34.567', '9'.repeat(400)])('bozuk veya taşan giriş %s', text => {
+    expect(parseNumberStrict(text)).toBeNaN()
+  })
+})

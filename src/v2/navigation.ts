@@ -1,6 +1,17 @@
 import { cardRoutes } from '../utils/cardRoutes'
 import { CalendarRange, ChartNoAxesCombined, House, ListFilter, Wallet } from 'lucide-react'
 
+// Query metnini ölçüme taşımadan, yalnızca desteklenen çalışma alanlarını say.
+export function workspaceUsage(page: string) {
+  switch (page) {
+    case 'bugun': return { kind: 'tab', subject: 'v2-today' } as const
+    case 'hesaplar': return { kind: 'tab', subject: 'v2-accounts' } as const
+    case 'plan': return { kind: 'tab', subject: 'v2-plan' } as const
+    case 'portfoy': return { kind: 'tab', subject: 'v2-portfolio' } as const
+    default: return null
+  }
+}
+
 export const sections = [
   { key: 'bugun', name: 'Bugün', to: '/', icon: House },
   { key: 'hesaplar', name: 'Hesaplarım', to: '/?bolum=hesaplar', icon: Wallet },

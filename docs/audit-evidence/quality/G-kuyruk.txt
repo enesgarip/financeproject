@@ -1,0 +1,69 @@
+İçeriğe geç
+Bugün
+
+Son okuma: 26 Eki 12:00
+
+Dashboard yükleniyor
+Bugün
+Hesaplarım
+Hareketler
+Planım
+Portföyüm
+queue offline [
+  {
+    cardId: 'credit-1',
+    amount: 250.01,
+    description: 'Market',
+    spentAt: '2026-10-26',
+    category: 'Market',
+    installmentCount: 1,
+    status: 'posted',
+    source: 'manual',
+    sourceEventId: '69f638a2-c132-477c-a3b6-48a47222461c'
+  }
+] []
+queue failed [
+  {
+    cardId: 'credit-1',
+    amount: 250.01,
+    description: 'Market',
+    spentAt: '2026-10-26',
+    category: 'Market',
+    installmentCount: 1,
+    status: 'posted',
+    source: 'manual',
+    sourceEventId: '69f638a2-c132-477c-a3b6-48a47222461c'
+  }
+] [ '69f638a2-c132-477c-a3b6-48a47222461c' ]
+queue retried null [
+  '69f638a2-c132-477c-a3b6-48a47222461c',
+  '69f638a2-c132-477c-a3b6-48a47222461c'
+] ılar
+Bugün · Diğer · Peşin
+
+Dönem
+
+05 Eki - 04 Kas
+
+Ekstre
+
+04 Kas 2026
+
+Son ödeme
+
+14 Kas 2026
+
+Yansıma
+
+0,00 ₺
+
+Bu işlem Kasım 2026 ekstresine girer; ödeme planı 14 Kas 2026 tarihine bağlanır.
+
+Fiş, pano ve son harcamalar
+Bugün
+Hesaplarım
+Hareketler
+Planım
+Portföyüm
+
+1 bekleyen harcama kaydedildi.

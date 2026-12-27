@@ -2,6 +2,8 @@ import { ArrowRightLeft, ChartPie, ListChecks, ReceiptText, Target, TrendingUp, 
 import { useState } from 'react'
 export const shortcuts = {
   transfer: ['Aktar', '/kartlar?section=hesaplar&task=transfer', ArrowRightLeft],
+  monthly: ['Aylık özet', '/?overview=1#aylik-harcamalar', ChartPie],
+  bills: ['Faturalar', '/?overview=1#aylik-faturalar', ReceiptText],
   pay: ['Öde', '/odemeler', ReceiptText],
   spend: ['Harcama', '/kartlar?section=kartlar&panel=manuel', Wallet],
   compare: ['Karşılaştır', '/analiz#karsilastirma', TrendingUp],

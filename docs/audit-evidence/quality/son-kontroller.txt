@@ -1,0 +1,65 @@
+f3verify
+ℹ tests 21
+ℹ pass 21
+ℹ fail 0
+ Test Files  213 passed (213)
+      Tests  2121 passed (2121)
+Branches     : 86.48% ( 4333/5010 )
+Lines        : 96.19% ( 4497/4675 )
+found 0 vulnerabilities
+    1125.9 kB  TOPLAM JS gzip  ✓ ≤ 1167 kB
+Check supabase/functions/ai-chat/index.ts
+Check supabase/functions/bist-quote/index.ts
+Check supabase/functions/parse-receipt/index.ts
+Check supabase/functions/parse-sms/index.ts
+Check supabase/functions/parse-statement/index.ts
+Check supabase/functions/push-notify/index.ts
+
+f3e2e
+Running 213 tests using 2 workers
+  -   47 [chromium] › tests/e2e/auth-local.spec.ts:6:1 › demo kullanıcı giriş yapınca gerçek finans snapshotı ve Özet açılır
+  -   58 [chromium] › tests/e2e/client-error-diagnostics.spec.ts:9:1 › istemci hatası → own-row DB → ayrıntı → kopyalama
+  -   73 [chromium] › tests/e2e/goal-sources.spec.ts:39:3 › birikim hedefi takip kaynağı (live backend) › hedef varlık kategorisine bağlanınca tutar türetilir
+  -   74 [chromium] › tests/e2e/goal-sources.spec.ts:72:3 › birikim hedefi takip kaynağı (live backend) › kasa kovası bağlanan hedefte tek tıkla ayırma yapılır
+  -   88 [chromium] › tests/e2e/money-mutation.spec.ts:28:3 › money mutation (live backend) › adding a card expense raises debt and lands in the ledger
+  5 skipped
+  208 passed (9.9m)
+
+routes-ff.log
+  7 passed (1.3m)
+
+routes-wk.log
+  4 passed (21.7s)
+
+routes-wk-rest.log
+  3 passed (35.2s)
+
+f3axe
+axe light / []
+axe light /?bolum=hesaplar []
+axe light /?bolum=plan [["label-content-name-mismatch",9,[[["button[aria-label=\"01 Kas 2026, 0 hareket\"]"],"Fix any of the following:\n  Text inside the element is not included in the accessible name","<button aria-label=\"01 Kas 2026, 0 hareket\" aria-pressed=\"false\"><small class=\"v-first\">1 Kas</small"],[["button[aria-label=\"02 Kas 2026, 1 hareket, giriş\"]"],"Fix any of the following:\n  Text inside the element is not included in the accessible name","<button aria-label=\"02 Kas 2026, 1 hareket, giriş\" aria-pressed=\"false\">2<span aria-hidden=\"true\"><b"],[["button[aria-label=\"03 Kas 2026, 0 hareket\"]"],"Fix any of the following:\n  Text inside the element is not included in the accessible name","<button aria-label=\"03 Kas 2026, 0 hareket\" aria-pressed=\"false\">3<span aria-hidden=\"true\"></span></"]]]]
+axe light /varliklar/maas []
+axe light /odemeler []
+axe light /analiz/detay []
+axe light /kartlar [["label-content-name-mismatch",2,[[["button[aria-label=\"Diğer hesap hesap ayrıntıları\"]"],"Fix any of the following:\n  Text inside the element is not included in the accessible name","<button type=\"button\" class=\"group flex h-full w-...\" aria-label=\"Diğer hesap hesap ay...\">"],[["button[aria-label=\"Örnek hesap hesap ayrıntıları\"]"],"Fix any of the following:\n  Text inside the element is not included in the accessible name","<button type=\"button\" class=\"group flex h-full w-...\" aria-label=\"Örnek hesap hesap ay...\">"]]]]
+axe light /odemeler/hedefler []
+axe light /veri-sagligi []
+axe light /analiz []
+axe light /?overview=1 []
+axe dark / []
+axe dark /?bolum=hesaplar []
+axe dark /?bolum=plan [["label-content-name-mismatch",9,[[["button[aria-label=\"01 Kas 2026, 0 hareket\"]"],"Fix any of the following:\n  Text inside the element is not included in the accessible name","<button aria-label=\"01 Kas 2026, 0 hareket\" aria-pressed=\"false\"><small class=\"v-first\">1 Kas</small"],[["button[aria-label=\"02 Kas 2026, 1 hareket, giriş\"]"],"Fix any of the following:\n  Text inside the element is not included in the accessible name","<button aria-label=\"02 Kas 2026, 1 hareket, giriş\" aria-pressed=\"false\">2<span aria-hidden=\"true\"><b"],[["button[aria-label=\"03 Kas 2026, 0 hareket\"]"],"Fix any of the following:\n  Text inside the element is not included in the accessible name","<button aria-label=\"03 Kas 2026, 0 hareket\" aria-pressed=\"false\">3<span aria-hidden=\"true\"></span></"]]]]
+axe dark /varliklar/maas []
+axe dark /odemeler []
+axe dark /analiz/detay []
+axe dark /kartlar [["label-content-name-mismatch",2,[[["button[aria-label=\"Diğer hesap hesap ayrıntıları\"]"],"Fix any of the following:\n  Text inside the element is not included in the accessible name","<button type=\"button\" class=\"group flex h-full w-...\" aria-label=\"Diğer hesap hesap ay...\">"],[["button[aria-label=\"Örnek hesap hesap ayrıntıları\"]"],"Fix any of the following:\n  Text inside the element is not included in the accessible name","<button type=\"button\" class=\"group flex h-full w-...\" aria-label=\"Örnek hesap hesap ay...\">"]]]]
+axe dark /odemeler/hedefler []
+axe dark /veri-sagligi []
+axe dark /analiz []
+axe dark /?overview=1 []
+
+f3update
+form [ true, true, [ 'denge-test-1' ] ] Market
+update [ true, true, [ 'denge-test-1', 'denge-test-2' ] ] Yeni sürüm hazır. Kaydettikten sonra yenile. Market
+cancel Market
+api entries []

@@ -34,7 +34,11 @@ const FILTER_OPTIONS: { value: ActivityFilter; label: string }[] = [
 
 const PAGE_SIZE = 30
 
-export function ActivityFeedPanel({ data }: { data: AnalysisData }) {
+export function ActivityFeedPanel({ data, refreshHistory, refreshingHistory }: {
+  data: AnalysisData
+  refreshHistory: () => Promise<unknown>
+  refreshingHistory: boolean
+}) {
   const [categories, setCategories] = useState(false)
   const [account, setAccount] = useState('')
   const [filter, setFilter] = useState<ActivityFilter>('all')
@@ -78,9 +82,9 @@ export function ActivityFeedPanel({ data }: { data: AnalysisData }) {
     return buildActivityFeed(cl, al, data.transactionHistory, data.cards, filter)
   }, [cardLedger, accountLedger, data.transactionHistory, data.cards, filter])
 
-  const accounts = data.cards.filter(card => allItems.some(item => item.cardId === card.id))
+  const accounts = v2 ? [] : data.cards.filter(card => allItems.some(item => item.cardId === card.id))
   const activeAccount = accounts.some(card => card.id === account) ? account : ''
-  const displayItems = useMemo(() => allItems.filter(item =>
+  const displayItems = useMemo(() => v2 ? [] : allItems.filter(item =>
     (!activeAccount || item.cardId === activeAccount) &&
     (includeTechnical || item.source !== 'card_ledger' || item.amountTL !== 0)
   ), [allItems, includeTechnical, activeAccount])
@@ -93,7 +97,8 @@ export function ActivityFeedPanel({ data }: { data: AnalysisData }) {
     ...buildActivityFeed([], accountLedger?.ok ? accountLedger.data : [], [], data.cards, 'account_ledger'),
   ].sort((a,b) => b.timestamp.localeCompare(a.timestamp)) : [], [cardLedger, accountLedger, data.cards])
 
-  if (v2) return <Timeline ledgerItems={ledgerItems} items={allItems} data={data} loading={!loaded} refreshing={loaded && loading} unavailable={unavailable} refresh={() => void loadLedgers()}/>
+  if (v2) return <Timeline ledgerItems={ledgerItems} items={allItems} data={data} loading={!loaded} refreshing={loaded && (loading || refreshingHistory)}
+    unavailable={unavailable} refresh={() => { void loadLedgers(); void refreshHistory() }}/>
 
   return (
     <div className="col-span-full rounded-2xl border border-line-strong bg-raised p-4 ">

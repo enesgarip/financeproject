@@ -1,0 +1,314 @@
+Denge V2 #346 · Sentetik tekrar örnekleri
+Yalnız ayrı, temiz bir a9db834 çalışma ağacında çalıştır. Node 24 ve projenin kilit dosyasını kullan. Gerçek .env veya oturum ekleme.
+npm ci
+npx playwright install chromium firefox webkit
+VITE_SUPABASE_URL=https://example.supabase.co VITE_SUPABASE_ANON_KEY=test-anon-key npm exec -- vite build
+npm run preview -- --host 127.0.0.1 --port 4174 --strictPort
+Her ayraçtan sonraki JavaScript bölümünü bu geçici ağacın kökünde belirtilen ayrı dosyaya kopyala. Örnek çalıştırma komutları
+node F01.mjs
+node matris.mjs chromium
+node matris.mjs firefox
+node matris.mjs webkit
+Her bölümün tek başına çalışması amaçlanır. Bu dosya test verisi ve gözlem adımları içerir. Kalıcı test paketinin parçası değildir. Ekran görüntülerini ve ölçümleri aynı klasöre kaydeder. Var olan sonuçların üzerine yazabilir. İstekler mockApp tarafından karşılanır. Chromium'un kilitli sürümü yerine 156 ile kıyaslarken launch içine Linux sistem tarayıcısını executablePath ile ver. WebKit için motorun sistem kitaplıkları gerekir. Firefox ve WebKit ölçümlerinde yerleşim okumasından önce ek iki animasyon karesi beklemesi kullanılmadı. Testler animasyon, işlemci ve platforma göre farklı sürelerde tamamlanabilir.
+
+===== F01.mjs =====
+import {chromium} from 'playwright'
+import {mockApp,bank,tables} from './tests/e2e/audit-fixtures.ts'
+const b=await chromium.launch({})
+try{
+const p=await b.newPage({viewport:{width:1366,height:960}, timezoneId:'Europe/Istanbul',serviceWorkers:'block'})
+p.setDefaultTimeout(30000)
+await mockApp(p,'light',{cards:[{...bank,current_balance:51000}],assets:[],kasa_buckets:[],payments:[{...tables.payments[0],title:'Öğrenim ücreti',amount:55000,due_date:'2026-11-03',recurrence:'none',recurrence_day:null}]})
+await p.clock.setFixedTime(new Date('2026-11-02T12:00:00+03:00'))
+for (const part of ['plan','hesaplar','bugun']){
+await p.goto('http://127.0.0.1:4174/?v2=1&bolum='+part)
+await p.waitForSelector('.v-hero')
+if(part==='plan') await p.locator('.v-days button').nth(1).click()
+await p.waitForTimeout(450)
+console.log(await p.locator('body').innerText())
+await p.screenshot({path:'./salary-'+part+'.png',animations:'disabled'})
+}
+}finally{await b.close()}
+
+===== F02-F06.mjs =====
+import {chromium} from 'playwright'
+import {mockApp,bank,tables} from './tests/e2e/audit-fixtures.ts'
+const b=await chromium.launch({})
+try{
+const p=await b.newPage({viewport:{width:1366,height:960}, timezoneId:'Europe/Istanbul',serviceWorkers:'block'})
+p.setDefaultTimeout(30000)
+await mockApp(p,'light',{cards:[bank,{...tables.cards[2],credit_limit:60000,statement_day:20,due_day:30,statement_debt_amount:10000,current_period_spending:0,debt_amount:10000}],payments:[],salary_history:[]})
+for(const [section,path,rx] of [['plan','/?v2=1&bolum=plan',/Örnek kart ekstre borcu/],['kart','/kartlar?v2=1&section=kartlar&card=credit-1',/Borç ödemesi kaydet/]]){
+await p.goto('http://127.0.0.1:4174'+path)
+await p.getByText(rx).first().click()
+await p.getByText(/Tahmini asgari/).click()
+await p.waitForTimeout(350)
+console.log(await p.getByRole('dialog').innerText())
+await p.screenshot({path:'./minimum-'+section+'.png',animations:'disabled'})
+}
+}finally{await b.close()}
+
+===== F03.mjs =====
+import {chromium} from 'playwright'
+import {mockApp,bank,tables} from './tests/e2e/audit-fixtures.ts'
+const b=await chromium.launch({})
+try{
+const p=await b.newPage({viewport:{width:1366,height:960}, timezoneId:'Europe/Istanbul',serviceWorkers:'block'})
+p.setDefaultTimeout(30000)
+const tx={...bank,id:'history-1',type:'payment',source_table:'payments',source_id:'payment-1',amount:1000,title:'Kasko odendi',occurred_at:'2026-09-10T13:00:00Z',note:'Örnek kart kredi kartina harcama olarak islendi. Vade: 2026-09-10'}
+const fixture={savings_goals:[{...tables.savings_goals[0],target_amount:0,name:'Acil fon',target_anchor:'expense_months',target_anchor_months:6}],kasa_buckets:[],payments:[{...tables.payments[0],title:'Kasko',amount:1000,recurrence:'none',status:'ödendi',due_date:'2026-09-10'}],transaction_history:[tx,{...tx,id:'history-2',source_table:'card_statement_archives',source_id:'archive-1',title:'Ekstre ödendi',note:'Örnek hesap hesabından ödendi.',occurred_at:'2026-09-20T13:00:00Z'}],card_expenses:[{...bank,id:'exp1',card_id:'credit-1',description:'Kasko',category:'Diğer',amount:1000,status:'posted',source:'payment_auto',source_event_id:'payment:payment-1:20260910130000000000',spent_at:'2026-09-10',installment_count:1}]}
+fixture.cards=[bank,{...tables.cards[2],statement_day:15,due_day:25,current_period_spending:0,debt_amount:0}]
+fixture.card_statement_archives=[{...bank,id:'archive-1',card_id:'credit-1',period_year:2026,period_month:9,statement_date:'2026-09-15',due_date:'2026-09-25',statement_debt_amount:1000,status:'paid',paid_at:'2026-09-20T13:00:00Z'}]
+fixture.card_expenses[0].statement_archive_id='archive-1'
+await mockApp(p,'light',fixture)
+await p.goto('http://127.0.0.1:4174/odemeler/hedefler?v2=1#birikim-hedefleri')
+await p.getByText(/Acil fon/).first().waitFor()
+await p.waitForTimeout(650)
+console.log(await p.locator('body').innerText())
+await p.screenshot({path:'./acil-fon.png',animations:'disabled',fullPage:true})
+}finally{await b.close()}
+
+===== F04.mjs =====
+import {chromium} from 'playwright'
+import {mockApp,bank,tables} from './tests/e2e/audit-fixtures.ts'
+const b=await chromium.launch({})
+try{
+const p=await b.newPage({viewport:{width:1366,height:960}, timezoneId:'Europe/Istanbul',serviceWorkers:'block'})
+p.setDefaultTimeout(30000)
+const today=new Date(2026,9,26)
+const sms={user_id:bank.user_id,card_id:'credit-1',spent_at:'2026-10-01',amount:500,status:'posted',description:'MAVİ MARKET',category:'Market',installment_count:1,id:'s',source:'sms',created_at:'2026-10-01T13:00:00Z',current_settlement_id:'cs',statement_archive_id:null}
+const pdf={...sms,id:'pdf',source:'statement_import',created_at:'2026-10-11T13:00:00Z',statement_archive_id:'a',current_settlement_id:null}
+const stm={id:'a',user_id:bank.user_id,card_id:'credit-1',status:'paid',statement_date:'2026-10-10',statement_debt_amount:500,reconciled_bank_amount:500}
+await mockApp(p,'light',{cards:[bank,{...tables.cards[2],statement_day:10,due_day:20,current_period_spending:0,debt_amount:0}],card_expenses:[sms,pdf],card_statement_archives:[stm],budgets:[{...bank,id:'b',month:'2026-10-01',category:'Market',limit_amount:800,limit_anchor:'manual'}]})
+await p.goto('http://127.0.0.1:4174/odemeler/hedefler?v2=1#ay-butcesi')
+await p.getByText('Market').first().waitFor()
+await p.waitForTimeout(400)
+console.log(await p.locator('body').innerText())
+await p.screenshot({path:'./butce-cift.png',animations:'disabled',fullPage:true})
+await p.goto('http://127.0.0.1:4174/analiz/detay?v2=1')
+await p.getByText('Kategori',{exact:true}).first().click()
+await p.locator("select").filter({has:p.locator("option[value=calendar]")}).first().selectOption("calendar")
+await p.locator("summary").filter({hasText:"Market"}).first().click(); await p.waitForTimeout(500)
+console.log(await p.locator('body').innerText())
+await p.screenshot({path:'./kategori-tek.png',animations:'disabled',fullPage:true})
+}finally{await b.close()}
+
+===== F05.mjs =====
+import {chromium} from 'playwright'
+import {mockApp,bank,tables} from './tests/e2e/audit-fixtures.ts'
+const b=await chromium.launch({})
+try{
+const p=await b.newPage({viewport:{width:1366,height:960}, timezoneId:'Europe/Istanbul',serviceWorkers:'block'})
+p.setDefaultTimeout(30000)
+await mockApp(p,'light',{cards:[{...bank,current_balance:4000},{...tables.cards[2],credit_limit:60000,statement_day:27,due_day:30,statement_debt_amount:0,current_period_spending:0,debt_amount:5000}],payments:[],salary_history:[],assets:[],kasa_buckets:[],card_installments:[{...bank,id:'is1',card_id:'credit-1',card_expense_id:null,statement_archive_id:null,installment_no:2,installment_count:2,due_month:'2026-10-27',amount:5000,description:'Dizüstü taksiti',category:'Diğer',status:'scheduled',posted_at:null,paid_at:null}]})
+await p.goto('http://127.0.0.1:4174/?v2=1&bolum=plan')
+await p.locator('.v-days button').nth(4).click()
+await p.waitForTimeout(350)
+console.log(await p.locator('body').innerText())
+await p.screenshot({path:'./taksit-plan.png',animations:'disabled'})
+}finally{await b.close()}
+
+===== R01-R02-R08.mjs =====
+import {chromium} from 'playwright'
+import {mockApp, tables} from './tests/e2e/audit-fixtures.ts'
+const b=await chromium.launch({args:['--lang=tr-TR']})
+console.log('version',b.version())
+const p=await b.newPage({viewport:{width:390,height:844},locale:'tr-TR',timezoneId:'Europe/Istanbul',baseURL:'http://127.0.0.1:4174',serviceWorkers:'block'})
+await mockApp(p,'light')
+p.setDefaultTimeout(15000)
+p.on('dialog',async d=>{console.log('dialog',d.message());await d.accept()})
+const writes=[]
+p.on('request',r=>{if((r.method()==='POST'||r.method()==='PATCH')&&/rest\/v1\/(kasa_buckets|salary_history)/.test(r.url())){const row=r.postDataJSON();writes.push([r.method(),row.reserved_amount??row.amount]);console.log('writes',writes)}})
+const btn=(name)=>p.getByRole('button',{name,exact:true})
+const shot=async file=>p.screenshot({path:'./route-'+file+'.png',animations:'disabled'})
+await p.goto('/odemeler/hedefler#kasa')
+await btn('Bağımsız pay payını düzenle').click()
+const amount=p.getByLabel(/Ayrılan tutar/)
+for(const x of ['1.234,56','1,234.56','1,234,567']){
+await amount.fill(x)
+console.log(x,'before blur',await amount.inputValue())
+if(x==='1,234,567')await shot('reserve-before')
+await amount.press('Tab')
+console.log('after blur',await amount.inputValue())
+}
+await shot('reserve-after')
+await btn('Kaydet').click()
+await btn('Pay ekle').click()
+await p.getByPlaceholder('Örn. Acil fon').fill('Yeni pay')
+await btn('Kaydet').click()
+await p.waitForTimeout(300)
+console.log('empty reserve',await p.getByRole('dialog').innerText())
+await shot('reserve-empty')
+await p.goto('/varliklar/maas?new=1')
+const salary=p.getByLabel(/Net maaş/)
+for (const x of ['1234,56','1.234,56','1.234','1234.56','50.000,00']) {
+await salary.fill('')
+await salary.pressSequentially(x)
+console.log(x,await salary.evaluate(e=>[e.value,e.validationMessage,e.validity.stepMismatch]))
+}
+await shot('salary')
+await btn('Kontrol et').click()
+console.log('review',await p.getByRole('alertdialog').innerText())
+await shot('review')
+await p.getByRole('alertdialog').getByRole('button',{name:'Kaydet',exact:true}).dblclick()
+await p.waitForTimeout(500)
+await b.close()
+
+===== R03-R07.mjs =====
+import {chromium} from 'playwright'
+import {mockApp, tables} from './tests/e2e/audit-fixtures.ts'
+const b=await chromium.launch({args:['--lang=tr-TR']})
+console.log('version',b.version())
+const p=await b.newPage({viewport:{width:390,height:844},locale:'tr-TR',timezoneId:'Europe/Istanbul',baseURL:'http://127.0.0.1:4174',serviceWorkers:'block'})
+const trx=[{id:'tx-1',type:'payment',source_table:'payments',note:null,title:'Market',amount:70,occurred_at:'2026-09-30T21:30:00+00:00'}]
+const ledger=[{id:'cr-1',kind:'credit',card_id:'credit-1',amount_kurus:-28000,occurred_at:'2026-10-07T21:00:00Z'}]
+await mockApp(p,'dark',{transaction_history:trx,card_ledger:ledger})
+const btn=(name)=>p.getByRole('button',{name,exact:true})
+const shot=async file=>p.screenshot({path:'./route-'+file+'.png',animations:'disabled'})
+p.setDefaultTimeout(15000)
+let dialogs=[]
+p.on('dialog',async d=>{dialogs.push(d.message());await d.dismiss()})
+await p.goto('/kartlar?section=kartlar&panel=manuel')
+const form=p.locator('#hizli-harcama form')
+await form.getByRole('combobox',{name:'Hesap / kredi kartı',exact:true}).selectOption('credit-1')
+await form.getByLabel('Tutar (TL)',{exact:true}).fill('250')
+await form.getByLabel('Açıklama',{exact:true}).fill('Market')
+await shot('draft')
+await btn('Menü ve tercihler').click()
+const field=p.getByLabel('Menüde ara')
+await field.fill('maas')
+await p.getByRole('dialog').getByRole('link').click()
+console.log('click',dialogs,p.url())
+await shot('menu')
+await field.press('Enter')
+await p.waitForTimeout(400)
+console.log('enter',dialogs,p.url())
+await p.goBack()
+await p.waitForTimeout(400)
+console.log('back',p.url(),await form.getByLabel('Açıklama',{exact:true}).inputValue())
+await p.goForward()
+await p.waitForTimeout(300)
+console.log('forward',p.url())
+await p.goto('/kartlar?section=kartlar&view=summary')
+const cycle=p.locator('details').filter({has:p.locator('summary',{hasText:'Kart ödeme döngüsü'})}).first()
+await cycle.waitFor()
+console.log('start',await cycle.evaluate(e=>[e.open,e.getBoundingClientRect().y]))
+await btn('Ara ve keşfet').click()
+await p.getByPlaceholder(/Altın, aylık/).fill('Kart döngüsü')
+await p.getByRole('dialog').getByRole('link').first().click()
+await p.waitForTimeout(300)
+console.log('after',p.url(),await cycle.evaluate(e=>[e.open,e.getBoundingClientRect().y]))
+await shot('cycle')
+await p.reload()
+await cycle.waitFor()
+console.log('reloaded',await cycle.evaluate(e=>[e.open,e.getBoundingClientRect().y]))
+await p.goto('/analiz/detay')
+await p.getByText('Market').first().waitFor()
+await p.locator('.v-refine summary').click()
+await p.getByLabel('Hareket yönü').selectOption('inflow')
+console.log('inflow',await p.locator('.v-time').innerText())
+await shot('card-inflow')
+await btn('Temizle').click()
+await btn('İşlemler').click()
+await p.locator('.v-refine summary').click()
+console.log('months',await p.getByLabel('Hareket ayı').innerText(),await p.locator('.v-time').innerText())
+await shot('month')
+trx.push({...trx[0],id:'tx-2',title:'Gezi',occurred_at:'2026-10-04T08:10:01Z'})
+const req=[]
+p.on('request',r=>{if(r.url().includes('rest/v1/')) req.push(new URL(r.url()).pathname)})
+await btn('Listeyi yenile').click()
+await p.waitForTimeout(550)
+console.log('refreshed',req,await p.locator('.v-time').innerText())
+await shot('refresh')
+await p.reload()
+await btn('İşlemler').click()
+await p.waitForTimeout(500)
+console.log('reload',req,await p.locator('.v-time').innerText())
+await shot('reload')
+await b.close()
+
+===== matris.mjs =====
+import {chromium,firefox,webkit} from 'playwright'
+import {mockApp, tables} from './tests/e2e/audit-fixtures.ts'
+import fs from 'node:fs'
+const name=process.argv[2]||'chromium'
+const engine={chromium,firefox,webkit}[name]
+const browser=await engine.launch({})
+console.log(browser.version())
+const src=fs.readFileSync('tests/e2e/v2-routes.spec.ts','utf8')
+const routes=Function('return '+src.split('const routes = ')[1].split('  for (const')[0])()
+routes.push(['/?bolum=hesaplar','','Toplam nakit'],['/?bolum=plan','','Kalan ödemeler'],['/?bolum=portfoy','','Toplam varlık'],['/?bolum=bildirim','','Kontrol listesi'],['/?overview=1','','Aylık harcamalarım'],['/login','','Giriş yap'])
+const file=name+'.jsonl'
+fs.writeFileSync(file,'')
+for (let theme of ['light','dark']){
+ for(const [i,[path,title,ready]] of routes.entries()){
+ const page=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block',reducedMotion:'reduce',colorScheme:theme,hasTouch:name==='webkit'})
+ const errors=[],req=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ page.on('request',r=>{if(r.url().includes('/rest/'))req.push(new URL(r.url()).pathname.split('/').pop())})
+ if(path!='/login'){
+ await mockApp(page,theme)
+ await page.route('**/rest/v1/rpc/fetch_usage_insights', route => route.fulfill({ json: {
+    rows: [], comparison: { active_days: 0, page_views: 0, completed: 0, failed: 0 },
+    previous: { active_days: 0, page_views: 0, completed: 0, failed: 0 }, flows: [], sources: [],
+    automation: { card_sms: 0, account_sms: 0, sms_errors: 0, foreign_completed: 0, foreign_pending: 0, foreign_pending_over_day: 0 },
+  } }))
+ }else await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1')?r.continue():r.abort())
+ try{
+ await page.goto('http://127.0.0.1:4174'+path)
+ await page.locator('main').getByText(ready,{exact:true}).first().waitFor({timeout:3200}).catch(async()=>console.log('CHECK',path,(await page.locator('body').innerText()).slice(0,160)))
+ await page.evaluate(async()=>await document.fonts.ready)
+ await page.waitForTimeout(140)
+ const widths=[320,360,375,390,414,430,768,930,931,1024,1140,1141,1280,1366,1440,1536,1920]
+ for(let width of widths){
+ const height=width===390?844:width===1366?768:width===320?568:widths.indexOf(width)%2===0?1100:640
+ await page.setViewportSize({width,height})
+ const result=await page.evaluate(async()=>{
+ await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r())))
+ const main=document.querySelector('main')
+ const visible=Array.from(document.querySelectorAll('button,a,input,select,textarea,summary,[role=button]')).filter(e=>e.getBoundingClientRect().height>0)
+ const tiny=visible.filter(e=>e.getBoundingClientRect().height<24||e.getBoundingClientRect().width<24)
+ const small=visible.filter(e=>e.getBoundingClientRect().height<40||e.getBoundingClientRect().width<40)
+ const clips=Array.from(document.querySelectorAll('main *')).filter(e=>e.clientWidth>0 && e.scrollWidth>e.clientWidth+2 && e.childElementCount<3 && e.innerText && getComputedStyle(e).overflowX!=='auto' && getComputedStyle(e).overflowX!=='scroll').map(e=>[e.tagName,e.className,e.scrollWidth-e.clientWidth,e.innerText.slice(0,45)]).slice(0,12)
+ return {dark:document.documentElement.classList.contains('dark'),title:document.querySelector('h1')?.textContent,len:main?.innerText.length,failed:main?.innerText.includes('Bir şeyler ters gitti'),scroll:document.documentElement.scrollHeight,overflow:document.documentElement.scrollWidth-innerWidth,tiny:tiny.length,small:small.length,controls:visible.length,clips}
+ })
+ fs.appendFileSync(file,JSON.stringify({path,i,theme,width,height,...result,req,errors})+'\n')
+ if(name==='chromium' && (width===390||width===1366||width===320))await page.screenshot({path:'shots/'+i+'-'+theme+'-'+width+'.png',animations:'disabled',fullPage:width===390})
+ }
+ console.log(theme,path,errors)
+ }catch(e){console.error(path,e.message)}finally{await page.close()}
+ }}
+await browser.close()
+
+===== yuk.mjs =====
+import {chromium} from 'playwright'
+import {mockApp,base} from './tests/e2e/audit-fixtures.ts'
+const browser=await chromium.launch({})
+const url='http://127.0.0.1:4174'
+const rows=Array.from({length:10000},(_,i)=>({...base,id:'tx-'+i,type:'payment',title:i?'Ankara Market '+i:'Elektrik odendi',amount:100,source_table:'payments',occurred_at:new Date(Date.parse('2026-10-26T08:00:00Z')-i*180000).toISOString()}))
+for(let n of [100,10000]){
+const page=await browser.newPage({viewport:{width:1366,height:768},serviceWorkers:'block',locale:'tr-TR'})
+await mockApp(page,'light',{transaction_history:rows.slice(0,n)})
+page.setDefaultTimeout(18000)
+for(let i=0;i<4;i++){
+ for(const [path,key] of [['/','.v-today'],['/analiz/detay','summary.v-row'],['/kartlar','text=Örnek hesap'],['/analiz','text=Beklenen gelir']]){
+  const t=performance.now()
+  await page.goto(url+path,{waitUntil:'domcontentloaded'})
+  await page.locator(key).first().waitFor()
+  const dt=Math.round(performance.now()-t)
+  const queries=[]
+  if(path==='/analiz/detay'){
+   const field=page.getByLabel('Hareket ara')
+   for(const value of ['odendi','ödendi','ankar','ankara mar','elektrik']){
+    const start=performance.now()
+    await field.fill(value)
+    await page.evaluate(()=>document.body.offsetHeight)
+    queries.push([value,Math.round(performance.now()-start),await page.locator('.v-range [role=status]').first().innerText()])
+   }
+  }
+  console.log(JSON.stringify({n,i,path,dt,queries}))
+ }
+}
+await page.close()
+}
+await browser.close()

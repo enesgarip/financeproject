@@ -1,7 +1,7 @@
 /* V2 theme also reaches the payment and form portals. */
 :root:has(.v2) {
   --background:#f3f6f6; --page:var(--background); --card:#fff; --raised:var(--card);
-  --ink:#122e35; --ink-muted:#526970; --ink-faint:#60757b;
+  --ink:#122e35; --ink-muted:#526970; --ink-faint:#596e74;
   --primary:#006955; --primary-foreground:#fff; --accent:#dcf4ec;
   --line:#dde6e5; --line-strong:#cbd9d7; --track:#e9f0ef; --muted:#edf3f2;
   --v-shadow:0 4px 16px #153a3405;
@@ -11,6 +11,8 @@
   --primary:#77e2c2; --primary-foreground:#092b27; --accent:#1b403b;
   --line:#294047; --line-strong:#395058; --track:#20353c; --muted:#20353c;
 }
+:root:not(.dark):has(.v2) [data-slot="badge"][data-variant="warning"] {color:#875a0c}
+:root.dark:has(.v2) [data-slot="badge"][data-variant="success"] {color:#39c991}
 .v2 {min-height:100dvh;color:var(--ink);background:var(--page);font-variant-numeric:tabular-nums}
 .v2 button,.v2 select {cursor:pointer}
 .v2 :focus-visible {outline:3px solid var(--primary);outline-offset:3px}

@@ -172,7 +172,7 @@ export function PurchaseDecision({ initialAmount = '', item, onDefer, onPurchase
     return buildPurchaseEffort({
       amount,
       salary: getCurrentSalary(snapshot.salaryHistory)?.amount ?? null,
-      monthlyOutflow: averageMonthlyOutflow(snapshot.transactionHistory, snapshot.payments, snapshot.cards),
+      monthlyOutflow: averageMonthlyOutflow(snapshot),
       dominant: dominantSavingsGoal(resolvedGoals, new Date()),
     })
   }, [snapshotQuery.data, resolvedGoals, hasAmount, amount])

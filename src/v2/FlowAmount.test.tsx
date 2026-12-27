@@ -19,3 +19,15 @@ it('kart borcu değişimini nakit hareketinden ayırır, nötr tutara yön verme
   expect(rows[2]).not.toMatch(/[+−]/)
   expect(rows[3]).not.toMatch(/Giriş|Çıkış|[+−]/)
 })
+
+it('tutarı beklenen fatura ve pozitif tahmin kesin tutarlardan ayrılır', () => {
+  const {container} = render(<BalancePrivacyProvider>
+    <FlowAmount flow="card" estimated value={0}/>
+    <FlowAmount flow="card" estimated value={42}/>
+    <FlowAmount flow="card" value={0}/>
+  </BalancePrivacyProvider>)
+  const rows = Array.from(container.querySelectorAll('strong'), el => el.textContent)
+  expect(rows[0]).toBe('Tutar bekleniyor')
+  expect(rows[1]).toContain('Yaklaşık 42,00 ₺')
+  expect(rows[2]).toBe('0,00 ₺')
+})

@@ -27,7 +27,7 @@ import { readSafeToSpendBuffer, useKasaBuckets, useKasaReserved } from '../hooks
 import { bucketForGoal, isSameMonth } from '../utils/goalBucket'
 import { findSalaryChangeCandidate, findSalaryDeposit } from '../utils/salaryDeposit'
 import { SERIT_FILL, useSeritAmount, type SeritTone } from '../components/serit'
-import { buildBudgetUsage } from '../utils/budgetAlerts'
+import { budgetExpenses, buildBudgetUsage } from '../utils/budgetAlerts'
 import { averageMonthlyOutflow } from '../utils/goalTargetAnchor'
 import { roundTL, sumTL } from '../utils/money'
 import { BudgetProgress } from './AnalysisPage.panels'
@@ -64,7 +64,7 @@ export function PlanningPage() {
   )
 
   const cardExpenses = useMemo(
-    () => snapshotQuery.data?.cardExpenses ?? [],
+    () => snapshotQuery.data ? budgetExpenses(snapshotQuery.data.cardExpenses, snapshotQuery.data.cardStatements) : [],
     [snapshotQuery.data],
   )
 
@@ -97,7 +97,7 @@ export function PlanningPage() {
   const monthlyOutflow = useMemo(() => {
     const data = snapshotQuery.data
     if (!data) return 0
-    return averageMonthlyOutflow(data.transactionHistory, data.payments, data.cards)
+    return averageMonthlyOutflow(data)
   }, [snapshotQuery.data])
 
   const { user } = useAuth()

@@ -15,7 +15,7 @@ export function useResolvedSnapshotGoals(snapshot: FinanceSnapshot | undefined) 
     const resolved = resolveSavingsGoalRows(snapshot?.savingsGoals ?? [], snapshot?.savingsGoalComponents ?? [], snapshot?.savingsGoalSources ?? [], {
       assets: snapshot?.assets ?? [], cards: snapshot?.cards, buckets: buckets.data,
       snapshot: rates, stockPrices: prices,
-      monthlyOutflow: snapshot ? averageMonthlyOutflow(snapshot.transactionHistory, snapshot.payments, snapshot.cards) : null,
+      monthlyOutflow: snapshot ? averageMonthlyOutflow(snapshot) : null,
     })
     const reliableGoals = resolved.goals.filter(goal => {
       const sources = [resolved.goalResolutions.get(goal.id), ...resolved.components.filter(row => row.goal_id === goal.id).map(row => resolved.componentResolutions.get(row.id))]

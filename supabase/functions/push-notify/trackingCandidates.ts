@@ -3,7 +3,7 @@ import { dueReminderStage, expectedPaymentDates, paymentOccurrenceRecorded } fro
 
 type Database = { select<T>(table: string, params: Record<string, string | string[]>): Promise<T[]> }
 type Candidate = { userId: string; notificationType: string; referenceId: string; payload: { title: string; body: string; url: string; tag: string } }
-type Planned = RecurringPayment & { id: string; user_id: string; title: string; payment_method: string; amount: number | string; auto_source_card_id: string | null }
+type Planned = RecurringPayment & { id: string; user_id: string; payment_method: string; amount: number | string; auto_source_card_id: string | null }
 type Statement = { id: string; user_id: string; card_id: string; due_date: string | null; statement_debt_amount: number | string }
 type StatementPayment = { statement_archive_id: string; amount: number | string }
 type Debt = { id: string; user_id: string; due_date: string | null; direction: string }

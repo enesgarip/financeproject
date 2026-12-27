@@ -1,5 +1,9 @@
 # Uygulama çalışma zamanı performansı
 
+## V2 değerleme ve hareket araması
+
+Aynı oturumun kullanıcı nesnesi ve aynı kur nesnesi için bakım ve kur bandı süren değerleme isteğini paylaşır. Sonuç veya hata sonrasında kayıt silinir. Yeni oturum, yeni kur ve elle başarılı yenileme yeni iş başlatır. Bakımın beş dakikalık beklemesi oturumla sınırlıdır. Hareketler'de ay ve arama metni listeler veya kartlar değiştiğinde hazırlanır. İlk 25 sonuç gösterilir. Arama indeksleri yerel depoya yazılmaz.
+
 Giriş paketi ve toplam JS gzip bütçeleri için `scripts/check-bundle-size.mjs` esas alınır. Çevrimdışı sıra oturum sonrasında, kontrol merkezi bildirim ekranında, geliştirme önerileri ilk sekme seçiminde yüklenir. Ekstre satırları ve otomasyon geçmişi ilk açılışa kadar hesaplanmaz.
 
 

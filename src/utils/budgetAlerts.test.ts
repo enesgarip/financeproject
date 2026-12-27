@@ -93,3 +93,21 @@ describe('buildBudgetUsage', () => {
     expect(usage[0]).toMatchObject({ category: 'Diğer', spent: 150, status: 'over' })
   })
 })
+
+describe('F04 · dönem içi kapanan SMS ve banka ekstresi', () => {
+  const sms = expense({ id: 'sms', source: 'sms', amount: 500, description: 'MAVİ MARKET', current_settlement_id: 'cs', created_at: '2026-06-10T12:00:00Z' })
+  const pdf = expense({ ...sms, id: 'pdf', source: 'statement_import', statement_archive_id: 'a', current_settlement_id: null, created_at: '2026-06-20T12:00:00Z' })
+  const archive = { ...base, id: 'a', card_id: 'c1', status: 'paid' as const, statement_date: '2026-06-20', statement_debt_amount: 500, reconciled_bank_amount: 500 }
+  const budgets = [budget({ limit_amount: 800 })]
+  it('yalnız kanıtlı kopyayı eler, provizyonu kullanıma dahil eder', () => {
+    expect(buildBudgetUsage(budgets, [sms, pdf], JUNE, null, [archive])[0]).toMatchObject({ spent: 500, remaining: 300, usageRate: 62.5, status: 'ok' })
+    const provision = expense({ id: 'prov', amount: 100, status: 'provision' })
+    expect(buildBudgetUsage(budgets, [sms, pdf, provision], JUNE, null, [archive])[0].spent).toBe(600)
+  })
+  it('eşit tutarlı üçüncü aday, farklı satıcı veya eksik ekstre kanıtında kesinti yapmaz', () => {
+    expect(buildBudgetUsage(budgets, [sms, pdf, { ...sms, id: 'third' }], JUNE, null, [archive])[0].spent).toBe(1500)
+    expect(buildBudgetUsage(budgets, [sms, { ...pdf, description: 'YEŞİL MARKET' }], JUNE, null, [archive])[0].spent).toBe(1000)
+    expect(buildBudgetUsage(budgets, [sms, pdf], JUNE, null, [{ ...archive, reconciled_bank_amount: null }])[0].spent).toBe(1000)
+    expect(buildBudgetUsage(budgets, [sms, pdf], JUNE)[0].spent).toBe(1000)
+  })
+})

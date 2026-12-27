@@ -1,0 +1,27 @@
+pinch / [ 2, 640, 1280 ]
+reflow / [ 628, 640, 67 ]
+nav 390 [ 67, 0, '346px', 1249.3125 ]
+nav 930 [ 67, 0, '698px', 1239.5 ]
+nav 931 [ 0, 238, '606.531px', 1356.5 ]
+nav 1140 [ 0, 238, '788.812px', 1356.5 ]
+nav 1141 [ 0, 238, '432.078px 345.656px', 643 ]
+nav 1366 [ 0, 238, '547.078px 437.656px', 643 ]
+overview [
+  [ 'Bugünün odağı', 199 ],
+  [ 'Ekim 2026', 461 ],
+  [ 'Aylık harcamalarım', 656 ],
+  [ 'Faturalar ve abonelikler', 1026 ],
+  [ 'Nakit ve yaklaşan vadeler', 1262.25 ],
+  [ 'Vadeler · 30 gün', 1555.5 ],
+  [ 'Vadeler · 30 gün', 0 ],
+  [ 'Net değer', 2131.296875 ],
+  [ 'Son baktığından beri', 2478.828125 ]
+]
+pinch /?bolum=plan [ 2, 640, 1280 ]
+reflow /?bolum=plan [ 628, 640, 67 ]
+pinch /kartlar [ 2, 640, 1280 ]
+reflow /kartlar [ 628, 640, 67 ]
+pinch /analiz/detay [ 2, 640, 1280 ]
+reflow /analiz/detay [ 628, 640, 67 ]
+pinch /odemeler/hedefler [ 2, 640, 1280 ]
+reflow /odemeler/hedefler [ 628, 640, 67 ]

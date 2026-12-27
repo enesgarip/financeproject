@@ -15,8 +15,9 @@ export type { FinanceSnapshot }
 export { financeSnapshotKey }
 
 const FINANCE_MAINTENANCE_THROTTLE_MS = 5 * 60 * 1000
-let lastFinanceMaintenanceAt = 0
-let financeMaintenancePromise: Promise<number> | null = null
+// Aynı oturumun tüketicileri tek bakım çalışmasını paylaşır.
+type Owner = { id: string }
+const maintenance = new WeakMap<Owner, { last: number; pending?: Promise<number> }>()
 
 // RPC'ler birden çok tabloyu değiştirir. Snapshot ve sayfa listeleri aynı
 // yazmadan sonra tazelenmeli; kapalı listeler bir sonraki açılışta okunur.
@@ -43,20 +44,18 @@ async function invalidateFinanceViews(queryClient: QueryClient, userId: string |
  * hiçbir satıra dokunmaz — o durumda snapshot'ı ikinci kez çekmek boşa 17 sorgudur,
  * invalidation yalnız gerçek değişiklikte yapılır.
  */
-async function runFinanceMaintenanceInBackground(): Promise<number> {
-  if (Date.now() - lastFinanceMaintenanceAt < FINANCE_MAINTENANCE_THROTTLE_MS) return 0
-
-  financeMaintenancePromise ??= runFinanceMaintenance()
+async function runFinanceMaintenanceInBackground(owner: Owner): Promise<number> {
+  const state = maintenance.get(owner) ?? { last: 0 }
+  if (Date.now() - state.last < FINANCE_MAINTENANCE_THROTTLE_MS) return 0
+  maintenance.set(owner, state)
+  state.pending ??= runFinanceMaintenance(owner)
     .then((changedRows) => {
-      lastFinanceMaintenanceAt = Date.now()
+      state.last = Date.now()
       return changedRows
     })
     .catch(() => 0)
-    .finally(() => {
-      financeMaintenancePromise = null
-    })
-
-  return financeMaintenancePromise
+    .finally(() => { delete state.pending })
+  return state.pending
 }
 
 export function useFinanceSnapshot() {
@@ -75,7 +74,7 @@ export function useFinanceSnapshot() {
     retry: 3,
     queryFn: async () => {
       const snapshotPromise = fetchFinanceSnapshot()
-      runFinanceMaintenanceInBackground().then((changedRows) => {
+      if (user) void runFinanceMaintenanceInBackground(user).then((changedRows) => {
         if (changedRows > 0) {
           void invalidateFinanceViews(queryClient, userId)
         }

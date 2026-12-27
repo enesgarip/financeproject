@@ -205,7 +205,7 @@ describe('FixAllModal safe repair preview', () => {
     }))
 
     render(
-      <FixAllModal
+      <BalancePrivacyProvider><FixAllModal
         open
         onClose={vi.fn()}
         safeIssues={safeIssues}
@@ -213,7 +213,7 @@ describe('FixAllModal safe repair preview', () => {
         fixingId={null}
         undoing={false}
         onConfirm={vi.fn()}
-      />,
+      /></BalancePrivacyProvider>,
     )
 
     for (const target of safeIssues) {
@@ -227,7 +227,7 @@ describe('FixAllModal safe repair preview', () => {
 
   it('explains that repairs beyond the server cap require a fresh next preview', () => {
     render(
-      <FixAllModal
+      <BalancePrivacyProvider><FixAllModal
         open
         onClose={vi.fn()}
         safeIssues={[]}
@@ -236,7 +236,7 @@ describe('FixAllModal safe repair preview', () => {
         fixingId={null}
         undoing={false}
         onConfirm={vi.fn()}
-      />,
+      /></BalancePrivacyProvider>,
     )
 
     expect(screen.getByText(/Kalan 7 çözüm/).textContent).toContain(
@@ -246,7 +246,7 @@ describe('FixAllModal safe repair preview', () => {
 
   it('tur başına üst sınırı sabitten yazar (metin sabitle ayrışmasın)', () => {
     render(
-      <FixAllModal
+      <BalancePrivacyProvider><FixAllModal
         open
         onClose={vi.fn()}
         safeIssues={[]}
@@ -255,7 +255,7 @@ describe('FixAllModal safe repair preview', () => {
         fixingId={null}
         undoing={false}
         onConfirm={vi.fn()}
-      />,
+      /></BalancePrivacyProvider>,
     )
 
     expect(screen.getByText(/Kalan 3 çözüm/).textContent).toContain(
@@ -308,4 +308,17 @@ describe('HealthIssueCard kalıcılık ve detay listesi', () => {
 
     expect(screen.getAllByText('Aynı satır')).toHaveLength(2)
   })
+})
+
+it('bulgu başlığındaki tutarı gizler ve kaynak metni korur', () => {
+  localStorage.setItem('financeproject.balancePrivacy', 'hidden')
+  const target = issue({id:'p',area:'Kartlar',kind:'cardExpenseDataQuality', title:'Market 167,32 TL tutarsız'})
+  try {
+    renderIssueCard(target)
+    expect(screen.getByRole('heading', {name:/Market ••••/})).toBeTruthy()
+    expect(document.body.textContent).not.toContain('167,32')
+    expect(target.title).toBe('Market 167,32 TL tutarsız')
+  } finally {
+    localStorage.removeItem('financeproject.balancePrivacy')
+  }
 })

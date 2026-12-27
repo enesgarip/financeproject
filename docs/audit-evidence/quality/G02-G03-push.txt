@@ -1,0 +1,8 @@
+payment_due_tomorrow Yarın: Elektrik ödemesi (0,00 ₺)
+sw notification Yarın: Elektrik ödemesi (0,00 ₺) Planlı ödeme vadesi yaklaşıyor.
+weekly_summary Bu hafta: 1 ödeme, toplam 0,00 ₺
+sw notification Bu hafta: 1 ödeme, toplam 0,00 ₺ 1 yaklaşan ödeme.
+payment_due_tomorrow Yarın: Elektrik ödemesi (7.613,48 ₺)
+sw notification Yarın: Elektrik ödemesi (7.613,48 ₺) Planlı ödeme vadesi yaklaşıyor.
+weekly_summary Bu hafta: 1 ödeme, toplam 7.613,48 ₺
+sw notification Bu hafta: 1 ödeme, toplam 7.613,48 ₺ 1 yaklaşan ödeme.

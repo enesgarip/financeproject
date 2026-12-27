@@ -1,0 +1,29 @@
+goal 2000 {
+  cardPayments: 1000,
+  billPayments: 0,
+  cardFundedBills: 1000,
+  loanPayments: 0,
+  debtPayments: 0,
+  totalCash: 1000
+}
+day [ '2026-09-30' ] 111
+sms 500 [
+  {
+    budgetId: 'b',
+    category: 'Market',
+    spent: 1000,
+    limit: 800,
+    usageRate: 125,
+    status: 'over',
+    remaining: 0,
+    anchorLabel: null
+  }
+]
+2024-01-31 2024-02-29
+2025-01-31 2025-02-28
+2026-12-31 2027-01-31
+2024-02-29 2024-03-31
+2026-04-30 2026-05-31
+2026-12-31 2027-01-31
+partial 0.01
+ledger 0 425 { remainingAmount: 200, remainingInstallments: 1, status: 'active' }

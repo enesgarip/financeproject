@@ -13,6 +13,8 @@ import { useAuth } from '../auth/useAuth'
 import { deleteCrudRow, saveCrudRow } from '../data/repositories/crudRepo'
 import { cn, openNativePicker } from '../lib/utils'
 import type { CrudTableName, InsertFor, RowFor, UpdateFor } from '../types/database'
+import { parseNumberStrict } from '../utils/formatCurrency'
+import { roundTL, toKurus } from '../utils/money'
 import { normalizeSearchText } from '../utils/searchText'
 import { EmptyState } from './EmptyState'
 import { FormSection } from './finance/FinanceUI'
@@ -53,7 +55,7 @@ export type FieldVisibility =
 export type FormField = {
   name: string
   label: string
-  type: 'text' | 'number' | 'date' | 'day' | 'select' | 'textarea' | 'computed'
+  type: 'text' | 'number' | 'money' | 'date' | 'day' | 'select' | 'textarea' | 'computed'
   required?: boolean
   step?: string
   min?: string
@@ -855,7 +857,8 @@ export function CrudPage<T extends CrudTableName>({
                 ) : (
                   <Input
                     {...inputProps}
-                    type={field.type}
+                    type={field.type === 'money' ? 'text' : field.type}
+                    inputMode={field.type === 'money' ? 'decimal' : undefined}
                     required={field.required}
                     min={field.min}
                     step={field.step}
@@ -1037,6 +1040,13 @@ function validateFields(fields: FormField[], formData: FormData) {
     if (field.required && !rawValue) {
       errors[field.name] = 'Bu alan zorunlu.'
       continue
+    }
+
+    if (field.type === 'money' && rawValue) {
+      const amount = parseNumberStrict(rawValue)
+      if (!Number.isFinite(amount) || amount < 0 || !Number.isSafeInteger(toKurus(amount)) || roundTL(amount) !== amount) {
+        errors[field.name] = 'Negatif olmayan bir TL tutarı gir. Kuruş için en fazla iki basamak kullan.'
+      }
     }
 
     if (field.type === 'number' && rawValue) {

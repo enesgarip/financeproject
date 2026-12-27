@@ -40,11 +40,6 @@ const hourFormatter = new Intl.DateTimeFormat('en-GB', {
   hour: '2-digit',
   hourCycle: 'h23',
 })
-const moneyFormatter = new Intl.NumberFormat('tr-TR', {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-})
-
 type PushSubscriptionRow = {
   id: string
   user_id: string
@@ -56,7 +51,6 @@ type PushSubscriptionRow = {
 type PaymentRow = {
   id: string
   user_id: string
-  title: string
   amount: number | string
   due_date: string
   status: string
@@ -70,32 +64,13 @@ type PaymentRow = {
 type LoanInstallmentRow = {
   id: string
   user_id: string
-  loan_id: string
-  installment_no: number
   due_date: string
-  amount: number | string
-}
-
-type LoanRow = {
-  id: string
-  bank_name: string
-  loan_name: string
 }
 
 type CardRow = {
   id: string
   user_id: string
-  bank_name: string
-  card_name: string
   statement_day: number | null
-  current_period_spending: number | string
-}
-
-type CardExpenseRow = {
-  user_id: string
-  amount: number | string
-  category: string
-  spent_at: string
 }
 
 // Taksit onayi bekleyen provizyon: SMS her zaman tek cekim dogurur, kullanici
@@ -104,7 +79,6 @@ type PendingProvisionRow = {
   id: string
   user_id: string
   card_id: string
-  description: string
   amount: number | string
   spent_at: string
   installment_count: number
@@ -116,20 +90,11 @@ type StatementArchiveRow = {
   period_month: number
 }
 
-// Kesim makbuzu: bugün/dün kesilen ekstrenin kesinleşen rakamı + vadesi.
+// Kesim makbuzunun ayrıntıları yalnız oturum açılmış ekranda gösterilir.
 type CutReceiptRow = {
   id: string
   user_id: string
-  card_id: string
-  statement_date: string
   due_date: string | null
-  statement_debt_amount: number | string
-}
-
-type CardLabelRow = {
-  id: string
-  bank_name: string
-  card_name: string
 }
 
 type SmsLogRow = {
@@ -154,23 +119,15 @@ const RECONCILE_STALE_AFTER_DAYS = 7
 type CarReminderRow = {
   id: string
   user_id: string
-  car_id: string
-  title: string
   due_date: string
 }
 
-type CarProfileRow = { id: string; name: string }
-
 /** Hedefe bağlı kasa kovası; aylık ayırma yapılıp yapılmadığı buradan okunur. */
 type GoalBucketRow = {
-  id: string
   user_id: string
-  name: string
   goal_id: string
   last_contribution_month: string | null
 }
-
-type GoalProfileRow = { id: string; name: string; status: string; value_type: string }
 
 type SalaryRow = { user_id: string; amount: number; effective_date: string }
 
@@ -273,6 +230,7 @@ const PROVISION_AUTO_POST_DAYS = 7
 const PROVISION_STATEMENT_CUT_WARN_DAYS = 2
 
 type PushPayload = {
+  generic?: boolean
   title: string
   body: string
   url: string
@@ -855,10 +813,6 @@ function toKurus(value: number | string): number {
   return sign * Math.round(Math.abs(amount) * 100 + 1e-6)
 }
 
-function formatTL(value: number | string): string {
-  return moneyFormatter.format(toKurus(value) / 100)
-}
-
 async function loadCandidates(
   db: RestClient,
   subscriptions: PushSubscriptionRow[],
@@ -885,44 +839,44 @@ async function loadCandidates(
     monthDeposits,
   ] = await Promise.all([
     db.select<PaymentRow>('payments', {
-      select: 'id,user_id,title,amount,due_date,status,recurrence,recurrence_day,recurrence_end_date,payment_method,auto_source_card_id',
+      select: 'id,user_id,amount,due_date,status,recurrence,recurrence_day,recurrence_end_date,payment_method,auto_source_card_id',
       user_id: userFilter, status: 'eq.bekliyor',
     }),
     db.select<LoanInstallmentRow>('loan_installments', {
-      select: 'id,user_id,loan_id,installment_no,due_date,amount',
+      select: 'id,user_id,due_date',
       user_id: userFilter,
       status: 'eq.bekliyor',
       due_date: `eq.${tomorrowIso}`,
     }),
     db.select<LoanInstallmentRow>('loan_installments', {
-      select: 'id,user_id,loan_id,installment_no,due_date,amount',
+      select: 'id,user_id,due_date',
       user_id: userFilter,
       status: 'eq.bekliyor',
       due_date: [`gte.${weekStartIso}`, `lte.${weekEndIso}`],
     }),
     db.select<CardRow>('cards', {
-      select: 'id,user_id,bank_name,card_name,statement_day,current_period_spending',
+      select: 'id,user_id,statement_day',
       user_id: userFilter,
       card_type: 'eq.kredi_karti',
       statement_day: 'not.is.null',
       current_period_spending: 'gt.0',
     }),
     db.select<CarReminderRow>('car_reminders', {
-      select: 'id,user_id,car_id,title,due_date',
+      select: 'id,user_id,due_date',
       user_id: userFilter,
       due_date: `eq.${addDaysIso(todayIso, 7)}`,
     }),
     // TÜM bekleyen provizyonlar: taksit hatırlatması VE kesim-riski uyarısı
     // aynı kümeden türetilir (filtreler aşağıda, kodda — iki ayrı istek yerine).
     db.select<PendingProvisionRow>('card_expenses', {
-      select: 'id,user_id,card_id,description,amount,spent_at,installment_count',
+      select: 'id,user_id,card_id,amount,spent_at,installment_count',
       user_id: userFilter,
       status: 'eq.provision',
     }),
     // Hedefe bağlı kovalar; "bu ay ayrıldı mı" filtresi kodda (satır sayısı
     // kullanıcı başına birkaç tane, PostgREST or-filtresi kurmaya değmez).
     db.select<GoalBucketRow>('kasa_buckets', {
-      select: 'id,user_id,name,goal_id,last_contribution_month',
+      select: 'user_id,goal_id,last_contribution_month',
       user_id: userFilter,
       goal_id: 'not.is.null',
     }),
@@ -951,23 +905,6 @@ async function loadCandidates(
   const paymentsTomorrow = occurrences(tomorrowIso, tomorrowIso)
   const paymentsThisWeek = occurrences(weekStartIso, weekEndIso)
 
-  const loanIds = Array.from(
-    new Set([...loanInstallmentsTomorrow, ...loanInstallmentsThisWeek].map((row) => row.loan_id)),
-  )
-  const loans = loanIds.length
-    ? await db.select<LoanRow>('loans', {
-      select: 'id,bank_name,loan_name',
-      id: inFilter(loanIds),
-    })
-    : []
-  const loansById = new Map(loans.map((loan) => [loan.id, loan]))
-
-  const carIds = Array.from(new Set(carRemindersDue7d.map((row) => row.car_id)))
-  const carProfiles = carIds.length ? await db.select<CarProfileRow>('cars', {
-    select: 'id,name', id: inFilter(carIds),
-  }) : []
-  const carsById = new Map(carProfiles.map((car) => [car.id, car]))
-
   const statementArchives = (cards.length || openProvisions.length)
     ? await db.select<StatementArchiveRow>('card_statement_archives', {
       select: 'card_id,period_year,period_month',
@@ -986,8 +923,8 @@ async function loadCandidates(
       notificationType: 'payment_due_tomorrow',
       referenceId: `${payment.id}:${payment.due_date}`,
       payload: {
-        title: `Yarın: ${payment.title} ödemesi (${formatTL(payment.amount)} ₺)`,
-        body: 'Planlı ödeme vadesi yaklaşıyor.',
+        title: 'Yarın planlı ödemen var',
+        body: 'Ayrıntıları ve ödeme durumunu Denge’de kontrol et.',
         url: '/odemeler',
         tag: `payment-due-${payment.id}-${payment.due_date}`,
       },
@@ -995,15 +932,13 @@ async function loadCandidates(
   }
 
   for (const installment of loanInstallmentsTomorrow) {
-    const loan = loansById.get(installment.loan_id)
-    const bank = loan?.bank_name ?? loan?.loan_name ?? 'Banka'
     candidates.push({
       userId: installment.user_id,
       notificationType: 'loan_installment_due_tomorrow',
       referenceId: `${installment.id}:${installment.due_date}`,
       payload: {
-        title: `Yarın: ${bank} kredi taksiti (${formatTL(installment.amount)} ₺)`,
-        body: `${installment.installment_no}. taksit vadesi yaklaşıyor.`,
+        title: 'Yarın kredi taksitin var',
+        body: 'Ödeme planını Denge’de kontrol et.',
         url: '/borclar/krediler',
         tag: `loan-installment-due-${installment.id}-${installment.due_date}`,
       },
@@ -1046,8 +981,8 @@ async function loadCandidates(
 
     if (pendingBuckets.length > 0) {
       const goalIds = Array.from(new Set(pendingBuckets.map((bucket) => bucket.goal_id)))
-      const goals = await db.select<GoalProfileRow>('savings_goals', {
-        select: 'id,name,status,value_type',
+      const goals = await db.select<{ id: string }>('savings_goals', {
+        select: 'id',
         id: inFilter(goalIds),
         status: 'eq.active',
       })
@@ -1058,18 +993,13 @@ async function loadCandidates(
         // Tamamlanmış/silinmiş hedefin kovası dürtmez.
         if (!goal) continue
 
-        // Yatış görüldüyse metin "doğru an"ı söyler; tutar yine YOK (üstteki
-        // gerekçe geçerli — plan/kalan client'ta türetilir).
-        const salaryLanded = salaryLandedUsers.has(bucket.user_id)
         candidates.push({
           userId: bucket.user_id,
           notificationType: 'goal_contribution_due',
           referenceId: `${goal.id}:${monthKey}`,
           payload: {
-            title: salaryLanded ? `${goal.name}: maaş yattı görünüyor` : `${goal.name}: bu ay ayırma yapmadın`,
-            body: salaryLanded
-              ? `Maaş hesaba geçti; "${bucket.name}" kovasına bu ayın payını tek tıkla ayırabilirsin.`
-              : `"${bucket.name}" kovasına bu ayın payını tek tıkla ayırabilirsin.`,
+            title: 'Birikim hedefini kontrol et',
+            body: 'Bu ayın payını Denge’den ayırabilirsin.',
             url: '/odemeler/hedefler',
             tag: `goal-contribution-${goal.id}-${monthKey}`,
           },
@@ -1079,13 +1009,12 @@ async function loadCandidates(
   }
 
   for (const reminder of carRemindersDue7d) {
-    const carName = carsById.get(reminder.car_id)?.name ?? 'Aracın'
     candidates.push({
       userId: reminder.user_id,
       notificationType: 'car_reminder_due_7d',
       referenceId: `${reminder.id}:${reminder.due_date}`,
       payload: {
-        title: `${carName}: ${reminder.title} 7 gün sonra`,
+        title: 'Araç hatırlatmana 7 gün kaldı',
         body: `Planlanan tarih: ${reminder.due_date.split('-').reverse().join('.')}`,
         url: '/varliklar/araclar',
         tag: `car-reminder-${reminder.id}-${reminder.due_date}`,
@@ -1099,7 +1028,7 @@ async function loadCandidates(
   if (openProvisions.length > 0) {
     const provisionCardIds = Array.from(new Set(openProvisions.map((row) => row.card_id)))
     const provisionCards = await db.select<CardRow>('cards', {
-      select: 'id,user_id,bank_name,card_name,statement_day,current_period_spending',
+      select: 'id,user_id,statement_day',
       id: inFilter(provisionCardIds),
       card_type: 'eq.kredi_karti',
     })
@@ -1126,11 +1055,11 @@ async function loadCandidates(
       notificationType: 'provision_installment_pending',
       referenceId: provision.id,
       payload: {
-        title: `${formatTL(provision.amount)} ₺ provizyon: taksitli miydi?`,
+        title: 'Provizyondaki işlem taksitli miydi?',
         body: daysLeft > 0
-          ? `${provision.description} · ${`${card.bank_name} ${card.card_name}`.trim()} · ${daysLeft} gün sonra tek çekim olarak kesinleşir.`
-          : `${provision.description} · ${`${card.bank_name} ${card.card_name}`.trim()} · tek çekim olarak kesinleşmek üzere.`,
-        url: '/kartlar?section=ekstreler',
+          ? `${daysLeft} gün sonra tek çekim olarak kesinleşir.`
+          : 'Tek çekim olarak kesinleşmek üzere.',
+        url: '/kartlar?section=kartlar&view=summary&panel=provizyon',
         tag: `provision-installment-${provision.id}`,
       },
     })
@@ -1166,16 +1095,14 @@ async function loadCandidates(
       const atRisk = rows.filter((row) => row.spent_at.slice(0, 10) > staleCoveredBoundary)
       if (atRisk.length === 0) continue
 
-      const totalKurus = atRisk.reduce((sum, row) => sum + toKurus(row.amount), 0)
-      const cardLabel = `${card.bank_name} ${card.card_name}`.trim()
       candidates.push({
         userId: card.user_id,
         notificationType: 'provision_statement_cut_risk',
         referenceId: `${card.id}:${statementDate}`,
         payload: {
-          title: `${cardLabel}: ${atRisk.length} provizyon ekstre dışında kalabilir`,
-          body: `${daysToCut === 0 ? 'Ekstre bu gece kesilecek' : `Kesime ${daysToCut} gün var`} ve provizyonda ${formatTL(totalKurus / 100)} ₺ bekliyor. Bankada onaylandıysa dönem içine aktar; onaylanmadıysa dokunma.`,
-          url: '/kartlar?section=ekstreler',
+          title: 'Bekleyen provizyon ekstre dışında kalabilir',
+          body: daysToCut === 0 ? 'Ekstre bu gece kesilecek. Banka onayını kontrol et.' : `Kesime ${daysToCut} gün var. Banka onayını kontrol et.`,
+          url: '/kartlar?section=kartlar&view=summary&panel=provizyon',
           tag: `provision-cut-risk-${card.id}-${statementDate}`,
         },
       })
@@ -1186,116 +1113,37 @@ async function loadCandidates(
     const statementDate = nextUncutStatementDate(card, todayIso, archivedPeriods)
     if (!statementDate || daysBetweenIso(todayIso, statementDate) !== 3) continue
 
-    const cardLabel = `${card.bank_name} ${card.card_name}`.trim()
     candidates.push({
       userId: card.user_id,
       notificationType: 'card_statement_cut_3d',
       referenceId: `${card.id}:${statementDate}`,
       payload: {
-        title: `${cardLabel} ekstre kesimi 3 gün sonra`,
-        body: `Dönem içi harcama: ${formatTL(card.current_period_spending)} ₺`,
-        url: '/kartlar',
+        title: 'Ekstre kesimine 3 gün kaldı',
+        body: 'Dönem içi harcamalarını Denge’de kontrol et.',
+        url: '/kartlar?section=kartlar',
         tag: `card-statement-cut-${card.id}-${statementDate}`,
       },
     })
   }
 
   if (weekday === 'Mon') {
-    const prevWeekStartIso = addDaysIso(weekStartIso, -7)
-    const prevWeekEndIso = addDaysIso(prevWeekStartIso, 6)
-
-    const [lastWeekExpenses, prevWeekExpenses] = await Promise.all([
-      db.select<CardExpenseRow>('card_expenses', {
-        select: 'user_id,amount,category,spent_at',
-        user_id: userFilter,
-        status: 'eq.posted',
-        spent_at: [`gte.${weekStartIso}`, `lte.${weekEndIso}`],
-      }),
-      db.select<CardExpenseRow>('card_expenses', {
-        select: 'user_id,amount,category,spent_at',
-        user_id: userFilter,
-        status: 'eq.posted',
-        spent_at: [`gte.${prevWeekStartIso}`, `lte.${prevWeekEndIso}`],
-      }),
-    ])
-
-    type WeeklySpending = { totalKurus: number; categories: Map<string, number> }
-    const spendingByUser = new Map<string, WeeklySpending>()
-    const prevSpendingByUser = new Map<string, number>()
-
-    for (const expense of lastWeekExpenses) {
-      const entry = spendingByUser.get(expense.user_id) ?? { totalKurus: 0, categories: new Map() }
-      const amountKurus = toKurus(expense.amount)
-      entry.totalKurus += amountKurus
-      const cat = expense.category || 'Diğer'
-      entry.categories.set(cat, (entry.categories.get(cat) ?? 0) + amountKurus)
-      spendingByUser.set(expense.user_id, entry)
-    }
-
-    for (const expense of prevWeekExpenses) {
-      prevSpendingByUser.set(expense.user_id, (prevSpendingByUser.get(expense.user_id) ?? 0) + toKurus(expense.amount))
-    }
-
-    type WeeklySummary = { paymentCount: number; paymentTotalKurus: number }
-    const weeklyByUser = new Map<string, WeeklySummary>()
-
-    for (const payment of paymentsThisWeek) {
-      const summary = weeklyByUser.get(payment.user_id) ?? { paymentCount: 0, paymentTotalKurus: 0 }
-      summary.paymentCount += 1
-      summary.paymentTotalKurus += toKurus(payment.amount)
-      weeklyByUser.set(payment.user_id, summary)
-    }
-
-    for (const installment of loanInstallmentsThisWeek) {
-      const summary = weeklyByUser.get(installment.user_id) ?? { paymentCount: 0, paymentTotalKurus: 0 }
-      summary.paymentCount += 1
-      summary.paymentTotalKurus += toKurus(installment.amount)
-      weeklyByUser.set(installment.user_id, summary)
-    }
-
-    const allUserIds = new Set([...weeklyByUser.keys(), ...spendingByUser.keys()])
-
-    for (const userId of allUserIds) {
-      const payments = weeklyByUser.get(userId)
-      const spending = spendingByUser.get(userId)
-      const prevTotal = prevSpendingByUser.get(userId) ?? 0
-
-      if (!payments && !spending) continue
-
-      const parts: string[] = []
-
-      if (spending && spending.totalKurus > 0) {
-        parts.push(`${formatTL(spending.totalKurus / 100)} ₺ harcadın`)
-        if (prevTotal > 0) {
-          const changePct = Math.round(((spending.totalKurus - prevTotal) / prevTotal) * 100)
-          if (changePct > 0) parts.push(`geçen haftadan %${changePct} fazla`)
-          else if (changePct < 0) parts.push(`geçen haftadan %${Math.abs(changePct)} az`)
-        }
-      }
-
-      let topCategory = ''
-      if (spending && spending.categories.size > 0) {
-        let maxKurus = 0
-        for (const [cat, kurus] of spending.categories) {
-          if (kurus > maxKurus) { maxKurus = kurus; topCategory = cat }
-        }
-      }
-
-      const title = spending && spending.totalKurus > 0
-        ? `Bu hafta ${parts.join(', ')}`
-        : `Bu hafta: ${payments?.paymentCount ?? 0} ödeme, toplam ${formatTL((payments?.paymentTotalKurus ?? 0) / 100)} ₺`
-
-      const bodyParts: string[] = []
-      if (topCategory) bodyParts.push(`En büyük kalem: ${topCategory}`)
-      if (payments && payments.paymentCount > 0) bodyParts.push(`${payments.paymentCount} yaklaşan ödeme`)
-
+    // Kilit ekranında tutar, kategori, ad veya tahmini toplam paylaşılmaz.
+    // Aday olma koşulu korunur: bu hafta ödeme, taksit veya kesinleşmiş harcama.
+    const expenses = await db.select<{ user_id: string }>('card_expenses', {
+      select: 'user_id',
+      user_id: userFilter,
+      status: 'eq.posted',
+      spent_at: [`gte.${weekStartIso}`, `lte.${weekEndIso}`],
+    })
+    const weeklyUsers = new Set([...paymentsThisWeek, ...loanInstallmentsThisWeek, ...expenses].map(row => row.user_id))
+    for (const userId of weeklyUsers) {
       candidates.push({
         userId,
         notificationType: 'weekly_summary',
         referenceId: `week:${weekStartIso}`,
         payload: {
-          title,
-          body: bodyParts.length > 0 ? bodyParts.join('. ') + '.' : 'Haftalık özet hazır.',
+          title: 'Haftalık kontrol zamanı',
+          body: 'Bu haftanın hareketlerini ve yaklaşan ödemelerini incele.',
           url: '/',
           tag: `weekly-summary-${weekStartIso}`,
         },
@@ -1346,42 +1194,31 @@ async function loadCandidates(
   }
 
   // Ekstre kesim makbuzu: aynı sabah (cron 07:00) ya da bir önceki gün kesilen
-  // ekstrenin KESİNLEŞEN tutarı + vadesi. Pencere bilinçli 48 saat:
+  // ekstrenin vadesi. Pencere bilinçli 48 saat:
   // applyPreferences sessiz saatte adayı dedupe'tan ÖNCE eler ve elenen aday
   // notification_log'a yazılmaz — dar "bugün" penceresi sessiz sabahtaki
   // makbuzu sonsuza dek kaybederdi; dedupe archive.id olduğundan çift gönderim
   // zaten imkânsız. (Elle kesilen ekstre de bir kez makbuz alır — kabul.)
   const receiptWindowStart = `${addDaysIso(todayIso, -1)}T00:00:00+03:00`
   const cutArchives = await db.select<CutReceiptRow>('card_statement_archives', {
-    select: 'id,user_id,card_id,statement_date,due_date,statement_debt_amount',
+    select: 'id,user_id,due_date',
     user_id: userFilter,
     created_at: `gte.${receiptWindowStart}`,
   })
-  if (cutArchives.length > 0) {
-    const receiptCardIds = Array.from(new Set(cutArchives.map((row) => row.card_id)))
-    const receiptCards = await db.select<CardLabelRow>('cards', {
-      select: 'id,bank_name,card_name',
-      id: inFilter(receiptCardIds),
+  for (const archive of cutArchives) {
+    candidates.push({
+      userId: archive.user_id,
+      notificationType: 'card_statement_cut_receipt',
+      referenceId: archive.id,
+      payload: {
+        title: 'Kart ekstren kesildi',
+        body: archive.due_date
+          ? `Son ödeme tarihi ${archive.due_date.split('-').reverse().join('.')}`
+          : 'Son ödeme tarihi kartta tanımlı değil.',
+        url: '/kartlar?section=ekstreler',
+        tag: `statement-cut-receipt-${archive.id}`,
+      },
     })
-    const receiptCardsById = new Map(receiptCards.map((card) => [card.id, card]))
-
-    for (const archive of cutArchives) {
-      const card = receiptCardsById.get(archive.card_id)
-      const cardLabel = card ? `${card.bank_name} ${card.card_name}`.trim() : 'Kart'
-      candidates.push({
-        userId: archive.user_id,
-        notificationType: 'card_statement_cut_receipt',
-        referenceId: archive.id,
-        payload: {
-          title: `${cardLabel} ekstresi kesildi: ${formatTL(archive.statement_debt_amount)} ₺`,
-          body: archive.due_date
-            ? `Son ödeme: ${archive.due_date.split('-').reverse().join('.')}`
-            : 'Son ödeme tarihi kartta tanımlı değil.',
-          url: '/kartlar?section=ekstreler',
-          tag: `statement-cut-receipt-${archive.id}`,
-        },
-      })
-    }
   }
 
   // Tanınmayan SMS bekçisi: işlenemeyen SMS sessiz veri kaybıdır (harcama karta
@@ -1457,7 +1294,7 @@ async function deliverCandidates(
       let outcome: 'accepted' | 'retry' | 'discarded' | 'unknown'
       let stale = false
       try {
-        const res = await sendWebPush(subscription, candidate.payload, vapidKeys, vapidSubject)
+        const res = await sendWebPush(subscription, { ...candidate.payload, generic: true }, vapidKeys, vapidSubject)
         stale = res.status === 404 || res.status === 410
         outcome = res.ok ? 'accepted' : stale ? 'discarded' : (res.status === 429 || res.status >= 500) ? 'retry' : 'discarded'
       } catch {

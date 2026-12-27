@@ -1,0 +1,2653 @@
+motor,adres,tema,genişlik,yükseklik,başlık,sayfa_yüksekliği,yatay_taşma,tema_doğru,js_hata,kontrol_sayısı,açılan_içerik_karakter
+chromium,/,light,320,568,Bugün,1599,0,1,0,38,557
+chromium,/,light,360,640,Bugün,1581,0,1,0,38,557
+chromium,/,light,375,1100,Bugün,1426,0,1,0,38,557
+chromium,/,light,390,844,Bugün,1405,0,1,0,38,557
+chromium,/,light,414,1100,Bugün,1405,0,1,0,38,557
+chromium,/,light,430,640,Bugün,1405,0,1,0,38,557
+chromium,/,light,768,1100,Bugün,1396,0,1,0,38,557
+chromium,/,light,930,640,Bugün,1396,0,1,0,38,557
+chromium,/,light,931,1100,Bugün,1481,0,1,0,44,557
+chromium,/,light,1024,640,Bugün,1481,0,1,0,44,557
+chromium,/,light,1140,1100,Bugün,1481,0,1,0,44,557
+chromium,/,light,1141,640,Bugün,872,0,1,0,44,557
+chromium,/,light,1280,1100,Bugün,1100,0,1,0,44,557
+chromium,/,light,1366,768,Bugün,872,0,1,0,44,557
+chromium,/,light,1440,1100,Bugün,1100,0,1,0,44,557
+chromium,/,light,1536,640,Bugün,872,0,1,0,44,557
+chromium,/,light,1920,1100,Bugün,1100,0,1,0,44,557
+chromium,/kartlar,light,320,568,Hesaplar ve kartlar,1369,0,1,0,25,513
+chromium,/kartlar,light,360,640,Hesaplar ve kartlar,1347,0,1,0,25,513
+chromium,/kartlar,light,375,1100,Hesaplar ve kartlar,1347,0,1,0,25,513
+chromium,/kartlar,light,390,844,Hesaplar ve kartlar,1334,0,1,0,25,513
+chromium,/kartlar,light,414,1100,Hesaplar ve kartlar,1338,0,1,0,25,513
+chromium,/kartlar,light,430,640,Hesaplar ve kartlar,1338,0,1,0,25,513
+chromium,/kartlar,light,768,1100,Hesaplar ve kartlar,1100,0,1,0,25,571
+chromium,/kartlar,light,930,640,Hesaplar ve kartlar,960,0,1,0,25,571
+chromium,/kartlar,light,931,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+chromium,/kartlar,light,1024,640,Hesaplar ve kartlar,1005,0,1,0,31,571
+chromium,/kartlar,light,1140,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+chromium,/kartlar,light,1141,640,Hesaplar ve kartlar,1005,0,1,0,31,571
+chromium,/kartlar,light,1280,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+chromium,/kartlar,light,1366,768,Hesaplar ve kartlar,933,0,1,0,31,571
+chromium,/kartlar,light,1440,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+chromium,/kartlar,light,1536,640,Hesaplar ve kartlar,933,0,1,0,31,571
+chromium,/kartlar,light,1920,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+chromium,/varliklar,light,320,568,Varlıklar,870,0,1,0,16,304
+chromium,/varliklar,light,360,640,Varlıklar,842,0,1,0,16,304
+chromium,/varliklar,light,375,1100,Varlıklar,1100,0,1,0,16,304
+chromium,/varliklar,light,390,844,Varlıklar,844,0,1,0,16,304
+chromium,/varliklar,light,414,1100,Varlıklar,1100,0,1,0,16,304
+chromium,/varliklar,light,430,640,Varlıklar,847,0,1,0,16,304
+chromium,/varliklar,light,768,1100,Varlıklar,1100,0,1,0,16,304
+chromium,/varliklar,light,930,640,Varlıklar,727,0,1,0,16,304
+chromium,/varliklar,light,931,1100,Varlıklar,1100,0,1,0,22,304
+chromium,/varliklar,light,1024,640,Varlıklar,749,0,1,0,22,304
+chromium,/varliklar,light,1140,1100,Varlıklar,1100,0,1,0,22,304
+chromium,/varliklar,light,1141,640,Varlıklar,716,0,1,0,22,304
+chromium,/varliklar,light,1280,1100,Varlıklar,1100,0,1,0,22,304
+chromium,/varliklar,light,1366,768,Varlıklar,1100,0,1,0,22,304
+chromium,/varliklar,light,1440,1100,Varlıklar,1100,0,1,0,22,304
+chromium,/varliklar,light,1536,640,Varlıklar,716,0,1,0,22,304
+chromium,/varliklar,light,1920,1100,Varlıklar,1100,0,1,0,22,304
+chromium,/varliklar/maas,light,320,568,Maaş,568,0,1,0,13,205
+chromium,/varliklar/maas,light,360,640,Maaş,640,0,1,0,13,205
+chromium,/varliklar/maas,light,375,1100,Maaş,1100,0,1,0,13,205
+chromium,/varliklar/maas,light,390,844,Maaş,844,0,1,0,13,205
+chromium,/varliklar/maas,light,414,1100,Maaş,1100,0,1,0,13,205
+chromium,/varliklar/maas,light,430,640,Maaş,640,0,1,0,13,205
+chromium,/varliklar/maas,light,768,1100,Maaş,1100,0,1,0,13,205
+chromium,/varliklar/maas,light,930,640,Maaş,640,0,1,0,13,205
+chromium,/varliklar/maas,light,931,1100,Maaş,1100,0,1,0,19,205
+chromium,/varliklar/maas,light,1024,640,Maaş,640,0,1,0,19,205
+chromium,/varliklar/maas,light,1140,1100,Maaş,1100,0,1,0,19,205
+chromium,/varliklar/maas,light,1141,640,Maaş,1100,0,1,0,19,205
+chromium,/varliklar/maas,light,1280,1100,Maaş,1100,0,1,0,19,205
+chromium,/varliklar/maas,light,1366,768,Maaş,768,0,1,0,19,205
+chromium,/varliklar/maas,light,1440,1100,Maaş,1100,0,1,0,19,205
+chromium,/varliklar/maas,light,1536,640,Maaş,640,0,1,0,19,205
+chromium,/varliklar/maas,light,1920,1100,Maaş,1100,0,1,0,19,205
+chromium,/varliklar/altin,light,320,568,Altın,753,0,1,0,14,261
+chromium,/varliklar/altin,light,360,640,Altın,703,0,1,0,14,261
+chromium,/varliklar/altin,light,375,1100,Altın,1100,0,1,0,14,261
+chromium,/varliklar/altin,light,390,844,Altın,844,0,1,0,14,261
+chromium,/varliklar/altin,light,414,1100,Altın,1100,0,1,0,14,261
+chromium,/varliklar/altin,light,430,640,Altın,703,0,1,0,14,261
+chromium,/varliklar/altin,light,768,1100,Altın,1100,0,1,0,14,261
+chromium,/varliklar/altin,light,930,640,Altın,683,0,1,0,14,261
+chromium,/varliklar/altin,light,931,1100,Altın,1100,0,1,0,20,261
+chromium,/varliklar/altin,light,1024,640,Altın,683,0,1,0,20,261
+chromium,/varliklar/altin,light,1140,1100,Altın,1100,0,1,0,20,261
+chromium,/varliklar/altin,light,1141,640,Altın,683,0,1,0,20,261
+chromium,/varliklar/altin,light,1280,1100,Altın,1100,0,1,0,20,261
+chromium,/varliklar/altin,light,1366,768,Altın,768,0,1,0,20,261
+chromium,/varliklar/altin,light,1440,1100,Altın,1100,0,1,0,20,261
+chromium,/varliklar/altin,light,1536,640,Altın,683,0,1,0,20,261
+chromium,/varliklar/altin,light,1920,1100,Altın,1100,0,1,0,20,261
+chromium,/varliklar/borsa,light,320,568,Hisseler,568,0,1,0,13,197
+chromium,/varliklar/borsa,light,360,640,Hisseler,640,0,1,0,13,197
+chromium,/varliklar/borsa,light,375,1100,Hisseler,1100,0,1,0,13,197
+chromium,/varliklar/borsa,light,390,844,Hisseler,844,0,1,0,13,197
+chromium,/varliklar/borsa,light,414,1100,Hisseler,1100,0,1,0,13,197
+chromium,/varliklar/borsa,light,430,640,Hisseler,640,0,1,0,13,197
+chromium,/varliklar/borsa,light,768,1100,Hisseler,1100,0,1,0,13,197
+chromium,/varliklar/borsa,light,930,640,Hisseler,640,0,1,0,13,197
+chromium,/varliklar/borsa,light,931,1100,Hisseler,1100,0,1,0,19,197
+chromium,/varliklar/borsa,light,1024,640,Hisseler,640,0,1,0,19,197
+chromium,/varliklar/borsa,light,1140,1100,Hisseler,1100,0,1,0,19,197
+chromium,/varliklar/borsa,light,1141,640,Hisseler,640,0,1,0,19,197
+chromium,/varliklar/borsa,light,1280,1100,Hisseler,1100,0,1,0,19,197
+chromium,/varliklar/borsa,light,1366,768,Hisseler,768,0,1,0,19,197
+chromium,/varliklar/borsa,light,1440,1100,Hisseler,1100,0,1,0,19,197
+chromium,/varliklar/borsa,light,1536,640,Hisseler,640,0,1,0,19,197
+chromium,/varliklar/borsa,light,1920,1100,Hisseler,1100,0,1,0,19,197
+chromium,/varliklar/araclar,light,320,568,Araçlar,1383,0,1,0,25,521
+chromium,/varliklar/araclar,light,360,640,Araçlar,1347,0,1,0,25,521
+chromium,/varliklar/araclar,light,375,1100,Araçlar,1347,0,1,0,25,521
+chromium,/varliklar/araclar,light,390,844,Araçlar,1327,0,1,0,25,521
+chromium,/varliklar/araclar,light,414,1100,Araçlar,1327,0,1,0,25,521
+chromium,/varliklar/araclar,light,430,640,Araçlar,1283,0,1,0,25,521
+chromium,/varliklar/araclar,light,768,1100,Araçlar,1100,0,1,0,25,521
+chromium,/varliklar/araclar,light,930,640,Araçlar,1043,0,1,0,25,521
+chromium,/varliklar/araclar,light,931,1100,Araçlar,1100,0,1,0,31,521
+chromium,/varliklar/araclar,light,1024,640,Araçlar,947,0,1,0,31,521
+chromium,/varliklar/araclar,light,1140,1100,Araçlar,1100,0,1,0,31,521
+chromium,/varliklar/araclar,light,1141,640,Araçlar,947,0,1,0,31,521
+chromium,/varliklar/araclar,light,1280,1100,Araçlar,1100,0,1,0,31,521
+chromium,/varliklar/araclar,light,1366,768,Araçlar,947,0,1,0,31,521
+chromium,/varliklar/araclar,light,1440,1100,Araçlar,1100,0,1,0,31,521
+chromium,/varliklar/araclar,light,1536,640,Araçlar,947,0,1,0,31,521
+chromium,/varliklar/araclar,light,1920,1100,Araçlar,1100,0,1,0,31,521
+chromium,/borclar/krediler,light,320,568,Krediler,661,0,1,0,14,194
+chromium,/borclar/krediler,light,360,640,Krediler,641,0,1,0,14,194
+chromium,/borclar/krediler,light,375,1100,Krediler,1100,0,1,0,14,194
+chromium,/borclar/krediler,light,390,844,Krediler,844,0,1,0,14,194
+chromium,/borclar/krediler,light,414,1100,Krediler,1100,0,1,0,14,194
+chromium,/borclar/krediler,light,430,640,Krediler,641,0,1,0,14,194
+chromium,/borclar/krediler,light,768,1100,Krediler,1100,0,1,0,14,194
+chromium,/borclar/krediler,light,930,640,Krediler,640,0,1,0,14,194
+chromium,/borclar/krediler,light,931,1100,Krediler,1100,0,1,0,20,194
+chromium,/borclar/krediler,light,1024,640,Krediler,640,0,1,0,20,194
+chromium,/borclar/krediler,light,1140,1100,Krediler,1100,0,1,0,20,194
+chromium,/borclar/krediler,light,1141,640,Krediler,640,0,1,0,20,194
+chromium,/borclar/krediler,light,1280,1100,Krediler,1100,0,1,0,20,194
+chromium,/borclar/krediler,light,1366,768,Krediler,768,0,1,0,20,194
+chromium,/borclar/krediler,light,1440,1100,Krediler,1100,0,1,0,20,194
+chromium,/borclar/krediler,light,1536,640,Krediler,640,0,1,0,20,194
+chromium,/borclar/krediler,light,1920,1100,Krediler,1100,0,1,0,20,194
+chromium,/borclar/kisiler,light,320,568,Kişiler,853,0,1,0,17,291
+chromium,/borclar/kisiler,light,360,640,Kişiler,805,0,1,0,17,291
+chromium,/borclar/kisiler,light,375,1100,Kişiler,1100,0,1,0,17,291
+chromium,/borclar/kisiler,light,390,844,Kişiler,844,0,1,0,17,291
+chromium,/borclar/kisiler,light,414,1100,Kişiler,1100,0,1,0,17,291
+chromium,/borclar/kisiler,light,430,640,Kişiler,805,0,1,0,17,291
+chromium,/borclar/kisiler,light,768,1100,Kişiler,1100,0,1,0,17,291
+chromium,/borclar/kisiler,light,930,640,Kişiler,781,0,1,0,17,291
+chromium,/borclar/kisiler,light,931,1100,Kişiler,1100,0,1,0,23,291
+chromium,/borclar/kisiler,light,1024,640,Kişiler,781,0,1,0,23,291
+chromium,/borclar/kisiler,light,1140,1100,Kişiler,1100,0,1,0,23,291
+chromium,/borclar/kisiler,light,1141,640,Kişiler,781,0,1,0,23,291
+chromium,/borclar/kisiler,light,1280,1100,Kişiler,1100,0,1,0,23,291
+chromium,/borclar/kisiler,light,1366,768,Kişiler,781,0,1,0,23,291
+chromium,/borclar/kisiler,light,1440,1100,Kişiler,1100,0,1,0,23,291
+chromium,/borclar/kisiler,light,1536,640,Kişiler,781,0,1,0,23,291
+chromium,/borclar/kisiler,light,1920,1100,Kişiler,1100,0,1,0,23,291
+chromium,/odemeler,light,320,568,Ödemeler,876,0,1,0,22,275
+chromium,/odemeler,light,360,640,Ödemeler,860,0,1,0,22,275
+chromium,/odemeler,light,375,1100,Ödemeler,1100,0,1,0,22,275
+chromium,/odemeler,light,390,844,Ödemeler,844,0,1,0,22,275
+chromium,/odemeler,light,414,1100,Ödemeler,1100,0,1,0,22,275
+chromium,/odemeler,light,430,640,Ödemeler,832,0,1,0,22,275
+chromium,/odemeler,light,768,1100,Ödemeler,1100,0,1,0,22,275
+chromium,/odemeler,light,930,640,Ödemeler,676,0,1,0,22,275
+chromium,/odemeler,light,931,1100,Ödemeler,1100,0,1,0,28,275
+chromium,/odemeler,light,1024,640,Ödemeler,676,0,1,0,28,275
+chromium,/odemeler,light,1140,1100,Ödemeler,1100,0,1,0,28,275
+chromium,/odemeler,light,1141,640,Ödemeler,676,0,1,0,28,275
+chromium,/odemeler,light,1280,1100,Ödemeler,1100,0,1,0,28,275
+chromium,/odemeler,light,1366,768,Ödemeler,1100,0,1,0,28,275
+chromium,/odemeler,light,1440,1100,Ödemeler,1100,0,1,0,28,275
+chromium,/odemeler,light,1536,640,Ödemeler,676,0,1,0,28,275
+chromium,/odemeler,light,1920,1100,Ödemeler,1100,0,1,0,28,275
+chromium,/odemeler/hedefler,light,320,568,Bütçe ve hedefler,568,0,1,0,14,179
+chromium,/odemeler/hedefler,light,360,640,Bütçe ve hedefler,640,0,1,0,14,179
+chromium,/odemeler/hedefler,light,375,1100,Bütçe ve hedefler,1100,0,1,0,14,179
+chromium,/odemeler/hedefler,light,390,844,Bütçe ve hedefler,844,0,1,0,14,179
+chromium,/odemeler/hedefler,light,414,1100,Bütçe ve hedefler,1100,0,1,0,14,179
+chromium,/odemeler/hedefler,light,430,640,Bütçe ve hedefler,640,0,1,0,14,179
+chromium,/odemeler/hedefler,light,768,1100,Bütçe ve hedefler,1100,0,1,0,14,179
+chromium,/odemeler/hedefler,light,930,640,Bütçe ve hedefler,640,0,1,0,14,179
+chromium,/odemeler/hedefler,light,931,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+chromium,/odemeler/hedefler,light,1024,640,Bütçe ve hedefler,640,0,1,0,20,179
+chromium,/odemeler/hedefler,light,1140,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+chromium,/odemeler/hedefler,light,1141,640,Bütçe ve hedefler,640,0,1,0,20,179
+chromium,/odemeler/hedefler,light,1280,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+chromium,/odemeler/hedefler,light,1366,768,Bütçe ve hedefler,768,0,1,0,20,179
+chromium,/odemeler/hedefler,light,1440,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+chromium,/odemeler/hedefler,light,1536,640,Bütçe ve hedefler,640,0,1,0,20,179
+chromium,/odemeler/hedefler,light,1920,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+chromium,/odemeler/alsam-mi,light,320,568,Alsam mı?,604,0,1,0,18,165
+chromium,/odemeler/alsam-mi,light,360,640,Alsam mı?,640,0,1,0,18,165
+chromium,/odemeler/alsam-mi,light,375,1100,Alsam mı?,1100,0,1,0,18,165
+chromium,/odemeler/alsam-mi,light,390,844,Alsam mı?,844,0,1,0,18,165
+chromium,/odemeler/alsam-mi,light,414,1100,Alsam mı?,1100,0,1,0,18,165
+chromium,/odemeler/alsam-mi,light,430,640,Alsam mı?,640,0,1,0,18,165
+chromium,/odemeler/alsam-mi,light,768,1100,Alsam mı?,1100,0,1,0,18,165
+chromium,/odemeler/alsam-mi,light,930,640,Alsam mı?,640,0,1,0,18,165
+chromium,/odemeler/alsam-mi,light,931,1100,Alsam mı?,1100,0,1,0,24,165
+chromium,/odemeler/alsam-mi,light,1024,640,Alsam mı?,640,0,1,0,24,165
+chromium,/odemeler/alsam-mi,light,1140,1100,Alsam mı?,1100,0,1,0,24,165
+chromium,/odemeler/alsam-mi,light,1141,640,Alsam mı?,1100,0,1,0,24,165
+chromium,/odemeler/alsam-mi,light,1280,1100,Alsam mı?,1100,0,1,0,24,165
+chromium,/odemeler/alsam-mi,light,1366,768,Alsam mı?,768,0,1,0,24,165
+chromium,/odemeler/alsam-mi,light,1440,1100,Alsam mı?,1100,0,1,0,24,165
+chromium,/odemeler/alsam-mi,light,1536,640,Alsam mı?,640,0,1,0,24,165
+chromium,/odemeler/alsam-mi,light,1920,1100,Alsam mı?,1100,0,1,0,24,165
+chromium,/odemeler/liste,light,320,568,Alınacaklar,1110,0,1,0,22,404
+chromium,/odemeler/liste,light,360,640,Alınacaklar,1110,0,1,0,22,404
+chromium,/odemeler/liste,light,375,1100,Alınacaklar,1110,0,1,0,22,404
+chromium,/odemeler/liste,light,390,844,Alınacaklar,1090,0,1,0,22,404
+chromium,/odemeler/liste,light,414,1100,Alınacaklar,1100,0,1,0,22,404
+chromium,/odemeler/liste,light,430,640,Alınacaklar,1090,0,1,0,22,404
+chromium,/odemeler/liste,light,768,1100,Alınacaklar,1100,0,1,0,22,404
+chromium,/odemeler/liste,light,930,640,Alınacaklar,1026,0,1,0,22,404
+chromium,/odemeler/liste,light,931,1100,Alınacaklar,1100,0,1,0,28,404
+chromium,/odemeler/liste,light,1024,640,Alınacaklar,1003,0,1,0,28,404
+chromium,/odemeler/liste,light,1140,1100,Alınacaklar,1100,0,1,0,28,404
+chromium,/odemeler/liste,light,1141,640,Alınacaklar,1003,0,1,0,28,404
+chromium,/odemeler/liste,light,1280,1100,Alınacaklar,1100,0,1,0,28,404
+chromium,/odemeler/liste,light,1366,768,Alınacaklar,1003,0,1,0,28,404
+chromium,/odemeler/liste,light,1440,1100,Alınacaklar,1100,0,1,0,28,404
+chromium,/odemeler/liste,light,1536,640,Alınacaklar,1003,0,1,0,28,404
+chromium,/odemeler/liste,light,1920,1100,Alınacaklar,1100,0,1,0,28,404
+chromium,/odemeler/baglamlar,light,320,568,Gider grupları,733,0,1,0,17,250
+chromium,/odemeler/baglamlar,light,360,640,Gider grupları,733,0,1,0,17,250
+chromium,/odemeler/baglamlar,light,375,1100,Gider grupları,1100,0,1,0,17,250
+chromium,/odemeler/baglamlar,light,390,844,Gider grupları,844,0,1,0,17,250
+chromium,/odemeler/baglamlar,light,414,1100,Gider grupları,1100,0,1,0,17,250
+chromium,/odemeler/baglamlar,light,430,640,Gider grupları,689,0,1,0,17,250
+chromium,/odemeler/baglamlar,light,768,1100,Gider grupları,1100,0,1,0,17,250
+chromium,/odemeler/baglamlar,light,930,640,Gider grupları,689,0,1,0,17,250
+chromium,/odemeler/baglamlar,light,931,1100,Gider grupları,1100,0,1,0,23,250
+chromium,/odemeler/baglamlar,light,1024,640,Gider grupları,733,0,1,0,23,250
+chromium,/odemeler/baglamlar,light,1140,1100,Gider grupları,1100,0,1,0,23,250
+chromium,/odemeler/baglamlar,light,1141,640,Gider grupları,689,0,1,0,23,250
+chromium,/odemeler/baglamlar,light,1280,1100,Gider grupları,1100,0,1,0,23,250
+chromium,/odemeler/baglamlar,light,1366,768,Gider grupları,768,0,1,0,23,250
+chromium,/odemeler/baglamlar,light,1440,1100,Gider grupları,1100,0,1,0,23,250
+chromium,/odemeler/baglamlar,light,1536,640,Gider grupları,689,0,1,0,23,250
+chromium,/odemeler/baglamlar,light,1920,1100,Gider grupları,1100,0,1,0,23,250
+chromium,/analiz,light,320,568,Analiz,2690,0,1,0,22,1320
+chromium,/analiz,light,360,640,Analiz,2612,0,1,0,22,1320
+chromium,/analiz,light,375,1100,Analiz,2612,0,1,0,22,1320
+chromium,/analiz,light,390,844,Analiz,2594,0,1,0,22,1332
+chromium,/analiz,light,414,1100,Analiz,2603,0,1,0,22,1332
+chromium,/analiz,light,430,640,Analiz,2554,0,1,0,22,1332
+chromium,/analiz,light,768,1100,Analiz,2061,0,1,0,22,1332
+chromium,/analiz,light,930,640,Analiz,2061,0,1,0,22,1332
+chromium,/analiz,light,931,1100,Analiz,2061,0,1,0,28,1332
+chromium,/analiz,light,1024,640,Analiz,2078,0,1,0,28,1332
+chromium,/analiz,light,1140,1100,Analiz,2058,0,1,0,28,1332
+chromium,/analiz,light,1141,640,Analiz,2058,0,1,0,28,1332
+chromium,/analiz,light,1280,1100,Analiz,1611,0,1,0,28,1332
+chromium,/analiz,light,1366,768,Analiz,1593,0,1,0,28,1332
+chromium,/analiz,light,1440,1100,Analiz,1593,0,1,0,28,1332
+chromium,/analiz,light,1536,640,Analiz,1593,0,1,0,28,1332
+chromium,/analiz,light,1920,1100,Analiz,1593,0,1,0,28,1332
+chromium,/analiz/detay,light,320,568,Hareketler,997,0,1,0,27,345
+chromium,/analiz/detay,light,360,640,Hareketler,997,0,1,0,27,345
+chromium,/analiz/detay,light,375,1100,Hareketler,1100,0,1,0,27,345
+chromium,/analiz/detay,light,390,844,Hareketler,997,0,1,0,28,345
+chromium,/analiz/detay,light,414,1100,Hareketler,1100,0,1,0,28,345
+chromium,/analiz/detay,light,430,640,Hareketler,947,0,1,0,28,345
+chromium,/analiz/detay,light,768,1100,Hareketler,1100,0,1,0,28,345
+chromium,/analiz/detay,light,930,640,Hareketler,924,0,1,0,28,345
+chromium,/analiz/detay,light,931,1100,Hareketler,1100,0,1,0,33,345
+chromium,/analiz/detay,light,1024,640,Hareketler,928,0,1,0,33,345
+chromium,/analiz/detay,light,1140,1100,Hareketler,1100,0,1,0,33,345
+chromium,/analiz/detay,light,1141,640,Hareketler,906,0,1,0,33,345
+chromium,/analiz/detay,light,1280,1100,Hareketler,1100,0,1,0,33,345
+chromium,/analiz/detay,light,1366,768,Hareketler,906,0,1,0,33,345
+chromium,/analiz/detay,light,1440,1100,Hareketler,1100,0,1,0,33,345
+chromium,/analiz/detay,light,1536,640,Hareketler,906,0,1,0,33,345
+chromium,/analiz/detay,light,1920,1100,Hareketler,1100,0,1,0,33,345
+chromium,/analiz/asistan,light,320,568,Asistan,824,0,1,0,16,314
+chromium,/analiz/asistan,light,360,640,Asistan,776,0,1,0,16,314
+chromium,/analiz/asistan,light,375,1100,Asistan,1100,0,1,0,16,314
+chromium,/analiz/asistan,light,390,844,Asistan,844,0,1,0,16,314
+chromium,/analiz/asistan,light,414,1100,Asistan,1100,0,1,0,16,314
+chromium,/analiz/asistan,light,430,640,Asistan,734,0,1,0,16,314
+chromium,/analiz/asistan,light,768,1100,Asistan,1100,0,1,0,16,322
+chromium,/analiz/asistan,light,930,640,Asistan,640,0,1,0,16,322
+chromium,/analiz/asistan,light,931,1100,Asistan,1100,0,1,0,22,322
+chromium,/analiz/asistan,light,1024,640,Asistan,640,0,1,0,22,322
+chromium,/analiz/asistan,light,1140,1100,Asistan,1100,0,1,0,22,322
+chromium,/analiz/asistan,light,1141,640,Asistan,640,0,1,0,22,322
+chromium,/analiz/asistan,light,1280,1100,Asistan,1100,0,1,0,22,322
+chromium,/analiz/asistan,light,1366,768,Asistan,768,0,1,0,22,322
+chromium,/analiz/asistan,light,1440,1100,Asistan,1100,0,1,0,22,322
+chromium,/analiz/asistan,light,1536,640,Asistan,640,0,1,0,22,322
+chromium,/analiz/asistan,light,1920,1100,Asistan,1100,0,1,0,22,322
+chromium,/veri-sagligi,light,320,568,Veri kontrolü,2857,0,1,0,27,1947
+chromium,/veri-sagligi,light,360,640,Veri kontrolü,2721,0,1,0,27,1947
+chromium,/veri-sagligi,light,375,1100,Veri kontrolü,2705,0,1,0,27,1947
+chromium,/veri-sagligi,light,390,844,Veri kontrolü,2691,0,1,0,27,1947
+chromium,/veri-sagligi,light,414,1100,Veri kontrolü,2613,0,1,0,27,1947
+chromium,/veri-sagligi,light,430,640,Veri kontrolü,2534,0,1,0,27,1947
+chromium,/veri-sagligi,light,768,1100,Veri kontrolü,2033,0,1,0,27,1947
+chromium,/veri-sagligi,light,930,640,Veri kontrolü,2033,0,1,0,27,1947
+chromium,/veri-sagligi,light,931,1100,Veri kontrolü,2069,0,1,0,33,1947
+chromium,/veri-sagligi,light,1024,640,Veri kontrolü,2038,0,1,0,33,1947
+chromium,/veri-sagligi,light,1140,1100,Veri kontrolü,2006,0,1,0,33,1947
+chromium,/veri-sagligi,light,1141,640,Veri kontrolü,2006,0,1,0,33,1947
+chromium,/veri-sagligi,light,1280,1100,Veri kontrolü,2006,0,1,0,33,1947
+chromium,/veri-sagligi,light,1366,768,Veri kontrolü,2006,0,1,0,33,1947
+chromium,/veri-sagligi,light,1440,1100,Veri kontrolü,2006,0,1,0,33,1947
+chromium,/veri-sagligi,light,1536,640,Veri kontrolü,2006,0,1,0,33,1947
+chromium,/veri-sagligi,light,1920,1100,Veri kontrolü,2006,0,1,0,33,1947
+chromium,/veri-sagligi/islemler,light,320,568,Bakım,1106,0,1,0,19,535
+chromium,/veri-sagligi/islemler,light,360,640,Bakım,1106,0,1,0,19,535
+chromium,/veri-sagligi/islemler,light,375,1100,Bakım,1106,0,1,0,19,535
+chromium,/veri-sagligi/islemler,light,390,844,Bakım,1106,0,1,0,19,535
+chromium,/veri-sagligi/islemler,light,414,1100,Bakım,1106,0,1,0,19,535
+chromium,/veri-sagligi/islemler,light,430,640,Bakım,1106,0,1,0,19,535
+chromium,/veri-sagligi/islemler,light,768,1100,Bakım,1100,0,1,0,19,535
+chromium,/veri-sagligi/islemler,light,930,640,Bakım,730,0,1,0,19,535
+chromium,/veri-sagligi/islemler,light,931,1100,Bakım,1100,0,1,0,25,535
+chromium,/veri-sagligi/islemler,light,1024,640,Bakım,730,0,1,0,25,535
+chromium,/veri-sagligi/islemler,light,1140,1100,Bakım,1100,0,1,0,25,535
+chromium,/veri-sagligi/islemler,light,1141,640,Bakım,730,0,1,0,25,535
+chromium,/veri-sagligi/islemler,light,1280,1100,Bakım,1100,0,1,0,25,535
+chromium,/veri-sagligi/islemler,light,1366,768,Bakım,768,0,1,0,25,535
+chromium,/veri-sagligi/islemler,light,1440,1100,Bakım,1100,0,1,0,25,535
+chromium,/veri-sagligi/islemler,light,1536,640,Bakım,730,0,1,0,25,535
+chromium,/veri-sagligi/islemler,light,1920,1100,Bakım,1100,0,1,0,25,535
+chromium,/veri-sagligi/kullanim,light,320,568,Kullanım istatistikleri,1365,0,1,0,12,713
+chromium,/veri-sagligi/kullanim,light,360,640,Kullanım istatistikleri,1273,0,1,0,12,713
+chromium,/veri-sagligi/kullanim,light,375,1100,Kullanım istatistikleri,1257,0,1,0,12,713
+chromium,/veri-sagligi/kullanim,light,390,844,Kullanım istatistikleri,1237,0,1,0,12,713
+chromium,/veri-sagligi/kullanim,light,414,1100,Kullanım istatistikleri,1221,0,1,0,12,713
+chromium,/veri-sagligi/kullanim,light,430,640,Kullanım istatistikleri,1221,0,1,0,12,713
+chromium,/veri-sagligi/kullanim,light,768,1100,Kullanım istatistikleri,1100,0,1,0,12,713
+chromium,/veri-sagligi/kullanim,light,930,640,Kullanım istatistikleri,1063,0,1,0,12,713
+chromium,/veri-sagligi/kullanim,light,931,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+chromium,/veri-sagligi/kullanim,light,1024,640,Kullanım istatistikleri,1063,0,1,0,18,713
+chromium,/veri-sagligi/kullanim,light,1140,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+chromium,/veri-sagligi/kullanim,light,1141,640,Kullanım istatistikleri,1063,0,1,0,18,713
+chromium,/veri-sagligi/kullanim,light,1280,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+chromium,/veri-sagligi/kullanim,light,1366,768,Kullanım istatistikleri,947,0,1,0,18,713
+chromium,/veri-sagligi/kullanim,light,1440,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+chromium,/veri-sagligi/kullanim,light,1536,640,Kullanım istatistikleri,931,0,1,0,18,713
+chromium,/veri-sagligi/kullanim,light,1920,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+chromium,/?bolum=hesaplar,light,320,568,Hesaplarım,1521,0,1,0,28,380
+chromium,/?bolum=hesaplar,light,360,640,Hesaplarım,1523,0,1,0,28,380
+chromium,/?bolum=hesaplar,light,375,1100,Hesaplarım,1390,0,1,0,28,380
+chromium,/?bolum=hesaplar,light,390,844,Hesaplarım,1382,0,1,0,29,380
+chromium,/?bolum=hesaplar,light,414,1100,Hesaplarım,1383,0,1,0,29,380
+chromium,/?bolum=hesaplar,light,430,640,Hesaplarım,1383,0,1,0,29,380
+chromium,/?bolum=hesaplar,light,768,1100,Hesaplarım,1386,0,1,0,29,380
+chromium,/?bolum=hesaplar,light,930,640,Hesaplarım,1386,0,1,0,29,380
+chromium,/?bolum=hesaplar,light,931,1100,Hesaplarım,1386,0,1,0,34,380
+chromium,/?bolum=hesaplar,light,1024,640,Hesaplarım,1448,0,1,0,34,380
+chromium,/?bolum=hesaplar,light,1140,1100,Hesaplarım,1448,0,1,0,34,380
+chromium,/?bolum=hesaplar,light,1141,640,Hesaplarım,876,0,1,0,34,380
+chromium,/?bolum=hesaplar,light,1280,1100,Hesaplarım,1100,0,1,0,34,380
+chromium,/?bolum=hesaplar,light,1366,768,Hesaplarım,869,0,1,0,34,380
+chromium,/?bolum=hesaplar,light,1440,1100,Hesaplarım,1100,0,1,0,34,380
+chromium,/?bolum=hesaplar,light,1536,640,Hesaplarım,869,0,1,0,34,380
+chromium,/?bolum=hesaplar,light,1920,1100,Hesaplarım,1100,0,1,0,34,380
+chromium,/?bolum=plan,light,320,568,Planım,1912,0,1,0,52,706
+chromium,/?bolum=plan,light,360,640,Planım,1875,0,1,0,52,706
+chromium,/?bolum=plan,light,375,1100,Planım,1789,0,1,0,52,706
+chromium,/?bolum=plan,light,390,844,Planım,1768,0,1,0,53,706
+chromium,/?bolum=plan,light,414,1100,Planım,1768,0,1,0,53,706
+chromium,/?bolum=plan,light,430,640,Planım,1768,0,1,0,53,706
+chromium,/?bolum=plan,light,768,1100,Planım,1738,0,1,0,53,706
+chromium,/?bolum=plan,light,930,640,Planım,1738,0,1,0,53,706
+chromium,/?bolum=plan,light,931,1100,Planım,1738,0,1,0,58,706
+chromium,/?bolum=plan,light,1024,640,Planım,1800,0,1,0,58,706
+chromium,/?bolum=plan,light,1140,1100,Planım,1800,0,1,0,58,706
+chromium,/?bolum=plan,light,1141,640,Planım,1117,0,1,0,58,706
+chromium,/?bolum=plan,light,1280,1100,Planım,1117,0,1,0,58,706
+chromium,/?bolum=plan,light,1366,768,Planım,1098,0,1,0,58,706
+chromium,/?bolum=plan,light,1440,1100,Planım,1100,0,1,0,58,706
+chromium,/?bolum=plan,light,1536,640,Planım,1098,0,1,0,58,706
+chromium,/?bolum=plan,light,1920,1100,Planım,1100,0,1,0,58,706
+chromium,/?bolum=portfoy,light,320,568,Portföyüm,1324,0,1,0,23,339
+chromium,/?bolum=portfoy,light,360,640,Portföyüm,1324,0,1,0,23,339
+chromium,/?bolum=portfoy,light,375,1100,Portföyüm,1187,0,1,0,23,339
+chromium,/?bolum=portfoy,light,390,844,Portföyüm,1192,0,1,0,24,339
+chromium,/?bolum=portfoy,light,414,1100,Portföyüm,1200,0,1,0,24,339
+chromium,/?bolum=portfoy,light,430,640,Portföyüm,1206,0,1,0,24,339
+chromium,/?bolum=portfoy,light,768,1100,Portföyüm,1318,0,1,0,24,339
+chromium,/?bolum=portfoy,light,930,640,Portföyüm,1318,0,1,0,24,339
+chromium,/?bolum=portfoy,light,931,1100,Portföyüm,1301,0,1,0,29,339
+chromium,/?bolum=portfoy,light,1024,640,Portföyüm,1378,0,1,0,29,339
+chromium,/?bolum=portfoy,light,1140,1100,Portföyüm,1412,0,1,0,29,339
+chromium,/?bolum=portfoy,light,1141,640,Portföyüm,776,0,1,0,29,339
+chromium,/?bolum=portfoy,light,1280,1100,Portföyüm,1100,0,1,0,29,339
+chromium,/?bolum=portfoy,light,1366,768,Portföyüm,1100,0,1,0,29,339
+chromium,/?bolum=portfoy,light,1440,1100,Portföyüm,1100,0,1,0,29,339
+chromium,/?bolum=portfoy,light,1536,640,Portföyüm,840,0,1,0,29,339
+chromium,/?bolum=portfoy,light,1920,1100,Portföyüm,1100,0,1,0,29,339
+chromium,/?bolum=bildirim,light,320,568,Bildirimler,1842,0,1,0,34,983
+chromium,/?bolum=bildirim,light,360,640,Bildirimler,1770,0,1,0,34,983
+chromium,/?bolum=bildirim,light,375,1100,Bildirimler,1787,0,1,0,34,983
+chromium,/?bolum=bildirim,light,390,844,Bildirimler,1770,0,1,0,34,983
+chromium,/?bolum=bildirim,light,414,1100,Bildirimler,1770,0,1,0,34,983
+chromium,/?bolum=bildirim,light,430,640,Bildirimler,1718,0,1,0,34,983
+chromium,/?bolum=bildirim,light,768,1100,Bildirimler,1561,0,1,0,34,983
+chromium,/?bolum=bildirim,light,930,640,Bildirimler,1561,0,1,0,34,983
+chromium,/?bolum=bildirim,light,931,1100,Bildirimler,1561,0,1,0,40,983
+chromium,/?bolum=bildirim,light,1024,640,Bildirimler,1573,0,1,0,40,983
+chromium,/?bolum=bildirim,light,1140,1100,Bildirimler,1573,0,1,0,40,983
+chromium,/?bolum=bildirim,light,1141,640,Bildirimler,1573,0,1,0,40,983
+chromium,/?bolum=bildirim,light,1280,1100,Bildirimler,1573,0,1,0,40,983
+chromium,/?bolum=bildirim,light,1366,768,Bildirimler,1573,0,1,0,40,983
+chromium,/?bolum=bildirim,light,1440,1100,Bildirimler,1573,0,1,0,40,983
+chromium,/?bolum=bildirim,light,1536,640,Bildirimler,1573,0,1,0,40,983
+chromium,/?bolum=bildirim,light,1920,1100,Bildirimler,1573,0,1,0,40,983
+chromium,/?overview=1,light,320,568,Aylık özet,3239,0,1,0,37,1681
+chromium,/?overview=1,light,360,640,Aylık özet,3003,0,1,0,37,1681
+chromium,/?overview=1,light,375,1100,Aylık özet,2986,0,1,0,37,1681
+chromium,/?overview=1,light,390,844,Aylık özet,2962,0,1,0,37,1681
+chromium,/?overview=1,light,414,1100,Aylık özet,2898,0,1,0,37,1681
+chromium,/?overview=1,light,430,640,Aylık özet,2875,0,1,0,37,1681
+chromium,/?overview=1,light,768,1100,Aylık özet,2700,0,1,0,37,1681
+chromium,/?overview=1,light,930,640,Aylık özet,2705,0,1,0,37,1681
+chromium,/?overview=1,light,931,1100,Aylık özet,2705,0,1,0,43,1681
+chromium,/?overview=1,light,1024,640,Aylık özet,2686,0,1,0,43,1681
+chromium,/?overview=1,light,1140,1100,Aylık özet,2669,0,1,0,43,1681
+chromium,/?overview=1,light,1141,640,Aylık özet,2669,0,1,0,43,1681
+chromium,/?overview=1,light,1280,1100,Aylık özet,2095,0,1,0,42,1721
+chromium,/?overview=1,light,1366,768,Aylık özet,2099,0,1,0,42,1721
+chromium,/?overview=1,light,1440,1100,Aylık özet,2100,0,1,0,42,1721
+chromium,/?overview=1,light,1536,640,Aylık özet,2067,0,1,0,42,1721
+chromium,/?overview=1,light,1920,1100,Aylık özet,2067,0,1,0,42,1721
+chromium,/login,light,320,568,Giriş yap,592,0,1,0,5,114
+chromium,/login,light,360,640,Giriş yap,640,0,1,0,5,114
+chromium,/login,light,375,1100,Giriş yap,1100,0,1,0,5,114
+chromium,/login,light,390,844,Giriş yap,844,0,1,0,5,114
+chromium,/login,light,414,1100,Giriş yap,1100,0,1,0,5,114
+chromium,/login,light,430,640,Giriş yap,640,0,1,0,5,114
+chromium,/login,light,768,1100,Giriş yap,1100,0,1,0,5,114
+chromium,/login,light,930,640,Giriş yap,640,0,1,0,5,114
+chromium,/login,light,931,1100,Giriş yap,1100,0,1,0,5,114
+chromium,/login,light,1024,640,Giriş yap,640,0,1,0,5,217
+chromium,/login,light,1140,1100,Giriş yap,1100,0,1,0,5,217
+chromium,/login,light,1141,640,Giriş yap,640,0,1,0,5,217
+chromium,/login,light,1280,1100,Giriş yap,1100,0,1,0,5,217
+chromium,/login,light,1366,768,Giriş yap,768,0,1,0,5,217
+chromium,/login,light,1440,1100,Giriş yap,1100,0,1,0,5,217
+chromium,/login,light,1536,640,Giriş yap,640,0,1,0,5,217
+chromium,/login,light,1920,1100,Giriş yap,1100,0,1,0,5,217
+chromium,/,dark,320,568,Bugün,1599,0,1,0,38,557
+chromium,/,dark,360,640,Bugün,1581,0,1,0,38,557
+chromium,/,dark,375,1100,Bugün,1426,0,1,0,38,557
+chromium,/,dark,390,844,Bugün,1405,0,1,0,38,557
+chromium,/,dark,414,1100,Bugün,1405,0,1,0,38,557
+chromium,/,dark,430,640,Bugün,1405,0,1,0,38,557
+chromium,/,dark,768,1100,Bugün,1396,0,1,0,38,557
+chromium,/,dark,930,640,Bugün,1396,0,1,0,38,557
+chromium,/,dark,931,1100,Bugün,1481,0,1,0,44,557
+chromium,/,dark,1024,640,Bugün,1481,0,1,0,44,557
+chromium,/,dark,1140,1100,Bugün,1481,0,1,0,44,557
+chromium,/,dark,1141,640,Bugün,872,0,1,0,44,557
+chromium,/,dark,1280,1100,Bugün,1100,0,1,0,44,557
+chromium,/,dark,1366,768,Bugün,872,0,1,0,44,557
+chromium,/,dark,1440,1100,Bugün,1100,0,1,0,44,557
+chromium,/,dark,1536,640,Bugün,872,0,1,0,44,557
+chromium,/,dark,1920,1100,Bugün,1100,0,1,0,44,557
+chromium,/kartlar,dark,320,568,Hesaplar ve kartlar,1369,0,1,0,25,513
+chromium,/kartlar,dark,360,640,Hesaplar ve kartlar,1347,0,1,0,25,513
+chromium,/kartlar,dark,375,1100,Hesaplar ve kartlar,1347,0,1,0,25,513
+chromium,/kartlar,dark,390,844,Hesaplar ve kartlar,1334,0,1,0,25,513
+chromium,/kartlar,dark,414,1100,Hesaplar ve kartlar,1338,0,1,0,25,513
+chromium,/kartlar,dark,430,640,Hesaplar ve kartlar,1338,0,1,0,25,513
+chromium,/kartlar,dark,768,1100,Hesaplar ve kartlar,1100,0,1,0,25,571
+chromium,/kartlar,dark,930,640,Hesaplar ve kartlar,960,0,1,0,25,571
+chromium,/kartlar,dark,931,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+chromium,/kartlar,dark,1024,640,Hesaplar ve kartlar,1005,0,1,0,31,571
+chromium,/kartlar,dark,1140,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+chromium,/kartlar,dark,1141,640,Hesaplar ve kartlar,1005,0,1,0,31,571
+chromium,/kartlar,dark,1280,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+chromium,/kartlar,dark,1366,768,Hesaplar ve kartlar,933,0,1,0,31,571
+chromium,/kartlar,dark,1440,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+chromium,/kartlar,dark,1536,640,Hesaplar ve kartlar,933,0,1,0,31,571
+chromium,/kartlar,dark,1920,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+chromium,/varliklar,dark,320,568,Varlıklar,870,0,1,0,16,304
+chromium,/varliklar,dark,360,640,Varlıklar,842,0,1,0,16,304
+chromium,/varliklar,dark,375,1100,Varlıklar,1100,0,1,0,16,304
+chromium,/varliklar,dark,390,844,Varlıklar,844,0,1,0,16,304
+chromium,/varliklar,dark,414,1100,Varlıklar,1100,0,1,0,16,304
+chromium,/varliklar,dark,430,640,Varlıklar,847,0,1,0,16,304
+chromium,/varliklar,dark,768,1100,Varlıklar,1100,0,1,0,16,304
+chromium,/varliklar,dark,930,640,Varlıklar,727,0,1,0,16,304
+chromium,/varliklar,dark,931,1100,Varlıklar,1100,0,1,0,22,304
+chromium,/varliklar,dark,1024,640,Varlıklar,749,0,1,0,22,304
+chromium,/varliklar,dark,1140,1100,Varlıklar,1100,0,1,0,22,304
+chromium,/varliklar,dark,1141,640,Varlıklar,716,0,1,0,22,304
+chromium,/varliklar,dark,1280,1100,Varlıklar,1100,0,1,0,22,304
+chromium,/varliklar,dark,1366,768,Varlıklar,768,0,1,0,22,304
+chromium,/varliklar,dark,1440,1100,Varlıklar,1100,0,1,0,22,304
+chromium,/varliklar,dark,1536,640,Varlıklar,716,0,1,0,22,304
+chromium,/varliklar,dark,1920,1100,Varlıklar,1100,0,1,0,22,304
+chromium,/varliklar/maas,dark,320,568,Maaş,568,0,1,0,13,205
+chromium,/varliklar/maas,dark,360,640,Maaş,640,0,1,0,13,205
+chromium,/varliklar/maas,dark,375,1100,Maaş,1100,0,1,0,13,205
+chromium,/varliklar/maas,dark,390,844,Maaş,844,0,1,0,13,205
+chromium,/varliklar/maas,dark,414,1100,Maaş,1100,0,1,0,13,205
+chromium,/varliklar/maas,dark,430,640,Maaş,640,0,1,0,13,205
+chromium,/varliklar/maas,dark,768,1100,Maaş,1100,0,1,0,13,205
+chromium,/varliklar/maas,dark,930,640,Maaş,640,0,1,0,13,205
+chromium,/varliklar/maas,dark,931,1100,Maaş,1100,0,1,0,19,205
+chromium,/varliklar/maas,dark,1024,640,Maaş,640,0,1,0,19,205
+chromium,/varliklar/maas,dark,1140,1100,Maaş,1100,0,1,0,19,205
+chromium,/varliklar/maas,dark,1141,640,Maaş,640,0,1,0,19,205
+chromium,/varliklar/maas,dark,1280,1100,Maaş,1100,0,1,0,19,205
+chromium,/varliklar/maas,dark,1366,768,Maaş,768,0,1,0,19,205
+chromium,/varliklar/maas,dark,1440,1100,Maaş,1100,0,1,0,19,205
+chromium,/varliklar/maas,dark,1536,640,Maaş,640,0,1,0,19,205
+chromium,/varliklar/maas,dark,1920,1100,Maaş,1100,0,1,0,19,205
+chromium,/varliklar/altin,dark,320,568,Altın,753,0,1,0,14,261
+chromium,/varliklar/altin,dark,360,640,Altın,703,0,1,0,14,261
+chromium,/varliklar/altin,dark,375,1100,Altın,1100,0,1,0,14,261
+chromium,/varliklar/altin,dark,390,844,Altın,844,0,1,0,14,261
+chromium,/varliklar/altin,dark,414,1100,Altın,1100,0,1,0,14,261
+chromium,/varliklar/altin,dark,430,640,Altın,703,0,1,0,14,261
+chromium,/varliklar/altin,dark,768,1100,Altın,1100,0,1,0,14,261
+chromium,/varliklar/altin,dark,930,640,Altın,683,0,1,0,14,261
+chromium,/varliklar/altin,dark,931,1100,Altın,1100,0,1,0,20,261
+chromium,/varliklar/altin,dark,1024,640,Altın,683,0,1,0,20,261
+chromium,/varliklar/altin,dark,1140,1100,Altın,1100,0,1,0,20,261
+chromium,/varliklar/altin,dark,1141,640,Altın,683,0,1,0,20,261
+chromium,/varliklar/altin,dark,1280,1100,Altın,1100,0,1,0,20,261
+chromium,/varliklar/altin,dark,1366,768,Altın,1100,0,1,0,20,261
+chromium,/varliklar/altin,dark,1440,1100,Altın,1100,0,1,0,20,261
+chromium,/varliklar/altin,dark,1536,640,Altın,683,0,1,0,20,261
+chromium,/varliklar/altin,dark,1920,1100,Altın,1100,0,1,0,20,261
+chromium,/varliklar/borsa,dark,320,568,Hisseler,568,0,1,0,13,197
+chromium,/varliklar/borsa,dark,360,640,Hisseler,640,0,1,0,13,197
+chromium,/varliklar/borsa,dark,375,1100,Hisseler,1100,0,1,0,13,197
+chromium,/varliklar/borsa,dark,390,844,Hisseler,844,0,1,0,13,197
+chromium,/varliklar/borsa,dark,414,1100,Hisseler,1100,0,1,0,13,197
+chromium,/varliklar/borsa,dark,430,640,Hisseler,640,0,1,0,13,197
+chromium,/varliklar/borsa,dark,768,1100,Hisseler,1100,0,1,0,13,197
+chromium,/varliklar/borsa,dark,930,640,Hisseler,640,0,1,0,13,197
+chromium,/varliklar/borsa,dark,931,1100,Hisseler,1100,0,1,0,19,197
+chromium,/varliklar/borsa,dark,1024,640,Hisseler,640,0,1,0,19,197
+chromium,/varliklar/borsa,dark,1140,1100,Hisseler,1100,0,1,0,19,197
+chromium,/varliklar/borsa,dark,1141,640,Hisseler,1100,0,1,0,19,197
+chromium,/varliklar/borsa,dark,1280,1100,Hisseler,1100,0,1,0,19,197
+chromium,/varliklar/borsa,dark,1366,768,Hisseler,768,0,1,0,19,197
+chromium,/varliklar/borsa,dark,1440,1100,Hisseler,1100,0,1,0,19,197
+chromium,/varliklar/borsa,dark,1536,640,Hisseler,640,0,1,0,19,197
+chromium,/varliklar/borsa,dark,1920,1100,Hisseler,1100,0,1,0,19,197
+chromium,/varliklar/araclar,dark,320,568,Araçlar,1383,0,1,0,25,521
+chromium,/varliklar/araclar,dark,360,640,Araçlar,1347,0,1,0,25,521
+chromium,/varliklar/araclar,dark,375,1100,Araçlar,1347,0,1,0,25,521
+chromium,/varliklar/araclar,dark,390,844,Araçlar,1327,0,1,0,25,521
+chromium,/varliklar/araclar,dark,414,1100,Araçlar,1327,0,1,0,25,521
+chromium,/varliklar/araclar,dark,430,640,Araçlar,1283,0,1,0,25,521
+chromium,/varliklar/araclar,dark,768,1100,Araçlar,1100,0,1,0,25,521
+chromium,/varliklar/araclar,dark,930,640,Araçlar,1043,0,1,0,25,521
+chromium,/varliklar/araclar,dark,931,1100,Araçlar,1100,0,1,0,31,521
+chromium,/varliklar/araclar,dark,1024,640,Araçlar,947,0,1,0,31,521
+chromium,/varliklar/araclar,dark,1140,1100,Araçlar,1100,0,1,0,31,521
+chromium,/varliklar/araclar,dark,1141,640,Araçlar,947,0,1,0,31,521
+chromium,/varliklar/araclar,dark,1280,1100,Araçlar,1100,0,1,0,31,521
+chromium,/varliklar/araclar,dark,1366,768,Araçlar,947,0,1,0,31,521
+chromium,/varliklar/araclar,dark,1440,1100,Araçlar,1100,0,1,0,31,521
+chromium,/varliklar/araclar,dark,1536,640,Araçlar,947,0,1,0,31,521
+chromium,/varliklar/araclar,dark,1920,1100,Araçlar,1100,0,1,0,31,521
+chromium,/borclar/krediler,dark,320,568,Krediler,661,0,1,0,14,194
+chromium,/borclar/krediler,dark,360,640,Krediler,641,0,1,0,14,194
+chromium,/borclar/krediler,dark,375,1100,Krediler,1100,0,1,0,14,194
+chromium,/borclar/krediler,dark,390,844,Krediler,844,0,1,0,14,194
+chromium,/borclar/krediler,dark,414,1100,Krediler,1100,0,1,0,14,194
+chromium,/borclar/krediler,dark,430,640,Krediler,641,0,1,0,14,194
+chromium,/borclar/krediler,dark,768,1100,Krediler,1100,0,1,0,14,194
+chromium,/borclar/krediler,dark,930,640,Krediler,640,0,1,0,14,194
+chromium,/borclar/krediler,dark,931,1100,Krediler,1100,0,1,0,20,194
+chromium,/borclar/krediler,dark,1024,640,Krediler,640,0,1,0,20,194
+chromium,/borclar/krediler,dark,1140,1100,Krediler,1100,0,1,0,20,194
+chromium,/borclar/krediler,dark,1141,640,Krediler,640,0,1,0,20,194
+chromium,/borclar/krediler,dark,1280,1100,Krediler,1100,0,1,0,20,194
+chromium,/borclar/krediler,dark,1366,768,Krediler,768,0,1,0,20,194
+chromium,/borclar/krediler,dark,1440,1100,Krediler,1100,0,1,0,20,194
+chromium,/borclar/krediler,dark,1536,640,Krediler,640,0,1,0,20,194
+chromium,/borclar/krediler,dark,1920,1100,Krediler,1100,0,1,0,20,194
+chromium,/borclar/kisiler,dark,320,568,Kişiler,853,0,1,0,17,291
+chromium,/borclar/kisiler,dark,360,640,Kişiler,805,0,1,0,17,291
+chromium,/borclar/kisiler,dark,375,1100,Kişiler,1100,0,1,0,17,291
+chromium,/borclar/kisiler,dark,390,844,Kişiler,844,0,1,0,17,291
+chromium,/borclar/kisiler,dark,414,1100,Kişiler,1100,0,1,0,17,291
+chromium,/borclar/kisiler,dark,430,640,Kişiler,805,0,1,0,17,291
+chromium,/borclar/kisiler,dark,768,1100,Kişiler,1100,0,1,0,17,291
+chromium,/borclar/kisiler,dark,930,640,Kişiler,781,0,1,0,17,291
+chromium,/borclar/kisiler,dark,931,1100,Kişiler,1100,0,1,0,23,291
+chromium,/borclar/kisiler,dark,1024,640,Kişiler,781,0,1,0,23,291
+chromium,/borclar/kisiler,dark,1140,1100,Kişiler,1100,0,1,0,23,291
+chromium,/borclar/kisiler,dark,1141,640,Kişiler,781,0,1,0,23,291
+chromium,/borclar/kisiler,dark,1280,1100,Kişiler,1100,0,1,0,23,291
+chromium,/borclar/kisiler,dark,1366,768,Kişiler,781,0,1,0,23,291
+chromium,/borclar/kisiler,dark,1440,1100,Kişiler,1100,0,1,0,23,291
+chromium,/borclar/kisiler,dark,1536,640,Kişiler,781,0,1,0,23,291
+chromium,/borclar/kisiler,dark,1920,1100,Kişiler,1100,0,1,0,23,291
+chromium,/odemeler,dark,320,568,Ödemeler,876,0,1,0,22,275
+chromium,/odemeler,dark,360,640,Ödemeler,860,0,1,0,22,275
+chromium,/odemeler,dark,375,1100,Ödemeler,1100,0,1,0,22,275
+chromium,/odemeler,dark,390,844,Ödemeler,844,0,1,0,22,275
+chromium,/odemeler,dark,414,1100,Ödemeler,1100,0,1,0,22,275
+chromium,/odemeler,dark,430,640,Ödemeler,832,0,1,0,22,275
+chromium,/odemeler,dark,768,1100,Ödemeler,1100,0,1,0,22,275
+chromium,/odemeler,dark,930,640,Ödemeler,676,0,1,0,22,275
+chromium,/odemeler,dark,931,1100,Ödemeler,1100,0,1,0,28,275
+chromium,/odemeler,dark,1024,640,Ödemeler,676,0,1,0,28,275
+chromium,/odemeler,dark,1140,1100,Ödemeler,1100,0,1,0,28,275
+chromium,/odemeler,dark,1141,640,Ödemeler,676,0,1,0,28,275
+chromium,/odemeler,dark,1280,1100,Ödemeler,1100,0,1,0,28,275
+chromium,/odemeler,dark,1366,768,Ödemeler,768,0,1,0,28,275
+chromium,/odemeler,dark,1440,1100,Ödemeler,1100,0,1,0,28,275
+chromium,/odemeler,dark,1536,640,Ödemeler,676,0,1,0,28,275
+chromium,/odemeler,dark,1920,1100,Ödemeler,1100,0,1,0,28,275
+chromium,/odemeler/hedefler,dark,320,568,Bütçe ve hedefler,568,0,1,0,14,179
+chromium,/odemeler/hedefler,dark,360,640,Bütçe ve hedefler,640,0,1,0,14,179
+chromium,/odemeler/hedefler,dark,375,1100,Bütçe ve hedefler,1100,0,1,0,14,179
+chromium,/odemeler/hedefler,dark,390,844,Bütçe ve hedefler,844,0,1,0,14,179
+chromium,/odemeler/hedefler,dark,414,1100,Bütçe ve hedefler,1100,0,1,0,14,179
+chromium,/odemeler/hedefler,dark,430,640,Bütçe ve hedefler,640,0,1,0,14,179
+chromium,/odemeler/hedefler,dark,768,1100,Bütçe ve hedefler,1100,0,1,0,14,179
+chromium,/odemeler/hedefler,dark,930,640,Bütçe ve hedefler,640,0,1,0,14,179
+chromium,/odemeler/hedefler,dark,931,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+chromium,/odemeler/hedefler,dark,1024,640,Bütçe ve hedefler,640,0,1,0,20,179
+chromium,/odemeler/hedefler,dark,1140,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+chromium,/odemeler/hedefler,dark,1141,640,Bütçe ve hedefler,640,0,1,0,20,179
+chromium,/odemeler/hedefler,dark,1280,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+chromium,/odemeler/hedefler,dark,1366,768,Bütçe ve hedefler,1100,0,1,0,20,179
+chromium,/odemeler/hedefler,dark,1440,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+chromium,/odemeler/hedefler,dark,1536,640,Bütçe ve hedefler,640,0,1,0,20,179
+chromium,/odemeler/hedefler,dark,1920,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+chromium,/odemeler/alsam-mi,dark,320,568,Alsam mı?,604,0,1,0,18,165
+chromium,/odemeler/alsam-mi,dark,360,640,Alsam mı?,640,0,1,0,18,165
+chromium,/odemeler/alsam-mi,dark,375,1100,Alsam mı?,1100,0,1,0,18,165
+chromium,/odemeler/alsam-mi,dark,390,844,Alsam mı?,844,0,1,0,18,165
+chromium,/odemeler/alsam-mi,dark,414,1100,Alsam mı?,1100,0,1,0,18,165
+chromium,/odemeler/alsam-mi,dark,430,640,Alsam mı?,640,0,1,0,18,165
+chromium,/odemeler/alsam-mi,dark,768,1100,Alsam mı?,1100,0,1,0,18,165
+chromium,/odemeler/alsam-mi,dark,930,640,Alsam mı?,640,0,1,0,18,165
+chromium,/odemeler/alsam-mi,dark,931,1100,Alsam mı?,1100,0,1,0,24,165
+chromium,/odemeler/alsam-mi,dark,1024,640,Alsam mı?,640,0,1,0,24,165
+chromium,/odemeler/alsam-mi,dark,1140,1100,Alsam mı?,1100,0,1,0,24,165
+chromium,/odemeler/alsam-mi,dark,1141,640,Alsam mı?,640,0,1,0,24,165
+chromium,/odemeler/alsam-mi,dark,1280,1100,Alsam mı?,1100,0,1,0,24,165
+chromium,/odemeler/alsam-mi,dark,1366,768,Alsam mı?,768,0,1,0,24,165
+chromium,/odemeler/alsam-mi,dark,1440,1100,Alsam mı?,1100,0,1,0,24,165
+chromium,/odemeler/alsam-mi,dark,1536,640,Alsam mı?,640,0,1,0,24,165
+chromium,/odemeler/alsam-mi,dark,1920,1100,Alsam mı?,1100,0,1,0,24,165
+chromium,/odemeler/liste,dark,320,568,Alınacaklar,1110,0,1,0,22,404
+chromium,/odemeler/liste,dark,360,640,Alınacaklar,1110,0,1,0,22,404
+chromium,/odemeler/liste,dark,375,1100,Alınacaklar,1110,0,1,0,22,404
+chromium,/odemeler/liste,dark,390,844,Alınacaklar,1090,0,1,0,22,404
+chromium,/odemeler/liste,dark,414,1100,Alınacaklar,1100,0,1,0,22,404
+chromium,/odemeler/liste,dark,430,640,Alınacaklar,1090,0,1,0,22,404
+chromium,/odemeler/liste,dark,768,1100,Alınacaklar,1100,0,1,0,22,404
+chromium,/odemeler/liste,dark,930,640,Alınacaklar,1026,0,1,0,22,404
+chromium,/odemeler/liste,dark,931,1100,Alınacaklar,1100,0,1,0,28,404
+chromium,/odemeler/liste,dark,1024,640,Alınacaklar,1003,0,1,0,28,404
+chromium,/odemeler/liste,dark,1140,1100,Alınacaklar,1100,0,1,0,28,404
+chromium,/odemeler/liste,dark,1141,640,Alınacaklar,1003,0,1,0,28,404
+chromium,/odemeler/liste,dark,1280,1100,Alınacaklar,1100,0,1,0,28,404
+chromium,/odemeler/liste,dark,1366,768,Alınacaklar,1003,0,1,0,28,404
+chromium,/odemeler/liste,dark,1440,1100,Alınacaklar,1100,0,1,0,28,404
+chromium,/odemeler/liste,dark,1536,640,Alınacaklar,1003,0,1,0,28,404
+chromium,/odemeler/liste,dark,1920,1100,Alınacaklar,1100,0,1,0,28,404
+chromium,/odemeler/baglamlar,dark,320,568,Gider grupları,733,0,1,0,17,250
+chromium,/odemeler/baglamlar,dark,360,640,Gider grupları,733,0,1,0,17,250
+chromium,/odemeler/baglamlar,dark,375,1100,Gider grupları,1100,0,1,0,17,250
+chromium,/odemeler/baglamlar,dark,390,844,Gider grupları,844,0,1,0,17,250
+chromium,/odemeler/baglamlar,dark,414,1100,Gider grupları,1100,0,1,0,17,250
+chromium,/odemeler/baglamlar,dark,430,640,Gider grupları,689,0,1,0,17,250
+chromium,/odemeler/baglamlar,dark,768,1100,Gider grupları,1100,0,1,0,17,250
+chromium,/odemeler/baglamlar,dark,930,640,Gider grupları,689,0,1,0,17,250
+chromium,/odemeler/baglamlar,dark,931,1100,Gider grupları,1100,0,1,0,23,250
+chromium,/odemeler/baglamlar,dark,1024,640,Gider grupları,733,0,1,0,23,250
+chromium,/odemeler/baglamlar,dark,1140,1100,Gider grupları,1100,0,1,0,23,250
+chromium,/odemeler/baglamlar,dark,1141,640,Gider grupları,689,0,1,0,23,250
+chromium,/odemeler/baglamlar,dark,1280,1100,Gider grupları,1100,0,1,0,23,250
+chromium,/odemeler/baglamlar,dark,1366,768,Gider grupları,768,0,1,0,23,250
+chromium,/odemeler/baglamlar,dark,1440,1100,Gider grupları,1100,0,1,0,23,250
+chromium,/odemeler/baglamlar,dark,1536,640,Gider grupları,689,0,1,0,23,250
+chromium,/odemeler/baglamlar,dark,1920,1100,Gider grupları,1100,0,1,0,23,250
+chromium,/analiz,dark,320,568,Analiz,2690,0,1,0,22,1320
+chromium,/analiz,dark,360,640,Analiz,2612,0,1,0,22,1320
+chromium,/analiz,dark,375,1100,Analiz,2612,0,1,0,22,1320
+chromium,/analiz,dark,390,844,Analiz,2594,0,1,0,22,1332
+chromium,/analiz,dark,414,1100,Analiz,2603,0,1,0,22,1332
+chromium,/analiz,dark,430,640,Analiz,2554,0,1,0,22,1332
+chromium,/analiz,dark,768,1100,Analiz,2061,0,1,0,22,1332
+chromium,/analiz,dark,930,640,Analiz,2061,0,1,0,22,1332
+chromium,/analiz,dark,931,1100,Analiz,2061,0,1,0,28,1332
+chromium,/analiz,dark,1024,640,Analiz,2078,0,1,0,28,1332
+chromium,/analiz,dark,1140,1100,Analiz,2058,0,1,0,28,1332
+chromium,/analiz,dark,1141,640,Analiz,2058,0,1,0,28,1332
+chromium,/analiz,dark,1280,1100,Analiz,1611,0,1,0,28,1332
+chromium,/analiz,dark,1366,768,Analiz,1593,0,1,0,28,1332
+chromium,/analiz,dark,1440,1100,Analiz,1593,0,1,0,28,1332
+chromium,/analiz,dark,1536,640,Analiz,1593,0,1,0,28,1332
+chromium,/analiz,dark,1920,1100,Analiz,1593,0,1,0,28,1332
+chromium,/analiz/detay,dark,320,568,Hareketler,997,0,1,0,27,345
+chromium,/analiz/detay,dark,360,640,Hareketler,997,0,1,0,27,345
+chromium,/analiz/detay,dark,375,1100,Hareketler,1100,0,1,0,27,345
+chromium,/analiz/detay,dark,390,844,Hareketler,997,0,1,0,28,345
+chromium,/analiz/detay,dark,414,1100,Hareketler,1100,0,1,0,28,345
+chromium,/analiz/detay,dark,430,640,Hareketler,947,0,1,0,28,345
+chromium,/analiz/detay,dark,768,1100,Hareketler,1100,0,1,0,28,345
+chromium,/analiz/detay,dark,930,640,Hareketler,924,0,1,0,28,345
+chromium,/analiz/detay,dark,931,1100,Hareketler,1100,0,1,0,33,345
+chromium,/analiz/detay,dark,1024,640,Hareketler,928,0,1,0,33,345
+chromium,/analiz/detay,dark,1140,1100,Hareketler,1100,0,1,0,33,345
+chromium,/analiz/detay,dark,1141,640,Hareketler,906,0,1,0,33,345
+chromium,/analiz/detay,dark,1280,1100,Hareketler,1100,0,1,0,33,345
+chromium,/analiz/detay,dark,1366,768,Hareketler,906,0,1,0,33,345
+chromium,/analiz/detay,dark,1440,1100,Hareketler,1100,0,1,0,33,345
+chromium,/analiz/detay,dark,1536,640,Hareketler,906,0,1,0,33,345
+chromium,/analiz/detay,dark,1920,1100,Hareketler,1100,0,1,0,33,345
+chromium,/analiz/asistan,dark,320,568,Asistan,824,0,1,0,16,314
+chromium,/analiz/asistan,dark,360,640,Asistan,776,0,1,0,16,314
+chromium,/analiz/asistan,dark,375,1100,Asistan,1100,0,1,0,16,314
+chromium,/analiz/asistan,dark,390,844,Asistan,844,0,1,0,16,314
+chromium,/analiz/asistan,dark,414,1100,Asistan,1100,0,1,0,16,314
+chromium,/analiz/asistan,dark,430,640,Asistan,734,0,1,0,16,314
+chromium,/analiz/asistan,dark,768,1100,Asistan,1100,0,1,0,16,322
+chromium,/analiz/asistan,dark,930,640,Asistan,640,0,1,0,16,322
+chromium,/analiz/asistan,dark,931,1100,Asistan,1100,0,1,0,22,322
+chromium,/analiz/asistan,dark,1024,640,Asistan,640,0,1,0,22,322
+chromium,/analiz/asistan,dark,1140,1100,Asistan,1100,0,1,0,22,322
+chromium,/analiz/asistan,dark,1141,640,Asistan,640,0,1,0,22,322
+chromium,/analiz/asistan,dark,1280,1100,Asistan,1100,0,1,0,22,322
+chromium,/analiz/asistan,dark,1366,768,Asistan,768,0,1,0,22,322
+chromium,/analiz/asistan,dark,1440,1100,Asistan,1100,0,1,0,22,322
+chromium,/analiz/asistan,dark,1536,640,Asistan,640,0,1,0,22,322
+chromium,/analiz/asistan,dark,1920,1100,Asistan,1100,0,1,0,22,322
+chromium,/veri-sagligi,dark,320,568,Veri kontrolü,2857,0,1,0,27,1947
+chromium,/veri-sagligi,dark,360,640,Veri kontrolü,2721,0,1,0,27,1947
+chromium,/veri-sagligi,dark,375,1100,Veri kontrolü,2705,0,1,0,27,1947
+chromium,/veri-sagligi,dark,390,844,Veri kontrolü,2691,0,1,0,27,1947
+chromium,/veri-sagligi,dark,414,1100,Veri kontrolü,2613,0,1,0,27,1947
+chromium,/veri-sagligi,dark,430,640,Veri kontrolü,2534,0,1,0,27,1947
+chromium,/veri-sagligi,dark,768,1100,Veri kontrolü,2033,0,1,0,27,1947
+chromium,/veri-sagligi,dark,930,640,Veri kontrolü,2033,0,1,0,27,1947
+chromium,/veri-sagligi,dark,931,1100,Veri kontrolü,2069,0,1,0,33,1947
+chromium,/veri-sagligi,dark,1024,640,Veri kontrolü,2038,0,1,0,33,1947
+chromium,/veri-sagligi,dark,1140,1100,Veri kontrolü,2006,0,1,0,33,1947
+chromium,/veri-sagligi,dark,1141,640,Veri kontrolü,2006,0,1,0,33,1947
+chromium,/veri-sagligi,dark,1280,1100,Veri kontrolü,2006,0,1,0,33,1947
+chromium,/veri-sagligi,dark,1366,768,Veri kontrolü,2006,0,1,0,33,1947
+chromium,/veri-sagligi,dark,1440,1100,Veri kontrolü,2006,0,1,0,33,1947
+chromium,/veri-sagligi,dark,1536,640,Veri kontrolü,2006,0,1,0,33,1947
+chromium,/veri-sagligi,dark,1920,1100,Veri kontrolü,2006,0,1,0,33,1947
+chromium,/veri-sagligi/islemler,dark,320,568,Bakım,1106,0,1,0,19,535
+chromium,/veri-sagligi/islemler,dark,360,640,Bakım,1106,0,1,0,19,535
+chromium,/veri-sagligi/islemler,dark,375,1100,Bakım,1106,0,1,0,19,535
+chromium,/veri-sagligi/islemler,dark,390,844,Bakım,1106,0,1,0,19,535
+chromium,/veri-sagligi/islemler,dark,414,1100,Bakım,1106,0,1,0,19,535
+chromium,/veri-sagligi/islemler,dark,430,640,Bakım,1106,0,1,0,19,535
+chromium,/veri-sagligi/islemler,dark,768,1100,Bakım,1100,0,1,0,19,535
+chromium,/veri-sagligi/islemler,dark,930,640,Bakım,1100,0,1,0,19,535
+chromium,/veri-sagligi/islemler,dark,931,1100,Bakım,1100,0,1,0,25,535
+chromium,/veri-sagligi/islemler,dark,1024,640,Bakım,730,0,1,0,25,535
+chromium,/veri-sagligi/islemler,dark,1140,1100,Bakım,1100,0,1,0,25,535
+chromium,/veri-sagligi/islemler,dark,1141,640,Bakım,730,0,1,0,25,535
+chromium,/veri-sagligi/islemler,dark,1280,1100,Bakım,1100,0,1,0,25,535
+chromium,/veri-sagligi/islemler,dark,1366,768,Bakım,768,0,1,0,25,535
+chromium,/veri-sagligi/islemler,dark,1440,1100,Bakım,1100,0,1,0,25,535
+chromium,/veri-sagligi/islemler,dark,1536,640,Bakım,730,0,1,0,25,535
+chromium,/veri-sagligi/islemler,dark,1920,1100,Bakım,1100,0,1,0,25,535
+chromium,/veri-sagligi/kullanim,dark,320,568,Kullanım istatistikleri,1365,0,1,0,12,713
+chromium,/veri-sagligi/kullanim,dark,360,640,Kullanım istatistikleri,1273,0,1,0,12,713
+chromium,/veri-sagligi/kullanim,dark,375,1100,Kullanım istatistikleri,1257,0,1,0,12,713
+chromium,/veri-sagligi/kullanim,dark,390,844,Kullanım istatistikleri,1237,0,1,0,12,713
+chromium,/veri-sagligi/kullanim,dark,414,1100,Kullanım istatistikleri,1221,0,1,0,12,713
+chromium,/veri-sagligi/kullanim,dark,430,640,Kullanım istatistikleri,1221,0,1,0,12,713
+chromium,/veri-sagligi/kullanim,dark,768,1100,Kullanım istatistikleri,1100,0,1,0,12,713
+chromium,/veri-sagligi/kullanim,dark,930,640,Kullanım istatistikleri,1063,0,1,0,12,713
+chromium,/veri-sagligi/kullanim,dark,931,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+chromium,/veri-sagligi/kullanim,dark,1024,640,Kullanım istatistikleri,1063,0,1,0,18,713
+chromium,/veri-sagligi/kullanim,dark,1140,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+chromium,/veri-sagligi/kullanim,dark,1141,640,Kullanım istatistikleri,1063,0,1,0,18,713
+chromium,/veri-sagligi/kullanim,dark,1280,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+chromium,/veri-sagligi/kullanim,dark,1366,768,Kullanım istatistikleri,947,0,1,0,18,713
+chromium,/veri-sagligi/kullanim,dark,1440,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+chromium,/veri-sagligi/kullanim,dark,1536,640,Kullanım istatistikleri,931,0,1,0,18,713
+chromium,/veri-sagligi/kullanim,dark,1920,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+chromium,/?bolum=hesaplar,dark,320,568,Hesaplarım,1521,0,1,0,28,380
+chromium,/?bolum=hesaplar,dark,360,640,Hesaplarım,1521,0,1,0,28,380
+chromium,/?bolum=hesaplar,dark,375,1100,Hesaplarım,1387,0,1,0,28,380
+chromium,/?bolum=hesaplar,dark,390,844,Hesaplarım,1382,0,1,0,29,380
+chromium,/?bolum=hesaplar,dark,414,1100,Hesaplarım,1383,0,1,0,29,380
+chromium,/?bolum=hesaplar,dark,430,640,Hesaplarım,1383,0,1,0,29,380
+chromium,/?bolum=hesaplar,dark,768,1100,Hesaplarım,1386,0,1,0,29,380
+chromium,/?bolum=hesaplar,dark,930,640,Hesaplarım,1386,0,1,0,29,380
+chromium,/?bolum=hesaplar,dark,931,1100,Hesaplarım,1448,0,1,0,34,380
+chromium,/?bolum=hesaplar,dark,1024,640,Hesaplarım,1448,0,1,0,34,380
+chromium,/?bolum=hesaplar,dark,1140,1100,Hesaplarım,1448,0,1,0,34,380
+chromium,/?bolum=hesaplar,dark,1141,640,Hesaplarım,876,0,1,0,34,380
+chromium,/?bolum=hesaplar,dark,1280,1100,Hesaplarım,1100,0,1,0,34,380
+chromium,/?bolum=hesaplar,dark,1366,768,Hesaplarım,869,0,1,0,34,380
+chromium,/?bolum=hesaplar,dark,1440,1100,Hesaplarım,1100,0,1,0,34,380
+chromium,/?bolum=hesaplar,dark,1536,640,Hesaplarım,869,0,1,0,34,380
+chromium,/?bolum=hesaplar,dark,1920,1100,Hesaplarım,1100,0,1,0,34,380
+chromium,/?bolum=plan,dark,320,568,Planım,1912,0,1,0,52,706
+chromium,/?bolum=plan,dark,360,640,Planım,1875,0,1,0,52,706
+chromium,/?bolum=plan,dark,375,1100,Planım,1789,0,1,0,52,706
+chromium,/?bolum=plan,dark,390,844,Planım,1768,0,1,0,53,706
+chromium,/?bolum=plan,dark,414,1100,Planım,1768,0,1,0,53,706
+chromium,/?bolum=plan,dark,430,640,Planım,1768,0,1,0,53,706
+chromium,/?bolum=plan,dark,768,1100,Planım,1738,0,1,0,53,706
+chromium,/?bolum=plan,dark,930,640,Planım,1738,0,1,0,53,706
+chromium,/?bolum=plan,dark,931,1100,Planım,1800,0,1,0,58,706
+chromium,/?bolum=plan,dark,1024,640,Planım,1800,0,1,0,58,706
+chromium,/?bolum=plan,dark,1140,1100,Planım,1800,0,1,0,58,706
+chromium,/?bolum=plan,dark,1141,640,Planım,1117,0,1,0,58,706
+chromium,/?bolum=plan,dark,1280,1100,Planım,1117,0,1,0,58,706
+chromium,/?bolum=plan,dark,1366,768,Planım,1098,0,1,0,58,706
+chromium,/?bolum=plan,dark,1440,1100,Planım,1100,0,1,0,58,706
+chromium,/?bolum=plan,dark,1536,640,Planım,1098,0,1,0,58,706
+chromium,/?bolum=plan,dark,1920,1100,Planım,1100,0,1,0,58,706
+chromium,/?bolum=portfoy,dark,320,568,Portföyüm,1324,0,1,0,23,339
+chromium,/?bolum=portfoy,dark,360,640,Portföyüm,1324,0,1,0,23,339
+chromium,/?bolum=portfoy,dark,375,1100,Portföyüm,1187,0,1,0,23,339
+chromium,/?bolum=portfoy,dark,390,844,Portföyüm,1192,0,1,0,24,339
+chromium,/?bolum=portfoy,dark,414,1100,Portföyüm,1200,0,1,0,24,339
+chromium,/?bolum=portfoy,dark,430,640,Portföyüm,1206,0,1,0,24,339
+chromium,/?bolum=portfoy,dark,768,1100,Portföyüm,1318,0,1,0,24,339
+chromium,/?bolum=portfoy,dark,930,640,Portföyüm,1318,0,1,0,24,339
+chromium,/?bolum=portfoy,dark,931,1100,Portföyüm,1348,0,1,0,29,339
+chromium,/?bolum=portfoy,dark,1024,640,Portföyüm,1378,0,1,0,29,339
+chromium,/?bolum=portfoy,dark,1140,1100,Portföyüm,1412,0,1,0,29,339
+chromium,/?bolum=portfoy,dark,1141,640,Portföyüm,776,0,1,0,29,339
+chromium,/?bolum=portfoy,dark,1280,1100,Portföyüm,1100,0,1,0,29,339
+chromium,/?bolum=portfoy,dark,1366,768,Portföyüm,1100,0,1,0,29,339
+chromium,/?bolum=portfoy,dark,1440,1100,Portföyüm,1100,0,1,0,29,339
+chromium,/?bolum=portfoy,dark,1536,640,Portföyüm,840,0,1,0,29,339
+chromium,/?bolum=portfoy,dark,1920,1100,Portföyüm,1100,0,1,0,29,339
+chromium,/?bolum=bildirim,dark,320,568,Bildirimler,1842,0,1,0,34,983
+chromium,/?bolum=bildirim,dark,360,640,Bildirimler,1770,0,1,0,34,983
+chromium,/?bolum=bildirim,dark,375,1100,Bildirimler,1787,0,1,0,34,983
+chromium,/?bolum=bildirim,dark,390,844,Bildirimler,1770,0,1,0,34,983
+chromium,/?bolum=bildirim,dark,414,1100,Bildirimler,1770,0,1,0,34,983
+chromium,/?bolum=bildirim,dark,430,640,Bildirimler,1718,0,1,0,34,983
+chromium,/?bolum=bildirim,dark,768,1100,Bildirimler,1561,0,1,0,34,983
+chromium,/?bolum=bildirim,dark,930,640,Bildirimler,1561,0,1,0,34,983
+chromium,/?bolum=bildirim,dark,931,1100,Bildirimler,1573,0,1,0,40,983
+chromium,/?bolum=bildirim,dark,1024,640,Bildirimler,1573,0,1,0,40,983
+chromium,/?bolum=bildirim,dark,1140,1100,Bildirimler,1573,0,1,0,40,983
+chromium,/?bolum=bildirim,dark,1141,640,Bildirimler,1573,0,1,0,40,983
+chromium,/?bolum=bildirim,dark,1280,1100,Bildirimler,1573,0,1,0,40,983
+chromium,/?bolum=bildirim,dark,1366,768,Bildirimler,1573,0,1,0,40,983
+chromium,/?bolum=bildirim,dark,1440,1100,Bildirimler,1573,0,1,0,40,983
+chromium,/?bolum=bildirim,dark,1536,640,Bildirimler,1573,0,1,0,40,983
+chromium,/?bolum=bildirim,dark,1920,1100,Bildirimler,1573,0,1,0,40,983
+chromium,/?overview=1,dark,320,568,Aylık özet,3239,0,1,0,37,1681
+chromium,/?overview=1,dark,360,640,Aylık özet,3003,0,1,0,37,1681
+chromium,/?overview=1,dark,375,1100,Aylık özet,2962,0,1,0,37,1681
+chromium,/?overview=1,dark,390,844,Aylık özet,2962,0,1,0,37,1681
+chromium,/?overview=1,dark,414,1100,Aylık özet,2898,0,1,0,37,1681
+chromium,/?overview=1,dark,430,640,Aylık özet,2875,0,1,0,37,1681
+chromium,/?overview=1,dark,768,1100,Aylık özet,2700,0,1,0,37,1681
+chromium,/?overview=1,dark,930,640,Aylık özet,2705,0,1,0,37,1681
+chromium,/?overview=1,dark,931,1100,Aylık özet,2705,0,1,0,43,1681
+chromium,/?overview=1,dark,1024,640,Aylık özet,2686,0,1,0,43,1681
+chromium,/?overview=1,dark,1140,1100,Aylık özet,2669,0,1,0,43,1681
+chromium,/?overview=1,dark,1141,640,Aylık özet,2669,0,1,0,43,1681
+chromium,/?overview=1,dark,1280,1100,Aylık özet,2095,0,1,0,42,1721
+chromium,/?overview=1,dark,1366,768,Aylık özet,2095,0,1,0,42,1721
+chromium,/?overview=1,dark,1440,1100,Aylık özet,2100,0,1,0,42,1721
+chromium,/?overview=1,dark,1536,640,Aylık özet,2067,0,1,0,42,1721
+chromium,/?overview=1,dark,1920,1100,Aylık özet,2067,0,1,0,42,1721
+chromium,/login,dark,320,568,Giriş yap,592,0,1,0,5,114
+chromium,/login,dark,360,640,Giriş yap,640,0,1,0,5,114
+chromium,/login,dark,375,1100,Giriş yap,1100,0,1,0,5,114
+chromium,/login,dark,390,844,Giriş yap,844,0,1,0,5,114
+chromium,/login,dark,414,1100,Giriş yap,1100,0,1,0,5,114
+chromium,/login,dark,430,640,Giriş yap,640,0,1,0,5,114
+chromium,/login,dark,768,1100,Giriş yap,1100,0,1,0,5,114
+chromium,/login,dark,930,640,Giriş yap,640,0,1,0,5,114
+chromium,/login,dark,931,1100,Giriş yap,1100,0,1,0,5,114
+chromium,/login,dark,1024,640,Giriş yap,640,0,1,0,5,217
+chromium,/login,dark,1140,1100,Giriş yap,1100,0,1,0,5,217
+chromium,/login,dark,1141,640,Giriş yap,640,0,1,0,5,217
+chromium,/login,dark,1280,1100,Giriş yap,1100,0,1,0,5,217
+chromium,/login,dark,1366,768,Giriş yap,768,0,1,0,5,217
+chromium,/login,dark,1440,1100,Giriş yap,1100,0,1,0,5,217
+chromium,/login,dark,1536,640,Giriş yap,640,0,1,0,5,217
+chromium,/login,dark,1920,1100,Giriş yap,1100,0,1,0,5,217
+firefox,/,light,320,568,Bugün,1599,0,1,0,38,557
+firefox,/,light,360,640,Bugün,1582,0,1,0,38,557
+firefox,/,light,375,1100,Bugün,1406,0,1,0,38,557
+firefox,/,light,390,844,Bugün,1406,0,1,0,38,557
+firefox,/,light,414,1100,Bugün,1406,0,1,0,38,557
+firefox,/,light,430,640,Bugün,1406,0,1,0,38,557
+firefox,/,light,768,1100,Bugün,1396,0,1,0,38,557
+firefox,/,light,930,640,Bugün,1396,0,1,0,38,557
+firefox,/,light,931,1100,Bugün,1396,0,1,0,44,557
+firefox,/,light,1024,640,Bugün,1481,0,1,0,44,557
+firefox,/,light,1140,1100,Bugün,1481,0,1,0,44,557
+firefox,/,light,1141,640,Bugün,872,0,1,0,44,557
+firefox,/,light,1280,1100,Bugün,1100,0,1,0,44,557
+firefox,/,light,1366,768,Bugün,1100,0,1,0,44,557
+firefox,/,light,1440,1100,Bugün,1100,0,1,0,44,557
+firefox,/,light,1536,640,Bugün,872,0,1,0,44,557
+firefox,/,light,1920,1100,Bugün,1100,0,1,0,44,557
+firefox,/kartlar,light,320,568,Hesaplar ve kartlar,1369,0,1,0,25,513
+firefox,/kartlar,light,360,640,Hesaplar ve kartlar,1334,0,1,0,25,513
+firefox,/kartlar,light,375,1100,Hesaplar ve kartlar,1334,0,1,0,25,513
+firefox,/kartlar,light,390,844,Hesaplar ve kartlar,1334,0,1,0,25,513
+firefox,/kartlar,light,414,1100,Hesaplar ve kartlar,1334,0,1,0,25,513
+firefox,/kartlar,light,430,640,Hesaplar ve kartlar,1339,0,1,0,25,513
+firefox,/kartlar,light,768,1100,Hesaplar ve kartlar,1100,0,1,0,25,571
+firefox,/kartlar,light,930,640,Hesaplar ve kartlar,961,0,1,0,25,571
+firefox,/kartlar,light,931,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+firefox,/kartlar,light,1024,640,Hesaplar ve kartlar,1005,0,1,0,31,571
+firefox,/kartlar,light,1140,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+firefox,/kartlar,light,1141,640,Hesaplar ve kartlar,1005,0,1,0,31,571
+firefox,/kartlar,light,1280,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+firefox,/kartlar,light,1366,768,Hesaplar ve kartlar,1100,0,1,0,31,571
+firefox,/kartlar,light,1440,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+firefox,/kartlar,light,1536,640,Hesaplar ve kartlar,933,0,1,0,31,571
+firefox,/kartlar,light,1920,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+firefox,/varliklar,light,320,568,Varlıklar,870,0,1,0,16,304
+firefox,/varliklar,light,360,640,Varlıklar,842,0,1,0,16,304
+firefox,/varliklar,light,375,1100,Varlıklar,1100,0,1,0,16,304
+firefox,/varliklar,light,390,844,Varlıklar,1100,0,1,0,16,304
+firefox,/varliklar,light,414,1100,Varlıklar,1100,0,1,0,16,304
+firefox,/varliklar,light,430,640,Varlıklar,791,0,1,0,16,304
+firefox,/varliklar,light,768,1100,Varlıklar,1100,0,1,0,16,304
+firefox,/varliklar,light,930,640,Varlıklar,1100,0,1,0,16,304
+firefox,/varliklar,light,931,1100,Varlıklar,1100,0,1,0,22,304
+firefox,/varliklar,light,1024,640,Varlıklar,749,0,1,0,22,304
+firefox,/varliklar,light,1140,1100,Varlıklar,1100,0,1,0,22,304
+firefox,/varliklar,light,1141,640,Varlıklar,1100,0,1,0,22,304
+firefox,/varliklar,light,1280,1100,Varlıklar,1100,0,1,0,22,304
+firefox,/varliklar,light,1366,768,Varlıklar,768,0,1,0,22,304
+firefox,/varliklar,light,1440,1100,Varlıklar,1100,0,1,0,22,304
+firefox,/varliklar,light,1536,640,Varlıklar,1100,0,1,0,22,304
+firefox,/varliklar,light,1920,1100,Varlıklar,1100,0,1,0,22,304
+firefox,/varliklar/maas,light,320,568,Maaş,568,0,1,0,13,205
+firefox,/varliklar/maas,light,360,640,Maaş,640,0,1,0,13,205
+firefox,/varliklar/maas,light,375,1100,Maaş,1100,0,1,0,13,205
+firefox,/varliklar/maas,light,390,844,Maaş,844,0,1,0,13,205
+firefox,/varliklar/maas,light,414,1100,Maaş,1100,0,1,0,13,205
+firefox,/varliklar/maas,light,430,640,Maaş,1100,0,1,0,13,205
+firefox,/varliklar/maas,light,768,1100,Maaş,1100,0,1,0,13,205
+firefox,/varliklar/maas,light,930,640,Maaş,1100,0,1,0,13,205
+firefox,/varliklar/maas,light,931,1100,Maaş,1100,0,1,0,19,205
+firefox,/varliklar/maas,light,1024,640,Maaş,640,0,1,0,19,205
+firefox,/varliklar/maas,light,1140,1100,Maaş,1100,0,1,0,19,205
+firefox,/varliklar/maas,light,1141,640,Maaş,1100,0,1,0,19,205
+firefox,/varliklar/maas,light,1280,1100,Maaş,1100,0,1,0,19,205
+firefox,/varliklar/maas,light,1366,768,Maaş,1100,0,1,0,19,205
+firefox,/varliklar/maas,light,1440,1100,Maaş,1100,0,1,0,19,205
+firefox,/varliklar/maas,light,1536,640,Maaş,1100,0,1,0,19,205
+firefox,/varliklar/maas,light,1920,1100,Maaş,1100,0,1,0,19,205
+firefox,/varliklar/altin,light,320,568,Altın,844,0,1,0,14,261
+firefox,/varliklar/altin,light,360,640,Altın,703,0,1,0,14,261
+firefox,/varliklar/altin,light,375,1100,Altın,1100,0,1,0,14,261
+firefox,/varliklar/altin,light,390,844,Altın,844,0,1,0,14,261
+firefox,/varliklar/altin,light,414,1100,Altın,1100,0,1,0,14,261
+firefox,/varliklar/altin,light,430,640,Altın,1100,0,1,0,14,261
+firefox,/varliklar/altin,light,768,1100,Altın,1100,0,1,0,14,261
+firefox,/varliklar/altin,light,930,640,Altın,1100,0,1,0,14,261
+firefox,/varliklar/altin,light,931,1100,Altın,1100,0,1,0,20,261
+firefox,/varliklar/altin,light,1024,640,Altın,1100,0,1,0,20,261
+firefox,/varliklar/altin,light,1140,1100,Altın,1100,0,1,0,20,261
+firefox,/varliklar/altin,light,1141,640,Altın,1100,0,1,0,20,261
+firefox,/varliklar/altin,light,1280,1100,Altın,1100,0,1,0,20,261
+firefox,/varliklar/altin,light,1366,768,Altın,1100,0,1,0,20,261
+firefox,/varliklar/altin,light,1440,1100,Altın,1100,0,1,0,20,261
+firefox,/varliklar/altin,light,1536,640,Altın,1100,0,1,0,20,261
+firefox,/varliklar/altin,light,1920,1100,Altın,1100,0,1,0,20,261
+firefox,/varliklar/borsa,light,320,568,Hisseler,844,0,1,0,13,197
+firefox,/varliklar/borsa,light,360,640,Hisseler,640,0,1,0,13,197
+firefox,/varliklar/borsa,light,375,1100,Hisseler,1100,0,1,0,13,197
+firefox,/varliklar/borsa,light,390,844,Hisseler,1100,0,1,0,13,197
+firefox,/varliklar/borsa,light,414,1100,Hisseler,1100,0,1,0,13,197
+firefox,/varliklar/borsa,light,430,640,Hisseler,1100,0,1,0,13,197
+firefox,/varliklar/borsa,light,768,1100,Hisseler,1100,0,1,0,13,197
+firefox,/varliklar/borsa,light,930,640,Hisseler,1100,0,1,0,13,197
+firefox,/varliklar/borsa,light,931,1100,Hisseler,1100,0,1,0,19,197
+firefox,/varliklar/borsa,light,1024,640,Hisseler,640,0,1,0,19,197
+firefox,/varliklar/borsa,light,1140,1100,Hisseler,1100,0,1,0,19,197
+firefox,/varliklar/borsa,light,1141,640,Hisseler,1100,0,1,0,19,197
+firefox,/varliklar/borsa,light,1280,1100,Hisseler,1100,0,1,0,19,197
+firefox,/varliklar/borsa,light,1366,768,Hisseler,1100,0,1,0,19,197
+firefox,/varliklar/borsa,light,1440,1100,Hisseler,1100,0,1,0,19,197
+firefox,/varliklar/borsa,light,1536,640,Hisseler,1100,0,1,0,19,197
+firefox,/varliklar/borsa,light,1920,1100,Hisseler,1100,0,1,0,19,197
+firefox,/varliklar/araclar,light,320,568,Araçlar,1385,0,1,0,25,465
+firefox,/varliklar/araclar,light,360,640,Araçlar,1349,0,1,0,25,465
+firefox,/varliklar/araclar,light,375,1100,Araçlar,1329,0,1,0,25,465
+firefox,/varliklar/araclar,light,390,844,Araçlar,1329,0,1,0,25,465
+firefox,/varliklar/araclar,light,414,1100,Araçlar,1285,0,1,0,25,465
+firefox,/varliklar/araclar,light,430,640,Araçlar,1285,0,1,0,25,465
+firefox,/varliklar/araclar,light,768,1100,Araçlar,1100,0,1,0,25,465
+firefox,/varliklar/araclar,light,930,640,Araçlar,1045,0,1,0,25,465
+firefox,/varliklar/araclar,light,931,1100,Araçlar,1100,0,1,0,31,465
+firefox,/varliklar/araclar,light,1024,640,Araçlar,1100,0,1,0,31,465
+firefox,/varliklar/araclar,light,1140,1100,Araçlar,1100,0,1,0,31,465
+firefox,/varliklar/araclar,light,1141,640,Araçlar,1100,0,1,0,31,465
+firefox,/varliklar/araclar,light,1280,1100,Araçlar,1100,0,1,0,31,465
+firefox,/varliklar/araclar,light,1366,768,Araçlar,1100,0,1,0,31,465
+firefox,/varliklar/araclar,light,1440,1100,Araçlar,1100,0,1,0,31,465
+firefox,/varliklar/araclar,light,1536,640,Araçlar,949,0,1,0,31,465
+firefox,/varliklar/araclar,light,1920,1100,Araçlar,1100,0,1,0,31,465
+firefox,/borclar/krediler,light,320,568,Krediler,844,0,1,0,14,194
+firefox,/borclar/krediler,light,360,640,Krediler,641,0,1,0,14,194
+firefox,/borclar/krediler,light,375,1100,Krediler,1100,0,1,0,14,194
+firefox,/borclar/krediler,light,390,844,Krediler,1100,0,1,0,14,194
+firefox,/borclar/krediler,light,414,1100,Krediler,1100,0,1,0,14,194
+firefox,/borclar/krediler,light,430,640,Krediler,1100,0,1,0,14,194
+firefox,/borclar/krediler,light,768,1100,Krediler,1100,0,1,0,14,194
+firefox,/borclar/krediler,light,930,640,Krediler,1100,0,1,0,14,194
+firefox,/borclar/krediler,light,931,1100,Krediler,1100,0,1,0,20,194
+firefox,/borclar/krediler,light,1024,640,Krediler,640,0,1,0,20,194
+firefox,/borclar/krediler,light,1140,1100,Krediler,1100,0,1,0,20,194
+firefox,/borclar/krediler,light,1141,640,Krediler,640,0,1,0,20,194
+firefox,/borclar/krediler,light,1280,1100,Krediler,1100,0,1,0,20,194
+firefox,/borclar/krediler,light,1366,768,Krediler,768,0,1,0,20,194
+firefox,/borclar/krediler,light,1440,1100,Krediler,1100,0,1,0,20,194
+firefox,/borclar/krediler,light,1536,640,Krediler,640,0,1,0,20,194
+firefox,/borclar/krediler,light,1920,1100,Krediler,1100,0,1,0,20,194
+firefox,/borclar/kisiler,light,320,568,Kişiler,844,0,1,0,17,291
+firefox,/borclar/kisiler,light,360,640,Kişiler,805,0,1,0,17,291
+firefox,/borclar/kisiler,light,375,1100,Kişiler,1100,0,1,0,17,291
+firefox,/borclar/kisiler,light,390,844,Kişiler,1100,0,1,0,17,291
+firefox,/borclar/kisiler,light,414,1100,Kişiler,1100,0,1,0,17,291
+firefox,/borclar/kisiler,light,430,640,Kişiler,1100,0,1,0,17,291
+firefox,/borclar/kisiler,light,768,1100,Kişiler,1100,0,1,0,17,291
+firefox,/borclar/kisiler,light,930,640,Kişiler,781,0,1,0,17,291
+firefox,/borclar/kisiler,light,931,1100,Kişiler,1100,0,1,0,23,291
+firefox,/borclar/kisiler,light,1024,640,Kişiler,781,0,1,0,23,291
+firefox,/borclar/kisiler,light,1140,1100,Kişiler,1100,0,1,0,23,291
+firefox,/borclar/kisiler,light,1141,640,Kişiler,1100,0,1,0,23,291
+firefox,/borclar/kisiler,light,1280,1100,Kişiler,1100,0,1,0,23,291
+firefox,/borclar/kisiler,light,1366,768,Kişiler,1100,0,1,0,23,291
+firefox,/borclar/kisiler,light,1440,1100,Kişiler,1100,0,1,0,23,291
+firefox,/borclar/kisiler,light,1536,640,Kişiler,1100,0,1,0,23,291
+firefox,/borclar/kisiler,light,1920,1100,Kişiler,1100,0,1,0,23,291
+firefox,/odemeler,light,320,568,Ödemeler,876,0,1,0,22,275
+firefox,/odemeler,light,360,640,Ödemeler,860,0,1,0,22,275
+firefox,/odemeler,light,375,1100,Ödemeler,1100,0,1,0,22,275
+firefox,/odemeler,light,390,844,Ödemeler,1100,0,1,0,22,275
+firefox,/odemeler,light,414,1100,Ödemeler,1100,0,1,0,22,275
+firefox,/odemeler,light,430,640,Ödemeler,1100,0,1,0,22,275
+firefox,/odemeler,light,768,1100,Ödemeler,1100,0,1,0,22,275
+firefox,/odemeler,light,930,640,Ödemeler,676,0,1,0,22,275
+firefox,/odemeler,light,931,1100,Ödemeler,1100,0,1,0,28,275
+firefox,/odemeler,light,1024,640,Ödemeler,676,0,1,0,28,275
+firefox,/odemeler,light,1140,1100,Ödemeler,1100,0,1,0,28,275
+firefox,/odemeler,light,1141,640,Ödemeler,1100,0,1,0,28,275
+firefox,/odemeler,light,1280,1100,Ödemeler,1100,0,1,0,28,275
+firefox,/odemeler,light,1366,768,Ödemeler,1100,0,1,0,28,275
+firefox,/odemeler,light,1440,1100,Ödemeler,1100,0,1,0,28,275
+firefox,/odemeler,light,1536,640,Ödemeler,1100,0,1,0,28,275
+firefox,/odemeler,light,1920,1100,Ödemeler,1100,0,1,0,28,275
+firefox,/odemeler/hedefler,light,320,568,Bütçe ve hedefler,844,0,1,0,14,179
+firefox,/odemeler/hedefler,light,360,640,Bütçe ve hedefler,640,0,1,0,14,179
+firefox,/odemeler/hedefler,light,375,1100,Bütçe ve hedefler,1100,0,1,0,14,179
+firefox,/odemeler/hedefler,light,390,844,Bütçe ve hedefler,844,0,1,0,14,179
+firefox,/odemeler/hedefler,light,414,1100,Bütçe ve hedefler,1100,0,1,0,14,179
+firefox,/odemeler/hedefler,light,430,640,Bütçe ve hedefler,1100,0,1,0,14,179
+firefox,/odemeler/hedefler,light,768,1100,Bütçe ve hedefler,1100,0,1,0,14,179
+firefox,/odemeler/hedefler,light,930,640,Bütçe ve hedefler,1100,0,1,0,14,179
+firefox,/odemeler/hedefler,light,931,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+firefox,/odemeler/hedefler,light,1024,640,Bütçe ve hedefler,1100,0,1,0,20,179
+firefox,/odemeler/hedefler,light,1140,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+firefox,/odemeler/hedefler,light,1141,640,Bütçe ve hedefler,1100,0,1,0,20,179
+firefox,/odemeler/hedefler,light,1280,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+firefox,/odemeler/hedefler,light,1366,768,Bütçe ve hedefler,1100,0,1,0,20,179
+firefox,/odemeler/hedefler,light,1440,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+firefox,/odemeler/hedefler,light,1536,640,Bütçe ve hedefler,1100,0,1,0,20,179
+firefox,/odemeler/hedefler,light,1920,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+firefox,/odemeler/alsam-mi,light,320,568,Alsam mı?,844,0,1,0,18,165
+firefox,/odemeler/alsam-mi,light,360,640,Alsam mı?,640,0,1,0,18,165
+firefox,/odemeler/alsam-mi,light,375,1100,Alsam mı?,1100,0,1,0,18,165
+firefox,/odemeler/alsam-mi,light,390,844,Alsam mı?,1100,0,1,0,18,165
+firefox,/odemeler/alsam-mi,light,414,1100,Alsam mı?,1100,0,1,0,18,165
+firefox,/odemeler/alsam-mi,light,430,640,Alsam mı?,1100,0,1,0,18,165
+firefox,/odemeler/alsam-mi,light,768,1100,Alsam mı?,1100,0,1,0,18,165
+firefox,/odemeler/alsam-mi,light,930,640,Alsam mı?,1100,0,1,0,18,165
+firefox,/odemeler/alsam-mi,light,931,1100,Alsam mı?,1100,0,1,0,24,165
+firefox,/odemeler/alsam-mi,light,1024,640,Alsam mı?,1100,0,1,0,24,165
+firefox,/odemeler/alsam-mi,light,1140,1100,Alsam mı?,1100,0,1,0,24,165
+firefox,/odemeler/alsam-mi,light,1141,640,Alsam mı?,1100,0,1,0,24,165
+firefox,/odemeler/alsam-mi,light,1280,1100,Alsam mı?,1100,0,1,0,24,165
+firefox,/odemeler/alsam-mi,light,1366,768,Alsam mı?,1100,0,1,0,24,165
+firefox,/odemeler/alsam-mi,light,1440,1100,Alsam mı?,1100,0,1,0,24,165
+firefox,/odemeler/alsam-mi,light,1536,640,Alsam mı?,640,0,1,0,24,165
+firefox,/odemeler/alsam-mi,light,1920,1100,Alsam mı?,1100,0,1,0,24,165
+firefox,/odemeler/liste,light,320,568,Alınacaklar,1111,0,1,0,22,404
+firefox,/odemeler/liste,light,360,640,Alınacaklar,1111,0,1,0,22,404
+firefox,/odemeler/liste,light,375,1100,Alınacaklar,1100,0,1,0,22,404
+firefox,/odemeler/liste,light,390,844,Alınacaklar,1100,0,1,0,22,404
+firefox,/odemeler/liste,light,414,1100,Alınacaklar,1100,0,1,0,22,404
+firefox,/odemeler/liste,light,430,640,Alınacaklar,1091,0,1,0,22,404
+firefox,/odemeler/liste,light,768,1100,Alınacaklar,1100,0,1,0,22,404
+firefox,/odemeler/liste,light,930,640,Alınacaklar,1100,0,1,0,22,404
+firefox,/odemeler/liste,light,931,1100,Alınacaklar,1100,0,1,0,28,404
+firefox,/odemeler/liste,light,1024,640,Alınacaklar,1100,0,1,0,28,404
+firefox,/odemeler/liste,light,1140,1100,Alınacaklar,1100,0,1,0,28,404
+firefox,/odemeler/liste,light,1141,640,Alınacaklar,1100,0,1,0,28,404
+firefox,/odemeler/liste,light,1280,1100,Alınacaklar,1100,0,1,0,28,404
+firefox,/odemeler/liste,light,1366,768,Alınacaklar,1003,0,1,0,28,404
+firefox,/odemeler/liste,light,1440,1100,Alınacaklar,1100,0,1,0,28,404
+firefox,/odemeler/liste,light,1536,640,Alınacaklar,1100,0,1,0,28,404
+firefox,/odemeler/liste,light,1920,1100,Alınacaklar,1100,0,1,0,28,404
+firefox,/odemeler/baglamlar,light,320,568,Gider grupları,844,0,1,0,17,250
+firefox,/odemeler/baglamlar,light,360,640,Gider grupları,735,0,1,0,17,250
+firefox,/odemeler/baglamlar,light,375,1100,Gider grupları,1100,0,1,0,17,250
+firefox,/odemeler/baglamlar,light,390,844,Gider grupları,1100,0,1,0,17,250
+firefox,/odemeler/baglamlar,light,414,1100,Gider grupları,1100,0,1,0,17,250
+firefox,/odemeler/baglamlar,light,430,640,Gider grupları,1100,0,1,0,17,250
+firefox,/odemeler/baglamlar,light,768,1100,Gider grupları,1100,0,1,0,17,250
+firefox,/odemeler/baglamlar,light,930,640,Gider grupları,1100,0,1,0,17,250
+firefox,/odemeler/baglamlar,light,931,1100,Gider grupları,1100,0,1,0,23,250
+firefox,/odemeler/baglamlar,light,1024,640,Gider grupları,735,0,1,0,23,250
+firefox,/odemeler/baglamlar,light,1140,1100,Gider grupları,1100,0,1,0,23,250
+firefox,/odemeler/baglamlar,light,1141,640,Gider grupları,1100,0,1,0,23,250
+firefox,/odemeler/baglamlar,light,1280,1100,Gider grupları,1100,0,1,0,23,250
+firefox,/odemeler/baglamlar,light,1366,768,Gider grupları,768,0,1,0,23,250
+firefox,/odemeler/baglamlar,light,1440,1100,Gider grupları,1100,0,1,0,23,250
+firefox,/odemeler/baglamlar,light,1536,640,Gider grupları,691,0,1,0,23,250
+firefox,/odemeler/baglamlar,light,1920,1100,Gider grupları,1100,0,1,0,23,250
+firefox,/analiz,light,320,568,Analiz,2693,0,1,0,22,1323
+firefox,/analiz,light,360,640,Analiz,2593,0,1,0,22,1314
+firefox,/analiz,light,375,1100,Analiz,2593,0,1,0,22,1323
+firefox,/analiz,light,390,844,Analiz,2593,0,1,0,22,1323
+firefox,/analiz,light,414,1100,Analiz,2595,0,1,0,22,1323
+firefox,/analiz,light,430,640,Analiz,2536,0,1,0,22,1323
+firefox,/analiz,light,768,1100,Analiz,2044,0,1,0,22,1323
+firefox,/analiz,light,930,640,Analiz,2061,0,1,0,22,1323
+firefox,/analiz,light,931,1100,Analiz,2061,0,1,0,28,1323
+firefox,/analiz,light,1024,640,Analiz,2061,0,1,0,28,1323
+firefox,/analiz,light,1140,1100,Analiz,2059,0,1,0,28,1323
+firefox,/analiz,light,1141,640,Analiz,2059,0,1,0,28,1323
+firefox,/analiz,light,1280,1100,Analiz,1593,0,1,0,28,1323
+firefox,/analiz,light,1366,768,Analiz,1593,0,1,0,28,1323
+firefox,/analiz,light,1440,1100,Analiz,1593,0,1,0,28,1323
+firefox,/analiz,light,1536,640,Analiz,1593,0,1,0,28,1323
+firefox,/analiz,light,1920,1100,Analiz,1593,0,1,0,28,1323
+firefox,/analiz/detay,light,320,568,Hareketler,997,0,1,0,27,345
+firefox,/analiz/detay,light,360,640,Hareketler,997,0,1,0,27,345
+firefox,/analiz/detay,light,375,1100,Hareketler,1100,0,1,0,27,345
+firefox,/analiz/detay,light,390,844,Hareketler,947,0,1,0,28,345
+firefox,/analiz/detay,light,414,1100,Hareketler,1100,0,1,0,28,345
+firefox,/analiz/detay,light,430,640,Hareketler,947,0,1,0,28,345
+firefox,/analiz/detay,light,768,1100,Hareketler,1100,0,1,0,28,345
+firefox,/analiz/detay,light,930,640,Hareketler,1100,0,1,0,28,345
+firefox,/analiz/detay,light,931,1100,Hareketler,1100,0,1,0,33,345
+firefox,/analiz/detay,light,1024,640,Hareketler,929,0,1,0,33,345
+firefox,/analiz/detay,light,1140,1100,Hareketler,1100,0,1,0,33,345
+firefox,/analiz/detay,light,1141,640,Hareketler,907,0,1,0,33,345
+firefox,/analiz/detay,light,1280,1100,Hareketler,1100,0,1,0,33,345
+firefox,/analiz/detay,light,1366,768,Hareketler,1100,0,1,0,33,345
+firefox,/analiz/detay,light,1440,1100,Hareketler,1100,0,1,0,33,345
+firefox,/analiz/detay,light,1536,640,Hareketler,907,0,1,0,33,345
+firefox,/analiz/detay,light,1920,1100,Hareketler,1100,0,1,0,33,345
+firefox,/analiz/asistan,light,320,568,Asistan,844,0,1,0,16,314
+firefox,/analiz/asistan,light,360,640,Asistan,748,0,1,0,16,314
+firefox,/analiz/asistan,light,375,1100,Asistan,1100,0,1,0,16,314
+firefox,/analiz/asistan,light,390,844,Asistan,1100,0,1,0,16,314
+firefox,/analiz/asistan,light,414,1100,Asistan,1100,0,1,0,16,314
+firefox,/analiz/asistan,light,430,640,Asistan,734,0,1,0,16,314
+firefox,/analiz/asistan,light,768,1100,Asistan,1100,0,1,0,16,322
+firefox,/analiz/asistan,light,930,640,Asistan,1100,0,1,0,16,322
+firefox,/analiz/asistan,light,931,1100,Asistan,1100,0,1,0,22,322
+firefox,/analiz/asistan,light,1024,640,Asistan,1100,0,1,0,22,322
+firefox,/analiz/asistan,light,1140,1100,Asistan,1100,0,1,0,22,322
+firefox,/analiz/asistan,light,1141,640,Asistan,1100,0,1,0,22,322
+firefox,/analiz/asistan,light,1280,1100,Asistan,1100,0,1,0,22,322
+firefox,/analiz/asistan,light,1366,768,Asistan,1100,0,1,0,22,322
+firefox,/analiz/asistan,light,1440,1100,Asistan,1100,0,1,0,22,322
+firefox,/analiz/asistan,light,1536,640,Asistan,1100,0,1,0,22,322
+firefox,/analiz/asistan,light,1920,1100,Asistan,1100,0,1,0,22,322
+firefox,/veri-sagligi,light,320,568,Veri kontrolü,2860,0,1,0,27,1947
+firefox,/veri-sagligi,light,360,640,Veri kontrolü,2691,0,1,0,27,1947
+firefox,/veri-sagligi,light,375,1100,Veri kontrolü,2693,0,1,0,27,1947
+firefox,/veri-sagligi,light,390,844,Veri kontrolü,2693,0,1,0,27,1947
+firefox,/veri-sagligi,light,414,1100,Veri kontrolü,2566,0,1,0,27,1947
+firefox,/veri-sagligi,light,430,640,Veri kontrolü,2496,0,1,0,27,1947
+firefox,/veri-sagligi,light,768,1100,Veri kontrolü,2035,0,1,0,27,1947
+firefox,/veri-sagligi,light,930,640,Veri kontrolü,2035,0,1,0,27,1947
+firefox,/veri-sagligi,light,931,1100,Veri kontrolü,2071,0,1,0,33,1947
+firefox,/veri-sagligi,light,1024,640,Veri kontrolü,2024,0,1,0,33,1947
+firefox,/veri-sagligi,light,1140,1100,Veri kontrolü,2008,0,1,0,33,1947
+firefox,/veri-sagligi,light,1141,640,Veri kontrolü,2008,0,1,0,33,1947
+firefox,/veri-sagligi,light,1280,1100,Veri kontrolü,2008,0,1,0,33,1947
+firefox,/veri-sagligi,light,1366,768,Veri kontrolü,2008,0,1,0,33,1947
+firefox,/veri-sagligi,light,1440,1100,Veri kontrolü,2008,0,1,0,33,1947
+firefox,/veri-sagligi,light,1536,640,Veri kontrolü,2008,0,1,0,33,1947
+firefox,/veri-sagligi,light,1920,1100,Veri kontrolü,2008,0,1,0,33,1947
+firefox,/veri-sagligi/islemler,light,320,568,Bakım,1107,0,1,0,19,535
+firefox,/veri-sagligi/islemler,light,360,640,Bakım,1107,0,1,0,19,535
+firefox,/veri-sagligi/islemler,light,375,1100,Bakım,1107,0,1,0,19,535
+firefox,/veri-sagligi/islemler,light,390,844,Bakım,1107,0,1,0,19,535
+firefox,/veri-sagligi/islemler,light,414,1100,Bakım,1107,0,1,0,19,535
+firefox,/veri-sagligi/islemler,light,430,640,Bakım,1107,0,1,0,19,535
+firefox,/veri-sagligi/islemler,light,768,1100,Bakım,1100,0,1,0,19,535
+firefox,/veri-sagligi/islemler,light,930,640,Bakım,1100,0,1,0,19,535
+firefox,/veri-sagligi/islemler,light,931,1100,Bakım,1100,0,1,0,25,535
+firefox,/veri-sagligi/islemler,light,1024,640,Bakım,731,0,1,0,25,535
+firefox,/veri-sagligi/islemler,light,1140,1100,Bakım,1100,0,1,0,25,535
+firefox,/veri-sagligi/islemler,light,1141,640,Bakım,1100,0,1,0,25,535
+firefox,/veri-sagligi/islemler,light,1280,1100,Bakım,1100,0,1,0,25,535
+firefox,/veri-sagligi/islemler,light,1366,768,Bakım,768,0,1,0,25,535
+firefox,/veri-sagligi/islemler,light,1440,1100,Bakım,1100,0,1,0,25,535
+firefox,/veri-sagligi/islemler,light,1536,640,Bakım,1100,0,1,0,25,535
+firefox,/veri-sagligi/islemler,light,1920,1100,Bakım,1100,0,1,0,25,535
+firefox,/veri-sagligi/kullanim,light,320,568,Kullanım istatistikleri,1365,0,1,0,12,713
+firefox,/veri-sagligi/kullanim,light,360,640,Kullanım istatistikleri,1257,0,1,0,12,713
+firefox,/veri-sagligi/kullanim,light,375,1100,Kullanım istatistikleri,1257,0,1,0,12,713
+firefox,/veri-sagligi/kullanim,light,390,844,Kullanım istatistikleri,1237,0,1,0,12,713
+firefox,/veri-sagligi/kullanim,light,414,1100,Kullanım istatistikleri,1221,0,1,0,12,713
+firefox,/veri-sagligi/kullanim,light,430,640,Kullanım istatistikleri,1221,0,1,0,12,713
+firefox,/veri-sagligi/kullanim,light,768,1100,Kullanım istatistikleri,1100,0,1,0,12,713
+firefox,/veri-sagligi/kullanim,light,930,640,Kullanım istatistikleri,1063,0,1,0,12,713
+firefox,/veri-sagligi/kullanim,light,931,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+firefox,/veri-sagligi/kullanim,light,1024,640,Kullanım istatistikleri,1063,0,1,0,18,713
+firefox,/veri-sagligi/kullanim,light,1140,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+firefox,/veri-sagligi/kullanim,light,1141,640,Kullanım istatistikleri,1100,0,1,0,18,713
+firefox,/veri-sagligi/kullanim,light,1280,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+firefox,/veri-sagligi/kullanim,light,1366,768,Kullanım istatistikleri,1100,0,1,0,18,713
+firefox,/veri-sagligi/kullanim,light,1440,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+firefox,/veri-sagligi/kullanim,light,1536,640,Kullanım istatistikleri,1100,0,1,0,18,713
+firefox,/veri-sagligi/kullanim,light,1920,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+firefox,/?bolum=hesaplar,light,320,568,Hesaplarım,1531,0,1,0,28,380
+firefox,/?bolum=hesaplar,light,360,640,Hesaplarım,1518,0,1,0,28,380
+firefox,/?bolum=hesaplar,light,375,1100,Hesaplarım,1382,0,1,0,28,380
+firefox,/?bolum=hesaplar,light,390,844,Hesaplarım,1383,0,1,0,29,380
+firefox,/?bolum=hesaplar,light,414,1100,Hesaplarım,1383,0,1,0,29,380
+firefox,/?bolum=hesaplar,light,430,640,Hesaplarım,1384,0,1,0,29,380
+firefox,/?bolum=hesaplar,light,768,1100,Hesaplarım,1384,0,1,0,29,380
+firefox,/?bolum=hesaplar,light,930,640,Hesaplarım,1387,0,1,0,29,380
+firefox,/?bolum=hesaplar,light,931,1100,Hesaplarım,1387,0,1,0,34,380
+firefox,/?bolum=hesaplar,light,1024,640,Hesaplarım,1449,0,1,0,34,380
+firefox,/?bolum=hesaplar,light,1140,1100,Hesaplarım,1449,0,1,0,34,380
+firefox,/?bolum=hesaplar,light,1141,640,Hesaplarım,1100,0,1,0,34,380
+firefox,/?bolum=hesaplar,light,1280,1100,Hesaplarım,1100,0,1,0,34,380
+firefox,/?bolum=hesaplar,light,1366,768,Hesaplarım,870,0,1,0,34,380
+firefox,/?bolum=hesaplar,light,1440,1100,Hesaplarım,1100,0,1,0,34,380
+firefox,/?bolum=hesaplar,light,1536,640,Hesaplarım,870,0,1,0,34,380
+firefox,/?bolum=hesaplar,light,1920,1100,Hesaplarım,1100,0,1,0,34,380
+firefox,/?bolum=plan,light,320,568,Planım,1922,0,1,0,52,706
+firefox,/?bolum=plan,light,360,640,Planım,1875,0,1,0,52,706
+firefox,/?bolum=plan,light,375,1100,Planım,1758,0,1,0,52,706
+firefox,/?bolum=plan,light,390,844,Planım,1768,0,1,0,53,706
+firefox,/?bolum=plan,light,414,1100,Planım,1768,0,1,0,53,706
+firefox,/?bolum=plan,light,430,640,Planım,1768,0,1,0,53,706
+firefox,/?bolum=plan,light,768,1100,Planım,1732,0,1,0,53,706
+firefox,/?bolum=plan,light,930,640,Planım,1738,0,1,0,53,706
+firefox,/?bolum=plan,light,931,1100,Planım,1738,0,1,0,58,706
+firefox,/?bolum=plan,light,1024,640,Planım,1800,0,1,0,58,706
+firefox,/?bolum=plan,light,1140,1100,Planım,1800,0,1,0,58,706
+firefox,/?bolum=plan,light,1141,640,Planım,1117,0,1,0,58,706
+firefox,/?bolum=plan,light,1280,1100,Planım,1100,0,1,0,58,706
+firefox,/?bolum=plan,light,1366,768,Planım,1100,0,1,0,58,706
+firefox,/?bolum=plan,light,1440,1100,Planım,1100,0,1,0,58,706
+firefox,/?bolum=plan,light,1536,640,Planım,1098,0,1,0,58,706
+firefox,/?bolum=plan,light,1920,1100,Planım,1100,0,1,0,58,706
+firefox,/?bolum=portfoy,light,320,568,Portföyüm,1325,0,1,0,23,339
+firefox,/?bolum=portfoy,light,360,640,Portföyüm,1325,0,1,0,23,339
+firefox,/?bolum=portfoy,light,375,1100,Portföyüm,1198,0,1,0,23,339
+firefox,/?bolum=portfoy,light,390,844,Portföyüm,1197,0,1,0,24,339
+firefox,/?bolum=portfoy,light,414,1100,Portföyüm,1205,0,1,0,24,339
+firefox,/?bolum=portfoy,light,430,640,Portföyüm,1211,0,1,0,24,339
+firefox,/?bolum=portfoy,light,768,1100,Portföyüm,1319,0,1,0,24,339
+firefox,/?bolum=portfoy,light,930,640,Portföyüm,1319,0,1,0,24,339
+firefox,/?bolum=portfoy,light,931,1100,Portföyüm,1306,0,1,0,29,339
+firefox,/?bolum=portfoy,light,1024,640,Portföyüm,1385,0,1,0,29,339
+firefox,/?bolum=portfoy,light,1140,1100,Portföyüm,1415,0,1,0,29,339
+firefox,/?bolum=portfoy,light,1141,640,Portföyüm,1100,0,1,0,29,339
+firefox,/?bolum=portfoy,light,1280,1100,Portföyüm,1100,0,1,0,29,339
+firefox,/?bolum=portfoy,light,1366,768,Portföyüm,819,0,1,0,29,339
+firefox,/?bolum=portfoy,light,1440,1100,Portföyüm,1100,0,1,0,29,339
+firefox,/?bolum=portfoy,light,1536,640,Portföyüm,1100,0,1,0,29,339
+firefox,/?bolum=portfoy,light,1920,1100,Portföyüm,1100,0,1,0,29,339
+firefox,/?bolum=bildirim,light,320,568,Bildirimler,1842,0,1,0,34,983
+firefox,/?bolum=bildirim,light,360,640,Bildirimler,1770,0,1,0,34,983
+firefox,/?bolum=bildirim,light,375,1100,Bildirimler,1770,0,1,0,34,983
+firefox,/?bolum=bildirim,light,390,844,Bildirimler,1770,0,1,0,34,983
+firefox,/?bolum=bildirim,light,414,1100,Bildirimler,1718,0,1,0,34,983
+firefox,/?bolum=bildirim,light,430,640,Bildirimler,1651,0,1,0,34,983
+firefox,/?bolum=bildirim,light,768,1100,Bildirimler,1553,0,1,0,34,983
+firefox,/?bolum=bildirim,light,930,640,Bildirimler,1561,0,1,0,34,983
+firefox,/?bolum=bildirim,light,931,1100,Bildirimler,1561,0,1,0,40,983
+firefox,/?bolum=bildirim,light,1024,640,Bildirimler,1573,0,1,0,40,983
+firefox,/?bolum=bildirim,light,1140,1100,Bildirimler,1573,0,1,0,40,983
+firefox,/?bolum=bildirim,light,1141,640,Bildirimler,1573,0,1,0,40,983
+firefox,/?bolum=bildirim,light,1280,1100,Bildirimler,1573,0,1,0,40,983
+firefox,/?bolum=bildirim,light,1366,768,Bildirimler,1573,0,1,0,40,983
+firefox,/?bolum=bildirim,light,1440,1100,Bildirimler,1573,0,1,0,40,983
+firefox,/?bolum=bildirim,light,1536,640,Bildirimler,1573,0,1,0,40,983
+firefox,/?bolum=bildirim,light,1920,1100,Bildirimler,1573,0,1,0,40,983
+firefox,/?overview=1,light,320,568,Aylık özet,3204,0,1,0,37,1671
+firefox,/?overview=1,light,360,640,Aylık özet,2963,0,1,0,37,1671
+firefox,/?overview=1,light,375,1100,Aylık özet,2899,0,1,0,37,1671
+firefox,/?overview=1,light,390,844,Aylık özet,2899,0,1,0,37,1671
+firefox,/?overview=1,light,414,1100,Aylık özet,2899,0,1,0,37,1671
+firefox,/?overview=1,light,430,640,Aylık özet,2820,0,1,0,37,1671
+firefox,/?overview=1,light,768,1100,Aylık özet,2584,0,1,0,37,1671
+firefox,/?overview=1,light,930,640,Aylık özet,2706,0,1,0,37,1671
+firefox,/?overview=1,light,931,1100,Aylık özet,2706,0,1,0,43,1671
+firefox,/?overview=1,light,1024,640,Aylık özet,2677,0,1,0,43,1671
+firefox,/?overview=1,light,1140,1100,Aylık özet,2664,0,1,0,43,1671
+firefox,/?overview=1,light,1141,640,Aylık özet,2402,0,1,0,42,1641
+firefox,/?overview=1,light,1280,1100,Aylık özet,2089,0,1,0,42,1711
+firefox,/?overview=1,light,1366,768,Aylık özet,2099,0,1,0,42,1711
+firefox,/?overview=1,light,1440,1100,Aylık özet,2066,0,1,0,42,1711
+firefox,/?overview=1,light,1536,640,Aylık özet,2067,0,1,0,42,1711
+firefox,/?overview=1,light,1920,1100,Aylık özet,2067,0,1,0,42,1711
+firefox,/login,light,320,568,Giriş yap,592,0,1,0,5,114
+firefox,/login,light,360,640,Giriş yap,640,0,1,0,5,114
+firefox,/login,light,375,1100,Giriş yap,1100,0,1,0,5,114
+firefox,/login,light,390,844,Giriş yap,844,0,1,0,5,114
+firefox,/login,light,414,1100,Giriş yap,1100,0,1,0,5,114
+firefox,/login,light,430,640,Giriş yap,1100,0,1,0,5,114
+firefox,/login,light,768,1100,Giriş yap,1100,0,1,0,5,114
+firefox,/login,light,930,640,Giriş yap,1100,0,1,0,5,114
+firefox,/login,light,931,1100,Giriş yap,1100,0,1,0,5,114
+firefox,/login,light,1024,640,Giriş yap,1100,0,1,0,5,217
+firefox,/login,light,1140,1100,Giriş yap,1100,0,1,0,5,217
+firefox,/login,light,1141,640,Giriş yap,1100,0,1,0,5,217
+firefox,/login,light,1280,1100,Giriş yap,1100,0,1,0,5,217
+firefox,/login,light,1366,768,Giriş yap,1100,0,1,0,5,217
+firefox,/login,light,1440,1100,Giriş yap,1100,0,1,0,5,217
+firefox,/login,light,1536,640,Giriş yap,640,0,1,0,5,217
+firefox,/login,light,1920,1100,Giriş yap,1100,0,1,0,5,217
+firefox,/,dark,320,568,Bugün,1599,0,1,0,38,557
+firefox,/,dark,360,640,Bugün,1582,0,1,0,38,557
+firefox,/,dark,375,1100,Bugün,1406,0,1,0,38,557
+firefox,/,dark,390,844,Bugün,1406,0,1,0,38,557
+firefox,/,dark,414,1100,Bugün,1406,0,1,0,38,557
+firefox,/,dark,430,640,Bugün,1406,0,1,0,38,557
+firefox,/,dark,768,1100,Bugün,1389,0,1,0,38,557
+firefox,/,dark,930,640,Bugün,1396,0,1,0,38,557
+firefox,/,dark,931,1100,Bugün,1396,0,1,0,44,557
+firefox,/,dark,1024,640,Bugün,1481,0,1,0,44,557
+firefox,/,dark,1140,1100,Bugün,1481,0,1,0,44,557
+firefox,/,dark,1141,640,Bugün,872,0,1,0,44,557
+firefox,/,dark,1280,1100,Bugün,1100,0,1,0,44,557
+firefox,/,dark,1366,768,Bugün,1100,0,1,0,44,557
+firefox,/,dark,1440,1100,Bugün,1100,0,1,0,44,557
+firefox,/,dark,1536,640,Bugün,1100,0,1,0,44,557
+firefox,/,dark,1920,1100,Bugün,1100,0,1,0,44,557
+firefox,/kartlar,dark,320,568,Hesaplar ve kartlar,1369,0,1,0,25,513
+firefox,/kartlar,dark,360,640,Hesaplar ve kartlar,1334,0,1,0,25,513
+firefox,/kartlar,dark,375,1100,Hesaplar ve kartlar,1334,0,1,0,25,513
+firefox,/kartlar,dark,390,844,Hesaplar ve kartlar,1334,0,1,0,25,513
+firefox,/kartlar,dark,414,1100,Hesaplar ve kartlar,1334,0,1,0,25,513
+firefox,/kartlar,dark,430,640,Hesaplar ve kartlar,1339,0,1,0,25,513
+firefox,/kartlar,dark,768,1100,Hesaplar ve kartlar,1100,0,1,0,25,571
+firefox,/kartlar,dark,930,640,Hesaplar ve kartlar,1100,0,1,0,25,571
+firefox,/kartlar,dark,931,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+firefox,/kartlar,dark,1024,640,Hesaplar ve kartlar,1100,0,1,0,31,571
+firefox,/kartlar,dark,1140,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+firefox,/kartlar,dark,1141,640,Hesaplar ve kartlar,1005,0,1,0,31,571
+firefox,/kartlar,dark,1280,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+firefox,/kartlar,dark,1366,768,Hesaplar ve kartlar,933,0,1,0,31,571
+firefox,/kartlar,dark,1440,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+firefox,/kartlar,dark,1536,640,Hesaplar ve kartlar,1100,0,1,0,31,571
+firefox,/kartlar,dark,1920,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+firefox,/varliklar,dark,320,568,Varlıklar,870,0,1,0,16,304
+firefox,/varliklar,dark,360,640,Varlıklar,842,0,1,0,16,304
+firefox,/varliklar,dark,375,1100,Varlıklar,1100,0,1,0,16,304
+firefox,/varliklar,dark,390,844,Varlıklar,1100,0,1,0,16,304
+firefox,/varliklar,dark,414,1100,Varlıklar,1100,0,1,0,16,304
+firefox,/varliklar,dark,430,640,Varlıklar,1100,0,1,0,16,304
+firefox,/varliklar,dark,768,1100,Varlıklar,1100,0,1,0,16,304
+firefox,/varliklar,dark,930,640,Varlıklar,1100,0,1,0,16,304
+firefox,/varliklar,dark,931,1100,Varlıklar,1100,0,1,0,22,304
+firefox,/varliklar,dark,1024,640,Varlıklar,1100,0,1,0,22,304
+firefox,/varliklar,dark,1140,1100,Varlıklar,1100,0,1,0,22,304
+firefox,/varliklar,dark,1141,640,Varlıklar,1100,0,1,0,22,304
+firefox,/varliklar,dark,1280,1100,Varlıklar,1100,0,1,0,22,304
+firefox,/varliklar,dark,1366,768,Varlıklar,1100,0,1,0,22,304
+firefox,/varliklar,dark,1440,1100,Varlıklar,1100,0,1,0,22,304
+firefox,/varliklar,dark,1536,640,Varlıklar,1100,0,1,0,22,304
+firefox,/varliklar,dark,1920,1100,Varlıklar,1100,0,1,0,22,304
+firefox,/varliklar/maas,dark,320,568,Maaş,568,0,1,0,13,205
+firefox,/varliklar/maas,dark,360,640,Maaş,640,0,1,0,13,205
+firefox,/varliklar/maas,dark,375,1100,Maaş,1100,0,1,0,13,205
+firefox,/varliklar/maas,dark,390,844,Maaş,1100,0,1,0,13,205
+firefox,/varliklar/maas,dark,414,1100,Maaş,1100,0,1,0,13,205
+firefox,/varliklar/maas,dark,430,640,Maaş,640,0,1,0,13,205
+firefox,/varliklar/maas,dark,768,1100,Maaş,1100,0,1,0,13,205
+firefox,/varliklar/maas,dark,930,640,Maaş,640,0,1,0,13,205
+firefox,/varliklar/maas,dark,931,1100,Maaş,1100,0,1,0,19,205
+firefox,/varliklar/maas,dark,1024,640,Maaş,1100,0,1,0,19,205
+firefox,/varliklar/maas,dark,1140,1100,Maaş,1100,0,1,0,19,205
+firefox,/varliklar/maas,dark,1141,640,Maaş,640,0,1,0,19,205
+firefox,/varliklar/maas,dark,1280,1100,Maaş,1100,0,1,0,19,205
+firefox,/varliklar/maas,dark,1366,768,Maaş,1100,0,1,0,19,205
+firefox,/varliklar/maas,dark,1440,1100,Maaş,1100,0,1,0,19,205
+firefox,/varliklar/maas,dark,1536,640,Maaş,1100,0,1,0,19,205
+firefox,/varliklar/maas,dark,1920,1100,Maaş,1100,0,1,0,19,205
+firefox,/varliklar/altin,dark,320,568,Altın,844,0,1,0,14,261
+firefox,/varliklar/altin,dark,360,640,Altın,703,0,1,0,14,261
+firefox,/varliklar/altin,dark,375,1100,Altın,1100,0,1,0,14,261
+firefox,/varliklar/altin,dark,390,844,Altın,1100,0,1,0,14,261
+firefox,/varliklar/altin,dark,414,1100,Altın,1100,0,1,0,14,261
+firefox,/varliklar/altin,dark,430,640,Altın,1100,0,1,0,14,261
+firefox,/varliklar/altin,dark,768,1100,Altın,1100,0,1,0,14,261
+firefox,/varliklar/altin,dark,930,640,Altın,1100,0,1,0,14,261
+firefox,/varliklar/altin,dark,931,1100,Altın,1100,0,1,0,20,261
+firefox,/varliklar/altin,dark,1024,640,Altın,683,0,1,0,20,261
+firefox,/varliklar/altin,dark,1140,1100,Altın,1100,0,1,0,20,261
+firefox,/varliklar/altin,dark,1141,640,Altın,1100,0,1,0,20,261
+firefox,/varliklar/altin,dark,1280,1100,Altın,1100,0,1,0,20,261
+firefox,/varliklar/altin,dark,1366,768,Altın,1100,0,1,0,20,261
+firefox,/varliklar/altin,dark,1440,1100,Altın,1100,0,1,0,20,261
+firefox,/varliklar/altin,dark,1536,640,Altın,1100,0,1,0,20,261
+firefox,/varliklar/altin,dark,1920,1100,Altın,1100,0,1,0,20,261
+firefox,/varliklar/borsa,dark,320,568,Hisseler,844,0,1,0,13,197
+firefox,/varliklar/borsa,dark,360,640,Hisseler,640,0,1,0,13,197
+firefox,/varliklar/borsa,dark,375,1100,Hisseler,1100,0,1,0,13,197
+firefox,/varliklar/borsa,dark,390,844,Hisseler,1100,0,1,0,13,197
+firefox,/varliklar/borsa,dark,414,1100,Hisseler,1100,0,1,0,13,197
+firefox,/varliklar/borsa,dark,430,640,Hisseler,1100,0,1,0,13,197
+firefox,/varliklar/borsa,dark,768,1100,Hisseler,1100,0,1,0,13,197
+firefox,/varliklar/borsa,dark,930,640,Hisseler,1100,0,1,0,13,197
+firefox,/varliklar/borsa,dark,931,1100,Hisseler,1100,0,1,0,19,197
+firefox,/varliklar/borsa,dark,1024,640,Hisseler,1100,0,1,0,19,197
+firefox,/varliklar/borsa,dark,1140,1100,Hisseler,1100,0,1,0,19,197
+firefox,/varliklar/borsa,dark,1141,640,Hisseler,1100,0,1,0,19,197
+firefox,/varliklar/borsa,dark,1280,1100,Hisseler,1100,0,1,0,19,197
+firefox,/varliklar/borsa,dark,1366,768,Hisseler,1100,0,1,0,19,197
+firefox,/varliklar/borsa,dark,1440,1100,Hisseler,1100,0,1,0,19,197
+firefox,/varliklar/borsa,dark,1536,640,Hisseler,1100,0,1,0,19,197
+firefox,/varliklar/borsa,dark,1920,1100,Hisseler,1100,0,1,0,19,197
+firefox,/varliklar/araclar,dark,320,568,Araçlar,1385,0,1,0,25,465
+firefox,/varliklar/araclar,dark,360,640,Araçlar,1349,0,1,0,25,465
+firefox,/varliklar/araclar,dark,375,1100,Araçlar,1329,0,1,0,25,465
+firefox,/varliklar/araclar,dark,390,844,Araçlar,1329,0,1,0,25,465
+firefox,/varliklar/araclar,dark,414,1100,Araçlar,1285,0,1,0,25,465
+firefox,/varliklar/araclar,dark,430,640,Araçlar,1285,0,1,0,25,465
+firefox,/varliklar/araclar,dark,768,1100,Araçlar,1100,0,1,0,25,465
+firefox,/varliklar/araclar,dark,930,640,Araçlar,1100,0,1,0,25,465
+firefox,/varliklar/araclar,dark,931,1100,Araçlar,1100,0,1,0,31,465
+firefox,/varliklar/araclar,dark,1024,640,Araçlar,949,0,1,0,31,465
+firefox,/varliklar/araclar,dark,1140,1100,Araçlar,1100,0,1,0,31,465
+firefox,/varliklar/araclar,dark,1141,640,Araçlar,1100,0,1,0,31,465
+firefox,/varliklar/araclar,dark,1280,1100,Araçlar,1100,0,1,0,31,465
+firefox,/varliklar/araclar,dark,1366,768,Araçlar,1100,0,1,0,31,465
+firefox,/varliklar/araclar,dark,1440,1100,Araçlar,1100,0,1,0,31,465
+firefox,/varliklar/araclar,dark,1536,640,Araçlar,1100,0,1,0,31,465
+firefox,/varliklar/araclar,dark,1920,1100,Araçlar,1100,0,1,0,31,465
+firefox,/borclar/krediler,dark,320,568,Krediler,844,0,1,0,14,194
+firefox,/borclar/krediler,dark,360,640,Krediler,641,0,1,0,14,194
+firefox,/borclar/krediler,dark,375,1100,Krediler,1100,0,1,0,14,194
+firefox,/borclar/krediler,dark,390,844,Krediler,1100,0,1,0,14,194
+firefox,/borclar/krediler,dark,414,1100,Krediler,1100,0,1,0,14,194
+firefox,/borclar/krediler,dark,430,640,Krediler,1100,0,1,0,14,194
+firefox,/borclar/krediler,dark,768,1100,Krediler,1100,0,1,0,14,194
+firefox,/borclar/krediler,dark,930,640,Krediler,1100,0,1,0,14,194
+firefox,/borclar/krediler,dark,931,1100,Krediler,1100,0,1,0,20,194
+firefox,/borclar/krediler,dark,1024,640,Krediler,640,0,1,0,20,194
+firefox,/borclar/krediler,dark,1140,1100,Krediler,1100,0,1,0,20,194
+firefox,/borclar/krediler,dark,1141,640,Krediler,1100,0,1,0,20,194
+firefox,/borclar/krediler,dark,1280,1100,Krediler,1100,0,1,0,20,194
+firefox,/borclar/krediler,dark,1366,768,Krediler,1100,0,1,0,20,194
+firefox,/borclar/krediler,dark,1440,1100,Krediler,1100,0,1,0,20,194
+firefox,/borclar/krediler,dark,1536,640,Krediler,1100,0,1,0,20,194
+firefox,/borclar/krediler,dark,1920,1100,Krediler,1100,0,1,0,20,194
+firefox,/borclar/kisiler,dark,320,568,Kişiler,844,0,1,0,17,291
+firefox,/borclar/kisiler,dark,360,640,Kişiler,805,0,1,0,17,291
+firefox,/borclar/kisiler,dark,375,1100,Kişiler,1100,0,1,0,17,291
+firefox,/borclar/kisiler,dark,390,844,Kişiler,1100,0,1,0,17,291
+firefox,/borclar/kisiler,dark,414,1100,Kişiler,1100,0,1,0,17,291
+firefox,/borclar/kisiler,dark,430,640,Kişiler,1100,0,1,0,17,291
+firefox,/borclar/kisiler,dark,768,1100,Kişiler,1100,0,1,0,17,291
+firefox,/borclar/kisiler,dark,930,640,Kişiler,1100,0,1,0,17,291
+firefox,/borclar/kisiler,dark,931,1100,Kişiler,1100,0,1,0,23,291
+firefox,/borclar/kisiler,dark,1024,640,Kişiler,1100,0,1,0,23,291
+firefox,/borclar/kisiler,dark,1140,1100,Kişiler,1100,0,1,0,23,291
+firefox,/borclar/kisiler,dark,1141,640,Kişiler,781,0,1,0,23,291
+firefox,/borclar/kisiler,dark,1280,1100,Kişiler,1100,0,1,0,23,291
+firefox,/borclar/kisiler,dark,1366,768,Kişiler,1100,0,1,0,23,291
+firefox,/borclar/kisiler,dark,1440,1100,Kişiler,1100,0,1,0,23,291
+firefox,/borclar/kisiler,dark,1536,640,Kişiler,781,0,1,0,23,291
+firefox,/borclar/kisiler,dark,1920,1100,Kişiler,1100,0,1,0,23,291
+firefox,/odemeler,dark,320,568,Ödemeler,876,0,1,0,22,275
+firefox,/odemeler,dark,360,640,Ödemeler,860,0,1,0,22,275
+firefox,/odemeler,dark,375,1100,Ödemeler,1100,0,1,0,22,275
+firefox,/odemeler,dark,390,844,Ödemeler,1100,0,1,0,22,275
+firefox,/odemeler,dark,414,1100,Ödemeler,1100,0,1,0,22,275
+firefox,/odemeler,dark,430,640,Ödemeler,1100,0,1,0,22,275
+firefox,/odemeler,dark,768,1100,Ödemeler,1100,0,1,0,22,275
+firefox,/odemeler,dark,930,640,Ödemeler,1100,0,1,0,22,275
+firefox,/odemeler,dark,931,1100,Ödemeler,1100,0,1,0,28,275
+firefox,/odemeler,dark,1024,640,Ödemeler,1100,0,1,0,28,275
+firefox,/odemeler,dark,1140,1100,Ödemeler,1100,0,1,0,28,275
+firefox,/odemeler,dark,1141,640,Ödemeler,1100,0,1,0,28,275
+firefox,/odemeler,dark,1280,1100,Ödemeler,1100,0,1,0,28,275
+firefox,/odemeler,dark,1366,768,Ödemeler,1100,0,1,0,28,275
+firefox,/odemeler,dark,1440,1100,Ödemeler,1100,0,1,0,28,275
+firefox,/odemeler,dark,1536,640,Ödemeler,1100,0,1,0,28,275
+firefox,/odemeler,dark,1920,1100,Ödemeler,1100,0,1,0,28,275
+firefox,/odemeler/hedefler,dark,320,568,Bütçe ve hedefler,844,0,1,0,14,179
+firefox,/odemeler/hedefler,dark,360,640,Bütçe ve hedefler,640,0,1,0,14,179
+firefox,/odemeler/hedefler,dark,375,1100,Bütçe ve hedefler,1100,0,1,0,14,179
+firefox,/odemeler/hedefler,dark,390,844,Bütçe ve hedefler,1100,0,1,0,14,179
+firefox,/odemeler/hedefler,dark,414,1100,Bütçe ve hedefler,1100,0,1,0,14,179
+firefox,/odemeler/hedefler,dark,430,640,Bütçe ve hedefler,1100,0,1,0,14,179
+firefox,/odemeler/hedefler,dark,768,1100,Bütçe ve hedefler,1100,0,1,0,14,179
+firefox,/odemeler/hedefler,dark,930,640,Bütçe ve hedefler,1100,0,1,0,14,179
+firefox,/odemeler/hedefler,dark,931,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+firefox,/odemeler/hedefler,dark,1024,640,Bütçe ve hedefler,640,0,1,0,20,179
+firefox,/odemeler/hedefler,dark,1140,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+firefox,/odemeler/hedefler,dark,1141,640,Bütçe ve hedefler,1100,0,1,0,20,179
+firefox,/odemeler/hedefler,dark,1280,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+firefox,/odemeler/hedefler,dark,1366,768,Bütçe ve hedefler,1100,0,1,0,20,179
+firefox,/odemeler/hedefler,dark,1440,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+firefox,/odemeler/hedefler,dark,1536,640,Bütçe ve hedefler,1100,0,1,0,20,179
+firefox,/odemeler/hedefler,dark,1920,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+firefox,/odemeler/alsam-mi,dark,320,568,Alsam mı?,844,0,1,0,18,165
+firefox,/odemeler/alsam-mi,dark,360,640,Alsam mı?,640,0,1,0,18,165
+firefox,/odemeler/alsam-mi,dark,375,1100,Alsam mı?,1100,0,1,0,18,165
+firefox,/odemeler/alsam-mi,dark,390,844,Alsam mı?,1100,0,1,0,18,165
+firefox,/odemeler/alsam-mi,dark,414,1100,Alsam mı?,1100,0,1,0,18,165
+firefox,/odemeler/alsam-mi,dark,430,640,Alsam mı?,640,0,1,0,18,165
+firefox,/odemeler/alsam-mi,dark,768,1100,Alsam mı?,1100,0,1,0,18,165
+firefox,/odemeler/alsam-mi,dark,930,640,Alsam mı?,1100,0,1,0,18,165
+firefox,/odemeler/alsam-mi,dark,931,1100,Alsam mı?,1100,0,1,0,24,165
+firefox,/odemeler/alsam-mi,dark,1024,640,Alsam mı?,1100,0,1,0,24,165
+firefox,/odemeler/alsam-mi,dark,1140,1100,Alsam mı?,1100,0,1,0,24,165
+firefox,/odemeler/alsam-mi,dark,1141,640,Alsam mı?,1100,0,1,0,24,165
+firefox,/odemeler/alsam-mi,dark,1280,1100,Alsam mı?,1100,0,1,0,24,165
+firefox,/odemeler/alsam-mi,dark,1366,768,Alsam mı?,1100,0,1,0,24,165
+firefox,/odemeler/alsam-mi,dark,1440,1100,Alsam mı?,1100,0,1,0,24,165
+firefox,/odemeler/alsam-mi,dark,1536,640,Alsam mı?,1100,0,1,0,24,165
+firefox,/odemeler/alsam-mi,dark,1920,1100,Alsam mı?,1100,0,1,0,24,165
+firefox,/odemeler/liste,dark,320,568,Alınacaklar,1111,0,1,0,22,404
+firefox,/odemeler/liste,dark,360,640,Alınacaklar,1111,0,1,0,22,404
+firefox,/odemeler/liste,dark,375,1100,Alınacaklar,1100,0,1,0,22,404
+firefox,/odemeler/liste,dark,390,844,Alınacaklar,1100,0,1,0,22,404
+firefox,/odemeler/liste,dark,414,1100,Alınacaklar,1100,0,1,0,22,404
+firefox,/odemeler/liste,dark,430,640,Alınacaklar,1100,0,1,0,22,404
+firefox,/odemeler/liste,dark,768,1100,Alınacaklar,1100,0,1,0,22,404
+firefox,/odemeler/liste,dark,930,640,Alınacaklar,1100,0,1,0,22,404
+firefox,/odemeler/liste,dark,931,1100,Alınacaklar,1100,0,1,0,28,404
+firefox,/odemeler/liste,dark,1024,640,Alınacaklar,1100,0,1,0,28,404
+firefox,/odemeler/liste,dark,1140,1100,Alınacaklar,1100,0,1,0,28,404
+firefox,/odemeler/liste,dark,1141,640,Alınacaklar,1100,0,1,0,28,404
+firefox,/odemeler/liste,dark,1280,1100,Alınacaklar,1100,0,1,0,28,404
+firefox,/odemeler/liste,dark,1366,768,Alınacaklar,1100,0,1,0,28,404
+firefox,/odemeler/liste,dark,1440,1100,Alınacaklar,1100,0,1,0,28,404
+firefox,/odemeler/liste,dark,1536,640,Alınacaklar,1100,0,1,0,28,404
+firefox,/odemeler/liste,dark,1920,1100,Alınacaklar,1100,0,1,0,28,404
+firefox,/odemeler/baglamlar,dark,320,568,Gider grupları,844,0,1,0,17,250
+firefox,/odemeler/baglamlar,dark,360,640,Gider grupları,735,0,1,0,17,250
+firefox,/odemeler/baglamlar,dark,375,1100,Gider grupları,1100,0,1,0,17,250
+firefox,/odemeler/baglamlar,dark,390,844,Gider grupları,1100,0,1,0,17,250
+firefox,/odemeler/baglamlar,dark,414,1100,Gider grupları,1100,0,1,0,17,250
+firefox,/odemeler/baglamlar,dark,430,640,Gider grupları,1100,0,1,0,17,250
+firefox,/odemeler/baglamlar,dark,768,1100,Gider grupları,1100,0,1,0,17,250
+firefox,/odemeler/baglamlar,dark,930,640,Gider grupları,1100,0,1,0,17,250
+firefox,/odemeler/baglamlar,dark,931,1100,Gider grupları,1100,0,1,0,23,250
+firefox,/odemeler/baglamlar,dark,1024,640,Gider grupları,1100,0,1,0,23,250
+firefox,/odemeler/baglamlar,dark,1140,1100,Gider grupları,1100,0,1,0,23,250
+firefox,/odemeler/baglamlar,dark,1141,640,Gider grupları,1100,0,1,0,23,250
+firefox,/odemeler/baglamlar,dark,1280,1100,Gider grupları,1100,0,1,0,23,250
+firefox,/odemeler/baglamlar,dark,1366,768,Gider grupları,1100,0,1,0,23,250
+firefox,/odemeler/baglamlar,dark,1440,1100,Gider grupları,1100,0,1,0,23,250
+firefox,/odemeler/baglamlar,dark,1536,640,Gider grupları,1100,0,1,0,23,250
+firefox,/odemeler/baglamlar,dark,1920,1100,Gider grupları,1100,0,1,0,23,250
+firefox,/analiz,dark,320,568,Analiz,2693,0,1,0,22,1323
+firefox,/analiz,dark,360,640,Analiz,2593,0,1,0,22,1314
+firefox,/analiz,dark,375,1100,Analiz,2593,0,1,0,22,1323
+firefox,/analiz,dark,390,844,Analiz,2595,0,1,0,22,1323
+firefox,/analiz,dark,414,1100,Analiz,2604,0,1,0,22,1323
+firefox,/analiz,dark,430,640,Analiz,2539,0,1,0,22,1323
+firefox,/analiz,dark,768,1100,Analiz,2044,0,1,0,22,1323
+firefox,/analiz,dark,930,640,Analiz,2061,0,1,0,22,1323
+firefox,/analiz,dark,931,1100,Analiz,2061,0,1,0,28,1323
+firefox,/analiz,dark,1024,640,Analiz,2079,0,1,0,28,1323
+firefox,/analiz,dark,1140,1100,Analiz,2059,0,1,0,28,1323
+firefox,/analiz,dark,1141,640,Analiz,2059,0,1,0,28,1323
+firefox,/analiz,dark,1280,1100,Analiz,1593,0,1,0,28,1323
+firefox,/analiz,dark,1366,768,Analiz,1593,0,1,0,28,1323
+firefox,/analiz,dark,1440,1100,Analiz,1593,0,1,0,28,1323
+firefox,/analiz,dark,1536,640,Analiz,1593,0,1,0,28,1323
+firefox,/analiz,dark,1920,1100,Analiz,1593,0,1,0,28,1323
+firefox,/analiz/detay,dark,320,568,Hareketler,1019,0,1,0,27,345
+firefox,/analiz/detay,dark,360,640,Hareketler,997,0,1,0,27,345
+firefox,/analiz/detay,dark,375,1100,Hareketler,1100,0,1,0,27,345
+firefox,/analiz/detay,dark,390,844,Hareketler,947,0,1,0,28,345
+firefox,/analiz/detay,dark,414,1100,Hareketler,1100,0,1,0,28,345
+firefox,/analiz/detay,dark,430,640,Hareketler,947,0,1,0,28,345
+firefox,/analiz/detay,dark,768,1100,Hareketler,1100,0,1,0,28,345
+firefox,/analiz/detay,dark,930,640,Hareketler,1100,0,1,0,28,345
+firefox,/analiz/detay,dark,931,1100,Hareketler,1100,0,1,0,33,345
+firefox,/analiz/detay,dark,1024,640,Hareketler,1100,0,1,0,33,345
+firefox,/analiz/detay,dark,1140,1100,Hareketler,1100,0,1,0,33,345
+firefox,/analiz/detay,dark,1141,640,Hareketler,907,0,1,0,33,345
+firefox,/analiz/detay,dark,1280,1100,Hareketler,1100,0,1,0,33,345
+firefox,/analiz/detay,dark,1366,768,Hareketler,1100,0,1,0,33,345
+firefox,/analiz/detay,dark,1440,1100,Hareketler,1100,0,1,0,33,345
+firefox,/analiz/detay,dark,1536,640,Hareketler,1100,0,1,0,33,345
+firefox,/analiz/detay,dark,1920,1100,Hareketler,1100,0,1,0,33,345
+firefox,/analiz/asistan,dark,320,568,Asistan,844,0,1,0,16,314
+firefox,/analiz/asistan,dark,360,640,Asistan,748,0,1,0,16,314
+firefox,/analiz/asistan,dark,375,1100,Asistan,1100,0,1,0,16,314
+firefox,/analiz/asistan,dark,390,844,Asistan,1100,0,1,0,16,314
+firefox,/analiz/asistan,dark,414,1100,Asistan,1100,0,1,0,16,314
+firefox,/analiz/asistan,dark,430,640,Asistan,1100,0,1,0,16,314
+firefox,/analiz/asistan,dark,768,1100,Asistan,1100,0,1,0,16,322
+firefox,/analiz/asistan,dark,930,640,Asistan,1100,0,1,0,16,322
+firefox,/analiz/asistan,dark,931,1100,Asistan,1100,0,1,0,22,322
+firefox,/analiz/asistan,dark,1024,640,Asistan,640,0,1,0,22,322
+firefox,/analiz/asistan,dark,1140,1100,Asistan,1100,0,1,0,22,322
+firefox,/analiz/asistan,dark,1141,640,Asistan,1100,0,1,0,22,322
+firefox,/analiz/asistan,dark,1280,1100,Asistan,1100,0,1,0,22,322
+firefox,/analiz/asistan,dark,1366,768,Asistan,1100,0,1,0,22,322
+firefox,/analiz/asistan,dark,1440,1100,Asistan,1100,0,1,0,22,322
+firefox,/analiz/asistan,dark,1536,640,Asistan,640,0,1,0,22,322
+firefox,/analiz/asistan,dark,1920,1100,Asistan,1100,0,1,0,22,322
+firefox,/veri-sagligi,dark,320,568,Veri kontrolü,2860,0,1,0,27,1947
+firefox,/veri-sagligi,dark,360,640,Veri kontrolü,2691,0,1,0,27,1947
+firefox,/veri-sagligi,dark,375,1100,Veri kontrolü,2693,0,1,0,27,1947
+firefox,/veri-sagligi,dark,390,844,Veri kontrolü,2693,0,1,0,27,1947
+firefox,/veri-sagligi,dark,414,1100,Veri kontrolü,2561,0,1,0,27,1947
+firefox,/veri-sagligi,dark,430,640,Veri kontrolü,2496,0,1,0,27,1947
+firefox,/veri-sagligi,dark,768,1100,Veri kontrolü,2035,0,1,0,27,1947
+firefox,/veri-sagligi,dark,930,640,Veri kontrolü,2035,0,1,0,27,1947
+firefox,/veri-sagligi,dark,931,1100,Veri kontrolü,2071,0,1,0,33,1947
+firefox,/veri-sagligi,dark,1024,640,Veri kontrolü,2006,0,1,0,33,1947
+firefox,/veri-sagligi,dark,1140,1100,Veri kontrolü,2008,0,1,0,33,1947
+firefox,/veri-sagligi,dark,1141,640,Veri kontrolü,2008,0,1,0,33,1947
+firefox,/veri-sagligi,dark,1280,1100,Veri kontrolü,2008,0,1,0,33,1947
+firefox,/veri-sagligi,dark,1366,768,Veri kontrolü,2008,0,1,0,33,1947
+firefox,/veri-sagligi,dark,1440,1100,Veri kontrolü,2008,0,1,0,33,1947
+firefox,/veri-sagligi,dark,1536,640,Veri kontrolü,2008,0,1,0,33,1947
+firefox,/veri-sagligi,dark,1920,1100,Veri kontrolü,2008,0,1,0,33,1947
+firefox,/veri-sagligi/islemler,dark,320,568,Bakım,1107,0,1,0,19,535
+firefox,/veri-sagligi/islemler,dark,360,640,Bakım,1107,0,1,0,19,535
+firefox,/veri-sagligi/islemler,dark,375,1100,Bakım,1107,0,1,0,19,535
+firefox,/veri-sagligi/islemler,dark,390,844,Bakım,1107,0,1,0,19,535
+firefox,/veri-sagligi/islemler,dark,414,1100,Bakım,1107,0,1,0,19,535
+firefox,/veri-sagligi/islemler,dark,430,640,Bakım,1107,0,1,0,19,535
+firefox,/veri-sagligi/islemler,dark,768,1100,Bakım,1100,0,1,0,19,535
+firefox,/veri-sagligi/islemler,dark,930,640,Bakım,1100,0,1,0,19,535
+firefox,/veri-sagligi/islemler,dark,931,1100,Bakım,1100,0,1,0,25,535
+firefox,/veri-sagligi/islemler,dark,1024,640,Bakım,731,0,1,0,25,535
+firefox,/veri-sagligi/islemler,dark,1140,1100,Bakım,1100,0,1,0,25,535
+firefox,/veri-sagligi/islemler,dark,1141,640,Bakım,731,0,1,0,25,535
+firefox,/veri-sagligi/islemler,dark,1280,1100,Bakım,1100,0,1,0,25,535
+firefox,/veri-sagligi/islemler,dark,1366,768,Bakım,1100,0,1,0,25,535
+firefox,/veri-sagligi/islemler,dark,1440,1100,Bakım,1100,0,1,0,25,535
+firefox,/veri-sagligi/islemler,dark,1536,640,Bakım,1100,0,1,0,25,535
+firefox,/veri-sagligi/islemler,dark,1920,1100,Bakım,1100,0,1,0,25,535
+firefox,/veri-sagligi/kullanim,dark,320,568,Kullanım istatistikleri,1365,0,1,0,12,713
+firefox,/veri-sagligi/kullanim,dark,360,640,Kullanım istatistikleri,1257,0,1,0,12,713
+firefox,/veri-sagligi/kullanim,dark,375,1100,Kullanım istatistikleri,1237,0,1,0,12,713
+firefox,/veri-sagligi/kullanim,dark,390,844,Kullanım istatistikleri,1237,0,1,0,12,713
+firefox,/veri-sagligi/kullanim,dark,414,1100,Kullanım istatistikleri,1221,0,1,0,12,713
+firefox,/veri-sagligi/kullanim,dark,430,640,Kullanım istatistikleri,1221,0,1,0,12,713
+firefox,/veri-sagligi/kullanim,dark,768,1100,Kullanım istatistikleri,1100,0,1,0,12,713
+firefox,/veri-sagligi/kullanim,dark,930,640,Kullanım istatistikleri,1100,0,1,0,12,713
+firefox,/veri-sagligi/kullanim,dark,931,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+firefox,/veri-sagligi/kullanim,dark,1024,640,Kullanım istatistikleri,1100,0,1,0,18,713
+firefox,/veri-sagligi/kullanim,dark,1140,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+firefox,/veri-sagligi/kullanim,dark,1141,640,Kullanım istatistikleri,1100,0,1,0,18,713
+firefox,/veri-sagligi/kullanim,dark,1280,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+firefox,/veri-sagligi/kullanim,dark,1366,768,Kullanım istatistikleri,947,0,1,0,18,713
+firefox,/veri-sagligi/kullanim,dark,1440,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+firefox,/veri-sagligi/kullanim,dark,1536,640,Kullanım istatistikleri,1100,0,1,0,18,713
+firefox,/veri-sagligi/kullanim,dark,1920,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+firefox,/?bolum=hesaplar,dark,320,568,Hesaplarım,1531,0,1,0,28,380
+firefox,/?bolum=hesaplar,dark,360,640,Hesaplarım,1518,0,1,0,28,380
+firefox,/?bolum=hesaplar,dark,375,1100,Hesaplarım,1382,0,1,0,28,380
+firefox,/?bolum=hesaplar,dark,390,844,Hesaplarım,1383,0,1,0,29,380
+firefox,/?bolum=hesaplar,dark,414,1100,Hesaplarım,1383,0,1,0,29,380
+firefox,/?bolum=hesaplar,dark,430,640,Hesaplarım,1384,0,1,0,29,380
+firefox,/?bolum=hesaplar,dark,768,1100,Hesaplarım,1384,0,1,0,29,380
+firefox,/?bolum=hesaplar,dark,930,640,Hesaplarım,1387,0,1,0,29,380
+firefox,/?bolum=hesaplar,dark,931,1100,Hesaplarım,1387,0,1,0,34,380
+firefox,/?bolum=hesaplar,dark,1024,640,Hesaplarım,1449,0,1,0,34,380
+firefox,/?bolum=hesaplar,dark,1140,1100,Hesaplarım,1449,0,1,0,34,380
+firefox,/?bolum=hesaplar,dark,1141,640,Hesaplarım,876,0,1,0,34,380
+firefox,/?bolum=hesaplar,dark,1280,1100,Hesaplarım,1100,0,1,0,34,380
+firefox,/?bolum=hesaplar,dark,1366,768,Hesaplarım,1100,0,1,0,34,380
+firefox,/?bolum=hesaplar,dark,1440,1100,Hesaplarım,1100,0,1,0,34,380
+firefox,/?bolum=hesaplar,dark,1536,640,Hesaplarım,1100,0,1,0,34,380
+firefox,/?bolum=hesaplar,dark,1920,1100,Hesaplarım,1100,0,1,0,34,380
+firefox,/?bolum=plan,dark,320,568,Planım,1922,0,1,0,52,706
+firefox,/?bolum=plan,dark,360,640,Planım,1875,0,1,0,52,706
+firefox,/?bolum=plan,dark,375,1100,Planım,1758,0,1,0,52,706
+firefox,/?bolum=plan,dark,390,844,Planım,1768,0,1,0,53,706
+firefox,/?bolum=plan,dark,414,1100,Planım,1768,0,1,0,53,706
+firefox,/?bolum=plan,dark,430,640,Planım,1768,0,1,0,53,706
+firefox,/?bolum=plan,dark,768,1100,Planım,1732,0,1,0,53,706
+firefox,/?bolum=plan,dark,930,640,Planım,1738,0,1,0,53,706
+firefox,/?bolum=plan,dark,931,1100,Planım,1738,0,1,0,58,706
+firefox,/?bolum=plan,dark,1024,640,Planım,1800,0,1,0,58,706
+firefox,/?bolum=plan,dark,1140,1100,Planım,1800,0,1,0,58,706
+firefox,/?bolum=plan,dark,1141,640,Planım,1117,0,1,0,58,706
+firefox,/?bolum=plan,dark,1280,1100,Planım,1100,0,1,0,58,706
+firefox,/?bolum=plan,dark,1366,768,Planım,1100,0,1,0,58,706
+firefox,/?bolum=plan,dark,1440,1100,Planım,1100,0,1,0,58,706
+firefox,/?bolum=plan,dark,1536,640,Planım,1100,0,1,0,58,706
+firefox,/?bolum=plan,dark,1920,1100,Planım,1100,0,1,0,58,706
+firefox,/?bolum=portfoy,dark,320,568,Portföyüm,1325,0,1,0,23,339
+firefox,/?bolum=portfoy,dark,360,640,Portföyüm,1325,0,1,0,23,339
+firefox,/?bolum=portfoy,dark,375,1100,Portföyüm,1198,0,1,0,23,339
+firefox,/?bolum=portfoy,dark,390,844,Portföyüm,1197,0,1,0,24,339
+firefox,/?bolum=portfoy,dark,414,1100,Portföyüm,1205,0,1,0,24,339
+firefox,/?bolum=portfoy,dark,430,640,Portföyüm,1211,0,1,0,24,339
+firefox,/?bolum=portfoy,dark,768,1100,Portföyüm,1319,0,1,0,24,339
+firefox,/?bolum=portfoy,dark,930,640,Portföyüm,1319,0,1,0,24,339
+firefox,/?bolum=portfoy,dark,931,1100,Portföyüm,1306,0,1,0,29,339
+firefox,/?bolum=portfoy,dark,1024,640,Portföyüm,1383,0,1,0,29,339
+firefox,/?bolum=portfoy,dark,1140,1100,Portföyüm,1412,0,1,0,29,339
+firefox,/?bolum=portfoy,dark,1141,640,Portföyüm,1100,0,1,0,29,339
+firefox,/?bolum=portfoy,dark,1280,1100,Portföyüm,1100,0,1,0,29,339
+firefox,/?bolum=portfoy,dark,1366,768,Portföyüm,819,0,1,0,29,339
+firefox,/?bolum=portfoy,dark,1440,1100,Portföyüm,1100,0,1,0,29,339
+firefox,/?bolum=portfoy,dark,1536,640,Portföyüm,1100,0,1,0,29,339
+firefox,/?bolum=portfoy,dark,1920,1100,Portföyüm,1100,0,1,0,29,339
+firefox,/?bolum=bildirim,dark,320,568,Bildirimler,1842,0,1,0,34,983
+firefox,/?bolum=bildirim,dark,360,640,Bildirimler,1770,0,1,0,34,983
+firefox,/?bolum=bildirim,dark,375,1100,Bildirimler,1770,0,1,0,34,983
+firefox,/?bolum=bildirim,dark,390,844,Bildirimler,1770,0,1,0,34,983
+firefox,/?bolum=bildirim,dark,414,1100,Bildirimler,1718,0,1,0,34,983
+firefox,/?bolum=bildirim,dark,430,640,Bildirimler,1651,0,1,0,34,983
+firefox,/?bolum=bildirim,dark,768,1100,Bildirimler,1561,0,1,0,34,983
+firefox,/?bolum=bildirim,dark,930,640,Bildirimler,1561,0,1,0,34,983
+firefox,/?bolum=bildirim,dark,931,1100,Bildirimler,1561,0,1,0,40,983
+firefox,/?bolum=bildirim,dark,1024,640,Bildirimler,1573,0,1,0,40,983
+firefox,/?bolum=bildirim,dark,1140,1100,Bildirimler,1573,0,1,0,40,983
+firefox,/?bolum=bildirim,dark,1141,640,Bildirimler,1573,0,1,0,40,983
+firefox,/?bolum=bildirim,dark,1280,1100,Bildirimler,1573,0,1,0,40,983
+firefox,/?bolum=bildirim,dark,1366,768,Bildirimler,1573,0,1,0,40,983
+firefox,/?bolum=bildirim,dark,1440,1100,Bildirimler,1573,0,1,0,40,983
+firefox,/?bolum=bildirim,dark,1536,640,Bildirimler,1573,0,1,0,40,983
+firefox,/?bolum=bildirim,dark,1920,1100,Bildirimler,1573,0,1,0,40,983
+firefox,/?overview=1,dark,320,568,Aylık özet,3204,0,1,0,37,1671
+firefox,/?overview=1,dark,360,640,Aylık özet,2963,0,1,0,37,1671
+firefox,/?overview=1,dark,375,1100,Aylık özet,2899,0,1,0,37,1671
+firefox,/?overview=1,dark,390,844,Aylık özet,2899,0,1,0,37,1671
+firefox,/?overview=1,dark,414,1100,Aylık özet,2899,0,1,0,37,1671
+firefox,/?overview=1,dark,430,640,Aylık özet,2820,0,1,0,37,1671
+firefox,/?overview=1,dark,768,1100,Aylık özet,2584,0,1,0,37,1671
+firefox,/?overview=1,dark,930,640,Aylık özet,2700,0,1,0,37,1671
+firefox,/?overview=1,dark,931,1100,Aylık özet,2706,0,1,0,43,1671
+firefox,/?overview=1,dark,1024,640,Aylık özet,2677,0,1,0,43,1671
+firefox,/?overview=1,dark,1140,1100,Aylık özet,2660,0,1,0,43,1671
+firefox,/?overview=1,dark,1141,640,Aylık özet,2402,0,1,0,42,1641
+firefox,/?overview=1,dark,1280,1100,Aylık özet,2095,0,1,0,42,1711
+firefox,/?overview=1,dark,1366,768,Aylık özet,2099,0,1,0,42,1711
+firefox,/?overview=1,dark,1440,1100,Aylık özet,2066,0,1,0,42,1711
+firefox,/?overview=1,dark,1536,640,Aylık özet,2067,0,1,0,42,1711
+firefox,/?overview=1,dark,1920,1100,Aylık özet,2067,0,1,0,42,1711
+firefox,/login,dark,320,568,Giriş yap,844,0,1,0,5,114
+firefox,/login,dark,360,640,Giriş yap,640,0,1,0,5,114
+firefox,/login,dark,375,1100,Giriş yap,1100,0,1,0,5,114
+firefox,/login,dark,390,844,Giriş yap,1100,0,1,0,5,114
+firefox,/login,dark,414,1100,Giriş yap,1100,0,1,0,5,114
+firefox,/login,dark,430,640,Giriş yap,1100,0,1,0,5,114
+firefox,/login,dark,768,1100,Giriş yap,1100,0,1,0,5,114
+firefox,/login,dark,930,640,Giriş yap,1100,0,1,0,5,114
+firefox,/login,dark,931,1100,Giriş yap,1100,0,1,0,5,114
+firefox,/login,dark,1024,640,Giriş yap,640,0,1,0,5,217
+firefox,/login,dark,1140,1100,Giriş yap,1100,0,1,0,5,217
+firefox,/login,dark,1141,640,Giriş yap,1100,0,1,0,5,217
+firefox,/login,dark,1280,1100,Giriş yap,1100,0,1,0,5,217
+firefox,/login,dark,1366,768,Giriş yap,1100,0,1,0,5,217
+firefox,/login,dark,1440,1100,Giriş yap,1100,0,1,0,5,217
+firefox,/login,dark,1536,640,Giriş yap,640,0,1,0,5,217
+firefox,/login,dark,1920,1100,Giriş yap,1100,0,1,0,5,217
+webkit,/,light,320,568,Bugün,1599,0,1,0,38,557
+webkit,/,light,360,640,Bugün,1581,0,1,0,38,557
+webkit,/,light,375,1100,Bugün,1426,0,1,0,38,557
+webkit,/,light,390,844,Bugün,1405,0,1,0,38,557
+webkit,/,light,414,1100,Bugün,1405,0,1,0,38,557
+webkit,/,light,430,640,Bugün,1405,0,1,0,38,557
+webkit,/,light,768,1100,Bugün,1388,0,1,0,38,557
+webkit,/,light,930,640,Bugün,1388,0,1,0,38,557
+webkit,/,light,931,1100,Bugün,1388,0,1,0,44,557
+webkit,/,light,1024,640,Bugün,1422,0,1,0,44,557
+webkit,/,light,1140,1100,Bugün,1422,0,1,0,44,557
+webkit,/,light,1141,640,Bugün,1100,0,1,0,44,557
+webkit,/,light,1280,1100,Bugün,1100,0,1,0,44,557
+webkit,/,light,1366,768,Bugün,867,0,1,0,44,557
+webkit,/,light,1440,1100,Bugün,1100,0,1,0,44,557
+webkit,/,light,1536,640,Bugün,1100,0,1,0,44,557
+webkit,/,light,1920,1100,Bugün,1100,0,1,0,44,557
+webkit,/kartlar,light,320,568,Hesaplar ve kartlar,1368,0,1,0,25,513
+webkit,/kartlar,light,360,640,Hesaplar ve kartlar,1347,0,1,0,25,513
+webkit,/kartlar,light,375,1100,Hesaplar ve kartlar,1334,0,1,0,25,513
+webkit,/kartlar,light,390,844,Hesaplar ve kartlar,1334,0,1,0,25,513
+webkit,/kartlar,light,414,1100,Hesaplar ve kartlar,1334,0,1,0,25,513
+webkit,/kartlar,light,430,640,Hesaplar ve kartlar,1334,0,1,0,25,513
+webkit,/kartlar,light,768,1100,Hesaplar ve kartlar,1100,0,1,0,25,571
+webkit,/kartlar,light,930,640,Hesaplar ve kartlar,1100,0,1,0,25,571
+webkit,/kartlar,light,931,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+webkit,/kartlar,light,1024,640,Hesaplar ve kartlar,1100,0,1,0,31,571
+webkit,/kartlar,light,1140,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+webkit,/kartlar,light,1141,640,Hesaplar ve kartlar,1100,0,1,0,31,571
+webkit,/kartlar,light,1280,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+webkit,/kartlar,light,1366,768,Hesaplar ve kartlar,1100,0,1,0,31,571
+webkit,/kartlar,light,1440,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+webkit,/kartlar,light,1536,640,Hesaplar ve kartlar,1100,0,1,0,31,571
+webkit,/kartlar,light,1920,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+webkit,/varliklar,light,320,568,Varlıklar,870,0,1,0,16,304
+webkit,/varliklar,light,360,640,Varlıklar,842,0,1,0,16,304
+webkit,/varliklar,light,375,1100,Varlıklar,1100,0,1,0,16,304
+webkit,/varliklar,light,390,844,Varlıklar,844,0,1,0,16,304
+webkit,/varliklar,light,414,1100,Varlıklar,1100,0,1,0,16,304
+webkit,/varliklar,light,430,640,Varlıklar,1100,0,1,0,16,304
+webkit,/varliklar,light,768,1100,Varlıklar,1100,0,1,0,16,304
+webkit,/varliklar,light,930,640,Varlıklar,1100,0,1,0,16,304
+webkit,/varliklar,light,931,1100,Varlıklar,1100,0,1,0,22,304
+webkit,/varliklar,light,1024,640,Varlıklar,1100,0,1,0,22,304
+webkit,/varliklar,light,1140,1100,Varlıklar,1100,0,1,0,22,304
+webkit,/varliklar,light,1141,640,Varlıklar,1100,0,1,0,22,304
+webkit,/varliklar,light,1280,1100,Varlıklar,1100,0,1,0,22,304
+webkit,/varliklar,light,1366,768,Varlıklar,1100,0,1,0,22,304
+webkit,/varliklar,light,1440,1100,Varlıklar,1100,0,1,0,22,304
+webkit,/varliklar,light,1536,640,Varlıklar,1100,0,1,0,22,304
+webkit,/varliklar,light,1920,1100,Varlıklar,1100,0,1,0,22,304
+webkit,/varliklar/maas,light,320,568,Maaş,568,0,1,0,13,205
+webkit,/varliklar/maas,light,360,640,Maaş,640,0,1,0,13,205
+webkit,/varliklar/maas,light,375,1100,Maaş,1100,0,1,0,13,205
+webkit,/varliklar/maas,light,390,844,Maaş,1100,0,1,0,13,205
+webkit,/varliklar/maas,light,414,1100,Maaş,1100,0,1,0,13,205
+webkit,/varliklar/maas,light,430,640,Maaş,1100,0,1,0,13,205
+webkit,/varliklar/maas,light,768,1100,Maaş,1100,0,1,0,13,205
+webkit,/varliklar/maas,light,930,640,Maaş,1100,0,1,0,13,205
+webkit,/varliklar/maas,light,931,1100,Maaş,1100,0,1,0,19,205
+webkit,/varliklar/maas,light,1024,640,Maaş,1100,0,1,0,19,205
+webkit,/varliklar/maas,light,1140,1100,Maaş,1100,0,1,0,19,205
+webkit,/varliklar/maas,light,1141,640,Maaş,1100,0,1,0,19,205
+webkit,/varliklar/maas,light,1280,1100,Maaş,1100,0,1,0,19,205
+webkit,/varliklar/maas,light,1366,768,Maaş,768,0,1,0,19,205
+webkit,/varliklar/maas,light,1440,1100,Maaş,1100,0,1,0,19,205
+webkit,/varliklar/maas,light,1536,640,Maaş,1100,0,1,0,19,205
+webkit,/varliklar/maas,light,1920,1100,Maaş,1100,0,1,0,19,205
+webkit,/varliklar/altin,light,320,568,Altın,753,0,1,0,14,261
+webkit,/varliklar/altin,light,360,640,Altın,703,0,1,0,14,261
+webkit,/varliklar/altin,light,375,1100,Altın,1100,0,1,0,14,261
+webkit,/varliklar/altin,light,390,844,Altın,844,0,1,0,14,261
+webkit,/varliklar/altin,light,414,1100,Altın,1100,0,1,0,14,261
+webkit,/varliklar/altin,light,430,640,Altın,1100,0,1,0,14,261
+webkit,/varliklar/altin,light,768,1100,Altın,1100,0,1,0,14,261
+webkit,/varliklar/altin,light,930,640,Altın,1100,0,1,0,14,261
+webkit,/varliklar/altin,light,931,1100,Altın,1100,0,1,0,20,261
+webkit,/varliklar/altin,light,1024,640,Altın,1100,0,1,0,20,261
+webkit,/varliklar/altin,light,1140,1100,Altın,1100,0,1,0,20,261
+webkit,/varliklar/altin,light,1141,640,Altın,1100,0,1,0,20,261
+webkit,/varliklar/altin,light,1280,1100,Altın,1100,0,1,0,20,261
+webkit,/varliklar/altin,light,1366,768,Altın,1100,0,1,0,20,261
+webkit,/varliklar/altin,light,1440,1100,Altın,1100,0,1,0,20,261
+webkit,/varliklar/altin,light,1536,640,Altın,1100,0,1,0,20,261
+webkit,/varliklar/altin,light,1920,1100,Altın,1100,0,1,0,20,261
+webkit,/varliklar/borsa,light,320,568,Hisseler,568,0,1,0,13,197
+webkit,/varliklar/borsa,light,360,640,Hisseler,640,0,1,0,13,197
+webkit,/varliklar/borsa,light,375,1100,Hisseler,1100,0,1,0,13,197
+webkit,/varliklar/borsa,light,390,844,Hisseler,1100,0,1,0,13,197
+webkit,/varliklar/borsa,light,414,1100,Hisseler,1100,0,1,0,13,197
+webkit,/varliklar/borsa,light,430,640,Hisseler,1100,0,1,0,13,197
+webkit,/varliklar/borsa,light,768,1100,Hisseler,1100,0,1,0,13,197
+webkit,/varliklar/borsa,light,930,640,Hisseler,1100,0,1,0,13,197
+webkit,/varliklar/borsa,light,931,1100,Hisseler,1100,0,1,0,19,197
+webkit,/varliklar/borsa,light,1024,640,Hisseler,1100,0,1,0,19,197
+webkit,/varliklar/borsa,light,1140,1100,Hisseler,1100,0,1,0,19,197
+webkit,/varliklar/borsa,light,1141,640,Hisseler,1100,0,1,0,19,197
+webkit,/varliklar/borsa,light,1280,1100,Hisseler,1100,0,1,0,19,197
+webkit,/varliklar/borsa,light,1366,768,Hisseler,1100,0,1,0,19,197
+webkit,/varliklar/borsa,light,1440,1100,Hisseler,1100,0,1,0,19,197
+webkit,/varliklar/borsa,light,1536,640,Hisseler,1100,0,1,0,19,197
+webkit,/varliklar/borsa,light,1920,1100,Hisseler,1100,0,1,0,19,197
+webkit,/varliklar/araclar,light,320,568,Araçlar,1383,0,1,0,25,466
+webkit,/varliklar/araclar,light,360,640,Araçlar,1347,0,1,0,25,466
+webkit,/varliklar/araclar,light,375,1100,Araçlar,1327,0,1,0,25,466
+webkit,/varliklar/araclar,light,390,844,Araçlar,1327,0,1,0,25,466
+webkit,/varliklar/araclar,light,414,1100,Araçlar,1283,0,1,0,25,466
+webkit,/varliklar/araclar,light,430,640,Araçlar,1283,0,1,0,25,466
+webkit,/varliklar/araclar,light,768,1100,Araçlar,1100,0,1,0,25,466
+webkit,/varliklar/araclar,light,930,640,Araçlar,1100,0,1,0,25,466
+webkit,/varliklar/araclar,light,931,1100,Araçlar,1100,0,1,0,31,466
+webkit,/varliklar/araclar,light,1024,640,Araçlar,1100,0,1,0,31,466
+webkit,/varliklar/araclar,light,1140,1100,Araçlar,1100,0,1,0,31,466
+webkit,/varliklar/araclar,light,1141,640,Araçlar,1100,0,1,0,31,466
+webkit,/varliklar/araclar,light,1280,1100,Araçlar,1100,0,1,0,31,466
+webkit,/varliklar/araclar,light,1366,768,Araçlar,1100,0,1,0,31,466
+webkit,/varliklar/araclar,light,1440,1100,Araçlar,1100,0,1,0,31,466
+webkit,/varliklar/araclar,light,1536,640,Araçlar,1100,0,1,0,31,466
+webkit,/varliklar/araclar,light,1920,1100,Araçlar,1100,0,1,0,31,466
+webkit,/borclar/krediler,light,320,568,Krediler,641,0,1,0,14,194
+webkit,/borclar/krediler,light,360,640,Krediler,641,0,1,0,14,194
+webkit,/borclar/krediler,light,375,1100,Krediler,1100,0,1,0,14,194
+webkit,/borclar/krediler,light,390,844,Krediler,1100,0,1,0,14,194
+webkit,/borclar/krediler,light,414,1100,Krediler,1100,0,1,0,14,194
+webkit,/borclar/krediler,light,430,640,Krediler,1100,0,1,0,14,194
+webkit,/borclar/krediler,light,768,1100,Krediler,1100,0,1,0,14,194
+webkit,/borclar/krediler,light,930,640,Krediler,1100,0,1,0,14,194
+webkit,/borclar/krediler,light,931,1100,Krediler,1100,0,1,0,20,194
+webkit,/borclar/krediler,light,1024,640,Krediler,1100,0,1,0,20,194
+webkit,/borclar/krediler,light,1140,1100,Krediler,1100,0,1,0,20,194
+webkit,/borclar/krediler,light,1141,640,Krediler,640,0,1,0,20,194
+webkit,/borclar/krediler,light,1280,1100,Krediler,1100,0,1,0,20,194
+webkit,/borclar/krediler,light,1366,768,Krediler,1100,0,1,0,20,194
+webkit,/borclar/krediler,light,1440,1100,Krediler,1100,0,1,0,20,194
+webkit,/borclar/krediler,light,1536,640,Krediler,1100,0,1,0,20,194
+webkit,/borclar/krediler,light,1920,1100,Krediler,1100,0,1,0,20,194
+webkit,/borclar/kisiler,light,320,568,Kişiler,900,0,1,0,17,355
+webkit,/borclar/kisiler,light,360,640,Kişiler,873,0,1,0,17,355
+webkit,/borclar/kisiler,light,375,1100,Kişiler,1100,0,1,0,17,355
+webkit,/borclar/kisiler,light,390,844,Kişiler,1100,0,1,0,17,355
+webkit,/borclar/kisiler,light,414,1100,Kişiler,1100,0,1,0,17,355
+webkit,/borclar/kisiler,light,430,640,Kişiler,1100,0,1,0,17,355
+webkit,/borclar/kisiler,light,768,1100,Kişiler,1100,0,1,0,17,355
+webkit,/borclar/kisiler,light,930,640,Kişiler,1100,0,1,0,17,355
+webkit,/borclar/kisiler,light,931,1100,Kişiler,1100,0,1,0,23,355
+webkit,/borclar/kisiler,light,1024,640,Kişiler,1100,0,1,0,23,355
+webkit,/borclar/kisiler,light,1140,1100,Kişiler,1100,0,1,0,23,355
+webkit,/borclar/kisiler,light,1141,640,Kişiler,829,0,1,0,23,355
+webkit,/borclar/kisiler,light,1280,1100,Kişiler,1100,0,1,0,23,355
+webkit,/borclar/kisiler,light,1366,768,Kişiler,1100,0,1,0,23,355
+webkit,/borclar/kisiler,light,1440,1100,Kişiler,1100,0,1,0,23,355
+webkit,/borclar/kisiler,light,1536,640,Kişiler,1100,0,1,0,23,355
+webkit,/borclar/kisiler,light,1920,1100,Kişiler,1100,0,1,0,23,355
+webkit,/odemeler,light,320,568,Ödemeler,876,0,1,0,22,275
+webkit,/odemeler,light,360,640,Ödemeler,860,0,1,0,22,275
+webkit,/odemeler,light,375,1100,Ödemeler,1100,0,1,0,22,275
+webkit,/odemeler,light,390,844,Ödemeler,844,0,1,0,22,275
+webkit,/odemeler,light,414,1100,Ödemeler,1100,0,1,0,22,275
+webkit,/odemeler,light,430,640,Ödemeler,1100,0,1,0,22,275
+webkit,/odemeler,light,768,1100,Ödemeler,1100,0,1,0,22,275
+webkit,/odemeler,light,930,640,Ödemeler,1100,0,1,0,22,275
+webkit,/odemeler,light,931,1100,Ödemeler,1100,0,1,0,28,275
+webkit,/odemeler,light,1024,640,Ödemeler,1100,0,1,0,28,275
+webkit,/odemeler,light,1140,1100,Ödemeler,1100,0,1,0,28,275
+webkit,/odemeler,light,1141,640,Ödemeler,1100,0,1,0,28,275
+webkit,/odemeler,light,1280,1100,Ödemeler,1100,0,1,0,28,275
+webkit,/odemeler,light,1366,768,Ödemeler,1100,0,1,0,28,275
+webkit,/odemeler,light,1440,1100,Ödemeler,1100,0,1,0,28,275
+webkit,/odemeler,light,1536,640,Ödemeler,1100,0,1,0,28,275
+webkit,/odemeler,light,1920,1100,Ödemeler,1100,0,1,0,28,275
+webkit,/odemeler/hedefler,light,320,568,Bütçe ve hedefler,568,0,1,0,14,179
+webkit,/odemeler/hedefler,light,360,640,Bütçe ve hedefler,640,0,1,0,14,179
+webkit,/odemeler/hedefler,light,375,1100,Bütçe ve hedefler,1100,0,1,0,14,179
+webkit,/odemeler/hedefler,light,390,844,Bütçe ve hedefler,1100,0,1,0,14,179
+webkit,/odemeler/hedefler,light,414,1100,Bütçe ve hedefler,1100,0,1,0,14,179
+webkit,/odemeler/hedefler,light,430,640,Bütçe ve hedefler,1100,0,1,0,14,179
+webkit,/odemeler/hedefler,light,768,1100,Bütçe ve hedefler,1100,0,1,0,14,179
+webkit,/odemeler/hedefler,light,930,640,Bütçe ve hedefler,1100,0,1,0,14,179
+webkit,/odemeler/hedefler,light,931,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+webkit,/odemeler/hedefler,light,1024,640,Bütçe ve hedefler,1100,0,1,0,20,179
+webkit,/odemeler/hedefler,light,1140,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+webkit,/odemeler/hedefler,light,1141,640,Bütçe ve hedefler,1100,0,1,0,20,179
+webkit,/odemeler/hedefler,light,1280,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+webkit,/odemeler/hedefler,light,1366,768,Bütçe ve hedefler,1100,0,1,0,20,179
+webkit,/odemeler/hedefler,light,1440,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+webkit,/odemeler/hedefler,light,1536,640,Bütçe ve hedefler,1100,0,1,0,20,179
+webkit,/odemeler/hedefler,light,1920,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+webkit,/odemeler/alsam-mi,light,320,568,Alsam mı?,604,0,1,0,18,166
+webkit,/odemeler/alsam-mi,light,360,640,Alsam mı?,640,0,1,0,18,166
+webkit,/odemeler/alsam-mi,light,375,1100,Alsam mı?,1100,0,1,0,18,166
+webkit,/odemeler/alsam-mi,light,390,844,Alsam mı?,1100,0,1,0,18,166
+webkit,/odemeler/alsam-mi,light,414,1100,Alsam mı?,1100,0,1,0,18,166
+webkit,/odemeler/alsam-mi,light,430,640,Alsam mı?,1100,0,1,0,18,166
+webkit,/odemeler/alsam-mi,light,768,1100,Alsam mı?,1100,0,1,0,18,166
+webkit,/odemeler/alsam-mi,light,930,640,Alsam mı?,1100,0,1,0,18,166
+webkit,/odemeler/alsam-mi,light,931,1100,Alsam mı?,1100,0,1,0,24,166
+webkit,/odemeler/alsam-mi,light,1024,640,Alsam mı?,1100,0,1,0,24,166
+webkit,/odemeler/alsam-mi,light,1140,1100,Alsam mı?,1100,0,1,0,24,166
+webkit,/odemeler/alsam-mi,light,1141,640,Alsam mı?,1100,0,1,0,24,166
+webkit,/odemeler/alsam-mi,light,1280,1100,Alsam mı?,1100,0,1,0,24,166
+webkit,/odemeler/alsam-mi,light,1366,768,Alsam mı?,1100,0,1,0,24,166
+webkit,/odemeler/alsam-mi,light,1440,1100,Alsam mı?,1100,0,1,0,24,166
+webkit,/odemeler/alsam-mi,light,1536,640,Alsam mı?,1100,0,1,0,24,166
+webkit,/odemeler/alsam-mi,light,1920,1100,Alsam mı?,1100,0,1,0,24,166
+webkit,/odemeler/liste,light,320,568,Alınacaklar,1111,0,1,0,22,405
+webkit,/odemeler/liste,light,360,640,Alınacaklar,1111,0,1,0,22,405
+webkit,/odemeler/liste,light,375,1100,Alınacaklar,1100,0,1,0,22,405
+webkit,/odemeler/liste,light,390,844,Alınacaklar,1100,0,1,0,22,405
+webkit,/odemeler/liste,light,414,1100,Alınacaklar,1100,0,1,0,22,405
+webkit,/odemeler/liste,light,430,640,Alınacaklar,1100,0,1,0,22,405
+webkit,/odemeler/liste,light,768,1100,Alınacaklar,1100,0,1,0,22,405
+webkit,/odemeler/liste,light,930,640,Alınacaklar,1100,0,1,0,22,405
+webkit,/odemeler/liste,light,931,1100,Alınacaklar,1100,0,1,0,28,405
+webkit,/odemeler/liste,light,1024,640,Alınacaklar,1100,0,1,0,28,405
+webkit,/odemeler/liste,light,1140,1100,Alınacaklar,1100,0,1,0,28,405
+webkit,/odemeler/liste,light,1141,640,Alınacaklar,1100,0,1,0,28,405
+webkit,/odemeler/liste,light,1280,1100,Alınacaklar,1100,0,1,0,28,405
+webkit,/odemeler/liste,light,1366,768,Alınacaklar,1100,0,1,0,28,405
+webkit,/odemeler/liste,light,1440,1100,Alınacaklar,1100,0,1,0,28,405
+webkit,/odemeler/liste,light,1536,640,Alınacaklar,1100,0,1,0,28,405
+webkit,/odemeler/liste,light,1920,1100,Alınacaklar,1100,0,1,0,28,405
+webkit,/odemeler/baglamlar,light,320,568,Gider grupları,733,0,1,0,17,250
+webkit,/odemeler/baglamlar,light,360,640,Gider grupları,733,0,1,0,17,250
+webkit,/odemeler/baglamlar,light,375,1100,Gider grupları,1100,0,1,0,17,250
+webkit,/odemeler/baglamlar,light,390,844,Gider grupları,1100,0,1,0,17,250
+webkit,/odemeler/baglamlar,light,414,1100,Gider grupları,1100,0,1,0,17,250
+webkit,/odemeler/baglamlar,light,430,640,Gider grupları,1100,0,1,0,17,250
+webkit,/odemeler/baglamlar,light,768,1100,Gider grupları,1100,0,1,0,17,250
+webkit,/odemeler/baglamlar,light,930,640,Gider grupları,1100,0,1,0,17,250
+webkit,/odemeler/baglamlar,light,931,1100,Gider grupları,1100,0,1,0,23,250
+webkit,/odemeler/baglamlar,light,1024,640,Gider grupları,1100,0,1,0,23,250
+webkit,/odemeler/baglamlar,light,1140,1100,Gider grupları,1100,0,1,0,23,250
+webkit,/odemeler/baglamlar,light,1141,640,Gider grupları,1100,0,1,0,23,250
+webkit,/odemeler/baglamlar,light,1280,1100,Gider grupları,1100,0,1,0,23,250
+webkit,/odemeler/baglamlar,light,1366,768,Gider grupları,1100,0,1,0,23,250
+webkit,/odemeler/baglamlar,light,1440,1100,Gider grupları,1100,0,1,0,23,250
+webkit,/odemeler/baglamlar,light,1536,640,Gider grupları,1100,0,1,0,23,250
+webkit,/odemeler/baglamlar,light,1920,1100,Gider grupları,1100,0,1,0,23,250
+webkit,/analiz,light,320,568,Analiz,2632,0,1,0,22,1320
+webkit,/analiz,light,360,640,Analiz,2592,0,1,0,22,1320
+webkit,/analiz,light,375,1100,Analiz,2592,0,1,0,22,1320
+webkit,/analiz,light,390,844,Analiz,2592,0,1,0,22,1332
+webkit,/analiz,light,414,1100,Analiz,2594,0,1,0,22,1332
+webkit,/analiz,light,430,640,Analiz,2531,0,1,0,22,1332
+webkit,/analiz,light,768,1100,Analiz,2061,0,1,0,22,1332
+webkit,/analiz,light,930,640,Analiz,2061,0,1,0,22,1332
+webkit,/analiz,light,931,1100,Analiz,2061,0,1,0,28,1332
+webkit,/analiz,light,1024,640,Analiz,2061,0,1,0,28,1332
+webkit,/analiz,light,1140,1100,Analiz,2041,0,1,0,28,1332
+webkit,/analiz,light,1141,640,Analiz,2058,0,1,0,28,1332
+webkit,/analiz,light,1280,1100,Analiz,1593,0,1,0,28,1332
+webkit,/analiz,light,1366,768,Analiz,1593,0,1,0,28,1332
+webkit,/analiz,light,1440,1100,Analiz,1593,0,1,0,28,1332
+webkit,/analiz,light,1536,640,Analiz,1593,0,1,0,28,1332
+webkit,/analiz,light,1920,1100,Analiz,1593,0,1,0,28,1332
+webkit,/analiz/detay,light,320,568,Hareketler,997,0,1,0,27,345
+webkit,/analiz/detay,light,360,640,Hareketler,997,0,1,0,27,345
+webkit,/analiz/detay,light,375,1100,Hareketler,1100,0,1,0,27,345
+webkit,/analiz/detay,light,390,844,Hareketler,947,0,1,0,28,345
+webkit,/analiz/detay,light,414,1100,Hareketler,1100,0,1,0,28,345
+webkit,/analiz/detay,light,430,640,Hareketler,1100,0,1,0,28,345
+webkit,/analiz/detay,light,768,1100,Hareketler,1100,0,1,0,28,345
+webkit,/analiz/detay,light,930,640,Hareketler,1100,0,1,0,28,345
+webkit,/analiz/detay,light,931,1100,Hareketler,1100,0,1,0,33,345
+webkit,/analiz/detay,light,1024,640,Hareketler,1100,0,1,0,33,345
+webkit,/analiz/detay,light,1140,1100,Hareketler,1100,0,1,0,33,345
+webkit,/analiz/detay,light,1141,640,Hareketler,906,0,1,0,33,345
+webkit,/analiz/detay,light,1280,1100,Hareketler,1100,0,1,0,33,345
+webkit,/analiz/detay,light,1366,768,Hareketler,1100,0,1,0,33,345
+webkit,/analiz/detay,light,1440,1100,Hareketler,1100,0,1,0,33,345
+webkit,/analiz/detay,light,1536,640,Hareketler,1100,0,1,0,33,345
+webkit,/analiz/detay,light,1920,1100,Hareketler,1100,0,1,0,33,345
+webkit,/analiz/asistan,light,320,568,Asistan,804,0,1,0,16,314
+webkit,/analiz/asistan,light,360,640,Asistan,776,0,1,0,16,314
+webkit,/analiz/asistan,light,375,1100,Asistan,1100,0,1,0,16,314
+webkit,/analiz/asistan,light,390,844,Asistan,844,0,1,0,16,314
+webkit,/analiz/asistan,light,414,1100,Asistan,1100,0,1,0,16,314
+webkit,/analiz/asistan,light,430,640,Asistan,1100,0,1,0,16,314
+webkit,/analiz/asistan,light,768,1100,Asistan,1100,0,1,0,16,322
+webkit,/analiz/asistan,light,930,640,Asistan,1100,0,1,0,16,322
+webkit,/analiz/asistan,light,931,1100,Asistan,1100,0,1,0,22,322
+webkit,/analiz/asistan,light,1024,640,Asistan,1100,0,1,0,22,322
+webkit,/analiz/asistan,light,1140,1100,Asistan,1100,0,1,0,22,322
+webkit,/analiz/asistan,light,1141,640,Asistan,640,0,1,0,22,322
+webkit,/analiz/asistan,light,1280,1100,Asistan,1100,0,1,0,22,322
+webkit,/analiz/asistan,light,1366,768,Asistan,1100,0,1,0,22,322
+webkit,/analiz/asistan,light,1440,1100,Asistan,1100,0,1,0,22,322
+webkit,/analiz/asistan,light,1536,640,Asistan,1100,0,1,0,22,322
+webkit,/analiz/asistan,light,1920,1100,Asistan,1100,0,1,0,22,322
+webkit,/veri-sagligi,light,320,568,Veri kontrolü,2837,0,1,0,27,1947
+webkit,/veri-sagligi,light,360,640,Veri kontrolü,2689,0,1,0,27,1947
+webkit,/veri-sagligi,light,375,1100,Veri kontrolü,2691,0,1,0,27,1947
+webkit,/veri-sagligi,light,390,844,Veri kontrolü,2691,0,1,0,27,1947
+webkit,/veri-sagligi,light,414,1100,Veri kontrolü,2563,0,1,0,27,1947
+webkit,/veri-sagligi,light,430,640,Veri kontrolü,2494,0,1,0,27,1947
+webkit,/veri-sagligi,light,768,1100,Veri kontrolü,2033,0,1,0,27,1947
+webkit,/veri-sagligi,light,930,640,Veri kontrolü,2033,0,1,0,27,1947
+webkit,/veri-sagligi,light,931,1100,Veri kontrolü,2069,0,1,0,33,1947
+webkit,/veri-sagligi,light,1024,640,Veri kontrolü,2004,0,1,0,33,1947
+webkit,/veri-sagligi,light,1140,1100,Veri kontrolü,1988,0,1,0,33,1947
+webkit,/veri-sagligi,light,1141,640,Veri kontrolü,2006,0,1,0,33,1947
+webkit,/veri-sagligi,light,1280,1100,Veri kontrolü,2006,0,1,0,33,1947
+webkit,/veri-sagligi,light,1366,768,Veri kontrolü,2006,0,1,0,33,1947
+webkit,/veri-sagligi,light,1440,1100,Veri kontrolü,2006,0,1,0,33,1947
+webkit,/veri-sagligi,light,1536,640,Veri kontrolü,2006,0,1,0,33,1947
+webkit,/veri-sagligi,light,1920,1100,Veri kontrolü,2006,0,1,0,33,1947
+webkit,/veri-sagligi/islemler,light,320,568,Bakım,1106,0,1,0,19,535
+webkit,/veri-sagligi/islemler,light,360,640,Bakım,1106,0,1,0,19,535
+webkit,/veri-sagligi/islemler,light,375,1100,Bakım,1106,0,1,0,19,535
+webkit,/veri-sagligi/islemler,light,390,844,Bakım,1106,0,1,0,19,535
+webkit,/veri-sagligi/islemler,light,414,1100,Bakım,1106,0,1,0,19,535
+webkit,/veri-sagligi/islemler,light,430,640,Bakım,1106,0,1,0,19,535
+webkit,/veri-sagligi/islemler,light,768,1100,Bakım,1100,0,1,0,19,535
+webkit,/veri-sagligi/islemler,light,930,640,Bakım,1100,0,1,0,19,535
+webkit,/veri-sagligi/islemler,light,931,1100,Bakım,1100,0,1,0,25,535
+webkit,/veri-sagligi/islemler,light,1024,640,Bakım,1100,0,1,0,25,535
+webkit,/veri-sagligi/islemler,light,1140,1100,Bakım,1100,0,1,0,25,535
+webkit,/veri-sagligi/islemler,light,1141,640,Bakım,1100,0,1,0,25,535
+webkit,/veri-sagligi/islemler,light,1280,1100,Bakım,1100,0,1,0,25,535
+webkit,/veri-sagligi/islemler,light,1366,768,Bakım,1100,0,1,0,25,535
+webkit,/veri-sagligi/islemler,light,1440,1100,Bakım,1100,0,1,0,25,535
+webkit,/veri-sagligi/islemler,light,1536,640,Bakım,1100,0,1,0,25,535
+webkit,/veri-sagligi/islemler,light,1920,1100,Bakım,1100,0,1,0,25,535
+webkit,/veri-sagligi/kullanim,light,320,568,Kullanım istatistikleri,1345,0,1,0,12,713
+webkit,/veri-sagligi/kullanim,light,360,640,Kullanım istatistikleri,1257,0,1,0,12,713
+webkit,/veri-sagligi/kullanim,light,375,1100,Kullanım istatistikleri,1237,0,1,0,12,713
+webkit,/veri-sagligi/kullanim,light,390,844,Kullanım istatistikleri,1221,0,1,0,12,713
+webkit,/veri-sagligi/kullanim,light,414,1100,Kullanım istatistikleri,1221,0,1,0,12,713
+webkit,/veri-sagligi/kullanim,light,430,640,Kullanım istatistikleri,1221,0,1,0,12,713
+webkit,/veri-sagligi/kullanim,light,768,1100,Kullanım istatistikleri,1100,0,1,0,12,713
+webkit,/veri-sagligi/kullanim,light,930,640,Kullanım istatistikleri,1100,0,1,0,12,713
+webkit,/veri-sagligi/kullanim,light,931,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+webkit,/veri-sagligi/kullanim,light,1024,640,Kullanım istatistikleri,1100,0,1,0,18,713
+webkit,/veri-sagligi/kullanim,light,1140,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+webkit,/veri-sagligi/kullanim,light,1141,640,Kullanım istatistikleri,1100,0,1,0,18,713
+webkit,/veri-sagligi/kullanim,light,1280,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+webkit,/veri-sagligi/kullanim,light,1366,768,Kullanım istatistikleri,1100,0,1,0,18,713
+webkit,/veri-sagligi/kullanim,light,1440,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+webkit,/veri-sagligi/kullanim,light,1536,640,Kullanım istatistikleri,1100,0,1,0,18,713
+webkit,/veri-sagligi/kullanim,light,1920,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+webkit,/?bolum=hesaplar,light,320,568,Hesaplarım,1525,0,1,0,28,380
+webkit,/?bolum=hesaplar,light,360,640,Hesaplarım,1522,0,1,0,28,380
+webkit,/?bolum=hesaplar,light,375,1100,Hesaplarım,1383,0,1,0,28,380
+webkit,/?bolum=hesaplar,light,390,844,Hesaplarım,1383,0,1,0,29,380
+webkit,/?bolum=hesaplar,light,414,1100,Hesaplarım,1383,0,1,0,29,380
+webkit,/?bolum=hesaplar,light,430,640,Hesaplarım,1383,0,1,0,29,380
+webkit,/?bolum=hesaplar,light,768,1100,Hesaplarım,1383,0,1,0,29,380
+webkit,/?bolum=hesaplar,light,930,640,Hesaplarım,1383,0,1,0,29,380
+webkit,/?bolum=hesaplar,light,931,1100,Hesaplarım,1445,0,1,0,34,380
+webkit,/?bolum=hesaplar,light,1024,640,Hesaplarım,1445,0,1,0,34,380
+webkit,/?bolum=hesaplar,light,1140,1100,Hesaplarım,1445,0,1,0,34,380
+webkit,/?bolum=hesaplar,light,1141,640,Hesaplarım,1100,0,1,0,34,380
+webkit,/?bolum=hesaplar,light,1280,1100,Hesaplarım,1100,0,1,0,34,380
+webkit,/?bolum=hesaplar,light,1366,768,Hesaplarım,1100,0,1,0,34,380
+webkit,/?bolum=hesaplar,light,1440,1100,Hesaplarım,1100,0,1,0,34,380
+webkit,/?bolum=hesaplar,light,1536,640,Hesaplarım,1100,0,1,0,34,380
+webkit,/?bolum=hesaplar,light,1920,1100,Hesaplarım,1100,0,1,0,34,380
+webkit,/?bolum=plan,light,320,568,Planım,1893,0,1,0,52,706
+webkit,/?bolum=plan,light,360,640,Planım,1875,0,1,0,52,706
+webkit,/?bolum=plan,light,375,1100,Planım,1789,0,1,0,52,706
+webkit,/?bolum=plan,light,390,844,Planım,1768,0,1,0,53,706
+webkit,/?bolum=plan,light,414,1100,Planım,1768,0,1,0,53,706
+webkit,/?bolum=plan,light,430,640,Planım,1768,0,1,0,53,706
+webkit,/?bolum=plan,light,768,1100,Planım,1732,0,1,0,53,706
+webkit,/?bolum=plan,light,930,640,Planım,1732,0,1,0,53,706
+webkit,/?bolum=plan,light,931,1100,Planım,1732,0,1,0,58,706
+webkit,/?bolum=plan,light,1024,640,Planım,1766,0,1,0,58,706
+webkit,/?bolum=plan,light,1140,1100,Planım,1766,0,1,0,58,706
+webkit,/?bolum=plan,light,1141,640,Planım,1117,0,1,0,58,706
+webkit,/?bolum=plan,light,1280,1100,Planım,1100,0,1,0,58,706
+webkit,/?bolum=plan,light,1366,768,Planım,1100,0,1,0,58,706
+webkit,/?bolum=plan,light,1440,1100,Planım,1100,0,1,0,58,706
+webkit,/?bolum=plan,light,1536,640,Planım,1100,0,1,0,58,706
+webkit,/?bolum=plan,light,1920,1100,Planım,1100,0,1,0,58,706
+webkit,/?bolum=portfoy,light,320,568,Portföyüm,1324,0,1,0,23,339
+webkit,/?bolum=portfoy,light,360,640,Portföyüm,1324,0,1,0,23,339
+webkit,/?bolum=portfoy,light,375,1100,Portföyüm,1198,0,1,0,23,339
+webkit,/?bolum=portfoy,light,390,844,Portföyüm,1196,0,1,0,24,339
+webkit,/?bolum=portfoy,light,414,1100,Portföyüm,1204,0,1,0,24,339
+webkit,/?bolum=portfoy,light,430,640,Portföyüm,1210,0,1,0,24,339
+webkit,/?bolum=portfoy,light,768,1100,Portföyüm,1315,0,1,0,24,339
+webkit,/?bolum=portfoy,light,930,640,Portföyüm,1315,0,1,0,24,339
+webkit,/?bolum=portfoy,light,931,1100,Portföyüm,1305,0,1,0,29,339
+webkit,/?bolum=portfoy,light,1024,640,Portföyüm,1357,0,1,0,29,339
+webkit,/?bolum=portfoy,light,1140,1100,Portföyüm,1387,0,1,0,29,339
+webkit,/?bolum=portfoy,light,1141,640,Portföyüm,1100,0,1,0,29,339
+webkit,/?bolum=portfoy,light,1280,1100,Portföyüm,1100,0,1,0,29,339
+webkit,/?bolum=portfoy,light,1366,768,Portföyüm,1100,0,1,0,29,339
+webkit,/?bolum=portfoy,light,1440,1100,Portföyüm,1100,0,1,0,29,339
+webkit,/?bolum=portfoy,light,1536,640,Portföyüm,840,0,1,0,29,339
+webkit,/?bolum=portfoy,light,1920,1100,Portföyüm,1100,0,1,0,29,339
+webkit,/?bolum=bildirim,light,320,568,Bildirimler,1825,0,1,0,34,983
+webkit,/?bolum=bildirim,light,360,640,Bildirimler,1770,0,1,0,34,983
+webkit,/?bolum=bildirim,light,375,1100,Bildirimler,1770,0,1,0,34,983
+webkit,/?bolum=bildirim,light,390,844,Bildirimler,1770,0,1,0,34,983
+webkit,/?bolum=bildirim,light,414,1100,Bildirimler,1718,0,1,0,34,983
+webkit,/?bolum=bildirim,light,430,640,Bildirimler,1651,0,1,0,34,983
+webkit,/?bolum=bildirim,light,768,1100,Bildirimler,1553,0,1,0,34,983
+webkit,/?bolum=bildirim,light,930,640,Bildirimler,1553,0,1,0,34,983
+webkit,/?bolum=bildirim,light,931,1100,Bildirimler,1553,0,1,0,40,983
+webkit,/?bolum=bildirim,light,1024,640,Bildirimler,1553,0,1,0,40,983
+webkit,/?bolum=bildirim,light,1140,1100,Bildirimler,1573,0,1,0,40,983
+webkit,/?bolum=bildirim,light,1141,640,Bildirimler,1573,0,1,0,40,983
+webkit,/?bolum=bildirim,light,1280,1100,Bildirimler,1573,0,1,0,40,983
+webkit,/?bolum=bildirim,light,1366,768,Bildirimler,1573,0,1,0,40,983
+webkit,/?bolum=bildirim,light,1440,1100,Bildirimler,1573,0,1,0,40,983
+webkit,/?bolum=bildirim,light,1536,640,Bildirimler,1573,0,1,0,40,983
+webkit,/?bolum=bildirim,light,1920,1100,Bildirimler,1573,0,1,0,40,983
+webkit,/?overview=1,light,320,568,Aylık özet,3163,0,1,0,37,1671
+webkit,/?overview=1,light,360,640,Aylık özet,2986,0,1,0,37,1671
+webkit,/?overview=1,light,375,1100,Aylık özet,2962,0,1,0,37,1671
+webkit,/?overview=1,light,390,844,Aylık özet,2942,0,1,0,37,1671
+webkit,/?overview=1,light,414,1100,Aylık özet,2898,0,1,0,37,1671
+webkit,/?overview=1,light,430,640,Aylık özet,2819,0,1,0,37,1671
+webkit,/?overview=1,light,768,1100,Aylık özet,2700,0,1,0,37,1671
+webkit,/?overview=1,light,930,640,Aylık özet,2700,0,1,0,37,1671
+webkit,/?overview=1,light,931,1100,Aylık özet,2706,0,1,0,43,1671
+webkit,/?overview=1,light,1024,640,Aylık özet,2676,0,1,0,43,1671
+webkit,/?overview=1,light,1140,1100,Aylık özet,2658,0,1,0,43,1671
+webkit,/?overview=1,light,1141,640,Aylık özet,2401,0,1,0,42,1641
+webkit,/?overview=1,light,1280,1100,Aylık özet,2088,0,1,0,42,1707
+webkit,/?overview=1,light,1366,768,Aylık özet,2094,0,1,0,42,1707
+webkit,/?overview=1,light,1440,1100,Aylık özet,2065,0,1,0,42,1707
+webkit,/?overview=1,light,1536,640,Aylık özet,2067,0,1,0,42,1707
+webkit,/?overview=1,light,1920,1100,Aylık özet,2067,0,1,0,42,1707
+webkit,/login,light,320,568,Giriş yap,592,0,1,0,5,115
+webkit,/login,light,360,640,Giriş yap,640,0,1,0,5,115
+webkit,/login,light,375,1100,Giriş yap,1100,0,1,0,5,115
+webkit,/login,light,390,844,Giriş yap,1100,0,1,0,5,115
+webkit,/login,light,414,1100,Giriş yap,1100,0,1,0,5,115
+webkit,/login,light,430,640,Giriş yap,1100,0,1,0,5,115
+webkit,/login,light,768,1100,Giriş yap,1100,0,1,0,5,115
+webkit,/login,light,930,640,Giriş yap,1100,0,1,0,5,115
+webkit,/login,light,931,1100,Giriş yap,1100,0,1,0,5,115
+webkit,/login,light,1024,640,Giriş yap,1100,0,1,0,5,218
+webkit,/login,light,1140,1100,Giriş yap,1100,0,1,0,5,218
+webkit,/login,light,1141,640,Giriş yap,1100,0,1,0,5,218
+webkit,/login,light,1280,1100,Giriş yap,1100,0,1,0,5,218
+webkit,/login,light,1366,768,Giriş yap,1100,0,1,0,5,218
+webkit,/login,light,1440,1100,Giriş yap,1100,0,1,0,5,218
+webkit,/login,light,1536,640,Giriş yap,1100,0,1,0,5,218
+webkit,/login,light,1920,1100,Giriş yap,1100,0,1,0,5,218
+webkit,/,dark,320,568,Bugün,1599,0,1,0,38,557
+webkit,/,dark,360,640,Bugün,1581,0,1,0,38,557
+webkit,/,dark,375,1100,Bugün,1426,0,1,0,38,557
+webkit,/,dark,390,844,Bugün,1405,0,1,0,38,557
+webkit,/,dark,414,1100,Bugün,1405,0,1,0,38,557
+webkit,/,dark,430,640,Bugün,1405,0,1,0,38,557
+webkit,/,dark,768,1100,Bugün,1388,0,1,0,38,557
+webkit,/,dark,930,640,Bugün,1388,0,1,0,38,557
+webkit,/,dark,931,1100,Bugün,1481,0,1,0,44,557
+webkit,/,dark,1024,640,Bugün,1481,0,1,0,44,557
+webkit,/,dark,1140,1100,Bugün,1481,0,1,0,44,557
+webkit,/,dark,1141,640,Bugün,872,0,1,0,44,557
+webkit,/,dark,1280,1100,Bugün,1100,0,1,0,44,557
+webkit,/,dark,1366,768,Bugün,1100,0,1,0,44,557
+webkit,/,dark,1440,1100,Bugün,1100,0,1,0,44,557
+webkit,/,dark,1536,640,Bugün,872,0,1,0,44,557
+webkit,/,dark,1920,1100,Bugün,1100,0,1,0,44,557
+webkit,/kartlar,dark,320,568,Hesaplar ve kartlar,1368,0,1,0,25,513
+webkit,/kartlar,dark,360,640,Hesaplar ve kartlar,1347,0,1,0,25,513
+webkit,/kartlar,dark,375,1100,Hesaplar ve kartlar,1334,0,1,0,25,513
+webkit,/kartlar,dark,390,844,Hesaplar ve kartlar,1334,0,1,0,25,513
+webkit,/kartlar,dark,414,1100,Hesaplar ve kartlar,1334,0,1,0,25,513
+webkit,/kartlar,dark,430,640,Hesaplar ve kartlar,1334,0,1,0,25,513
+webkit,/kartlar,dark,768,1100,Hesaplar ve kartlar,1100,0,1,0,25,571
+webkit,/kartlar,dark,930,640,Hesaplar ve kartlar,1100,0,1,0,25,571
+webkit,/kartlar,dark,931,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+webkit,/kartlar,dark,1024,640,Hesaplar ve kartlar,1100,0,1,0,31,571
+webkit,/kartlar,dark,1140,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+webkit,/kartlar,dark,1141,640,Hesaplar ve kartlar,1004,0,1,0,31,571
+webkit,/kartlar,dark,1280,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+webkit,/kartlar,dark,1366,768,Hesaplar ve kartlar,1100,0,1,0,31,571
+webkit,/kartlar,dark,1440,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+webkit,/kartlar,dark,1536,640,Hesaplar ve kartlar,1100,0,1,0,31,571
+webkit,/kartlar,dark,1920,1100,Hesaplar ve kartlar,1100,0,1,0,31,571
+webkit,/varliklar,dark,320,568,Varlıklar,870,0,1,0,16,304
+webkit,/varliklar,dark,360,640,Varlıklar,842,0,1,0,16,304
+webkit,/varliklar,dark,375,1100,Varlıklar,1100,0,1,0,16,304
+webkit,/varliklar,dark,390,844,Varlıklar,844,0,1,0,16,304
+webkit,/varliklar,dark,414,1100,Varlıklar,1100,0,1,0,16,304
+webkit,/varliklar,dark,430,640,Varlıklar,791,0,1,0,16,304
+webkit,/varliklar,dark,768,1100,Varlıklar,1100,0,1,0,16,304
+webkit,/varliklar,dark,930,640,Varlıklar,1100,0,1,0,16,304
+webkit,/varliklar,dark,931,1100,Varlıklar,1100,0,1,0,22,304
+webkit,/varliklar,dark,1024,640,Varlıklar,1100,0,1,0,22,304
+webkit,/varliklar,dark,1140,1100,Varlıklar,1100,0,1,0,22,304
+webkit,/varliklar,dark,1141,640,Varlıklar,1100,0,1,0,22,304
+webkit,/varliklar,dark,1280,1100,Varlıklar,1100,0,1,0,22,304
+webkit,/varliklar,dark,1366,768,Varlıklar,1100,0,1,0,22,304
+webkit,/varliklar,dark,1440,1100,Varlıklar,1100,0,1,0,22,304
+webkit,/varliklar,dark,1536,640,Varlıklar,1100,0,1,0,22,304
+webkit,/varliklar,dark,1920,1100,Varlıklar,1100,0,1,0,22,304
+webkit,/varliklar/maas,dark,320,568,Maaş,568,0,1,0,13,205
+webkit,/varliklar/maas,dark,360,640,Maaş,640,0,1,0,13,205
+webkit,/varliklar/maas,dark,375,1100,Maaş,1100,0,1,0,13,205
+webkit,/varliklar/maas,dark,390,844,Maaş,844,0,1,0,13,205
+webkit,/varliklar/maas,dark,414,1100,Maaş,1100,0,1,0,13,205
+webkit,/varliklar/maas,dark,430,640,Maaş,1100,0,1,0,13,205
+webkit,/varliklar/maas,dark,768,1100,Maaş,1100,0,1,0,13,205
+webkit,/varliklar/maas,dark,930,640,Maaş,1100,0,1,0,13,205
+webkit,/varliklar/maas,dark,931,1100,Maaş,1100,0,1,0,19,205
+webkit,/varliklar/maas,dark,1024,640,Maaş,1100,0,1,0,19,205
+webkit,/varliklar/maas,dark,1140,1100,Maaş,1100,0,1,0,19,205
+webkit,/varliklar/maas,dark,1141,640,Maaş,1100,0,1,0,19,205
+webkit,/varliklar/maas,dark,1280,1100,Maaş,1100,0,1,0,19,205
+webkit,/varliklar/maas,dark,1366,768,Maaş,1100,0,1,0,19,205
+webkit,/varliklar/maas,dark,1440,1100,Maaş,1100,0,1,0,19,205
+webkit,/varliklar/maas,dark,1536,640,Maaş,1100,0,1,0,19,205
+webkit,/varliklar/maas,dark,1920,1100,Maaş,1100,0,1,0,19,205
+webkit,/varliklar/altin,dark,320,568,Altın,753,0,1,0,14,261
+webkit,/varliklar/altin,dark,360,640,Altın,703,0,1,0,14,261
+webkit,/varliklar/altin,dark,375,1100,Altın,1100,0,1,0,14,261
+webkit,/varliklar/altin,dark,390,844,Altın,1100,0,1,0,14,261
+webkit,/varliklar/altin,dark,414,1100,Altın,1100,0,1,0,14,261
+webkit,/varliklar/altin,dark,430,640,Altın,1100,0,1,0,14,261
+webkit,/varliklar/altin,dark,768,1100,Altın,1100,0,1,0,14,261
+webkit,/varliklar/altin,dark,930,640,Altın,1100,0,1,0,14,261
+webkit,/varliklar/altin,dark,931,1100,Altın,1100,0,1,0,20,261
+webkit,/varliklar/altin,dark,1024,640,Altın,1100,0,1,0,20,261
+webkit,/varliklar/altin,dark,1140,1100,Altın,1100,0,1,0,20,261
+webkit,/varliklar/altin,dark,1141,640,Altın,683,0,1,0,20,261
+webkit,/varliklar/altin,dark,1280,1100,Altın,1100,0,1,0,20,261
+webkit,/varliklar/altin,dark,1366,768,Altın,1100,0,1,0,20,261
+webkit,/varliklar/altin,dark,1440,1100,Altın,1100,0,1,0,20,261
+webkit,/varliklar/altin,dark,1536,640,Altın,683,0,1,0,20,261
+webkit,/varliklar/altin,dark,1920,1100,Altın,1100,0,1,0,20,261
+webkit,/varliklar/borsa,dark,320,568,Hisseler,568,0,1,0,13,197
+webkit,/varliklar/borsa,dark,360,640,Hisseler,640,0,1,0,13,197
+webkit,/varliklar/borsa,dark,375,1100,Hisseler,1100,0,1,0,13,197
+webkit,/varliklar/borsa,dark,390,844,Hisseler,1100,0,1,0,13,197
+webkit,/varliklar/borsa,dark,414,1100,Hisseler,1100,0,1,0,13,197
+webkit,/varliklar/borsa,dark,430,640,Hisseler,1100,0,1,0,13,197
+webkit,/varliklar/borsa,dark,768,1100,Hisseler,1100,0,1,0,13,197
+webkit,/varliklar/borsa,dark,930,640,Hisseler,1100,0,1,0,13,197
+webkit,/varliklar/borsa,dark,931,1100,Hisseler,1100,0,1,0,19,197
+webkit,/varliklar/borsa,dark,1024,640,Hisseler,1100,0,1,0,19,197
+webkit,/varliklar/borsa,dark,1140,1100,Hisseler,1100,0,1,0,19,197
+webkit,/varliklar/borsa,dark,1141,640,Hisseler,1100,0,1,0,19,197
+webkit,/varliklar/borsa,dark,1280,1100,Hisseler,1100,0,1,0,19,197
+webkit,/varliklar/borsa,dark,1366,768,Hisseler,1100,0,1,0,19,197
+webkit,/varliklar/borsa,dark,1440,1100,Hisseler,1100,0,1,0,19,197
+webkit,/varliklar/borsa,dark,1536,640,Hisseler,640,0,1,0,19,197
+webkit,/varliklar/borsa,dark,1920,1100,Hisseler,1100,0,1,0,19,197
+webkit,/varliklar/araclar,dark,320,568,Araçlar,1383,0,1,0,25,466
+webkit,/varliklar/araclar,dark,360,640,Araçlar,1347,0,1,0,25,466
+webkit,/varliklar/araclar,dark,375,1100,Araçlar,1327,0,1,0,25,466
+webkit,/varliklar/araclar,dark,390,844,Araçlar,1327,0,1,0,25,466
+webkit,/varliklar/araclar,dark,414,1100,Araçlar,1283,0,1,0,25,466
+webkit,/varliklar/araclar,dark,430,640,Araçlar,1283,0,1,0,25,466
+webkit,/varliklar/araclar,dark,768,1100,Araçlar,1100,0,1,0,25,466
+webkit,/varliklar/araclar,dark,930,640,Araçlar,1100,0,1,0,25,466
+webkit,/varliklar/araclar,dark,931,1100,Araçlar,1100,0,1,0,31,466
+webkit,/varliklar/araclar,dark,1024,640,Araçlar,1100,0,1,0,31,466
+webkit,/varliklar/araclar,dark,1140,1100,Araçlar,1100,0,1,0,31,466
+webkit,/varliklar/araclar,dark,1141,640,Araçlar,1100,0,1,0,31,466
+webkit,/varliklar/araclar,dark,1280,1100,Araçlar,1100,0,1,0,31,466
+webkit,/varliklar/araclar,dark,1366,768,Araçlar,1100,0,1,0,31,466
+webkit,/varliklar/araclar,dark,1440,1100,Araçlar,1100,0,1,0,31,466
+webkit,/varliklar/araclar,dark,1536,640,Araçlar,1100,0,1,0,31,466
+webkit,/varliklar/araclar,dark,1920,1100,Araçlar,1100,0,1,0,31,466
+webkit,/borclar/krediler,dark,320,568,Krediler,641,0,1,0,14,194
+webkit,/borclar/krediler,dark,360,640,Krediler,641,0,1,0,14,194
+webkit,/borclar/krediler,dark,375,1100,Krediler,1100,0,1,0,14,194
+webkit,/borclar/krediler,dark,390,844,Krediler,844,0,1,0,14,194
+webkit,/borclar/krediler,dark,414,1100,Krediler,1100,0,1,0,14,194
+webkit,/borclar/krediler,dark,430,640,Krediler,1100,0,1,0,14,194
+webkit,/borclar/krediler,dark,768,1100,Krediler,1100,0,1,0,14,194
+webkit,/borclar/krediler,dark,930,640,Krediler,1100,0,1,0,14,194
+webkit,/borclar/krediler,dark,931,1100,Krediler,1100,0,1,0,20,194
+webkit,/borclar/krediler,dark,1024,640,Krediler,1100,0,1,0,20,194
+webkit,/borclar/krediler,dark,1140,1100,Krediler,1100,0,1,0,20,194
+webkit,/borclar/krediler,dark,1141,640,Krediler,640,0,1,0,20,194
+webkit,/borclar/krediler,dark,1280,1100,Krediler,1100,0,1,0,20,194
+webkit,/borclar/krediler,dark,1366,768,Krediler,1100,0,1,0,20,194
+webkit,/borclar/krediler,dark,1440,1100,Krediler,1100,0,1,0,20,194
+webkit,/borclar/krediler,dark,1536,640,Krediler,1100,0,1,0,20,194
+webkit,/borclar/krediler,dark,1920,1100,Krediler,1100,0,1,0,20,194
+webkit,/borclar/kisiler,dark,320,568,Kişiler,832,0,1,0,17,291
+webkit,/borclar/kisiler,dark,360,640,Kişiler,805,0,1,0,17,291
+webkit,/borclar/kisiler,dark,375,1100,Kişiler,1100,0,1,0,17,291
+webkit,/borclar/kisiler,dark,390,844,Kişiler,844,0,1,0,17,291
+webkit,/borclar/kisiler,dark,414,1100,Kişiler,1100,0,1,0,17,291
+webkit,/borclar/kisiler,dark,430,640,Kişiler,1100,0,1,0,17,291
+webkit,/borclar/kisiler,dark,768,1100,Kişiler,1100,0,1,0,17,291
+webkit,/borclar/kisiler,dark,930,640,Kişiler,1100,0,1,0,17,291
+webkit,/borclar/kisiler,dark,931,1100,Kişiler,1100,0,1,0,23,291
+webkit,/borclar/kisiler,dark,1024,640,Kişiler,1100,0,1,0,23,291
+webkit,/borclar/kisiler,dark,1140,1100,Kişiler,1100,0,1,0,23,291
+webkit,/borclar/kisiler,dark,1141,640,Kişiler,781,0,1,0,23,291
+webkit,/borclar/kisiler,dark,1280,1100,Kişiler,1100,0,1,0,23,291
+webkit,/borclar/kisiler,dark,1366,768,Kişiler,1100,0,1,0,23,291
+webkit,/borclar/kisiler,dark,1440,1100,Kişiler,1100,0,1,0,23,291
+webkit,/borclar/kisiler,dark,1536,640,Kişiler,1100,0,1,0,23,291
+webkit,/borclar/kisiler,dark,1920,1100,Kişiler,1100,0,1,0,23,291
+webkit,/odemeler,dark,320,568,Ödemeler,876,0,1,0,22,275
+webkit,/odemeler,dark,360,640,Ödemeler,860,0,1,0,22,275
+webkit,/odemeler,dark,375,1100,Ödemeler,1100,0,1,0,22,275
+webkit,/odemeler,dark,390,844,Ödemeler,844,0,1,0,22,275
+webkit,/odemeler,dark,414,1100,Ödemeler,1100,0,1,0,22,275
+webkit,/odemeler,dark,430,640,Ödemeler,1100,0,1,0,22,275
+webkit,/odemeler,dark,768,1100,Ödemeler,1100,0,1,0,22,275
+webkit,/odemeler,dark,930,640,Ödemeler,1100,0,1,0,22,275
+webkit,/odemeler,dark,931,1100,Ödemeler,1100,0,1,0,28,275
+webkit,/odemeler,dark,1024,640,Ödemeler,1100,0,1,0,28,275
+webkit,/odemeler,dark,1140,1100,Ödemeler,1100,0,1,0,28,275
+webkit,/odemeler,dark,1141,640,Ödemeler,676,0,1,0,28,275
+webkit,/odemeler,dark,1280,1100,Ödemeler,1100,0,1,0,28,275
+webkit,/odemeler,dark,1366,768,Ödemeler,1100,0,1,0,28,275
+webkit,/odemeler,dark,1440,1100,Ödemeler,1100,0,1,0,28,275
+webkit,/odemeler,dark,1536,640,Ödemeler,1100,0,1,0,28,275
+webkit,/odemeler,dark,1920,1100,Ödemeler,1100,0,1,0,28,275
+webkit,/odemeler/hedefler,dark,320,568,Bütçe ve hedefler,568,0,1,0,14,179
+webkit,/odemeler/hedefler,dark,360,640,Bütçe ve hedefler,640,0,1,0,14,179
+webkit,/odemeler/hedefler,dark,375,1100,Bütçe ve hedefler,1100,0,1,0,14,179
+webkit,/odemeler/hedefler,dark,390,844,Bütçe ve hedefler,844,0,1,0,14,179
+webkit,/odemeler/hedefler,dark,414,1100,Bütçe ve hedefler,1100,0,1,0,14,179
+webkit,/odemeler/hedefler,dark,430,640,Bütçe ve hedefler,1100,0,1,0,14,179
+webkit,/odemeler/hedefler,dark,768,1100,Bütçe ve hedefler,1100,0,1,0,14,179
+webkit,/odemeler/hedefler,dark,930,640,Bütçe ve hedefler,640,0,1,0,14,179
+webkit,/odemeler/hedefler,dark,931,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+webkit,/odemeler/hedefler,dark,1024,640,Bütçe ve hedefler,1100,0,1,0,20,179
+webkit,/odemeler/hedefler,dark,1140,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+webkit,/odemeler/hedefler,dark,1141,640,Bütçe ve hedefler,640,0,1,0,20,179
+webkit,/odemeler/hedefler,dark,1280,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+webkit,/odemeler/hedefler,dark,1366,768,Bütçe ve hedefler,1100,0,1,0,20,179
+webkit,/odemeler/hedefler,dark,1440,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+webkit,/odemeler/hedefler,dark,1536,640,Bütçe ve hedefler,1100,0,1,0,20,179
+webkit,/odemeler/hedefler,dark,1920,1100,Bütçe ve hedefler,1100,0,1,0,20,179
+webkit,/odemeler/alsam-mi,dark,320,568,Alsam mı?,604,0,1,0,18,166
+webkit,/odemeler/alsam-mi,dark,360,640,Alsam mı?,640,0,1,0,18,166
+webkit,/odemeler/alsam-mi,dark,375,1100,Alsam mı?,1100,0,1,0,18,166
+webkit,/odemeler/alsam-mi,dark,390,844,Alsam mı?,1100,0,1,0,18,166
+webkit,/odemeler/alsam-mi,dark,414,1100,Alsam mı?,1100,0,1,0,18,166
+webkit,/odemeler/alsam-mi,dark,430,640,Alsam mı?,1100,0,1,0,18,166
+webkit,/odemeler/alsam-mi,dark,768,1100,Alsam mı?,1100,0,1,0,18,166
+webkit,/odemeler/alsam-mi,dark,930,640,Alsam mı?,1100,0,1,0,18,166
+webkit,/odemeler/alsam-mi,dark,931,1100,Alsam mı?,1100,0,1,0,24,166
+webkit,/odemeler/alsam-mi,dark,1024,640,Alsam mı?,1100,0,1,0,24,166
+webkit,/odemeler/alsam-mi,dark,1140,1100,Alsam mı?,1100,0,1,0,24,166
+webkit,/odemeler/alsam-mi,dark,1141,640,Alsam mı?,640,0,1,0,24,166
+webkit,/odemeler/alsam-mi,dark,1280,1100,Alsam mı?,1100,0,1,0,24,166
+webkit,/odemeler/alsam-mi,dark,1366,768,Alsam mı?,1100,0,1,0,24,166
+webkit,/odemeler/alsam-mi,dark,1440,1100,Alsam mı?,1100,0,1,0,24,166
+webkit,/odemeler/alsam-mi,dark,1536,640,Alsam mı?,1100,0,1,0,24,166
+webkit,/odemeler/alsam-mi,dark,1920,1100,Alsam mı?,1100,0,1,0,24,166
+webkit,/odemeler/liste,dark,320,568,Alınacaklar,1111,0,1,0,22,405
+webkit,/odemeler/liste,dark,360,640,Alınacaklar,1111,0,1,0,22,405
+webkit,/odemeler/liste,dark,375,1100,Alınacaklar,1100,0,1,0,22,405
+webkit,/odemeler/liste,dark,390,844,Alınacaklar,1091,0,1,0,22,405
+webkit,/odemeler/liste,dark,414,1100,Alınacaklar,1100,0,1,0,22,405
+webkit,/odemeler/liste,dark,430,640,Alınacaklar,1100,0,1,0,22,405
+webkit,/odemeler/liste,dark,768,1100,Alınacaklar,1100,0,1,0,22,405
+webkit,/odemeler/liste,dark,930,640,Alınacaklar,1100,0,1,0,22,405
+webkit,/odemeler/liste,dark,931,1100,Alınacaklar,1100,0,1,0,28,405
+webkit,/odemeler/liste,dark,1024,640,Alınacaklar,1100,0,1,0,28,405
+webkit,/odemeler/liste,dark,1140,1100,Alınacaklar,1100,0,1,0,28,405
+webkit,/odemeler/liste,dark,1141,640,Alınacaklar,1003,0,1,0,28,405
+webkit,/odemeler/liste,dark,1280,1100,Alınacaklar,1100,0,1,0,28,405
+webkit,/odemeler/liste,dark,1366,768,Alınacaklar,1100,0,1,0,28,405
+webkit,/odemeler/liste,dark,1440,1100,Alınacaklar,1100,0,1,0,28,405
+webkit,/odemeler/liste,dark,1536,640,Alınacaklar,1100,0,1,0,28,405
+webkit,/odemeler/liste,dark,1920,1100,Alınacaklar,1100,0,1,0,28,405
+webkit,/odemeler/baglamlar,dark,320,568,Gider grupları,733,0,1,0,17,250
+webkit,/odemeler/baglamlar,dark,360,640,Gider grupları,733,0,1,0,17,250
+webkit,/odemeler/baglamlar,dark,375,1100,Gider grupları,1100,0,1,0,17,250
+webkit,/odemeler/baglamlar,dark,390,844,Gider grupları,844,0,1,0,17,250
+webkit,/odemeler/baglamlar,dark,414,1100,Gider grupları,1100,0,1,0,17,250
+webkit,/odemeler/baglamlar,dark,430,640,Gider grupları,1100,0,1,0,17,250
+webkit,/odemeler/baglamlar,dark,768,1100,Gider grupları,1100,0,1,0,17,250
+webkit,/odemeler/baglamlar,dark,930,640,Gider grupları,1100,0,1,0,17,250
+webkit,/odemeler/baglamlar,dark,931,1100,Gider grupları,1100,0,1,0,23,250
+webkit,/odemeler/baglamlar,dark,1024,640,Gider grupları,1100,0,1,0,23,250
+webkit,/odemeler/baglamlar,dark,1140,1100,Gider grupları,1100,0,1,0,23,250
+webkit,/odemeler/baglamlar,dark,1141,640,Gider grupları,1100,0,1,0,23,250
+webkit,/odemeler/baglamlar,dark,1280,1100,Gider grupları,1100,0,1,0,23,250
+webkit,/odemeler/baglamlar,dark,1366,768,Gider grupları,1100,0,1,0,23,250
+webkit,/odemeler/baglamlar,dark,1440,1100,Gider grupları,1100,0,1,0,23,250
+webkit,/odemeler/baglamlar,dark,1536,640,Gider grupları,1100,0,1,0,23,250
+webkit,/odemeler/baglamlar,dark,1920,1100,Gider grupları,1100,0,1,0,23,250
+webkit,/analiz,dark,320,568,Analiz,2632,0,1,0,22,1332
+webkit,/analiz,dark,360,640,Analiz,2592,0,1,0,22,1320
+webkit,/analiz,dark,375,1100,Analiz,2592,0,1,0,22,1320
+webkit,/analiz,dark,390,844,Analiz,2594,0,1,0,22,1332
+webkit,/analiz,dark,414,1100,Analiz,2594,0,1,0,22,1332
+webkit,/analiz,dark,430,640,Analiz,2531,0,1,0,22,1332
+webkit,/analiz,dark,768,1100,Analiz,2061,0,1,0,22,1332
+webkit,/analiz,dark,930,640,Analiz,2061,0,1,0,22,1332
+webkit,/analiz,dark,931,1100,Analiz,2061,0,1,0,28,1332
+webkit,/analiz,dark,1024,640,Analiz,2061,0,1,0,28,1332
+webkit,/analiz,dark,1140,1100,Analiz,2041,0,1,0,28,1332
+webkit,/analiz,dark,1141,640,Analiz,2041,0,1,0,28,1332
+webkit,/analiz,dark,1280,1100,Analiz,1593,0,1,0,28,1332
+webkit,/analiz,dark,1366,768,Analiz,1593,0,1,0,28,1332
+webkit,/analiz,dark,1440,1100,Analiz,1593,0,1,0,28,1332
+webkit,/analiz,dark,1536,640,Analiz,1593,0,1,0,28,1332
+webkit,/analiz,dark,1920,1100,Analiz,1593,0,1,0,28,1332
+webkit,/analiz/detay,dark,320,568,Hareketler,997,0,1,0,27,345
+webkit,/analiz/detay,dark,360,640,Hareketler,997,0,1,0,27,345
+webkit,/analiz/detay,dark,375,1100,Hareketler,1100,0,1,0,27,345
+webkit,/analiz/detay,dark,390,844,Hareketler,1100,0,1,0,28,345
+webkit,/analiz/detay,dark,414,1100,Hareketler,1100,0,1,0,28,345
+webkit,/analiz/detay,dark,430,640,Hareketler,1100,0,1,0,28,345
+webkit,/analiz/detay,dark,768,1100,Hareketler,1100,0,1,0,28,345
+webkit,/analiz/detay,dark,930,640,Hareketler,1100,0,1,0,28,345
+webkit,/analiz/detay,dark,931,1100,Hareketler,1100,0,1,0,33,345
+webkit,/analiz/detay,dark,1024,640,Hareketler,928,0,1,0,33,345
+webkit,/analiz/detay,dark,1140,1100,Hareketler,1100,0,1,0,33,345
+webkit,/analiz/detay,dark,1141,640,Hareketler,906,0,1,0,33,345
+webkit,/analiz/detay,dark,1280,1100,Hareketler,1100,0,1,0,33,345
+webkit,/analiz/detay,dark,1366,768,Hareketler,1100,0,1,0,33,345
+webkit,/analiz/detay,dark,1440,1100,Hareketler,1100,0,1,0,33,345
+webkit,/analiz/detay,dark,1536,640,Hareketler,1100,0,1,0,33,345
+webkit,/analiz/detay,dark,1920,1100,Hareketler,1100,0,1,0,33,345
+webkit,/analiz/asistan,dark,320,568,Asistan,804,0,1,0,16,314
+webkit,/analiz/asistan,dark,360,640,Asistan,776,0,1,0,16,314
+webkit,/analiz/asistan,dark,375,1100,Asistan,1100,0,1,0,16,314
+webkit,/analiz/asistan,dark,390,844,Asistan,844,0,1,0,16,314
+webkit,/analiz/asistan,dark,414,1100,Asistan,1100,0,1,0,16,314
+webkit,/analiz/asistan,dark,430,640,Asistan,734,0,1,0,16,314
+webkit,/analiz/asistan,dark,768,1100,Asistan,1100,0,1,0,16,322
+webkit,/analiz/asistan,dark,930,640,Asistan,1100,0,1,0,16,322
+webkit,/analiz/asistan,dark,931,1100,Asistan,1100,0,1,0,22,322
+webkit,/analiz/asistan,dark,1024,640,Asistan,1100,0,1,0,22,322
+webkit,/analiz/asistan,dark,1140,1100,Asistan,1100,0,1,0,22,322
+webkit,/analiz/asistan,dark,1141,640,Asistan,1100,0,1,0,22,322
+webkit,/analiz/asistan,dark,1280,1100,Asistan,1100,0,1,0,22,322
+webkit,/analiz/asistan,dark,1366,768,Asistan,1100,0,1,0,22,322
+webkit,/analiz/asistan,dark,1440,1100,Asistan,1100,0,1,0,22,322
+webkit,/analiz/asistan,dark,1536,640,Asistan,1100,0,1,0,22,322
+webkit,/analiz/asistan,dark,1920,1100,Asistan,1100,0,1,0,22,322
+webkit,/veri-sagligi,dark,320,568,Veri kontrolü,2837,0,1,0,27,1947
+webkit,/veri-sagligi,dark,360,640,Veri kontrolü,2689,0,1,0,27,1947
+webkit,/veri-sagligi,dark,375,1100,Veri kontrolü,2691,0,1,0,27,1947
+webkit,/veri-sagligi,dark,390,844,Veri kontrolü,2691,0,1,0,27,1947
+webkit,/veri-sagligi,dark,414,1100,Veri kontrolü,2563,0,1,0,27,1947
+webkit,/veri-sagligi,dark,430,640,Veri kontrolü,2494,0,1,0,27,1947
+webkit,/veri-sagligi,dark,768,1100,Veri kontrolü,2033,0,1,0,27,1947
+webkit,/veri-sagligi,dark,930,640,Veri kontrolü,2033,0,1,0,27,1947
+webkit,/veri-sagligi,dark,931,1100,Veri kontrolü,2069,0,1,0,33,1947
+webkit,/veri-sagligi,dark,1024,640,Veri kontrolü,2004,0,1,0,33,1947
+webkit,/veri-sagligi,dark,1140,1100,Veri kontrolü,1988,0,1,0,33,1947
+webkit,/veri-sagligi,dark,1141,640,Veri kontrolü,1988,0,1,0,33,1947
+webkit,/veri-sagligi,dark,1280,1100,Veri kontrolü,2006,0,1,0,33,1947
+webkit,/veri-sagligi,dark,1366,768,Veri kontrolü,2006,0,1,0,33,1947
+webkit,/veri-sagligi,dark,1440,1100,Veri kontrolü,2006,0,1,0,33,1947
+webkit,/veri-sagligi,dark,1536,640,Veri kontrolü,2006,0,1,0,33,1947
+webkit,/veri-sagligi,dark,1920,1100,Veri kontrolü,2006,0,1,0,33,1947
+webkit,/veri-sagligi/islemler,dark,320,568,Bakım,1106,0,1,0,19,535
+webkit,/veri-sagligi/islemler,dark,360,640,Bakım,1106,0,1,0,19,535
+webkit,/veri-sagligi/islemler,dark,375,1100,Bakım,1106,0,1,0,19,535
+webkit,/veri-sagligi/islemler,dark,390,844,Bakım,1106,0,1,0,19,535
+webkit,/veri-sagligi/islemler,dark,414,1100,Bakım,1106,0,1,0,19,535
+webkit,/veri-sagligi/islemler,dark,430,640,Bakım,1106,0,1,0,19,535
+webkit,/veri-sagligi/islemler,dark,768,1100,Bakım,1100,0,1,0,19,535
+webkit,/veri-sagligi/islemler,dark,930,640,Bakım,1100,0,1,0,19,535
+webkit,/veri-sagligi/islemler,dark,931,1100,Bakım,1100,0,1,0,25,535
+webkit,/veri-sagligi/islemler,dark,1024,640,Bakım,1100,0,1,0,25,535
+webkit,/veri-sagligi/islemler,dark,1140,1100,Bakım,1100,0,1,0,25,535
+webkit,/veri-sagligi/islemler,dark,1141,640,Bakım,1100,0,1,0,25,535
+webkit,/veri-sagligi/islemler,dark,1280,1100,Bakım,1100,0,1,0,25,535
+webkit,/veri-sagligi/islemler,dark,1366,768,Bakım,1100,0,1,0,25,535
+webkit,/veri-sagligi/islemler,dark,1440,1100,Bakım,1100,0,1,0,25,535
+webkit,/veri-sagligi/islemler,dark,1536,640,Bakım,1100,0,1,0,25,535
+webkit,/veri-sagligi/islemler,dark,1920,1100,Bakım,1100,0,1,0,25,535
+webkit,/veri-sagligi/kullanim,dark,320,568,Kullanım istatistikleri,1345,0,1,0,12,713
+webkit,/veri-sagligi/kullanim,dark,360,640,Kullanım istatistikleri,1257,0,1,0,12,713
+webkit,/veri-sagligi/kullanim,dark,375,1100,Kullanım istatistikleri,1237,0,1,0,12,713
+webkit,/veri-sagligi/kullanim,dark,390,844,Kullanım istatistikleri,1221,0,1,0,12,713
+webkit,/veri-sagligi/kullanim,dark,414,1100,Kullanım istatistikleri,1221,0,1,0,12,713
+webkit,/veri-sagligi/kullanim,dark,430,640,Kullanım istatistikleri,1221,0,1,0,12,713
+webkit,/veri-sagligi/kullanim,dark,768,1100,Kullanım istatistikleri,1100,0,1,0,12,713
+webkit,/veri-sagligi/kullanim,dark,930,640,Kullanım istatistikleri,1100,0,1,0,12,713
+webkit,/veri-sagligi/kullanim,dark,931,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+webkit,/veri-sagligi/kullanim,dark,1024,640,Kullanım istatistikleri,1100,0,1,0,18,713
+webkit,/veri-sagligi/kullanim,dark,1140,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+webkit,/veri-sagligi/kullanim,dark,1141,640,Kullanım istatistikleri,1100,0,1,0,18,713
+webkit,/veri-sagligi/kullanim,dark,1280,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+webkit,/veri-sagligi/kullanim,dark,1366,768,Kullanım istatistikleri,1100,0,1,0,18,713
+webkit,/veri-sagligi/kullanim,dark,1440,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+webkit,/veri-sagligi/kullanim,dark,1536,640,Kullanım istatistikleri,931,0,1,0,18,713
+webkit,/veri-sagligi/kullanim,dark,1920,1100,Kullanım istatistikleri,1100,0,1,0,18,713
+webkit,/?bolum=hesaplar,dark,320,568,Hesaplarım,1525,0,1,0,28,380
+webkit,/?bolum=hesaplar,dark,360,640,Hesaplarım,1522,0,1,0,28,380
+webkit,/?bolum=hesaplar,dark,375,1100,Hesaplarım,1397,0,1,0,28,380
+webkit,/?bolum=hesaplar,dark,390,844,Hesaplarım,1382,0,1,0,29,380
+webkit,/?bolum=hesaplar,dark,414,1100,Hesaplarım,1383,0,1,0,29,380
+webkit,/?bolum=hesaplar,dark,430,640,Hesaplarım,1383,0,1,0,29,380
+webkit,/?bolum=hesaplar,dark,768,1100,Hesaplarım,1383,0,1,0,29,380
+webkit,/?bolum=hesaplar,dark,930,640,Hesaplarım,1383,0,1,0,29,380
+webkit,/?bolum=hesaplar,dark,931,1100,Hesaplarım,1445,0,1,0,34,380
+webkit,/?bolum=hesaplar,dark,1024,640,Hesaplarım,1445,0,1,0,34,380
+webkit,/?bolum=hesaplar,dark,1140,1100,Hesaplarım,1445,0,1,0,34,380
+webkit,/?bolum=hesaplar,dark,1141,640,Hesaplarım,878,0,1,0,34,380
+webkit,/?bolum=hesaplar,dark,1280,1100,Hesaplarım,1100,0,1,0,34,380
+webkit,/?bolum=hesaplar,dark,1366,768,Hesaplarım,1100,0,1,0,34,380
+webkit,/?bolum=hesaplar,dark,1440,1100,Hesaplarım,1100,0,1,0,34,380
+webkit,/?bolum=hesaplar,dark,1536,640,Hesaplarım,869,0,1,0,34,380
+webkit,/?bolum=hesaplar,dark,1920,1100,Hesaplarım,1100,0,1,0,34,380
+webkit,/?bolum=plan,dark,320,568,Planım,1893,0,1,0,52,706
+webkit,/?bolum=plan,dark,360,640,Planım,1875,0,1,0,52,706
+webkit,/?bolum=plan,dark,375,1100,Planım,1789,0,1,0,52,706
+webkit,/?bolum=plan,dark,390,844,Planım,1768,0,1,0,53,706
+webkit,/?bolum=plan,dark,414,1100,Planım,1768,0,1,0,53,706
+webkit,/?bolum=plan,dark,430,640,Planım,1768,0,1,0,53,706
+webkit,/?bolum=plan,dark,768,1100,Planım,1732,0,1,0,53,706
+webkit,/?bolum=plan,dark,930,640,Planım,1732,0,1,0,53,706
+webkit,/?bolum=plan,dark,931,1100,Planım,1738,0,1,0,58,706
+webkit,/?bolum=plan,dark,1024,640,Planım,1772,0,1,0,58,706
+webkit,/?bolum=plan,dark,1140,1100,Planım,1772,0,1,0,58,706
+webkit,/?bolum=plan,dark,1141,640,Planım,1117,0,1,0,58,706
+webkit,/?bolum=plan,dark,1280,1100,Planım,1100,0,1,0,58,706
+webkit,/?bolum=plan,dark,1366,768,Planım,1100,0,1,0,58,706
+webkit,/?bolum=plan,dark,1440,1100,Planım,1100,0,1,0,58,706
+webkit,/?bolum=plan,dark,1536,640,Planım,1100,0,1,0,58,706
+webkit,/?bolum=plan,dark,1920,1100,Planım,1100,0,1,0,58,706
+webkit,/?bolum=portfoy,dark,320,568,Portföyüm,1324,0,1,0,23,339
+webkit,/?bolum=portfoy,dark,360,640,Portföyüm,1324,0,1,0,23,339
+webkit,/?bolum=portfoy,dark,375,1100,Portföyüm,1191,0,1,0,23,339
+webkit,/?bolum=portfoy,dark,390,844,Portföyüm,1196,0,1,0,24,339
+webkit,/?bolum=portfoy,dark,414,1100,Portföyüm,1204,0,1,0,24,339
+webkit,/?bolum=portfoy,dark,430,640,Portföyüm,1210,0,1,0,24,339
+webkit,/?bolum=portfoy,dark,768,1100,Portföyüm,1315,0,1,0,24,339
+webkit,/?bolum=portfoy,dark,930,640,Portföyüm,1315,0,1,0,24,339
+webkit,/?bolum=portfoy,dark,931,1100,Portföyüm,1305,0,1,0,29,339
+webkit,/?bolum=portfoy,dark,1024,640,Portföyüm,1357,0,1,0,29,339
+webkit,/?bolum=portfoy,dark,1140,1100,Portföyüm,1387,0,1,0,29,339
+webkit,/?bolum=portfoy,dark,1141,640,Portföyüm,1100,0,1,0,29,339
+webkit,/?bolum=portfoy,dark,1280,1100,Portföyüm,1100,0,1,0,29,339
+webkit,/?bolum=portfoy,dark,1366,768,Portföyüm,1100,0,1,0,29,339
+webkit,/?bolum=portfoy,dark,1440,1100,Portföyüm,1100,0,1,0,29,339
+webkit,/?bolum=portfoy,dark,1536,640,Portföyüm,1100,0,1,0,29,339
+webkit,/?bolum=portfoy,dark,1920,1100,Portföyüm,1100,0,1,0,29,339
+webkit,/?bolum=bildirim,dark,320,568,Bildirimler,1825,0,1,0,34,983
+webkit,/?bolum=bildirim,dark,360,640,Bildirimler,1770,0,1,0,34,983
+webkit,/?bolum=bildirim,dark,375,1100,Bildirimler,1770,0,1,0,34,983
+webkit,/?bolum=bildirim,dark,390,844,Bildirimler,1770,0,1,0,34,983
+webkit,/?bolum=bildirim,dark,414,1100,Bildirimler,1718,0,1,0,34,983
+webkit,/?bolum=bildirim,dark,430,640,Bildirimler,1651,0,1,0,34,983
+webkit,/?bolum=bildirim,dark,768,1100,Bildirimler,1553,0,1,0,34,983
+webkit,/?bolum=bildirim,dark,930,640,Bildirimler,1553,0,1,0,34,983
+webkit,/?bolum=bildirim,dark,931,1100,Bildirimler,1565,0,1,0,40,983
+webkit,/?bolum=bildirim,dark,1024,640,Bildirimler,1565,0,1,0,40,983
+webkit,/?bolum=bildirim,dark,1140,1100,Bildirimler,1565,0,1,0,40,983
+webkit,/?bolum=bildirim,dark,1141,640,Bildirimler,1573,0,1,0,40,983
+webkit,/?bolum=bildirim,dark,1280,1100,Bildirimler,1573,0,1,0,40,983
+webkit,/?bolum=bildirim,dark,1366,768,Bildirimler,1573,0,1,0,40,983
+webkit,/?bolum=bildirim,dark,1440,1100,Bildirimler,1573,0,1,0,40,983
+webkit,/?bolum=bildirim,dark,1536,640,Bildirimler,1573,0,1,0,40,983
+webkit,/?bolum=bildirim,dark,1920,1100,Bildirimler,1573,0,1,0,40,983
+webkit,/?overview=1,dark,320,568,Aylık özet,2789,0,1,0,34,1403
+webkit,/?overview=1,dark,360,640,Aylık özet,2667,0,1,0,34,1403
+webkit,/?overview=1,dark,375,1100,Aylık özet,2643,0,1,0,34,1403
+webkit,/?overview=1,dark,390,844,Aylık özet,2643,0,1,0,34,1403
+webkit,/?overview=1,dark,414,1100,Aylık özet,2599,0,1,0,34,1403
+webkit,/?overview=1,dark,430,640,Aylık özet,2576,0,1,0,34,1403
+webkit,/?overview=1,dark,768,1100,Aylık özet,2485,0,1,0,34,1403
+webkit,/?overview=1,dark,930,640,Aylık özet,2485,0,1,0,34,1403
+webkit,/?overview=1,dark,931,1100,Aylık özet,2485,0,1,0,40,1403
+webkit,/?overview=1,dark,1024,640,Aylık özet,2456,0,1,0,40,1403
+webkit,/?overview=1,dark,1140,1100,Aylık özet,2643,0,1,0,43,1671
+webkit,/?overview=1,dark,1141,640,Aylık özet,2401,0,1,0,42,1641
+webkit,/?overview=1,dark,1280,1100,Aylık özet,2088,0,1,0,42,1707
+webkit,/?overview=1,dark,1366,768,Aylık özet,2094,0,1,0,42,1707
+webkit,/?overview=1,dark,1440,1100,Aylık özet,2067,0,1,0,42,1707
+webkit,/?overview=1,dark,1536,640,Aylık özet,2067,0,1,0,42,1707
+webkit,/?overview=1,dark,1920,1100,Aylık özet,2067,0,1,0,42,1707
+webkit,/login,dark,320,568,Giriş yap,592,0,1,0,5,115
+webkit,/login,dark,360,640,Giriş yap,640,0,1,0,5,115
+webkit,/login,dark,375,1100,Giriş yap,1100,0,1,0,5,115
+webkit,/login,dark,390,844,Giriş yap,844,0,1,0,5,115
+webkit,/login,dark,414,1100,Giriş yap,1100,0,1,0,5,115
+webkit,/login,dark,430,640,Giriş yap,1100,0,1,0,5,115
+webkit,/login,dark,768,1100,Giriş yap,1100,0,1,0,5,115
+webkit,/login,dark,930,640,Giriş yap,1100,0,1,0,5,115
+webkit,/login,dark,931,1100,Giriş yap,1100,0,1,0,5,115
+webkit,/login,dark,1024,640,Giriş yap,1100,0,1,0,5,218
+webkit,/login,dark,1140,1100,Giriş yap,1100,0,1,0,5,218
+webkit,/login,dark,1141,640,Giriş yap,1100,0,1,0,5,218
+webkit,/login,dark,1280,1100,Giriş yap,1100,0,1,0,5,218
+webkit,/login,dark,1366,768,Giriş yap,1100,0,1,0,5,218
+webkit,/login,dark,1440,1100,Giriş yap,1100,0,1,0,5,218
+webkit,/login,dark,1536,640,Giriş yap,1100,0,1,0,5,218
+webkit,/login,dark,1920,1100,Giriş yap,1100,0,1,0,5,218

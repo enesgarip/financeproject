@@ -1,0 +1,2591 @@
+{
+ "birim": "milisaniye",
+ "surumler": {
+  "4175": "a9db834",
+  "4174": "yerel düzeltmeler"
+ },
+ "olcumler": [
+  {
+   "port": 4175,
+   "reads": [
+    "/rest/v1/assets",
+    "/rest/v1/debts",
+    "/rest/v1/savings_goals",
+    "/rest/v1/savings_goal_sources",
+    "/rest/v1/assets",
+    "/rest/v1/debts",
+    "/rest/v1/savings_goals",
+    "/rest/v1/savings_goal_sources"
+   ]
+  },
+  {
+   "port": 4174,
+   "reads": [
+    "/rest/v1/assets",
+    "/rest/v1/debts",
+    "/rest/v1/savings_goals",
+    "/rest/v1/savings_goal_sources"
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 100,
+   "i": 0,
+   "queries": [
+    [
+     "odendi",
+     9,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     9,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     17,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     13,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     9,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 100,
+   "i": 0,
+   "queries": [
+    [
+     "odendi",
+     10,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     9,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     17,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     15,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     20,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 100,
+   "i": 1,
+   "queries": [
+    [
+     "odendi",
+     15,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     8,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     21,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     9,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     10,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 100,
+   "i": 1,
+   "queries": [
+    [
+     "odendi",
+     11,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     12,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     18,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     11,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     8,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 100,
+   "i": 2,
+   "queries": [
+    [
+     "odendi",
+     13,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     11,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     20,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     11,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     13,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 100,
+   "i": 2,
+   "queries": [
+    [
+     "odendi",
+     10,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     7,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     17,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     12,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     10,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 100,
+   "i": 3,
+   "queries": [
+    [
+     "odendi",
+     7,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     8,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     19,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     13,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     12,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 100,
+   "i": 3,
+   "queries": [
+    [
+     "odendi",
+     13,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     9,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     25,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     10,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     10,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 100,
+   "i": 4,
+   "queries": [
+    [
+     "odendi",
+     8,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     17,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     19,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     10,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     9,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 100,
+   "i": 4,
+   "queries": [
+    [
+     "odendi",
+     12,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     7,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     19,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     11,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     9,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 100,
+   "i": 5,
+   "queries": [
+    [
+     "odendi",
+     10,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     6,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     19,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     11,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     18,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 100,
+   "i": 5,
+   "queries": [
+    [
+     "odendi",
+     10,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     7,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     21,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     14,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     8,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 100,
+   "i": 6,
+   "queries": [
+    [
+     "odendi",
+     12,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     13,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     22,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     13,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     14,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 100,
+   "i": 6,
+   "queries": [
+    [
+     "odendi",
+     12,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     9,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     15,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     17,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     10,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 100,
+   "i": 7,
+   "queries": [
+    [
+     "odendi",
+     5,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     6,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     14,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     10,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     9,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 100,
+   "i": 7,
+   "queries": [
+    [
+     "odendi",
+     14,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     10,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     17,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     11,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     8,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 100,
+   "i": 8,
+   "queries": [
+    [
+     "odendi",
+     11,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     8,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     33,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     12,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     9,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 100,
+   "i": 8,
+   "queries": [
+    [
+     "odendi",
+     13,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     7,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     21,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     11,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     8,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 100,
+   "i": 9,
+   "queries": [
+    [
+     "odendi",
+     8,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     6,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     12,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     13,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     8,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 100,
+   "i": 9,
+   "queries": [
+    [
+     "odendi",
+     12,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     7,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     16,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     10,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     8,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 100,
+   "i": 10,
+   "queries": [
+    [
+     "odendi",
+     9,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     6,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     15,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     11,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     10,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 100,
+   "i": 10,
+   "queries": [
+    [
+     "odendi",
+     8,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     7,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     13,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     12,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     7,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 100,
+   "i": 11,
+   "queries": [
+    [
+     "odendi",
+     7,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     7,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     15,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     9,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     37,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 100,
+   "i": 11,
+   "queries": [
+    [
+     "odendi",
+     9,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     9,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     20,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     10,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     10,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 100,
+   "i": 12,
+   "queries": [
+    [
+     "odendi",
+     6,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     9,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     19,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     12,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     8,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 100,
+   "i": 12,
+   "queries": [
+    [
+     "odendi",
+     11,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     6,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     17,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     9,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     9,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 100,
+   "i": 13,
+   "queries": [
+    [
+     "odendi",
+     5,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     9,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     15,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     15,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     11,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 100,
+   "i": 13,
+   "queries": [
+    [
+     "odendi",
+     12,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     8,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     17,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     12,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     11,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 100,
+   "i": 14,
+   "queries": [
+    [
+     "odendi",
+     9,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     9,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     18,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     13,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     11,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 100,
+   "i": 14,
+   "queries": [
+    [
+     "odendi",
+     8,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     7,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     18,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     12,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     11,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 100,
+   "i": 15,
+   "queries": [
+    [
+     "odendi",
+     5,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     10,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     21,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     9,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     11,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 100,
+   "i": 15,
+   "queries": [
+    [
+     "odendi",
+     10,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     10,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     19,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     11,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     9,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 100,
+   "i": 16,
+   "queries": [
+    [
+     "odendi",
+     12,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     6,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     14,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     11,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     11,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 100,
+   "i": 16,
+   "queries": [
+    [
+     "odendi",
+     8,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     6,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     19,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     8,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     10,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 100,
+   "i": 17,
+   "queries": [
+    [
+     "odendi",
+     6,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     6,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     18,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     13,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     10,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 100,
+   "i": 17,
+   "queries": [
+    [
+     "odendi",
+     11,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     8,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     21,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     14,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     9,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 100,
+   "i": 18,
+   "queries": [
+    [
+     "odendi",
+     12,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     8,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     17,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     13,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     23,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 100,
+   "i": 18,
+   "queries": [
+    [
+     "odendi",
+     9,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     11,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     20,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     12,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     23,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 100,
+   "i": 19,
+   "queries": [
+    [
+     "odendi",
+     8,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     7,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     39,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     36,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     9,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 100,
+   "i": 19,
+   "queries": [
+    [
+     "odendi",
+     13,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     12,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     26,
+     "99 sonuç"
+    ],
+    [
+     "ankara mar",
+     27,
+     "99 sonuç"
+    ],
+    [
+     "elektrik",
+     10,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 10000,
+   "i": 0,
+   "queries": [
+    [
+     "odendi",
+     15,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     14,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     27,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     21,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     18,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 10000,
+   "i": 0,
+   "queries": [
+    [
+     "odendi",
+     9,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     9,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     27,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     18,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     12,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 10000,
+   "i": 1,
+   "queries": [
+    [
+     "odendi",
+     7,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     6,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     22,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     14,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     12,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 10000,
+   "i": 1,
+   "queries": [
+    [
+     "odendi",
+     13,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     16,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     27,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     17,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     17,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 10000,
+   "i": 2,
+   "queries": [
+    [
+     "odendi",
+     14,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     13,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     28,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     19,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     17,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 10000,
+   "i": 2,
+   "queries": [
+    [
+     "odendi",
+     9,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     5,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     32,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     15,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     12,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 10000,
+   "i": 3,
+   "queries": [
+    [
+     "odendi",
+     9,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     8,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     16,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     17,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     9,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 10000,
+   "i": 3,
+   "queries": [
+    [
+     "odendi",
+     14,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     18,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     34,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     18,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     19,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 10000,
+   "i": 4,
+   "queries": [
+    [
+     "odendi",
+     16,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     15,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     27,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     18,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     14,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 10000,
+   "i": 4,
+   "queries": [
+    [
+     "odendi",
+     11,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     6,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     21,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     11,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     10,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 10000,
+   "i": 5,
+   "queries": [
+    [
+     "odendi",
+     5,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     8,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     19,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     14,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     15,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 10000,
+   "i": 5,
+   "queries": [
+    [
+     "odendi",
+     18,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     25,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     27,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     19,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     15,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 10000,
+   "i": 6,
+   "queries": [
+    [
+     "odendi",
+     39,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     14,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     22,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     12,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     14,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 10000,
+   "i": 6,
+   "queries": [
+    [
+     "odendi",
+     11,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     8,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     17,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     10,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     29,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 10000,
+   "i": 7,
+   "queries": [
+    [
+     "odendi",
+     5,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     6,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     35,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     21,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     39,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 10000,
+   "i": 7,
+   "queries": [
+    [
+     "odendi",
+     17,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     15,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     30,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     24,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     40,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 10000,
+   "i": 8,
+   "queries": [
+    [
+     "odendi",
+     14,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     12,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     22,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     37,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     13,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 10000,
+   "i": 8,
+   "queries": [
+    [
+     "odendi",
+     9,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     9,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     24,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     15,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     13,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 10000,
+   "i": 9,
+   "queries": [
+    [
+     "odendi",
+     35,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     12,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     29,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     22,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     12,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 10000,
+   "i": 9,
+   "queries": [
+    [
+     "odendi",
+     24,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     20,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     31,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     17,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     17,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 10000,
+   "i": 10,
+   "queries": [
+    [
+     "odendi",
+     17,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     19,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     30,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     43,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     16,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 10000,
+   "i": 10,
+   "queries": [
+    [
+     "odendi",
+     13,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     9,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     18,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     14,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     11,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 10000,
+   "i": 11,
+   "queries": [
+    [
+     "odendi",
+     7,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     8,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     16,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     38,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     13,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 10000,
+   "i": 11,
+   "queries": [
+    [
+     "odendi",
+     16,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     14,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     18,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     13,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     14,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 10000,
+   "i": 12,
+   "queries": [
+    [
+     "odendi",
+     16,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     16,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     22,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     17,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     15,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 10000,
+   "i": 12,
+   "queries": [
+    [
+     "odendi",
+     11,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     7,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     33,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     16,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     9,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 10000,
+   "i": 13,
+   "queries": [
+    [
+     "odendi",
+     10,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     6,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     21,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     10,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     9,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 10000,
+   "i": 13,
+   "queries": [
+    [
+     "odendi",
+     18,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     15,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     46,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     19,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     17,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 10000,
+   "i": 14,
+   "queries": [
+    [
+     "odendi",
+     12,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     13,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     24,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     12,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     12,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 10000,
+   "i": 14,
+   "queries": [
+    [
+     "odendi",
+     12,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     6,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     22,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     13,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     10,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 10000,
+   "i": 15,
+   "queries": [
+    [
+     "odendi",
+     6,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     7,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     16,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     10,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     10,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 10000,
+   "i": 15,
+   "queries": [
+    [
+     "odendi",
+     19,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     14,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     19,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     21,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     17,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 10000,
+   "i": 16,
+   "queries": [
+    [
+     "odendi",
+     13,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     17,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     24,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     15,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     14,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 10000,
+   "i": 16,
+   "queries": [
+    [
+     "odendi",
+     12,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     9,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     15,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     11,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     10,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 10000,
+   "i": 17,
+   "queries": [
+    [
+     "odendi",
+     9,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     5,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     15,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     16,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     12,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 10000,
+   "i": 17,
+   "queries": [
+    [
+     "odendi",
+     19,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     13,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     22,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     19,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     13,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 10000,
+   "i": 18,
+   "queries": [
+    [
+     "odendi",
+     14,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     11,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     19,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     15,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     15,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 10000,
+   "i": 18,
+   "queries": [
+    [
+     "odendi",
+     8,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     5,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     17,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     11,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     13,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4174,
+   "n": 10000,
+   "i": 19,
+   "queries": [
+    [
+     "odendi",
+     7,
+     "1 sonuç"
+    ],
+    [
+     "ödendi",
+     12,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     16,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     14,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     11,
+     "1 sonuç"
+    ]
+   ]
+  },
+  {
+   "port": 4175,
+   "n": 10000,
+   "i": 19,
+   "queries": [
+    [
+     "odendi",
+     16,
+     "0 sonuç"
+    ],
+    [
+     "ödendi",
+     13,
+     "1 sonuç"
+    ],
+    [
+     "ankar",
+     19,
+     "9999 sonuç"
+    ],
+    [
+     "ankara mar",
+     19,
+     "9999 sonuç"
+    ],
+    [
+     "elektrik",
+     13,
+     "1 sonuç"
+    ]
+   ]
+  }
+ ]
+}

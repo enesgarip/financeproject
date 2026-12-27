@@ -1,5 +1,11 @@
 # Denge V2
 
+## Günlük işlemler ve aylık özet
+
+Bugün → Bugünü düzenle bölümünde **Aylık özet** ve **Faturalar** iki favoriden birine atanabilir. Bağlantılar aylık harcamalara veya faturalara kaydırıp ilgili bölüme odaklanır. Mevcut seçimler değişmez.
+
+Hareketler'de **Listeyi yenile** hesap ve kart defterleri ile işlem geçmişini birlikte tazeler. Gün ve ay İstanbul saatine göre belirlenir. Nakit giriş ve çıkışları kart borcu artış ve azalışlarından ayrı filtrelenir. Arama, menü gibi Türkçe harflerin düz yazımını da tanır. Bu kolaylık finansal eşleştirmeye uygulanmaz. Kart döngüsü bağlantısı açık sayfada da hedefi açar. Menüde Enter ile geçiş, tıklamayla aynı taslak korumasından geçer.
+
 Öneriden kod değişikliği hazırlamak için [Codex görevleri ve gizlilik sınırları](DEVELOPMENT_AGENT.md) rehberini kullan.
 
 ## Bildirim merkezi

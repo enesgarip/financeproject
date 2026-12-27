@@ -67,7 +67,7 @@ export function ProvisionPanel({
   onSetInstallments: (expense: CardExpense, installmentCount: number) => void
   onImportStatement: (card: Card) => void
 }) {
-  const { formatAmount } = useBalancePrivacy()
+  const { formatAmount, maskText } = useBalancePrivacy()
   const [selectedCardId, setSelectedCardId] = useState('all')
   const pending = provisions.filter((expense) => expense.status === 'provision')
   const cardsById = useMemo(() => new Map(rows.map((card) => [card.id, card])), [rows])
@@ -154,7 +154,7 @@ export function ProvisionPanel({
               <option value="all">Tüm kartlar ({pending.length})</option>
               {filterCards.map((card) => (
                 <option key={card.id} value={card.id}>
-                  {card.is_favorite ? '♥ ' : ''}{card.bank_name} · {card.card_name} ({pendingCountsByCard.get(card.id) ?? 0})
+                  {card.is_favorite ? '♥ ' : ''}{maskText(card.bank_name)} · {maskText(card.card_name)} ({pendingCountsByCard.get(card.id) ?? 0})
                 </option>
               ))}
             </select>
@@ -188,9 +188,9 @@ export function ProvisionPanel({
                 <div className="min-w-0">
                   {matched(expense) && <p className="text-xs font-semibold text-success">Ödemeyle eşleşti</p>}
                   {repeated(expense) && <p className="text-xs font-semibold text-warning">Olası tekrar</p>}
-                  <p className="break-words text-sm font-bold text-ink">{expense.description}</p>
+                  <p className="break-words text-sm font-bold text-ink">{maskText(expense.description)}</p>
                   <p className="mt-0.5 break-words text-xs text-ink-muted">
-                    {card ? `${card.bank_name} · ${card.card_name}` : 'Kart'} · {formatDate(expense.spent_at)}
+                    {card ? maskText(`${card.bank_name} · ${card.card_name}`) : 'Kart'} · {formatDate(expense.spent_at)}
                   </p>
                 </div>
                 <span className="shrink-0 rounded-lg bg-raised px-2 py-1 text-xs font-bold tabular-nums text-ink ring-1 ring-line-strong">

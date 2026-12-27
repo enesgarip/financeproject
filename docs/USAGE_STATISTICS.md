@@ -1,5 +1,9 @@
 # Kullanım istatistikleri
 
+## V2 bölüm sayımı
+
+Sayfa açılışı kuralı korunur. Bugün, Hesaplarım, Hareketler, Planım ve Portföyüm içerikleri görünür olduğunda ayrı `tab` olayları üretilir. Konular sırasıyla `v2-today`, `v2-accounts`, `v2-activity`, `v2-plan`, `v2-portfolio`. URL parametreleri, kayıt ve arama metni konuya eklenmez. Aynı bölümde filtre değişimi ayrı açılış sayılmaz. Kullanım ekranı ölçüm öncesi sayfaları geriye dönük dağıtmaz. SQL izin listesi `supabase/migrations/20261226193000_v2_usage_tabs.sql` ile genişletilir. Geçmiş kayıtlar ve RLS değişmez.
+
 Geliştirme merkezi yedi günlük `fetch_usage_insights` özetini kullanır. Açık finansal incelemeler haftalık sayaçlardan ayrı değerlendirilir. Eşikler [veri sağlığı rehberinde](DATA_HEALTH_ARCHITECTURE.md) ve `src/utils/improvementCenter.ts` içindedir.
 
 

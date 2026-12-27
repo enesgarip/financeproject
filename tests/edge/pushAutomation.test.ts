@@ -172,3 +172,22 @@ it('DB imzasını kabul eder; eski/yanlış imza ve public anahtar yetki vermez'
   expect(await api.isAuthorized(new Request('https://example.test',{headers}),'key')).toBe(false)
   expect(await api.isAuthorized(new Request('https://example.test',{headers:{apikey:'public'}}),'key')).toBe(false)
 })
+
+it.each([0, 7613.48])('kilit ekranı vade, ekstre, provizyon, haftalık toplam ve adları ayrıntısız bildirir (%d)', async amount => {
+  const {api} = harness(vi.fn())
+  const name = 'Gizli Elektrik'
+  const rows = await api.loadCandidates(db({
+    payments:[{id:'p',user_id:'u',title:name,amount,amount_status:'estimated',due_date:'2026-11-10',status:'bekliyor',recurrence:'none'}],
+    cards:[{id:'cc',user_id:'u',bank_name:name,card_name:name,card_type:'kredi_karti',statement_day:10,current_period_spending:7613.48}],
+    card_expenses:[{id:'exp',user_id:'u',card_id:'cc',status:'provision',description:name,amount:7613.48,installment_count:1,spent_at:'2026-11-06'}],
+    card_statement_archives:[{id:'s',user_id:'u',card_id:'cc',created_at:'2026-11-09T10:00:00Z',due_date:'2026-11-15',statement_debt_amount:7613.48}],
+  }),[sub],'2026-11-09','Mon')
+  expect(rows.map(row => row.notificationType)).toEqual(expect.arrayContaining([
+    'payment_due_tomorrow','weekly_summary','card_statement_cut_receipt','provision_installment_pending',
+  ]))
+  for (const {payload} of rows) {
+    expect([payload.title,payload.body].join(' ')).not.toMatch(/Gizli|₺|7\.613|0,00|7613/)
+    expect(payload.url).toMatch(/^\//)
+  }
+  expect(rows.find(r=>r.notificationType==='provision_installment_pending')?.payload.url).toContain('panel=provizyon')
+})

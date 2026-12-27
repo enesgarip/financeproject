@@ -151,7 +151,7 @@ async function syncGoals(snapshot: MarketRatesSnapshot): Promise<TableSyncOutcom
   return outcomeOf('goals', updates.length, await persistEstimatedValues('savings_goals', updates))
 }
 
-export async function syncAutoValuedRows(snapshot: MarketRatesSnapshot | null): Promise<ValuationSyncResult> {
+async function syncRows(snapshot: MarketRatesSnapshot | null): Promise<ValuationSyncResult> {
   if (!snapshot) return { updated: 0, assets: 0, debts: 0, goals: 0, failed: 0 }
 
   const [assets, debts, goals] = await Promise.all([
@@ -167,4 +167,23 @@ export async function syncAutoValuedRows(snapshot: MarketRatesSnapshot | null): 
     goals: goals.updated,
     failed: assets.failed + debts.failed + goals.failed,
   }
+}
+
+// AuthProvider aynı oturumda aynı kullanıcı nesnesini, kur istemcisi her
+// başarılı yenilemede yeni bir snapshot verir. Tamamlanmış iş tutulmaz.
+type Owner = { id: string }
+const pending = new WeakMap<Owner, WeakMap<MarketRatesSnapshot, Promise<ValuationSyncResult>>>()
+
+export function syncAutoValuedRows(snapshot: MarketRatesSnapshot | null, owner: Owner) {
+  if (!snapshot) return syncRows(null)
+  let runs = pending.get(owner)
+  if (!runs) {
+    runs = new WeakMap()
+    pending.set(owner, runs)
+  }
+  const current = runs.get(snapshot)
+  if (current) return current
+  const request = syncRows(snapshot).finally(() => runs.delete(snapshot))
+  runs.set(snapshot, request)
+  return request
 }

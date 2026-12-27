@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Payment, TransactionHistory } from '../types/database'
 import { buildRealizedMonthlyOutflow } from './realizedCashFlow'
+import { averageMonthlyOutflow, resolveGoalTarget } from './goalTargetAnchor'
 
 const base = { user_id: 'u', created_at: '2026-07-01T10:00:00Z', updated_at: '2026-07-01T10:00:00Z' }
 
@@ -147,5 +148,36 @@ describe('buildRealizedMonthlyOutflow — kartla ödenen manuel planlı ödeme (
       [{ source: 'payment_auto', source_event_id: 'payment:p-x:20260710100000000000', spent_at: '2026-07-10', status: 'cancelled' }],
     )
     expect(result.billPayments).toBe(700)
+  })
+})
+
+describe('F03 · gerçekleşen gider hedefi', () => {
+  const paid = row({ amount: 1000 })
+  const statement = row({ source_table: 'card_statement_archives', source_id: 's', amount: 1000 })
+  const evidence = { source: 'payment_auto' as const, source_event_id: 'payment:p1:123', spent_at: '2026-07-10', status: 'posted' as const }
+  const data = {
+    transactionHistory: [paid, statement], cardExpenses: [evidence],
+    payments: [payment({ payment_method: 'manual' })], cards: [],
+  }
+  const today = new Date(2026, 7, 10)
+  const goal = { target_anchor: 'expense_months' as const, target_anchor_months: 6, target_amount: 0, target_anchor_units: null }
+
+  it('faturayı karta yazarken saymaz, ekstre ödemesini ve bağımsız nakit faturayı sayar', () => {
+    const monthlyOutflow = averageMonthlyOutflow(data, today)
+    expect(monthlyOutflow).toBe(buildRealizedMonthlyOutflow(data.transactionHistory, data.payments, JULY, [], data.cardExpenses).totalCash)
+    expect(resolveGoalTarget(goal, { monthlyOutflow })).toMatchObject({ amount: 6000, stale: false })
+    const cashBill = row({ source_id: 'cash', amount: 1000 })
+    const withCash = averageMonthlyOutflow({ ...data, transactionHistory: [...data.transactionHistory, cashBill] }, today)
+    expect(resolveGoalTarget(goal, { monthlyOutflow: withCash })?.amount).toBe(12000)
+    const undo = row({ source_id: 'cash', title: 'Fatura ödemesi geri alındı', occurred_at: '2026-07-11T10:00:00Z' })
+    expect(averageMonthlyOutflow({ ...data, transactionHistory: [...data.transactionHistory, cashBill, undo] }, today)).toBe(1000)
+  })
+
+  it('başka aya ait veya iptal edilen kanıtı kullanmaz, eksik geçmişte hedefi doğrulamaz', () => {
+    expect(averageMonthlyOutflow({ ...data, cardExpenses: [{ ...evidence, spent_at: '2026-06-10' }] }, today)).toBe(2000)
+    expect(averageMonthlyOutflow({ ...data, cardExpenses: [{ ...evidence, status: 'cancelled' }] }, today)).toBe(2000)
+    for (const partial of [{ ...data, cardExpenses: undefined }, { ...data, transactionHistory: undefined }, { ...data, missingTables: ['card_expenses'] }]) {
+      expect(resolveGoalTarget(goal, { monthlyOutflow: averageMonthlyOutflow(partial, today) })?.stale).toBe(true)
+    }
   })
 })

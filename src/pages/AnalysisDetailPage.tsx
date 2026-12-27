@@ -69,7 +69,8 @@ export function AnalysisDetailPage() {
     )
   }
 
-  if (error) {
+  const timeline = v2 && !hash && !params.has('new')
+  if (error && !(timeline && snapshotQuery.data)) {
     return (
       <QueryError
         title="Detay verileri yüklenemedi"
@@ -82,7 +83,9 @@ export function AnalysisDetailPage() {
 
   return (
     <section className="min-w-0 space-y-5">
-      {(!v2 || (!hash && !params.has('new'))) && <ActivityFeedPanel data={data} />}
+      {error && <QueryError title="İşlem geçmişi yenilenemedi" message="Son alınan kayıtlar gösteriliyor."
+        onRetry={() => void snapshotQuery.refetch()} retrying={snapshotQuery.isFetching} />}
+      {(!v2 || timeline) && <ActivityFeedPanel data={data} refreshHistory={snapshotQuery.refetch} refreshingHistory={snapshotQuery.isFetching} />}
       {v2 && <div className="v-options">
         <Link to="/analiz">Analiz →</Link><Link to="/odemeler/baglamlar">Gider grupları →</Link>
         <Link to="/kartlar?tracking=1">İadeler →</Link>

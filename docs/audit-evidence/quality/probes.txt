@@ -1,0 +1,80 @@
+chromium 1234,56 [ '123456', true ]
+chromium 50.000,00 [ '50.00000', true ]
+chromium 1.234,56 [ '1.23456', false ]
+chromium 1234.56 [ '1234.56', true ]
+chromium item [ 207, 118 ]
+pdf 5432 Ekstre İçe Aktar
+
+**** Örnek kart
+
+Kredi kartı ekstre PDF'ini yükle. DenizBank ve YapıKredi ekstreleri tamamen cihazında okunur; diğer bankalarda metin yalnız çözümleme için sunucuya gönderilir, saklanmaz.
+
+PDF seç
+kk_hesap_ekstresi_*.pdf
+
+PDF açık ekstre döneminin kaynak gerçeğidir. Ödenmiş geçmiş ve ekstre tarihinden sonraki hareketler korunarak dönem atomik biçimde yeniden kurulur.
+
+İçe aktarma geçmişi
+
+Ekstredeki kartın son dört hanesi seçilen kartla uyuşmuyor. Kartı, kayıtlı kart numaralarını veya PDF dosyasını kontrol et.
+pdf 1234 Ekstre İçe Aktar
+
+**** Örnek kart
+
+PDF, kesim tarihine kadarki açık harcama ve taksitlerin yerini alır. Ödenmiş geçmiş ve sonraki hareketler korunur.
+
+Ekstre kesim
+
+4 Haz 2026
+
+Son ödeme
+
+15 Haz 2026
+
+Ekstre borcu
+4.000,00 ₺
+Okunan hareketler (iadeler düşüldü)
+4.000,00 ₺
+
+Dönem hareketleri · Tutarlar eşit
+
+Ekstre özeti · Tutarlar eşit
+
+Kontrol gereken 2 satırı göster
+İçe aktarılacak ekstre satırları (2)
+
+TEST MARKET Peş. Taksit 3.Tk Anapara
+
+19 Mar 2026 · Market · 3/6. taksit, bu aydan sonra 3 taksit
+
+Aynı tarih, iş yeri ve tutar birden fazla kayda uyuyor
+
+Bankada gelecek borç 6.000,00 ₺
+
+Kategori düzenle
+Bu ekstre
+2.000,00 ₺
+
+TEST MARKET Peş. Taksit 3.Tk Anapara
+
+19 Mar 2026 · Market · 3/6. taksit, bu aydan sonra 3 taksit
+
+Aynı tarih, iş yeri ve tutar birden fazla kayda uyuyor
+
+Bankada gelecek borç 6.000,00 ₺
+
+Kategori düzenle
+Bu ekstre
+2.000,00 ₺
+Kartı ve satırları kontrol ettim. Tüm listeyi onaylıyorum.
+2 satırla yeniden kur
+firefox 1234,56 [ '1234.56', true ]
+firefox 50.000,00 [ '', false ]
+firefox 1.234,56 [ '', false ]
+firefox 1234.56 [ '1234.56', true ]
+firefox item [ 207, 130 ]
+webkit 1234,56 [ '1234.56', true ]
+webkit 50.000,00 [ '50.00000', true ]
+webkit 1.234,56 [ '1.23456', false ]
+webkit 1234.56 [ '1234.56', true ]
+webkit item [ 207, 118 ]

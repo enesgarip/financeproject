@@ -1,5 +1,6 @@
 import type { FormField } from '../components/CrudPage'
 import { useBalancePrivacy } from '../hooks/useBalancePrivacy'
+import { formatCurrency, parseNumberStrict } from '../utils/formatCurrency'
 import { formatDate } from '../utils/date'
 
 type Values = Record<string, string>
@@ -16,6 +17,7 @@ export function RecordReview({ fields, initial, values, editing }: {
     if (field.type === 'select') return maskText(field.options?.find(o=>o.value===value)?.label ?? value)
     if (field.type === 'date') return formatDate(value)
     if (field.type === 'day') return 'Her ayın ' + value + '. günü'
+    if (field.type === 'money') return hidden ? '••••' : formatCurrency(parseNumberStrict(value))
     if (field.type === 'number') return hidden ? '••••' : Number(value).toLocaleString('tr-TR',{maximumFractionDigits:20})
     return maskText(value)
   }

@@ -97,7 +97,7 @@ export function KasaModuPanel({ liquidCash }: { liquidCash: number }) {
       setFormError('Pay adı yazmalısın.')
       return
     }
-    const reservedAmount = parseNumberStrict(reserved)
+    const reservedAmount = !editing && !reserved.trim() ? 0 : parseNumberStrict(reserved)
     if (!Number.isFinite(reservedAmount) || reservedAmount < 0) {
       setFormError('Geçerli ve negatif olmayan bir tutar gir.')
       return
@@ -230,14 +230,7 @@ export function KasaModuPanel({ liquidCash }: { liquidCash: number }) {
             Pay adı
             <Input value={name} onChange={(e) => setName(e.target.value)} className="mt-1" placeholder="Örn. Acil fon" required />
           </label>
-          {/* Ham `type="number"` TR klavyede virgülü reddediyordu ("1.250,50" ya da
-              "1250,5" girilemiyordu). MoneyInput `parseNumber` üzerinden iki
-              locale'i de kabul eder ve tutarı biçimlenmiş gösterir (denetim §6). */}
-          {/* Zorunlu DEĞİL: `MoneyInput` blur'da 0'ı boşa çeviriyor, zorunlu alanla
-              birleşince "ayrılan payı şimdi aç, parayı sonra ayır" akışı HİÇ
-              kaydedilemiyordu — üstelik hedefe bağlı kovanın doğal başlangıcı
-              tam olarak 0. Boş = 0; gönderimdeki negatif kontrolü yerinde duruyor. */}
-          <MoneyInput label="Ayrılan tutar (₺)" value={reserved} onValueChange={setReserved} />
+          <MoneyInput label={editing ? 'Ayrılan tutar (₺)' : 'Ayrılan tutar (₺) · Boş bırakırsan 0 TL'} value={reserved} onValueChange={setReserved} />
           <label className="block text-sm font-medium">
             Not
             <Textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} className="mt-1" />

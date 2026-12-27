@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { normalizeSearchText } from './searchText'
+import { foldSearchText, normalizeSearchText } from './searchText'
 
 describe('normalizeSearchText', () => {
   it('keeps ALL-CAPS Turkish merchant names searchable with dotted-i queries', () => {
@@ -12,4 +12,10 @@ describe('normalizeSearchText', () => {
     expect(normalizeSearchText('  Kira   Aidat  ')).toBe('kira aidat')
     expect(normalizeSearchText(null)).toBe('')
   })
+})
+
+it('menü ve hareket aramasında aksanları eşler, finansal metni korur', () => {
+  expect(foldSearchText('  Iİıi  Şş  ÖDENDİ  ')).toBe('iiii ss odendi')
+  expect(foldSearchText('Elektrik ödendi')).toBe(foldSearchText('Elektrik odendi'))
+  expect(normalizeSearchText('Şule')).not.toBe(normalizeSearchText('Sule'))
 })

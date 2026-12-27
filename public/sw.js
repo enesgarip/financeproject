@@ -1,8 +1,24 @@
 // Sürüm yükseltmek eski önbelleği düşürür (activate eşleşmeyen key'leri siler).
 // v4: /assets/ cache-first'e geçti — eski karışık (network-first) girdiler düşsün.
-const CACHE_NAME = 'denge-v5'
+const CACHE_NAME = 'denge-v6'
 const APP_ICON = '/icon.svg?v=denge-mint-1'
-const APP_SHELL = ['/', '/manifest.webmanifest', APP_ICON]
+// İlk kayıt kaynak dosyaları yüklendikten sonra yapılır. JS/CSS olmadan
+// çalışmayacak ana sayfayı kurulumda önbelleğe koyma.
+const APP_SHELL = ['/manifest.webmanifest', APP_ICON]
+
+function offlinePage() {
+  return new Response(`<!doctype html>
+<html lang="tr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Denge · Çevrimdışı</title>
+<main style="font:1rem/1.5 system-ui;max-width:28rem;margin:15vh auto;padding:1.5rem">
+  <img src="${APP_ICON}" width="48" height="48" alt="Denge">
+  <h1>Çevrimdışısın</h1>
+  <p>Bu sayfa henüz bu cihazda hazır değil. İnternet bağlantını kontrol edip tekrar dene.</p>
+  <a style="display:inline-block;padding:.75rem 1.25rem;background:#126658;color:white;border-radius:.75rem" href="">Tekrar dene</a>
+</main></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })
+}
 
 // --- Web Push (roadmap Y1) ---------------------------------------------------
 // Gönderici edge fonksiyonu { title, body, url, tag } JSON payload yollar.
@@ -13,13 +29,15 @@ self.addEventListener('push', (event) => {
   } catch {
     data = { body: event.data ? event.data.text() : '' }
   }
-  const title = data.title || 'Denge'
+  // Önceki sürümün bekleyen bildirimleri tutar veya açıklama içerebilir.
+  const generic = data?.generic === true
+  const title = generic && data.title || 'Denge'
   const options = {
-    body: data.body || '',
+    body: generic ? data.body || '' : 'Yeni bildirimi Denge’de incele.',
     icon: APP_ICON,
     badge: APP_ICON,
-    tag: data.tag,
-    data: { url: data.url || '/' },
+    tag: data?.tag,
+    data: { url: data?.url || '/' },
   }
   event.waitUntil(self.registration.showNotification(title, options))
 })
@@ -120,7 +138,7 @@ self.addEventListener('fetch', (event) => {
         // Only navigations fall back to the app shell. Asset requests (hashed
         // JS/CSS) must fail instead of receiving index.html (text/html), so the
         // app's dynamic-import reload can recover from a stale deploy.
-        if (isNavigation) return caches.match('/')
+        if (isNavigation) return (await caches.match('/')) ?? offlinePage()
         return Response.error()
       }),
   )

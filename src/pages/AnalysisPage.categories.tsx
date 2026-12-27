@@ -60,7 +60,7 @@ export function CategorySpendingChart({ data }: { data: AnalysisData }) {
   const chart = orderSlicesCanonically((model?.categories ?? []).map(row => ({ name: row.category, value: row.amount, color: vizColor(COLORS, row.category) })), expenseCategories)
   const title = selection.mode === 'calendar' ? categoryMonthLabel(period) : period === 'current' ? 'Güncel ekstre dönemi' : `${categoryMonthLabel(period)} ekstreleri`
   const scopeKey = `${selection.mode}:${selection.cardId}:${period}`
-  const budgetUsage = useMemo(() => buildBudgetUsage(data.budgets, data.cardExpenses, new Date(`${todayKey}T00:00:00`), getCurrentSalary(data.salaryHistory)?.amount ?? null), [data.budgets, data.cardExpenses, data.salaryHistory, todayKey])
+  const budgetUsage = useMemo(() => buildBudgetUsage(data.budgets, data.cardExpenses, new Date(`${todayKey}T00:00:00`), getCurrentSalary(data.salaryHistory)?.amount ?? null, query.data?.statements ?? data.cardStatementArchives), [data.budgets, data.cardExpenses, data.salaryHistory, data.cardStatementArchives, query.data, todayKey])
   const showBudget = selection.mode === 'calendar' && selection.cardId === 'all' && period === todayKey.slice(0, 7)
   return <Card className="min-w-0 border-line-strong lg:col-span-7">
     <CardHeader className="pb-0"><div className="flex items-start justify-between gap-3"><div><CardTitle>Kategori harcaması</CardTitle><p className="mt-1 text-xs text-ink-muted">Kart ve dönem seçerek harcamalarının dağılımını incele.</p></div><PieChart size={18} className="shrink-0 text-primary" aria-hidden="true" /></div></CardHeader>
