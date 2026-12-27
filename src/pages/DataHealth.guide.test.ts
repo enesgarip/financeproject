@@ -65,7 +65,6 @@ describe('navigationAction', () => {
     ['loan-no-plan-1', 'Krediler', '/borclar/krediler'],
     ['loan-zero-payment-1', 'Krediler', '/borclar/krediler'],
     ['loan-date-order-1', 'Krediler', '/borclar/krediler'],
-    ['loan-remaining-over-total-1', 'Krediler', '/borclar/krediler'],
     ['loan-installment-gap-1', 'Krediler', '/borclar/krediler'],
     ['loan-installment-zero-1', 'Krediler', '/borclar/krediler'],
     ['loan-installment-due-day-1', 'Krediler', '/borclar/krediler'],

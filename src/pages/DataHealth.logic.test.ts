@@ -1389,6 +1389,26 @@ function loanInstallment(overrides: Partial<LoanInstallment> = {}): LoanInstallm
   }
 }
 
+describe('kredi geri ödemesi ve anapara', () => {
+  const credit = loan({ total_amount: 1000, remaining_amount: 1200, remaining_installments: 2, monthly_payment: 600 })
+  const schedule = [
+    loanInstallment({ amount: 600 }),
+    loanInstallment({ id: 'second', installment_no: 2, amount: 600, due_date: '2026-07-10' }),
+  ]
+  it('faiz dahil kalan taksitler anaparayı aşabilir', () => {
+    const issues = buildIssues({ ...emptyData, loans: [credit], loanInstallments: schedule })
+    expect(issues.filter(issue => issue.area === 'Krediler')).toEqual([])
+  })
+  it('özet tutarı ödenmemiş taksitlerle uyuşmazsa farkı bildirir', () => {
+    const issues = buildIssues({ ...emptyData, loans: [{ ...credit, remaining_amount: 1250 }], loanInstallments: schedule })
+    expect(issues.filter(issue => issue.area === 'Krediler').map(issue => issue.id)).toEqual(['loan-totals-loan-1'])
+  })
+  it('plansız kredide plan eksikliğini bildirir', () => {
+    const issues = buildIssues({ ...emptyData, loans: [credit] })
+    expect(issues.filter(issue => issue.area === 'Krediler').map(issue => issue.id)).toEqual(['loan-no-plan-loan-1'])
+  })
+})
+
 describe('buildIssues loan historical-date repair safety', () => {
   it('does not offer due-date auto-fix for an already paid installment', () => {
     const issues = buildIssues({

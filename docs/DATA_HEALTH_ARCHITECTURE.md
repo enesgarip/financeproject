@@ -1,5 +1,8 @@
 # Data Health Architecture Note
 
+Kredilerde özet tutarı ödenmemiş taksitlerle doğrulanır. Faiz dahil geri ödemenin anaparayı aşması olağandır. [Kredi kuralları](FINANCE_RULES.md#loans)
+
+
 [Ajan akışı](DEVELOPMENT_AGENT.md) yalnız ayrı işaretli sabit GitHub şablonunda, depo sahibinin yeni kayıt açması ve sunucu ayarlarının etkin olmasıyla çalışabilir. Uygulamanın kendisi GitHub yazma yetkisi veya API anahtarı taşımaz.
 
 ## Tutar gizliliği, bildirim ve sürüm geçişi

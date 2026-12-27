@@ -784,6 +784,9 @@ Yeni abonelik keşfi adayları bu toplamda da kullanıcı planlamadan yük olmaz
 
 ## Loans
 
+Ödenmemiş taksitlerin toplamı faiz ve masrafları içerebilir. Veri sağlığı kalan borcu, taksit adedini ve durumu kayıtlı taksit planıyla karşılaştırır. İlk girilen kredi tutarı geri ödemeye üst sınır oluşturmaz. Aktif ve kalan taksitli bir kredide plan eksikliği ayrıca bildirilir.
+
+
 - loans may be tracked with explicit `loan_installments`
 - if explicit installment rows do not exist, dashboard logic falls back to legacy monthly summary fields on the loan row
 - normal app flow should pay a loan installment through a selected `banka_karti` source account; it should not be marked paid as a visual-only action

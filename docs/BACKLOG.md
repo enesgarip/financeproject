@@ -1,5 +1,8 @@
 # Priority Backlog
 
+- [x] Faiz dahil kredi taksitlerinin anaparayı aşmasından doğan yanlış veri sağlığı uyarısı giderildi.
+
+
 - [x] [V2 ürün kalite denetimi](PRODUCT_QUALITY_AUDIT.md) sonrası 28 madde için uygulama ve regresyonlar. Önce finansal tutarlar, sonra işlem akışları, gizlilik, erişim ve performans. [Doğrulama kaydı](PRODUCT_QUALITY_AUDIT.md#uygulama-ve-doğrulama).
 - [ ] Yayın öncesi tam Supabase zinciri ve CI, fiziksel telefonda kilit ekranı, klavye ve ekran okuyucu kontrolü. Yayın ayrıca onaylanacak.
 
