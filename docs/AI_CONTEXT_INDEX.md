@@ -1,5 +1,8 @@
 # AI Context Index
 
+Kredi özeti denetimi için `src/pages/DataHealth.checks.ts`, `src/pages/DataHealth.logic.test.ts` ve [kredi kuralları](FINANCE_RULES.md#loans) birlikte okunur.
+
+
 V2 ürün denetimi için [bulgular ve doğrulama](PRODUCT_QUALITY_AUDIT.md#uygulama-ve-doğrulama). Finansal örnekler `tests/e2e/v2-finance-quality.spec.ts`, kayıt ve gezinme `tests/e2e/v2-quality-flows.spec.ts`, erişim ve arama `tests/e2e/v2-quality-ux.spec.ts`. Kur paylaşımı `src/utils/valuationSync.test.ts`, sekme izin listesi `src/v2/usage.test.tsx` ve `supabase/tests/usage_insights.sql`. Çevrimdışı ilk açılış `tests/edge/serviceWorker.test.ts`, sürüm değişimi `src/lib/serviceWorkerRegistration.test.ts`.
 
 V2 yönlendirmeleri ve sayfa kayması için [gezinti denetimi](DENGE_V2.md#gezinti-ve-kaydırma-denetimi), `src/v2/navigation.ts`, `src/v2/Shell.tsx`, `src/index.css`, `src/components/ui/use-body-scroll-lock.ts`, `tests/e2e/v2-navigation.spec.ts` ve `tests/e2e/v2-scroll.spec.ts` birlikte incelenir.

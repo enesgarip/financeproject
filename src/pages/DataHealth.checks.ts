@@ -1505,19 +1505,6 @@ export function checkLoans(loans: Loan[], loanInstallments: LoanInstallment[]): 
       })
     }
 
-    if (exceedsTL(loan.remaining_amount, loan.total_amount)) {
-      issues.push({
-        id: `loan-remaining-over-total-${loan.id}`,
-        area: 'Krediler',
-        severity: 'warning',
-        title: `${loan.loan_name} kalan borç toplamdan büyük`,
-        description: 'Kalan borç toplam kredi tutarını aşıyor; kayıt değerlerini gözden geçirmek gerekir.',
-        details: [`Toplam: ${formatCurrency(loan.total_amount)}`, `Kalan: ${formatCurrency(loan.remaining_amount)}`],
-        fixable: false,
-        kind: 'manual',
-      })
-    }
-
     if (rows.length > 0) {
       const installmentNos = rows.map((item) => item.installment_no).sort((a, b) => a - b)
       const missingNos = range(installmentNos[0] ?? 1, installmentNos.at(-1) ?? 0).filter((installmentNo) => !installmentNos.includes(installmentNo))
